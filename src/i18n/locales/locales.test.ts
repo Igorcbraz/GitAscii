@@ -16,6 +16,12 @@ describe('locale dictionaries', () => {
     expect(missing).toEqual([])
   })
 
+  it.each(translatedLocales)('%s has no extra keys missing from English', (locale) => {
+    const extra = Object.keys(locales[locale]).filter((key) => !(key in locales.en))
+
+    expect(extra).toEqual([])
+  })
+
   it.each(translatedLocales)('%s keeps the English placeholders', (locale) => {
     const mismatched = Object.keys(locales.en).filter(
       (key) =>

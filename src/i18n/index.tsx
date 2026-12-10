@@ -53,6 +53,15 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
           .then(apply)
           .catch(() => {})
       }
+
+      if (lang !== 'en' && lang !== 'pt' && !translations.en) {
+        void localeLoaders
+          .en()
+          .then((enDictionary) => {
+            setTranslations((current) => (current.en ? current : { ...current, en: enDictionary }))
+          })
+          .catch(() => {})
+      }
     },
     [translations]
   )
