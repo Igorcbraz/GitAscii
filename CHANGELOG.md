@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.2](https://github.com/Igorcbraz/GitAscii/compare/v2.4.1...v2.4.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **i18n:** add missing es, zh, ja, de and fr translations ([e1c6889](https://github.com/Igorcbraz/GitAscii/commit/e1c6889e09c57dae41b62cf6634f107903a0cd98))
+* **i18n:** add remaining untranslated keys, bidirectional parity test, and en fallback ([4a09f60](https://github.com/Igorcbraz/GitAscii/commit/4a09f600ecb1f5b9899a25213fba5c4d59b38266)), closes [#249](https://github.com/Igorcbraz/GitAscii/issues/249)
+
 ## [2.4.1](https://github.com/Igorcbraz/GitAscii/compare/v2.4.0...v2.4.1) (2026-10-30)
 
 
