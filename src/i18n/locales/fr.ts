@@ -1066,6 +1066,52 @@ export const fr: Record<string, string> = {
   'email.reengagement.preview':
     'De nouveaux widgets et designs vous attendent pour votre README GitHub, @{username}.',
   'email.reengagement.subject': 'Sublimez votre README GitHub avec les nouveautés de GitAscii',
+  'email.v2_announcement.badge': "[ MISE À NIVEAU DE L'INFRASTRUCTURE · GITASCII V2 ]",
+  'email.v2_announcement.cta': 'Ouvrir le Studio et Passer à la v2',
+  'email.v2_announcement.disclaimer':
+    'Vous recevez cette annonce produit car vous avez un compte GitAscii actif.',
+  'email.v2_announcement.explore_link': 'Explorer les profils README de la communauté',
+  'email.v2_announcement.feature1_desc':
+    'Les SVG et la configuration résident désormais directement dans votre dépôt, sur une branche gitascii isolée, pour un chargement instantané.',
+  'email.v2_announcement.feature1_title': 'Branche de données sans latence',
+  'email.v2_announcement.feature2_desc':
+    'Nous ouvrons progressivement des Pull Requests de mise à niveau sur tous les dépôts v1 pour automatiser cette transition.',
+  'email.v2_announcement.feature2_title': 'Migration automatique par PR',
+  'email.v2_announcement.feature3_desc':
+    "Vous voulez passer à la v2 tout de suite ? Ouvrez le studio, modifiez n'importe quel widget ou style, puis lancez le commit automatique.",
+  'email.v2_announcement.feature3_title': 'Migration instantanée en accéléré',
+  'email.v2_announcement.headline': 'GitAscii v2 est officiellement en ligne,',
+  'email.v2_announcement.intro':
+    "Bonjour {displayName}, face à un trafic élevé et à la hausse des vues de profils, nous avons entièrement repensé l'architecture de GitAscii pour offrir un rendu instantané et 99,9 % de disponibilité, sans latence.",
+  'email.v2_announcement.subject':
+    '⚡ GitAscii v2 est en ligne : ce qui change et comment mettre à niveau votre profil',
+  'v2tour.step1.badge': 'NOUVELLE VERSION · GITASCII V2',
+  'v2tour.step1.title_prefix': "L'",
+  'v2tour.step1.title_highlight': 'architecture v2',
+  'v2tour.step1.title_suffix': ' de GitAscii est là ! 🚀',
+  'v2tour.step1.desc':
+    'Nous avons entièrement repensé GitAscii. Les SVG et les données de votre profil résident désormais directement sur une branche gitascii isolée : zéro latence, chargement instantané et fiabilité maximale.',
+  'v2tour.step1.tip_label': 'Étape 1 sur 3 : migration accélérée',
+  'v2tour.step1.tip_text':
+    "Inutile d'attendre notre file de PR en arrière-plan. Suivez les 2 prochaines étapes pour mettre à niveau votre profil en 10 secondes !",
+  'v2tour.step2.badge': 'ÉTAPE 2 · AJUSTEZ LA TOILE',
+  'v2tour.step2.title_prefix': 'Déplacez ou ajustez ',
+  'v2tour.step2.title_highlight': "n'importe quel widget",
+  'v2tour.step2.title_suffix': '',
+  'v2tour.step2.desc':
+    'Pour préparer votre nouvelle structure v2, déplacez légèrement un widget, changez une couleur ou ajustez un style sur la toile.',
+  'v2tour.step2.tip_label': 'Action requise',
+  'v2tour.step2.tip_text':
+    "Déplacez un widget d'1 px ou modifiez une propriété dans la barre latérale pour signaler des modifications en attente.",
+  'v2tour.step3.badge': 'ÉTAPE 3 · COMMIT EN 1 CLIC',
+  'v2tour.step3.title_prefix': 'Cliquez sur ',
+  'v2tour.step3.title_highlight': 'Mettre à jour le fichier README',
+  'v2tour.step3.title_suffix': '',
+  'v2tour.step3.desc':
+    'Le bouton de commit crée automatiquement votre branche de données gitascii, enregistre vos SVG sombre et clair et configure la GitHub Action v2 automatisée.',
+  'v2tour.step3.tip_label': 'Entièrement automatisé',
+  'v2tour.step3.tip_text':
+    'Votre profil est désormais migré à 100 % vers la v2 et se mettra à jour automatiquement via GitHub Actions !',
   'email.request_star.badge': '[ SOUTIEN COMMUNAUTAIRE · OPEN SOURCE ]',
   'email.request_star.continue_link': 'Ou continuez à personnaliser vos widgets dans le studio',
   'email.request_star.cta': 'Mettre une Étoile sur GitHub',
@@ -1547,6 +1593,10 @@ export const fr: Record<string, string> = {
   'landing.templates.title_start': 'Des mises en page authentiques générées par le ',
   'landing.templates.vector_mode': '[ Mode vectoriel au pixel près ]',
   'landing.templates.widgets_placed': '{count} Widgets placés',
+  'landing.traction.logged_in': 'Utilisateurs inscrits',
+  'landing.traction.logged_in_sub': 'Connexions GitHub',
+  'landing.traction.pro_customers': 'Membres Pro',
+  'landing.traction.pro_customers_sub': 'Accès à vie',
   'landing.traction.readmes': 'READMEs générés',
   'landing.traction.readmes_sub': 'SVGs Edge dynamiques',
   'landing.traction.stars': 'Étoiles GitHub',
@@ -1798,6 +1848,32 @@ export const fr: Record<string, string> = {
   'pro.analytics.th_views': 'Vues',
   'pro.analytics.time_series': 'Série chronologique',
   'pro.analytics.title': 'Analytique & Télémétrie',
+  'pro.analytics.badge_title': "Badge d'analytique",
+  'pro.analytics.badge_desc':
+    "Choisissez comment l'image de suivi apparaît dans le README de votre profil GitHub. Chaque style enregistre les chargements du badge, généralement des actualisations de GitHub Camo plutôt que des vues humaines exactes.",
+  'pro.analytics.badge_style': 'Style du badge',
+  'pro.analytics.badge_checking': 'Vérification du README…',
+  'pro.analytics.badge_active': 'Installé',
+  'pro.analytics.badge_missing': 'Non installé',
+  'pro.analytics.badge_classic': 'Classique',
+  'pro.analytics.badge_classic_desc': 'Badge sombre pleine largeur',
+  'pro.analytics.badge_compact': 'Compact',
+  'pro.analytics.badge_compact_desc': 'Petite signature',
+  'pro.analytics.badge_outline': 'Contour',
+  'pro.analytics.badge_outline_desc': 'Badge clair encadré',
+  'pro.analytics.badge_invisible': 'Invisible',
+  'pro.analytics.badge_invisible_desc': 'Image transparente 1×1',
+  'pro.analytics.badge_update': 'Mettre à jour le badge du README',
+  'pro.analytics.badge_add': 'Ajouter le badge au README',
+  'pro.analytics.badge_recheck': 'Vérifier à nouveau le README',
+  'pro.analytics.badge_connect': 'Connecter la GitHub App',
+  'pro.analytics.badge_readme_missing':
+    "Créez d'abord le README de votre profil GitHub, puis vérifiez à nouveau.",
+  'pro.analytics.badge_profile_scope': 'Profil README :',
+  'pro.analytics.badge_unlock_title': "Activer l'analytique du README",
+  'pro.analytics.badge_unlock_desc':
+    "Ajoutez l'image de suivi au README de votre profil GitHub pour enregistrer les chargements du badge et débloquer ces graphiques.",
+  'pro.analytics.badge_customize': 'Ajouter le badge',
   'pro.analytics.toggle_stream_title': "Basculer l'actualisation automatique en temps réel",
   'pro.analytics.top_countries': 'Principaux pays de visiteurs',
   'pro.analytics.top_countries_desc': 'Classé par volume et part de visiteurs uniques.',
@@ -2620,6 +2696,10 @@ export const fr: Record<string, string> = {
   'pro.pricing.cta_button_short': "Obtenir l'accès à vie · {price}",
   'pro.pricing.cta_footer_note': 'Déverrouillage instantané pour @{username}. Sans abonnement.',
   'pro.pricing.discount_badge': 'OFFRE SPÉCIALE — -{pct}%',
+  'pro.social_proof.dashboard':
+    "Vous faites partie d'un groupe exclusif de {count} développeurs Pro",
+  'pro.social_proof.first': 'Devenez le premier développeur vérifié de GitAscii Pro',
+  'pro.social_proof.unlocked': '{count} développeurs ont déjà débloqué GitAscii Pro',
   'pro.pricing.faq.camo_a':
     'GitHub utilise un serveur proxy (Camo) qui met en cache les images externes pendant des heures. Avec Pro, lorsque vous enregistrez des modifications ou changez de profil, notre invalidation edge déclenche une actualisation forcée pour afficher votre README immédiatement.',
   'pro.pricing.faq.camo_q': 'Comment fonctionne la purge instantanée du cache GitHub Camo ?',

@@ -1053,6 +1053,52 @@ export const ja: Record<string, string> = {
   'email.reengagement.preview':
     '新しいウィジェットやレイアウトがあなたの GitHub README を待っています、@{username}。',
   'email.reengagement.subject': '新機能で GitHub README をさらにグレードアップしましょう',
+  'email.v2_announcement.badge': '[ インフラアップグレード · GITASCII V2 ]',
+  'email.v2_announcement.cta': 'スタジオを開いて v2 にアップグレード',
+  'email.v2_announcement.disclaimer':
+    'GitAscii の有効なアカウントをお持ちのため、この製品のお知らせをお送りしています。',
+  'email.v2_announcement.explore_link': 'コミュニティの README プロフィールを見る',
+  'email.v2_announcement.feature1_desc':
+    'SVG と設定はリポジトリ内の独立した gitascii ブランチに直接保存され、即座に読み込まれます。',
+  'email.v2_announcement.feature1_title': 'レイテンシゼロのデータブランチ',
+  'email.v2_announcement.feature2_desc':
+    'この移行を自動化するため、すべての v1 リポジトリにアップグレード用の Pull Request を順次作成しています。',
+  'email.v2_announcement.feature2_title': 'PR による自動移行',
+  'email.v2_announcement.feature3_desc':
+    '今すぐアップグレードしたい場合は、スタジオを開いてウィジェットやスタイルを少し変更し、自動コミットを実行してください。',
+  'email.v2_announcement.feature3_title': '今すぐ移行するファストトラック',
+  'email.v2_announcement.headline': 'GitAscii v2 が正式にリリースされました、',
+  'email.v2_announcement.intro':
+    '{displayName} さん、こんにちは。トラフィックとプロフィール閲覧数の急増に対応するため、GitAscii のアーキテクチャを全面的に再設計し、レイテンシゼロの即時レンダリングと 99.9% の稼働率を実現しました。',
+  'email.v2_announcement.subject':
+    '⚡ GitAscii v2 リリース — 変更点とプロフィールのアップグレード方法',
+  'v2tour.step1.badge': '新リリース · GITASCII V2',
+  'v2tour.step1.title_prefix': 'GitAscii の',
+  'v2tour.step1.title_highlight': 'v2 アーキテクチャ',
+  'v2tour.step1.title_suffix': 'が登場！🚀',
+  'v2tour.step1.desc':
+    'GitAscii を全面的に刷新しました。プロフィールの SVG とデータは独立した gitascii ブランチに直接保存されるため、レイテンシゼロで即座に読み込まれ、信頼性も最大限に高まります。',
+  'v2tour.step1.tip_label': 'ステップ 1/3：ファストトラック移行',
+  'v2tour.step1.tip_text':
+    'バックグラウンドの PR キューを待つ必要はありません。次の 2 ステップで、10 秒でプロフィールをアップグレードできます！',
+  'v2tour.step2.badge': 'ステップ 2 · キャンバスを調整',
+  'v2tour.step2.title_prefix': '',
+  'v2tour.step2.title_highlight': '任意のウィジェット',
+  'v2tour.step2.title_suffix': 'を移動・調整',
+  'v2tour.step2.desc':
+    '新しい v2 構成を準備するには、キャンバス上でウィジェットを少しドラッグするか、色を変えるか、スタイルを調整するだけです。',
+  'v2tour.step2.tip_label': '操作が必要です',
+  'v2tour.step2.tip_text':
+    'ウィジェットを 1px ドラッグするか、サイドバーのプロパティを変更して、未保存の変更として記録してください。',
+  'v2tour.step3.badge': 'ステップ 3 · ワンクリックでコミット',
+  'v2tour.step3.title_prefix': '',
+  'v2tour.step3.title_highlight': 'README を更新する',
+  'v2tour.step3.title_suffix': 'をクリック',
+  'v2tour.step3.desc':
+    'コミットボタンをクリックすると、gitascii データブランチの作成、ダーク／ライト SVG の保存、v2 の自動 GitHub Action の設定が自動で行われます。',
+  'v2tour.step3.tip_label': '完全自動',
+  'v2tour.step3.tip_text':
+    'プロフィールの v2 への移行は 100% 完了しました。今後は GitHub Actions で自動的に更新されます！',
   'email.request_star.badge': '[ コミュニティ支援 · オープンソース ]',
   'email.request_star.continue_link': 'またはスタジオでウィジェットのカスタマイズを続ける',
   'email.request_star.cta': 'GitHub でスターを付ける',
@@ -1528,6 +1574,10 @@ export const ja: Record<string, string> = {
   'landing.templates.title_start': 'エンジンが直接生成する',
   'landing.templates.vector_mode': '[ ピクセルパーフェクト・ベクターモード ]',
   'landing.templates.widgets_placed': '{count}個のウィジェットを配置',
+  'landing.traction.logged_in': '登録ユーザー',
+  'landing.traction.logged_in_sub': 'GitHub ログイン',
+  'landing.traction.pro_customers': 'Pro メンバー',
+  'landing.traction.pro_customers_sub': '永久アクセス',
   'landing.traction.readmes': '作成されたREADME',
   'landing.traction.readmes_sub': 'エッジ生成SVG',
   'landing.traction.stars': 'GitHubスター',
@@ -1776,6 +1826,32 @@ export const ja: Record<string, string> = {
   'pro.analytics.th_views': '閲覧数',
   'pro.analytics.time_series': '時系列',
   'pro.analytics.title': 'アナリティクス＆テレメトリ',
+  'pro.analytics.badge_title': 'アナリティクスバッジ',
+  'pro.analytics.badge_desc':
+    'GitHub プロフィール README でのトラッキング画像の表示方法を選択します。どのスタイルでもバッジの取得回数が記録されます。これは多くの場合、正確な人の閲覧数ではなく GitHub Camo による再取得です。',
+  'pro.analytics.badge_style': 'バッジのスタイル',
+  'pro.analytics.badge_checking': 'README を確認中…',
+  'pro.analytics.badge_active': '設置済み',
+  'pro.analytics.badge_missing': '未設置',
+  'pro.analytics.badge_classic': 'クラシック',
+  'pro.analytics.badge_classic_desc': '全幅のダークバッジ',
+  'pro.analytics.badge_compact': 'コンパクト',
+  'pro.analytics.badge_compact_desc': '小さな署名',
+  'pro.analytics.badge_outline': 'アウトライン',
+  'pro.analytics.badge_outline_desc': '枠付きのライトバッジ',
+  'pro.analytics.badge_invisible': '非表示',
+  'pro.analytics.badge_invisible_desc': '透明な 1×1 画像',
+  'pro.analytics.badge_update': 'README のバッジを更新',
+  'pro.analytics.badge_add': 'README にバッジを追加',
+  'pro.analytics.badge_recheck': 'README を再確認',
+  'pro.analytics.badge_connect': 'GitHub App を接続',
+  'pro.analytics.badge_readme_missing':
+    '先に GitHub プロフィール README を作成してから、もう一度確認してください。',
+  'pro.analytics.badge_profile_scope': 'README プロフィール：',
+  'pro.analytics.badge_unlock_title': 'README アナリティクスを有効化',
+  'pro.analytics.badge_unlock_desc':
+    'GitHub プロフィール README にトラッキング画像を追加すると、バッジの取得回数が記録され、これらのグラフが利用できるようになります。',
+  'pro.analytics.badge_customize': 'バッジを追加',
   'pro.analytics.toggle_stream_title': 'リアルタイム自動更新を切り替え',
   'pro.analytics.top_countries': '上位の訪問者国',
   'pro.analytics.top_countries_desc': 'ボリュームおよびユニーク訪問者シェア順。',
@@ -2590,6 +2666,10 @@ export const ja: Record<string, string> = {
   'pro.pricing.cta_button_short': '永久アクセスを入手 · {price}',
   'pro.pricing.cta_footer_note': '@{username} 用に即座にアンロック。サブスクリプションなし。',
   'pro.pricing.discount_badge': '特別オファー — {pct}% OFF',
+  'pro.social_proof.dashboard':
+    'あなたは {count} 人の Pro 開発者からなる限られたグループの一員です',
+  'pro.social_proof.first': 'GitAscii Pro の最初の認証済み開発者になりましょう',
+  'pro.social_proof.unlocked': '{count} 人の開発者がすでに GitAscii Pro を利用しています',
   'pro.pricing.faq.camo_a':
     'GitHubは外部画像を数時間キャッシュするプロキシサーバー（Camo）を使用しています。Proプランでは、編集の保存やプロファイルの切り替え時にエッジ無効化が強制的な更新をトリガーし、訪問者に最新のREADMEを即座に表示します。',
   'pro.pricing.faq.camo_q': 'GitHub Camoキャッシュの即時パージはどのように機能しますか？',
