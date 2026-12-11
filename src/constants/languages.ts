@@ -1,4 +1,4 @@
-export type AppLanguageCode = 'en' | 'pt' | 'es' | 'zh' | 'ja' | 'de' | 'fr'
+export type AppLanguageCode = 'en' | 'pt' | 'es' | 'zh' | 'ja' | 'de' | 'fr' | 'it'
 
 export interface LanguageOption {
   code: AppLanguageCode
@@ -15,4 +15,5 @@ export const AVAILABLE_LANGUAGES: LanguageOption[] = [
   { code: 'ja', labelKey: 'common.japanese', defaultLabel: '日本語', flag: '🇯🇵' },
   { code: 'de', labelKey: 'common.german', defaultLabel: 'Deutsch', flag: '🇩🇪' },
   { code: 'fr', labelKey: 'common.french', defaultLabel: 'Français', flag: '🇫🇷' },
+  { code: 'it', labelKey: 'common.italian', defaultLabel: 'Italiano', flag: '🇮🇹' },
 ]

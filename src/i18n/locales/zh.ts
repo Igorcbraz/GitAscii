@@ -36,6 +36,7 @@ export const zh: Record<string, string> = {
   'common.french': '法语',
   'common.german': '德语',
   'common.home': '首页',
+  'common.italian': '意大利语',
   'common.japanese': '日语',
   'common.language': '语言',
   'common.languages': '语言:',

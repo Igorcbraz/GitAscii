@@ -37,6 +37,7 @@ export const es: Record<string, string> = {
   'common.french': 'Francés',
   'common.german': 'Alemán',
   'common.home': 'Inicio',
+  'common.italian': 'Italiano',
   'common.japanese': 'Japonés',
   'common.language': 'Idioma',
   'common.languages': 'Lenguajes:',

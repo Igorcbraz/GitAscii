@@ -40,6 +40,7 @@ export const pt: Record<string, string> = {
   'common.french': 'Francês',
   'common.german': 'Alemão',
   'common.home': 'Início',
+  'common.italian': 'Italiano',
   'common.japanese': 'Japonês',
   'common.language': 'Idioma',
   'common.languages': 'Linguagens:',
