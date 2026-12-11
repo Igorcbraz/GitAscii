@@ -25,6 +25,7 @@ const localeLoaders = {
   ja: () => import('./locales/ja').then((module) => module.ja),
   de: () => import('./locales/de').then((module) => module.de),
   fr: () => import('./locales/fr').then((module) => module.fr),
+  it: () => import('./locales/it').then((module) => module.it),
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
@@ -71,7 +72,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     initializedRef.current = true
     if (typeof window !== 'undefined') {
       const saved = safeStorage.getItem('gitascii_lang') as Language
-      const validLangs: Language[] = ['en', 'pt', 'es', 'zh', 'ja', 'de', 'fr']
+      const validLangs: Language[] = ['en', 'pt', 'es', 'zh', 'ja', 'de', 'fr', 'it']
       if (saved && validLangs.includes(saved)) {
         selectLanguage(saved, false)
       } else {
@@ -88,6 +89,8 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
           selectLanguage('de', false)
         } else if (navLang === 'fr') {
           selectLanguage('fr', false)
+        } else if (navLang === 'it') {
+          selectLanguage('it', false)
         } else {
           selectLanguage('en', false)
         }
