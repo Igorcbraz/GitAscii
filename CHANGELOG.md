@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://github.com/Igorcbraz/GitAscii/compare/v2.4.2...v2.5.0) (2026-12-16)
+
+
+### Features
+
+* **i18n:** add Italian language support ([81401be](https://github.com/Igorcbraz/GitAscii/commit/81401be8052d164d155fa533dbe0bf5ad525ecc4))
+
 ## [2.4.2](https://github.com/Igorcbraz/GitAscii/compare/v2.4.1...v2.4.2) (2026-12-10)
 
 
