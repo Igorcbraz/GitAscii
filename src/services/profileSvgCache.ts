@@ -10,6 +10,8 @@ const MAX_MEMORY_BYTES = 32 * 1024 * 1024
 const MAX_ENTRIES = 64
 // Leave room for the REST command envelope. Oversize output is still served intact.
 const MAX_PERSISTED_BYTES = 8 * 1024 * 1024
+const COMPRESS_THRESHOLD_BYTES = 50 * 1024
+const RAW_PREFIX = 'raw:'
 const PREFIX = 'profile-svg:v3'
 
 export interface SvgPayload {
@@ -104,10 +106,14 @@ export async function getCachedProfileSvg(
     try {
       const packed = await redis.get<string>(key)
       if (typeof packed === 'string') {
-        const text = await decompress(Buffer.from(packed, 'base64'), {
-          maxOutputLength: 64 * 1024 * 1024,
-        })
-        const entry = JSON.parse(text.toString('utf8')) as {
+        const jsonText = packed.startsWith(RAW_PREFIX)
+          ? packed.slice(RAW_PREFIX.length)
+          : (
+              await decompress(Buffer.from(packed, 'base64'), {
+                maxOutputLength: 64 * 1024 * 1024,
+              })
+            ).toString('utf8')
+        const entry = JSON.parse(jsonText) as {
           payload: SvgPayload
           expiresAt: number
         }
@@ -126,9 +132,11 @@ export async function getCachedProfileSvg(
     remember(key, payload, expiresAt)
     const persist = async () => {
       try {
-        const packed = (
-          await compress(JSON.stringify({ payload, expiresAt }), { level: 1 })
-        ).toString('base64')
+        const serialized = JSON.stringify({ payload, expiresAt })
+        const packed =
+          serialized.length < COMPRESS_THRESHOLD_BYTES
+            ? `${RAW_PREFIX}${serialized}`
+            : (await compress(serialized, { level: 1 })).toString('base64')
         if (packed.length <= MAX_PERSISTED_BYTES) {
           await redis.set(key, packed, { ex: ttl })
         }

@@ -264,14 +264,31 @@ export async function generateProfileSvgResponse(
       const v2Exists = await checkV2RawSvgExists(username, profileSlug, theme)
       if (v2Exists) {
         const rawUrl = getRawProfileSvgUrl(username, profileSlug, theme)
+        const offloadHeaders: Record<string, string> = {
+          Location: rawUrl,
+          'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+          'CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+          'Cloudflare-CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+          'X-GitAscii-V2-Offload': 'true',
+        }
+        if (edgeCache && edgeCacheRequest) {
+          const cacheHeaders = new Headers(offloadHeaders)
+          cacheHeaders.set('Cache-Control', 'public, max-age=3600')
+          const cacheResponse = new Response(null, {
+            status: 302,
+            headers: cacheHeaders,
+          })
+          after(async () => {
+            try {
+              await edgeCache.put(edgeCacheRequest, cacheResponse)
+            } catch (cacheError) {
+              Sentry.captureException(cacheError)
+            }
+          })
+        }
         return new NextResponse(null, {
           status: 302,
-          headers: {
-            Location: rawUrl,
-            'Cache-Control': 'public, max-age=300, s-maxage=3600',
-            'CDN-Cache-Control': 'public, s-maxage=3600',
-            'X-GitAscii-V2-Offload': 'true',
-          },
+          headers: offloadHeaders,
         })
       }
     }
@@ -291,13 +308,13 @@ export async function generateProfileSvgResponse(
       ? 'public, max-age=60'
       : isDynamicResolved
         ? 'public, max-age=30'
-        : 'public, max-age=300'
+        : 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
 
     const cdnCacheControl = hasErrors
       ? 'public, max-age=120, stale-while-revalidate=300'
       : isDynamicResolved
         ? 'public, max-age=60, stale-while-revalidate=180'
-        : 'public, max-age=300, stale-while-revalidate=3600'
+        : 'public, max-age=3600, stale-while-revalidate=86400'
 
     const headers: Record<string, string> = {
       'Content-Type': 'image/svg+xml; charset=utf-8',
@@ -333,9 +350,11 @@ export async function generateProfileSvgResponse(
       // Vinext marks dynamic route responses as `no-store` before they leave the
       // Worker. Store an independent, cacheable Response so that framework
       // headers cannot make the Cache API silently reject this entry.
+      const edgeCacheHeaders = new Headers(headers)
+      edgeCacheHeaders.set('Cache-Control', cdnCacheControl)
       const cacheResponse = new Response(svgContent, {
         status: 200,
-        headers: new Headers(headers),
+        headers: edgeCacheHeaders,
       })
       // Cache writes can involve a remote Cloudflare data center. Keeping this
       // write on the response path made cold renders slow enough for GitHub's
