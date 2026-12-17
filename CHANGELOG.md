@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.1](https://github.com/Igorcbraz/GitAscii/compare/v2.5.0...v2.5.1) (2026-12-17)
+
+
+### Performance Improvements
+
+* **cache:** optimize edge caching and reduce Cloudflare Worker CPU usage ([1585433](https://github.com/Igorcbraz/GitAscii/commit/1585433395f643fa163609b347d95d4208976232))
+
 ## [2.5.0](https://github.com/Igorcbraz/GitAscii/compare/v2.4.2...v2.5.0) (2026-12-16)
 
 
