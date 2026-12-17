@@ -19,6 +19,20 @@ export interface ProcessedSvgResult {
 const DEFAULT_TIMEOUT_MS = 4000
 const DEFAULT_MAX_SIZE_BYTES = 2 * 1024 * 1024 // 2MB
 const DEFAULT_MAX_CONCURRENCY = 4
+const ASSET_EDGE_CACHE_TTL_SECONDS = 86400 // 24 hours
+
+type CloudflareCacheStorage = CacheStorage & { default?: Cache }
+
+function getAssetEdgeCache(): Cache | null {
+  if (typeof caches === 'undefined') return null
+  return (caches as CloudflareCacheStorage).default ?? null
+}
+
+function getAssetCacheRequest(url: string): Request {
+  const cacheUrl = new URL('https://asset-cache.gitascii.internal/')
+  cacheUrl.searchParams.set('url', url)
+  return new Request(cacheUrl.toString(), { method: 'GET' })
+}
 
 function getAttributeValue(attrsString: string, name: string): string | null {
   const regex = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i')
@@ -150,6 +164,90 @@ export async function processExternalAssets(
   const maxConcurrency = options.maxConcurrency ?? DEFAULT_MAX_CONCURRENCY
   const fetcher = options.fetcher ?? safeFetch
   const validateUrl = options.validateUrl ?? validateSafeExternalUrl
+  const edgeCache = options.fetcher ? null : getAssetEdgeCache()
+  const inflightFetches = new Map<string, Promise<{ contentType: string; buffer: ArrayBuffer }>>()
+
+  const fetchRawAsset = async (
+    url: string,
+    acceptHeader: string,
+    allowTrustedFallback = false
+  ): Promise<{ contentType: string; buffer: ArrayBuffer }> => {
+    const existing = inflightFetches.get(url)
+    if (existing) return existing
+
+    const task = (async () => {
+      const cacheReq = edgeCache ? getAssetCacheRequest(url) : null
+      if (edgeCache && cacheReq) {
+        try {
+          const cached = await edgeCache.match(cacheReq)
+          if (cached && cached.ok) {
+            const buffer = await cached.arrayBuffer()
+            if (buffer.byteLength <= maxSizeBytes) {
+              return {
+                contentType: cached.headers.get('content-type') || '',
+                buffer,
+              }
+            }
+          }
+        } catch {
+          // Edge cache read failure should not block asset fetching.
+        }
+      }
+
+      let response: Response
+      try {
+        response = await fetcher(url, {
+          headers: { accept: acceptHeader },
+          signal: AbortSignal.timeout(timeoutMs),
+        })
+      } catch (fetchErr) {
+        if (allowTrustedFallback) {
+          const urlObj = new URL(url)
+          if (isTrustedCdnHostname(urlObj.hostname)) {
+            response = await fetch(url, {
+              headers: { accept: acceptHeader },
+              signal: AbortSignal.timeout(timeoutMs),
+            })
+          } else {
+            throw fetchErr
+          }
+        } else {
+          throw fetchErr
+        }
+      }
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`)
+      }
+
+      const contentType = response.headers.get('content-type') || ''
+      const buffer = await response.arrayBuffer()
+
+      if (buffer.byteLength > maxSizeBytes) {
+        throw new Error(`Asset exceeds maximum allowed size (${maxSizeBytes} bytes)`)
+      }
+
+      if (edgeCache && cacheReq) {
+        const cacheHeaders = new Headers({
+          'Content-Type': contentType || 'application/octet-stream',
+          'Cache-Control': `public, max-age=${ASSET_EDGE_CACHE_TTL_SECONDS}`,
+        })
+        edgeCache
+          .put(cacheReq, new Response(buffer.slice(0), { status: 200, headers: cacheHeaders }))
+          .catch(() => {})
+      }
+
+      return { contentType, buffer }
+    })()
+
+    inflightFetches.set(url, task)
+    try {
+      return await task
+    } catch (err) {
+      inflightFetches.delete(url)
+      throw err
+    }
+  }
 
   let finalSvg = svgContent
   let hasErrors = false
@@ -204,21 +302,11 @@ export async function processExternalAssets(
       }
     }
 
-    const response = await fetcher(url, {
-      headers: { accept: 'image/svg+xml, image/png, image/webp, image/*;q=0.9, */*;q=0.1' },
-      signal: AbortSignal.timeout(timeoutMs),
-    })
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`)
-    }
-
-    const contentType = response.headers.get('content-type') || ''
-    const buffer = await response.arrayBuffer()
-
-    if (buffer.byteLength > maxSizeBytes) {
-      throw new Error(`Asset exceeds maximum allowed size (${maxSizeBytes} bytes)`)
-    }
+    const { contentType, buffer } = await fetchRawAsset(
+      url,
+      'image/svg+xml, image/png, image/webp, image/*;q=0.9, */*;q=0.1',
+      false
+    )
 
     const isSvg =
       contentType.includes('image/svg+xml') ||
@@ -330,7 +418,9 @@ export async function processExternalAssets(
       if (
         (parsedUrl.hostname === 'assets.tcgdex.net' ||
           parsedUrl.hostname.endsWith('.tcgdex.net')) &&
-        (parsedUrl.pathname.endsWith('.webp') || parsedUrl.pathname.endsWith('/high.webp') || parsedUrl.pathname.endsWith('/low.webp'))
+        (parsedUrl.pathname.endsWith('.webp') ||
+          parsedUrl.pathname.endsWith('/high.webp') ||
+          parsedUrl.pathname.endsWith('/low.webp'))
       ) {
         parsedUrl.pathname = parsedUrl.pathname.replace(/\.webp$/, '.png')
         targetUrl = parsedUrl.toString()
@@ -340,46 +430,9 @@ export async function processExternalAssets(
     }
 
     try {
-      let response: Response
-      try {
-        response = await fetcher(targetUrl, {
-          headers: { accept: 'image/*, */*' },
-          signal: AbortSignal.timeout(timeoutMs),
-        })
-      } catch (fetchErr) {
-        const urlObj = new URL(targetUrl)
-        if (isTrustedCdnHostname(urlObj.hostname)) {
-          response = await fetch(targetUrl, {
-            headers: { accept: 'image/*, */*' },
-            signal: AbortSignal.timeout(timeoutMs),
-          })
-        } else {
-          throw fetchErr
-        }
-      }
+      const { contentType, buffer } = await fetchRawAsset(targetUrl, 'image/*, */*', true)
 
-      if (!response.ok) {
-        return {
-          fullTag: cand.fullTag,
-          replacement: cand.fullTag
-            .replace(/\bhref="[^"]+"/, `href="${TRANSPARENT_PIXEL}"`)
-            .replace(/\bxlink:href="[^"]+"/, `xlink:href="${TRANSPARENT_PIXEL}"`),
-          error: targetUrl,
-        }
-      }
-
-      const buffer = await response.arrayBuffer()
-      if (buffer.byteLength > maxSizeBytes) {
-        return {
-          fullTag: cand.fullTag,
-          replacement: cand.fullTag
-            .replace(/\bhref="[^"]+"/, `href="${TRANSPARENT_PIXEL}"`)
-            .replace(/\bxlink:href="[^"]+"/, `xlink:href="${TRANSPARENT_PIXEL}"`),
-          error: targetUrl,
-        }
-      }
-
-      let mimeType = (response.headers.get('content-type') || 'image/png').split(';')[0].trim()
+      let mimeType = (contentType || 'image/png').split(';')[0].trim()
       if (!mimeType || !mimeType.startsWith('image/')) mimeType = 'image/png'
       const base64 = Buffer.from(buffer).toString('base64')
       const dataUri = `data:${mimeType};base64,${base64}`
