@@ -6,6 +6,9 @@ updates:
     schedule:
       interval: 'weekly'
     open-pull-requests-limit: 10
+    ignore:
+      # Keep lucide-react pinned to 0.475.0 for legacy brand icons removed in v1+
+      - dependency-name: 'lucide-react'
 
   # Maintain GitHub Actions dependencies
   - package-ecosystem: 'github-actions'
