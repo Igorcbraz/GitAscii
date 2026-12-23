@@ -54,8 +54,8 @@
     "build:action": "node action/build.mjs"
   },
   "dependencies": {
-    "@bible-strong/avatar-core": "^0.1.0",
-    "@bible-strong/avatar-react": "^0.1.0",
+    "@bible-strong/avatar-core": "^0.2.0",
+    "@bible-strong/avatar-react": "^0.2.0",
     "@cloudflare/vite-plugin": "^1.72.3",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@neon/config": "^1.18.1",
@@ -87,7 +87,7 @@
     "vidstack": "^1.15.7",
     "vinext": "^1.4.9",
     "world-atlas": "^2.0.2",
-    "wrangler": "^4.172.1",
+    "wrangler": "^4.176.0",
     "zod": "^4.6.5",
     "zustand": "^5.1.1"
   },
