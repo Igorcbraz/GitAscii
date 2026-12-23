@@ -81,6 +81,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                   {t.message}
                 </div>
                 <button
+                  type="button"
                   onClick={() => removeToast(t.id)}
                   className="shrink-0 text-ash hover:text-white p-0.5 rounded transition-colors cursor-pointer"
                 >

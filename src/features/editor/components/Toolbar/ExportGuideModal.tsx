@@ -165,6 +165,7 @@ export function ExportGuideModal({
     <>
       <span hidden data-strobi-blocking />
       <div
+        aria-hidden="true"
         className={`fixed inset-0 z-100 bg-black/70 backdrop-blur-sm transition-opacity duration-200 ${isClosing ? 'opacity-0' : 'opacity-100'}`}
         onClick={handleClose}
       />
@@ -192,6 +193,7 @@ export function ExportGuideModal({
               </div>
 
               <button
+                type="button"
                 onClick={handleClose}
                 className="p-1.5 rounded-md hover:bg-graphite text-ash hover:text-chalk transition-colors cursor-pointer"
                 title={t('common.close', 'Close')}
@@ -202,6 +204,14 @@ export function ExportGuideModal({
             <div className="flex gap-1.5 mt-4">
               {steps.map((_, idx) => (
                 <div
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault()
+                      e.currentTarget.click()
+                    }
+                  }}
                   key={idx}
                   className="flex-1 h-1 rounded-full overflow-hidden bg-iron cursor-pointer transition-colors"
                   onClick={() => setCurrentStep(idx)}
@@ -259,6 +269,7 @@ export function ExportGuideModal({
 
                     <div className="pt-1">
                       <button
+                        type="button"
                         onClick={onDownload}
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-signal-lime text-black rounded-md text-note font-inter-tight font-semibold glow-lime hover:brightness-110 transition-all cursor-pointer"
                       >
@@ -311,6 +322,7 @@ export function ExportGuideModal({
                         <code>{workflowYaml}</code>
                       </pre>
                       <button
+                        type="button"
                         onClick={async () => {
                           const ok = await copyToClipboard(workflowYaml)
                           if (ok) {
@@ -344,6 +356,7 @@ export function ExportGuideModal({
                         </a>
                       )}
                       <button
+                        type="button"
                         onClick={async () => {
                           const ok = await copyToClipboard(workflowYaml)
                           if (ok) {
@@ -375,6 +388,7 @@ export function ExportGuideModal({
                         <code>{embedCode}</code>
                       </pre>
                       <button
+                        type="button"
                         onClick={handleCopy}
                         className="absolute top-2.5 right-2.5 p-1.5 rounded-md hover:bg-iron text-ash hover:text-white transition-all cursor-pointer bg-onyx/90 border border-graphite/80 backdrop-blur-sm"
                         title={reCopied ? t('common.copied', 'Copied!') : t('common.copy', 'Copy')}
@@ -413,6 +427,7 @@ export function ExportGuideModal({
                         </a>
                       )}
                       <button
+                        type="button"
                         onClick={handleCopy}
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-graphite hover:bg-iron border border-iron rounded-md text-note text-chalk font-inter-tight font-medium transition-colors cursor-pointer"
                       >
@@ -442,6 +457,7 @@ export function ExportGuideModal({
             <div className="flex items-center gap-2">
               {!isFirstStep && (
                 <button
+                  type="button"
                   onClick={prevStep}
                   className="inline-flex items-center gap-1 px-3 py-1.5 bg-graphite hover:bg-iron border border-iron rounded-md text-note text-chalk font-inter-tight font-medium transition-colors cursor-pointer"
                 >
@@ -452,6 +468,7 @@ export function ExportGuideModal({
 
               {!isLastStep ? (
                 <button
+                  type="button"
                   onClick={nextStep}
                   className="inline-flex items-center gap-1 px-3 py-1.5 bg-signal-lime text-black rounded-md text-note font-inter-tight font-semibold glow-lime hover:brightness-110 transition-all cursor-pointer"
                 >
@@ -460,6 +477,7 @@ export function ExportGuideModal({
                 </button>
               ) : (
                 <button
+                  type="button"
                   onClick={handleClose}
                   className="inline-flex items-center gap-1 px-3 py-1.5 bg-signal-lime text-black rounded-md text-note font-inter-tight font-semibold glow-lime hover:brightness-110 transition-all cursor-pointer"
                 >

@@ -128,7 +128,7 @@ export function PropertiesPanel() {
       <aside
         id="tour-properties-sidebar"
         data-strobi-context="properties"
-        className="w-full lg:w-[320px] h-full bg-onyx border-l-0 lg:border-l border-graphite flex flex-col shrink-0 overflow-y-auto"
+        className="w-full lg:w-80 h-full bg-onyx border-l-0 lg:border-l border-graphite flex flex-col shrink-0 overflow-y-auto"
       >
         <div className="p-4 border-b border-graphite flex items-center justify-between bg-void-black">
           <div>
@@ -343,7 +343,7 @@ export function PropertiesPanel() {
     <aside
       id="tour-properties-sidebar"
       data-strobi-context="properties"
-      className="w-full lg:w-[320px] h-full bg-onyx border-l-0 lg:border-l border-graphite flex flex-col shrink-0 overflow-y-auto"
+      className="w-full lg:w-80 h-full bg-onyx border-l-0 lg:border-l border-graphite flex flex-col shrink-0 overflow-y-auto"
     >
       <div className="p-4 border-b border-graphite flex items-center justify-between bg-void-black">
         <div>
@@ -355,6 +355,7 @@ export function PropertiesPanel() {
 
         <div className="flex items-center gap-1">
           <button
+            type="button"
             onClick={() => toggleWidgetLock(selectedWidget.instanceId)}
             data-testid="widget-lock-btn"
             title={
@@ -370,6 +371,7 @@ export function PropertiesPanel() {
           </button>
 
           <button
+            type="button"
             onClick={() => toggleWidgetVisibility(selectedWidget.instanceId)}
             data-testid="widget-visible-btn"
             title={
@@ -383,6 +385,7 @@ export function PropertiesPanel() {
           </button>
 
           <button
+            type="button"
             onClick={() => removeWidget(selectedWidget.instanceId)}
             data-testid="widget-delete-btn"
             title={t('editor.properties.delete', 'Excluir Widget')}
@@ -496,7 +499,7 @@ export function PropertiesPanel() {
                           transparentBackground: th.background === 'transparent',
                         })
                       }
-                      className={`py-1.5 px-1 rounded-xs text-[10px] font-mono transition-all cursor-pointer border text-center truncate flex items-center justify-center gap-1.5 ${
+                      className={`py-1.5 px-1 rounded-xs text-caption font-mono transition-all cursor-pointer border text-center truncate flex items-center justify-center gap-1.5 ${
                         isActive
                           ? 'border-chalk font-bold shadow-xs'
                           : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -550,7 +553,7 @@ export function PropertiesPanel() {
                             : {}),
                         })
                       }
-                      className={`py-1.5 px-1 rounded-xs text-[10px] font-mono transition-all cursor-pointer border text-center truncate flex items-center justify-center gap-1.5 ${
+                      className={`py-1.5 px-1 rounded-xs text-caption font-mono transition-all cursor-pointer border text-center truncate flex items-center justify-center gap-1.5 ${
                         isActive
                           ? 'border-chalk font-bold shadow-xs'
                           : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'

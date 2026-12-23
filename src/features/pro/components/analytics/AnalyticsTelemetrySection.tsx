@@ -61,18 +61,18 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
     <section id="activity" className="space-y-6 scroll-mt-6 pt-4 border-t border-white/5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-3">
         <div className="flex items-center gap-2.5">
-          <Activity className="w-5 h-5 text-[#c5ff4a]" />
+          <Activity className="w-5 h-5 text-signal-lime" />
           <div>
             <h2 className="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
               <span>
                 {t('pro.analytics.live_stream_title', 'Live Telemetry & Real-Time Stream')}
               </span>
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping mr-1.5" />
                 {t('pro.analytics.stream_active', 'STREAM ACTIVE')}
               </span>
             </h2>
-            <p className="text-xs text-[#8a8a8a] mt-0.5">
+            <p className="text-xs text-smoke mt-0.5">
               {t(
                 'pro.analytics.live_stream_desc',
                 'Real-time edge ingestion stream, request pulse, and latency observability.'
@@ -88,7 +88,7 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
             className={`px-3 py-1.5 text-xs font-mono rounded-lg border transition-all cursor-pointer flex items-center gap-1.5 ${
               autoRefresh
                 ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400 font-semibold'
-                : 'bg-white/5 border-white/10 text-[#8a8a8a] hover:text-white'
+                : 'bg-white/5 border-white/10 text-smoke hover:text-white'
             }`}
             title={t('pro.analytics.toggle_stream_title', 'Toggle real-time auto-polling')}
           >
@@ -112,7 +112,7 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
             className="p-1.5 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#c5ff4a]' : ''}`}
+              className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-signal-lime' : ''}`}
             />
             <span>{t('pro.analytics.sync_now', 'Sync Now')}</span>
           </button>
@@ -120,9 +120,9 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.06] rounded overflow-hidden border border-white/[0.08]">
-        <div className="bg-[#0c0c0c] p-4 space-y-1.5 font-mono">
+        <div className="bg-obsidian p-4 space-y-1.5 font-mono">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-semibold tracking-wider text-[#777]">
+            <span className="text-caption uppercase font-semibold tracking-wider text-steel">
               {t('pro.analytics.active_concurrency', 'Requests (30m)')}
             </span>
             <div className="p-1 rounded bg-emerald-500/10 border border-emerald-500/20">
@@ -132,32 +132,32 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
           <p className="text-2xl font-bold text-white tracking-tight">
             {(summary?.requestsLast30m ?? summary?.activeViewersLast30m ?? 0).toLocaleString()}
           </p>
-          <div className="text-[10px] text-[#777] font-medium">
+          <div className="text-caption text-steel font-medium">
             {t('pro.analytics.concurrent_clients', 'observed requests')}
           </div>
         </div>
 
-        <div className="bg-[#0c0c0c] p-4 space-y-1.5 font-mono">
+        <div className="bg-obsidian p-4 space-y-1.5 font-mono">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-semibold tracking-wider text-[#777]">
+            <span className="text-caption uppercase font-semibold tracking-wider text-steel">
               {t('pro.analytics.edge_latency', 'Edge Render Latency')}
             </span>
-            <div className="p-1 rounded bg-[#c5ff4a]/10 border border-[#c5ff4a]/20">
-              <Zap className="w-3.5 h-3.5 text-[#c5ff4a]" />
+            <div className="p-1 rounded bg-signal-lime/10 border border-signal-lime/20">
+              <Zap className="w-3.5 h-3.5 text-signal-lime" />
             </div>
           </div>
-          <p className="text-2xl font-bold text-[#c5ff4a] tracking-tight">
+          <p className="text-2xl font-bold text-signal-lime tracking-tight">
             {summary?.avgLatencyMs || 28}ms
           </p>
-          <div className="text-[10px] text-[#777] flex items-center gap-1.5 font-medium">
+          <div className="text-caption text-steel flex items-center gap-1.5 font-medium">
             <span className="text-cyan-400 font-bold">&lt; 15ms</span>
             <span>{t('pro.analytics.cached_edge_hits', 'for cached edge hits')}</span>
           </div>
         </div>
 
-        <div className="bg-[#0c0c0c] p-4 space-y-1.5 font-mono">
+        <div className="bg-obsidian p-4 space-y-1.5 font-mono">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-semibold tracking-wider text-[#777]">
+            <span className="text-caption uppercase font-semibold tracking-wider text-steel">
               {t('pro.analytics.val_304_ratio', 'Validation 304 Ratio')}
             </span>
             <div className="p-1 rounded bg-cyan-500/10 border border-cyan-500/20">
@@ -168,7 +168,7 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
             <p className="text-2xl font-bold text-cyan-400 tracking-tight">
               {summary?.cacheHitRatio || 0}%
             </p>
-            <span className="text-[10px] text-[#777] font-medium">
+            <span className="text-caption text-steel font-medium">
               {t('pro.analytics.etag_validated', 'ETag validated')}
             </span>
           </div>
@@ -180,9 +180,9 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
           </div>
         </div>
 
-        <div className="bg-[#0c0c0c] p-4 space-y-1.5 font-mono">
+        <div className="bg-obsidian p-4 space-y-1.5 font-mono">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-semibold tracking-wider text-[#777]">
+            <span className="text-caption uppercase font-semibold tracking-wider text-steel">
               {t('pro.analytics.node_health', 'Node Health')}
             </span>
             <div className="p-1 rounded bg-emerald-500/10 border border-emerald-500/20">
@@ -191,23 +191,23 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
           </div>
           <div className="flex items-baseline gap-2">
             <p className="text-2xl font-bold text-white tracking-tight">100%</p>
-            <span className="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider">
+            <span className="text-caption text-emerald-400 font-semibold uppercase tracking-wider">
               {t('pro.analytics.operational', 'operational')}
             </span>
           </div>
-          <div className="text-[10px] text-[#777] font-medium">
+          <div className="text-caption text-steel font-medium">
             {t('pro.analytics.zero_dropped', 'Zero dropped telemetry packets')}
           </div>
         </div>
       </div>
 
-      <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+      <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-semibold text-white">
               {t('pro.analytics.live_feed_title', 'Live Event Stream Feed')}
             </h3>
-            <p className="text-xs text-[#8a8a8a] mt-0.5">
+            <p className="text-xs text-smoke mt-0.5">
               {t(
                 'pro.analytics.live_feed_desc',
                 'Anonymized, real-time incoming request telemetry across edge points.'
@@ -215,7 +215,7 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-xs font-mono text-[#8a8a8a] bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">
+            <span className="text-xs font-mono text-smoke bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">
               {totalActivityEvents > 0
                 ? t(
                     'pro.analytics.showing_events_range',
@@ -236,7 +236,7 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
             <thead>
-              <tr className="border-b border-white/10 text-[#8a8a8a]">
+              <tr className="border-b border-white/10 text-smoke">
                 <th className="pb-3 font-semibold">{t('pro.analytics.th_time', 'Time')}</th>
                 <th className="pb-3 font-semibold">
                   {t('pro.analytics.th_profile_name', 'Profile')}
@@ -265,7 +265,7 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
                   )
                   return (
                     <tr key={event.id} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="py-2.5 text-[#8a8a8a] flex items-center gap-1.5">
+                      <td className="py-2.5 text-smoke flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                         <span>{event.relativeTime}</span>
                       </td>
@@ -274,21 +274,21 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
                         <div className="flex items-center gap-2">
                           <CountryFlag code={event.country} name={localizedCountry} size="sm" />
                           <span>{localizedCountry}</span>
-                          {event.city && <span className="text-[#666] ml-1">({event.city})</span>}
+                          {event.city && <span className="text-pewter ml-1">({event.city})</span>}
                         </div>
                       </td>
                       <td className="py-2.5">
                         {event.trafficType === 'camo' ? (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">
                             {t('pro.analytics.camo_proxy', 'Camo Proxy')}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-[#c5ff4a]/10 text-[#c5ff4a] border border-[#c5ff4a]/20">
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-mono bg-signal-lime/10 text-signal-lime border border-signal-lime/20">
                             {t('pro.analytics.direct_http', 'Direct HTTP')}
                           </span>
                         )}
                       </td>
-                      <td className="py-2.5 text-[#8a8a8a]">
+                      <td className="py-2.5 text-smoke">
                         {event.os} • {event.browser}
                       </td>
                       <td className="py-2.5">
@@ -302,18 +302,18 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
                           </span>
                         )}
                       </td>
-                      <td className="py-2.5 text-[#8a8a8a]">{event.latencyMs}ms</td>
+                      <td className="py-2.5 text-smoke">{event.latencyMs}ms</td>
                     </tr>
                   )
                 })
               ) : (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-[#8a8a8a]">
+                  <td colSpan={7} className="py-8 text-center text-smoke">
                     <div className="space-y-1">
                       <p>
                         {t('pro.analytics.no_activity_title', 'No recent activity recorded yet.')}
                       </p>
-                      <p className="text-[11px] text-[#666]">
+                      <p className="text-eyebrow text-pewter">
                         {t(
                           'pro.analytics.no_activity_desc',
                           'Embed your GitAscii profile SVG badge in your GitHub README to start streaming real-time telemetry!'
@@ -328,9 +328,9 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
         </div>
 
         {totalActivityEvents > 0 && (
-          <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#8a8a8a] min-w-0 max-w-full">
+          <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-smoke min-w-0 max-w-full">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-[#888] whitespace-nowrap">
+              <span className="text-stone whitespace-nowrap">
                 {t('pro.analytics.per_page', 'per page')}:
               </span>
               <div className="flex items-center gap-1 bg-white/5 p-0.5 rounded-lg border border-white/10">
@@ -342,10 +342,10 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
                       setFeedPageSize(size)
                       setFeedPage(1)
                     }}
-                    className={`px-2 py-0.5 rounded text-[11px] font-mono transition-all cursor-pointer ${
+                    className={`px-2 py-0.5 rounded text-eyebrow font-mono transition-all cursor-pointer ${
                       feedPageSize === size
-                        ? 'bg-[#c5ff4a] text-black font-bold shadow-xs'
-                        : 'text-[#888] hover:text-white hover:bg-white/5'
+                        ? 'bg-signal-lime text-black font-bold shadow-xs'
+                        : 'text-stone hover:text-white hover:bg-white/5'
                     }`}
                   >
                     {size}
@@ -355,7 +355,7 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-              <span className="text-[#888] mr-2 whitespace-nowrap">
+              <span className="text-stone mr-2 whitespace-nowrap">
                 {t('pro.analytics.page_of', 'Page {current} of {total}', {
                   current: String(safeFeedPage),
                   total: String(totalFeedPages),
@@ -379,7 +379,7 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
                 className="p-1.5 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 disabled:opacity-30 disabled:cursor-not-allowed text-white flex items-center gap-1 transition-all cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline text-[11px]">
+                <span className="hidden sm:inline text-eyebrow">
                   {t('pro.analytics.prev_page', 'Previous')}
                 </span>
               </button>
@@ -396,14 +396,14 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
                     const showEllipsis = prev && p - prev > 1
                     return (
                       <React.Fragment key={p}>
-                        {showEllipsis && <span className="px-1 text-[#555]">...</span>}
+                        {showEllipsis && <span className="px-1 text-flint">...</span>}
                         <button
                           type="button"
                           onClick={() => setFeedPage(p)}
                           className={`w-7 h-7 rounded-lg text-xs font-mono transition-all cursor-pointer flex items-center justify-center border ${
                             safeFeedPage === p
-                              ? 'bg-[#c5ff4a]/20 border-[#c5ff4a] text-[#c5ff4a] font-bold'
-                              : 'bg-white/5 border-white/10 text-[#888] hover:text-white hover:bg-white/10'
+                              ? 'bg-signal-lime/20 border-signal-lime text-signal-lime font-bold'
+                              : 'bg-white/5 border-white/10 text-stone hover:text-white hover:bg-white/10'
                           }`}
                         >
                           {p}
@@ -419,7 +419,7 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
                 disabled={safeFeedPage === totalFeedPages}
                 className="p-1.5 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 disabled:opacity-30 disabled:cursor-not-allowed text-white flex items-center gap-1 transition-all cursor-pointer"
               >
-                <span className="hidden sm:inline text-[11px]">
+                <span className="hidden sm:inline text-eyebrow">
                   {t('pro.analytics.next_page', 'Next')}
                 </span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -440,11 +440,11 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
       </div>
 
       <div className="space-y-3 pt-2 pb-4 border-t border-white/[0.06] text-xs">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-[11px] text-[#666]">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-eyebrow text-pewter">
           <div className="flex items-center gap-2 min-w-0">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span>
-              <strong className="text-[#888]">
+              <strong className="text-stone">
                 {t('pro.analytics.privacy_title', 'LGPD & GDPR Privacy-by-Design:')}
               </strong>{' '}
               {t(
@@ -454,8 +454,9 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
             </span>
           </div>
           <button
+            type="button"
             onClick={() => setShowPrivacyDetails(!showPrivacyDetails)}
-            className="text-[11px] text-emerald-400 hover:underline font-mono whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-eyebrow text-emerald-400 hover:underline font-mono whitespace-nowrap shrink-0 cursor-pointer"
           >
             {showPrivacyDetails
               ? t('pro.analytics.privacy_hide_details', 'Hide details')
@@ -464,7 +465,7 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
         </div>
 
         {showPrivacyDetails && (
-          <div className="p-3.5 rounded bg-[#0c0c0c] border border-emerald-500/20 text-[11px] text-emerald-200/80 space-y-1.5 font-mono">
+          <div className="p-3.5 rounded bg-obsidian border border-emerald-500/20 text-eyebrow text-emerald-200/80 space-y-1.5 font-mono">
             <p>
               {t(
                 'pro.analytics.privacy_p1',
@@ -492,10 +493,10 @@ export const AnalyticsTelemetrySection: React.FC<AnalyticsTelemetrySectionProps>
           </div>
         )}
 
-        <div className="flex items-start gap-2 text-[11px] text-[#555] leading-relaxed">
+        <div className="flex items-start gap-2 text-eyebrow text-flint leading-relaxed">
           <Info className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
           <span>
-            <strong className="text-[#777]">
+            <strong className="text-steel">
               {t('pro.analytics.truth_banner_title', 'Observed HTTP Requests vs. Real Visitors:')}
             </strong>{' '}
             {t(

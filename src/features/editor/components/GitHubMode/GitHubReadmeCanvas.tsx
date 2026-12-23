@@ -74,7 +74,10 @@ export function GitHubReadmeCanvas() {
             <span className="text-[#9198a1]">.md</span>
           </span>
         </div>
-        <button className="text-[#9198a1] hover:text-[#4493f8] transition-colors cursor-default p-1">
+        <button
+          type="button"
+          className="text-[#9198a1] hover:text-[#4493f8] transition-colors cursor-default p-1"
+        >
           <Pencil size={16} />
         </button>
       </div>

@@ -103,6 +103,7 @@ export function ContributeCommunityWidgetModal({
   return createPortal(
     <>
       <div
+        aria-hidden="true"
         className={`fixed inset-0 z-100 bg-black/70 backdrop-blur-sm transition-opacity duration-200 ${isClosing ? 'opacity-0' : 'opacity-100'}`}
         onClick={handleClose}
       />
@@ -130,6 +131,7 @@ export function ContributeCommunityWidgetModal({
               </div>
 
               <button
+                type="button"
                 onClick={handleClose}
                 className="p-1.5 rounded-md hover:bg-graphite text-ash hover:text-chalk transition-colors cursor-pointer"
                 title={t('common.close', 'Fechar')}
@@ -141,6 +143,14 @@ export function ContributeCommunityWidgetModal({
             <div className="flex gap-1.5 mt-4">
               {steps.map((_, idx) => (
                 <div
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault()
+                      e.currentTarget.click()
+                    }
+                  }}
                   key={idx}
                   className="flex-1 h-1 rounded-full overflow-hidden bg-iron cursor-pointer transition-colors"
                   onClick={() => setCurrentStep(idx)}
@@ -270,6 +280,7 @@ export function ContributeCommunityWidgetModal({
             <div className="flex items-center gap-2">
               {!isFirstStep && (
                 <button
+                  type="button"
                   onClick={prevStep}
                   className="inline-flex items-center gap-1 px-3 py-1.5 bg-graphite hover:bg-iron border border-iron rounded-md text-note text-chalk font-inter-tight font-medium transition-colors cursor-pointer"
                 >
@@ -280,6 +291,7 @@ export function ContributeCommunityWidgetModal({
 
               {!isLastStep ? (
                 <button
+                  type="button"
                   onClick={nextStep}
                   className="inline-flex items-center gap-1 px-3 py-1.5 bg-signal-lime text-black rounded-md text-note font-inter-tight font-semibold glow-lime hover:brightness-110 transition-all cursor-pointer"
                 >
@@ -288,6 +300,7 @@ export function ContributeCommunityWidgetModal({
                 </button>
               ) : (
                 <button
+                  type="button"
                   onClick={handleClose}
                   className="inline-flex items-center gap-1 px-3 py-1.5 bg-signal-lime text-black rounded-md text-note font-inter-tight font-semibold glow-lime hover:brightness-110 transition-all cursor-pointer"
                 >

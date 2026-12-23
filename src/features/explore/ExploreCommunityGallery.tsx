@@ -122,6 +122,7 @@ const CommunityProfileCard = memo(function CommunityProfileCard({
         </span>
 
         <button
+          type="button"
           onClick={() => onInspect(p.username)}
           disabled={isLoading}
           className="inline-flex items-center gap-2 font-jetbrains-mono text-label text-black bg-signal-lime hover:bg-[#b0f530] px-4 py-2 uppercase font-semibold transition-all cursor-pointer disabled:opacity-50"
@@ -206,6 +207,7 @@ export function ExploreCommunityGallery({ initialProfiles }: ExploreCommunityGal
           </span>
           {EXPLORE_GALLERY_FILTERS.map((item) => (
             <button
+              type="button"
               key={item.id}
               onClick={() => setSelectedTemplate(item.id)}
               className={`px-4 py-2 text-label font-medium uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
@@ -245,6 +247,7 @@ export function ExploreCommunityGallery({ initialProfiles }: ExploreCommunityGal
       {hasMore && (
         <div ref={loadMoreSentinelRef} className="py-8 flex items-center justify-center">
           <button
+            type="button"
             onClick={() =>
               setVisibleCount((prev) => Math.min(prev + BATCH_SIZE, filteredProfiles.length))
             }
@@ -262,6 +265,7 @@ export function ExploreCommunityGallery({ initialProfiles }: ExploreCommunityGal
             {t('explore.gallery.no_results', 'No community profiles matched your query.')}
           </p>
           <button
+            type="button"
             onClick={() => {
               setSearchQuery('')
               setSelectedTemplate('all')

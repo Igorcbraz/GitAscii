@@ -36,7 +36,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({
       <div className={`flex flex-col items-center justify-center p-6 text-center ${className}`}>
         <div
           style={{ width: size, height: size }}
-          className="rounded-full border-4 border-white/5 flex items-center justify-center text-xs text-[#8a8a8a]"
+          className="rounded-full border-4 border-white/5 flex items-center justify-center text-xs text-smoke"
         >
           {t('pro.charts.no_data', 'No data')}
         </div>
@@ -117,7 +117,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({
           <span className="text-xl font-bold font-mono text-white tracking-tight leading-none">
             {activePct}%
           </span>
-          <span className="text-[11px] font-medium text-[#8a8a8a] truncate max-w-[90px] mt-1">
+          <span className="text-eyebrow font-medium text-smoke truncate max-w-[90px] mt-1">
             {activeItem?.name || title}
           </span>
         </div>
@@ -143,7 +143,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({
                 />
                 <span className="text-white/90 truncate">{item.name}</span>
               </div>
-              <div className="flex items-center gap-2 font-mono text-[11px] text-[#8a8a8a] flex-shrink-0">
+              <div className="flex items-center gap-2 font-mono text-eyebrow text-smoke flex-shrink-0">
                 <span>{item.count.toLocaleString()}</span>
                 <span className="text-white/70 font-semibold">{item.percentage}%</span>
               </div>

@@ -32,7 +32,7 @@ export function SummarySection() {
       <div className="max-w-7xl mx-auto space-y-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-[0.22em] text-ash block">
+            <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-stamp text-ash block">
               {tc('landing.summary.eyebrow', '[ PRODUCT THESIS ]', '[ TESE DO PRODUTO ]')}
             </span>
 
@@ -86,7 +86,7 @@ export function SummarySection() {
 
         <div className="space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-[0.22em] text-ash block">
+            <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-stamp text-ash block">
               {tc(
                 'landing.summary.compare_eyebrow',
                 '[ COMPETITIVE LANDSCAPE ]',

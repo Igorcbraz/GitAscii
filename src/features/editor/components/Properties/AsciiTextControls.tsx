@@ -99,7 +99,7 @@ export function AsciiTextControls({ instanceId, config }: AsciiTextControlsProps
               <div className="text-eyebrow text-chalk font-semibold leading-tight">
                 {selectedCharsetObj.name}
               </div>
-              <div className="text-[9px] text-ash">{selectedCharsetObj.info}</div>
+              <div className="text-micro text-ash">{selectedCharsetObj.info}</div>
             </div>
           </div>
           <ChevronDown
@@ -132,7 +132,7 @@ export function AsciiTextControls({ instanceId, config }: AsciiTextControlsProps
                     </span>
                     <span className="text-eyebrow font-medium truncate">{item.name}</span>
                   </div>
-                  <span className="text-[9px] text-ash shrink-0">{item.info}</span>
+                  <span className="text-micro text-ash shrink-0">{item.info}</span>
                 </button>
               )
             })}

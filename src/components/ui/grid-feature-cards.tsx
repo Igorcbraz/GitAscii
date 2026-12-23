@@ -69,16 +69,16 @@ export function FeatureCard({ feature, index, className, ...props }: FeatureCard
         }}
       />
 
-      <div className="absolute top-2 left-2 text-graphite/40 font-mono text-[9px] pointer-events-none select-none group-hover:text-signal-lime/40 transition-colors duration-300">
+      <div className="absolute top-2 left-2 text-graphite/40 font-mono text-micro pointer-events-none select-none group-hover:text-signal-lime/40 transition-colors duration-300">
         +
       </div>
-      <div className="absolute top-2 right-2 text-graphite/40 font-mono text-[9px] pointer-events-none select-none group-hover:text-signal-lime/40 transition-colors duration-300">
+      <div className="absolute top-2 right-2 text-graphite/40 font-mono text-micro pointer-events-none select-none group-hover:text-signal-lime/40 transition-colors duration-300">
         +
       </div>
-      <div className="absolute bottom-2 left-2 text-graphite/40 font-mono text-[9px] pointer-events-none select-none group-hover:text-signal-lime/40 transition-colors duration-300">
+      <div className="absolute bottom-2 left-2 text-graphite/40 font-mono text-micro pointer-events-none select-none group-hover:text-signal-lime/40 transition-colors duration-300">
         +
       </div>
-      <div className="absolute bottom-2 right-2 text-graphite/40 font-mono text-[9px] pointer-events-none select-none group-hover:text-signal-lime/40 transition-colors duration-300">
+      <div className="absolute bottom-2 right-2 text-graphite/40 font-mono text-micro pointer-events-none select-none group-hover:text-signal-lime/40 transition-colors duration-300">
         +
       </div>
 
@@ -108,7 +108,7 @@ export function FeatureCard({ feature, index, className, ...props }: FeatureCard
 
         {feature.actionText && (
           <div className="pt-4 mt-4 border-t border-graphite/40 flex items-center justify-between">
-            <span className="font-jetbrains-mono text-[11px] uppercase tracking-wider text-signal-lime group-hover:text-chalk font-semibold transition-colors flex items-center gap-1.5">
+            <span className="font-jetbrains-mono text-eyebrow uppercase tracking-wider text-signal-lime group-hover:text-chalk font-semibold transition-colors flex items-center gap-1.5">
               <span>{feature.actionText}</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </span>

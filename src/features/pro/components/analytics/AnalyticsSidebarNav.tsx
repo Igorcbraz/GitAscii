@@ -65,10 +65,10 @@ export const AnalyticsSidebarNav: React.FC<AnalyticsSidebarNavProps> = ({
 
   return (
     <>
-      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-[#080808] border-r border-white/[0.06] select-none p-3 space-y-4">
+      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-pitch border-r border-white/[0.06] select-none p-3 space-y-4">
         <div className="space-y-4">
           <div className="space-y-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#666] px-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-pewter px-1 block">
               {t('pro.analytics.scope', 'Scope')}
             </span>
             <ProfileScopeSelect
@@ -79,7 +79,7 @@ export const AnalyticsSidebarNav: React.FC<AnalyticsSidebarNavProps> = ({
           </div>
 
           <div className="space-y-0.5 pt-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#666] px-1 pb-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-pewter px-1 pb-1 block">
               {t('pro.analytics.sections', 'Sections')}
             </span>
             <nav className="space-y-0.5">
@@ -87,22 +87,23 @@ export const AnalyticsSidebarNav: React.FC<AnalyticsSidebarNavProps> = ({
                 const isActive = activeSection === sec.id
                 return (
                   <button
+                    type="button"
                     key={sec.id}
                     onClick={() => onSelectSection(sec.id)}
                     className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors cursor-pointer text-left ${
                       isActive
                         ? 'bg-white/[0.08] text-white font-medium shadow-xs'
-                        : 'text-[#777] hover:text-white hover:bg-white/[0.03]'
+                        : 'text-steel hover:text-white hover:bg-white/[0.03]'
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className={isActive ? 'text-[#c5ff4a]' : 'text-[#666]'}>
+                      <span className={isActive ? 'text-signal-lime' : 'text-pewter'}>
                         {sec.icon}
                       </span>
                       <span className="truncate">{sec.label}</span>
                     </div>
                     {sec.badge && (
-                      <span className="px-1 py-0.2 rounded text-[9px] font-mono bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
+                      <span className="px-1 py-0.2 rounded text-micro font-mono bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
                         {sec.badge}
                       </span>
                     )}
@@ -113,9 +114,9 @@ export const AnalyticsSidebarNav: React.FC<AnalyticsSidebarNavProps> = ({
           </div>
         </div>
 
-        <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5 text-[10px] font-mono text-[#777] flex items-center justify-between">
+        <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5 text-caption font-mono text-steel flex items-center justify-between">
           <span>{t('pro.analytics.retention_90d', '90-Day Retention')}</span>
-          <span className="text-[#c5ff4a] font-semibold">
+          <span className="text-signal-lime font-semibold">
             {t('pro.analytics.pro_retention', 'Pro Active')}
           </span>
         </div>
@@ -126,12 +127,13 @@ export const AnalyticsSidebarNav: React.FC<AnalyticsSidebarNavProps> = ({
           const isActive = activeSection === sec.id
           return (
             <button
+              type="button"
               key={sec.id}
               onClick={() => onSelectSection(sec.id)}
               className={`px-3 py-1 rounded text-xs font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-[#c5ff4a] text-black font-bold'
-                  : 'text-[#777] hover:text-white bg-white/5'
+                  ? 'bg-signal-lime text-black font-bold'
+                  : 'text-steel hover:text-white bg-white/5'
               }`}
             >
               {sec.icon}

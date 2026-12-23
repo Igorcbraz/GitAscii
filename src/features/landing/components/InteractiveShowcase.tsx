@@ -79,7 +79,7 @@ export default function InteractiveShowcase() {
     >
       <div className="mx-auto w-full max-w-7xl px-6 md:px-12 space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-8">
-          <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-[0.22em] text-ash block">
+          <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-stamp text-ash block">
             {tc(
               'landing.showcase.eyebrow',
               '[ EXPLORE THE PLATFORM HUB ]',
@@ -118,6 +118,7 @@ export default function InteractiveShowcase() {
                   const isActive = activeTab === tab.id
                   return (
                     <button
+                      type="button"
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
                       className={`w-full text-left px-4 py-3.5 flex items-center gap-3 transition-all cursor-pointer rounded-none border uppercase font-inter-tight text-label font-medium tracking-wide whitespace-nowrap lg:whitespace-normal shrink-0 ${
@@ -172,6 +173,7 @@ export default function InteractiveShowcase() {
                       <div className="flex gap-2">
                         {popularTemplates.map((tItem) => (
                           <button
+                            type="button"
                             key={tItem.id}
                             onClick={() => setSelectedTemplate(tItem.id)}
                             className={`px-3 py-1 font-inter-tight text-caption uppercase tracking-wider transition-colors cursor-pointer border ${
@@ -195,7 +197,7 @@ export default function InteractiveShowcase() {
                         <div
                           className={`border ${tInfo.border} ${tInfo.bg} p-6 transition-all duration-300 min-h-60 relative overflow-hidden flex flex-col justify-between`}
                         >
-                          <div className="absolute top-2 right-2 text-ash font-jetbrains-mono text-[9px] uppercase">
+                          <div className="absolute top-2 right-2 text-ash font-jetbrains-mono text-micro uppercase">
                             Preset: {tInfo.name}
                           </div>
 
@@ -211,10 +213,10 @@ export default function InteractiveShowcase() {
                                   Igor Braz
                                 </h3>
                                 <div className="flex gap-2 mt-1">
-                                  <span className="px-2 py-0.5 border border-graphite text-[9px] font-jetbrains-mono uppercase text-ash">
+                                  <span className="px-2 py-0.5 border border-graphite text-micro font-jetbrains-mono uppercase text-ash">
                                     DEVELOPER
                                   </span>
-                                  <span className="px-2 py-0.5 border border-graphite text-[9px] font-jetbrains-mono uppercase text-ash">
+                                  <span className="px-2 py-0.5 border border-graphite text-micro font-jetbrains-mono uppercase text-ash">
                                     SAO PAULO
                                   </span>
                                 </div>
@@ -309,6 +311,7 @@ export default function InteractiveShowcase() {
                       <div className="flex gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none shrink-0">
                         {showcaseWidgets.map((wItem) => (
                           <button
+                            type="button"
                             key={wItem.id}
                             onClick={() => setSelectedWidget(wItem.id)}
                             className={`px-3 py-1 font-inter-tight text-caption uppercase tracking-wider transition-colors cursor-pointer border shrink-0 ${
@@ -342,7 +345,7 @@ export default function InteractiveShowcase() {
                               <div className="w-full max-w-md border border-graphite/60 bg-carbon p-4 text-eyebrow space-y-3 shadow-md">
                                 <div className="flex justify-between items-center text-signal-lime border-b border-graphite pb-2">
                                   <span className="font-bold">GITASCII STATS</span>
-                                  <span className="text-[9px] border border-signal-lime px-1 rounded-sm">
+                                  <span className="text-micro border border-signal-lime px-1 rounded-sm">
                                     ✓ LIVE
                                   </span>
                                 </div>
@@ -370,23 +373,23 @@ export default function InteractiveShowcase() {
                             {wInfo.id === 'streak' && (
                               <div className="w-full max-w-sm border border-graphite/60 bg-carbon p-4 text-eyebrow flex justify-around items-center text-center shadow-md">
                                 <div className="space-y-1">
-                                  <span className="text-ash block uppercase text-[9px]">
+                                  <span className="text-ash block uppercase text-micro">
                                     Current Streak
                                   </span>
                                   <span className="text-signal-lime font-bold text-lg flex items-center justify-center gap-1">
                                     🔥 24
                                   </span>
-                                  <span className="text-[9px] text-ash">days active</span>
+                                  <span className="text-micro text-ash">days active</span>
                                 </div>
                                 <div className="w-px h-10 bg-graphite" />
                                 <div className="space-y-1">
-                                  <span className="text-ash block uppercase text-[9px]">
+                                  <span className="text-ash block uppercase text-micro">
                                     Longest Streak
                                   </span>
                                   <span className="text-chalk font-bold text-lg flex items-center justify-center">
                                     45
                                   </span>
-                                  <span className="text-[9px] text-ash">days record</span>
+                                  <span className="text-micro text-ash">days record</span>
                                 </div>
                               </div>
                             )}
@@ -451,12 +454,13 @@ export default function InteractiveShowcase() {
                               {wInfo.snippet}
                             </code>
                             <button
+                              type="button"
                               onClick={() => handleCopy(wInfo.snippet)}
                               aria-label={t(
                                 'landing.showcase.widgets.copy_aria',
                                 'Copy snippet code to clipboard'
                               )}
-                              className="absolute top-1/2 right-2 -translate-y-1/2 px-2.5 py-1 min-h-[36px] bg-onyx hover:bg-graphite border border-graphite text-ash hover:text-signal-lime transition-all flex items-center gap-1.5 cursor-pointer rounded-sm"
+                              className="absolute top-1/2 right-2 -translate-y-1/2 px-2.5 py-1 min-h-9 bg-onyx hover:bg-graphite border border-graphite text-ash hover:text-signal-lime transition-all flex items-center gap-1.5 cursor-pointer rounded-sm"
                             >
                               {copied && copiedText === wInfo.snippet ? (
                                 <>
@@ -520,6 +524,7 @@ export default function InteractiveShowcase() {
                       <div className="flex gap-2">
                         {featuredProfiles.map((pItem) => (
                           <button
+                            type="button"
                             key={pItem.id}
                             onClick={() => setSelectedProfile(pItem.id)}
                             className={`px-3 py-1 font-inter-tight text-caption uppercase tracking-wider transition-colors cursor-pointer border ${
@@ -553,7 +558,7 @@ export default function InteractiveShowcase() {
                               <div>
                                 <h3 className="font-inter-tight font-medium text-subheading text-chalk flex items-center gap-2">
                                   {pInfo.name}
-                                  <span className="text-[9px] border border-signal-lime text-signal-lime px-2 py-0.5 rounded-full font-jetbrains-mono">
+                                  <span className="text-micro border border-signal-lime text-signal-lime px-2 py-0.5 rounded-full font-jetbrains-mono">
                                     ● STORED
                                   </span>
                                 </h3>
@@ -568,7 +573,7 @@ export default function InteractiveShowcase() {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`View ${pInfo.name} GitHub Profile`}
-                              className="inline-flex items-center justify-center p-2 min-w-[40px] min-h-[40px] border border-graphite hover:border-signal-lime text-ash hover:text-white transition-colors bg-onyx cursor-pointer"
+                              className="inline-flex items-center justify-center p-2 min-w-10 min-h-10 border border-graphite hover:border-signal-lime text-ash hover:text-white transition-colors bg-onyx cursor-pointer"
                               title={t('common.view_github', 'View GitHub')}
                             >
                               <Github size={16} />
@@ -577,7 +582,7 @@ export default function InteractiveShowcase() {
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="bg-onyx border border-graphite p-4 space-y-2">
-                              <span className="text-[9px] font-jetbrains-mono text-ash uppercase block">
+                              <span className="text-micro font-jetbrains-mono text-ash uppercase block">
                                 CONFIGURATION STATS
                               </span>
                               <div className="space-y-1 font-jetbrains-mono text-eyebrow text-bone">
@@ -594,14 +599,14 @@ export default function InteractiveShowcase() {
                               </div>
                             </div>
                             <div className="bg-onyx border border-graphite p-4 space-y-2">
-                              <span className="text-[9px] font-jetbrains-mono text-ash uppercase block">
+                              <span className="text-micro font-jetbrains-mono text-ash uppercase block">
                                 DEVELOPER KEYWORDS
                               </span>
                               <div className="flex flex-wrap gap-1.5">
                                 {pInfo.tags.map((tag) => (
                                   <span
                                     key={tag}
-                                    className="border border-graphite bg-carbon px-2 py-0.5 text-[9px] font-jetbrains-mono text-ash uppercase"
+                                    className="border border-graphite bg-carbon px-2 py-0.5 text-micro font-jetbrains-mono text-ash uppercase"
                                   >
                                     {tag}
                                   </span>
@@ -672,6 +677,7 @@ export default function InteractiveShowcase() {
                       <div className="flex gap-2">
                         {featuredGuides.map((gItem) => (
                           <button
+                            type="button"
                             key={gItem.id}
                             onClick={() => setSelectedGuide(gItem.id)}
                             className={`px-3 py-1 font-inter-tight text-caption uppercase tracking-wider transition-colors cursor-pointer border ${
@@ -694,7 +700,7 @@ export default function InteractiveShowcase() {
                         <div className="border border-graphite bg-carbon p-6 space-y-5">
                           <div className="space-y-2">
                             <div className="flex items-center gap-3">
-                              <span className="font-jetbrains-mono text-[9px] text-signal-lime uppercase tracking-widest bg-onyx px-2 py-0.5 border border-graphite">
+                              <span className="font-jetbrains-mono text-micro text-signal-lime uppercase tracking-widest bg-onyx px-2 py-0.5 border border-graphite">
                                 [ {gInfo.publisher} ]
                               </span>
                               <span className="font-jetbrains-mono text-caption text-ash">

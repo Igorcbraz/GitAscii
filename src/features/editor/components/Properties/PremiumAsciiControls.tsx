@@ -400,7 +400,11 @@ export function PremiumAsciiControls({ instanceId, widgetId, config }: PremiumAs
                   Métricas do GitHub
                 </span>
               </div>
-              <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+              <div
+                role="presentation"
+                className="flex items-center gap-2"
+                onClick={(e) => e.stopPropagation()}
+              >
                 <Switch
                   checked={showMetrics}
                   onChange={(checked: boolean) =>
@@ -470,7 +474,11 @@ export function PremiumAsciiControls({ instanceId, widgetId, config }: PremiumAs
                   Top Repositórios
                 </span>
               </div>
-              <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+              <div
+                role="presentation"
+                className="flex items-center gap-2"
+                onClick={(e) => e.stopPropagation()}
+              >
                 <Switch
                   checked={showTopRepos}
                   onChange={(checked: boolean) =>
@@ -578,7 +586,7 @@ export function PremiumAsciiControls({ instanceId, widgetId, config }: PremiumAs
                             {isSelected && <span className="text-signal-lime mr-1">★</span>}
                             {repo.name}
                           </span>
-                          <span className="text-[10px] text-ash shrink-0">
+                          <span className="text-caption text-ash shrink-0">
                             ★ {repo.stargazers_count || 0}
                           </span>
                         </button>
@@ -606,7 +614,11 @@ export function PremiumAsciiControls({ instanceId, widgetId, config }: PremiumAs
                   Linguagens & Tecnologias
                 </span>
               </div>
-              <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+              <div
+                role="presentation"
+                className="flex items-center gap-2"
+                onClick={(e) => e.stopPropagation()}
+              >
                 <Switch
                   checked={showLanguages}
                   onChange={(checked: boolean) =>
@@ -659,7 +671,7 @@ export function PremiumAsciiControls({ instanceId, widgetId, config }: PremiumAs
                     <button
                       type="button"
                       onClick={() => setActiveLangTab('profile')}
-                      className={`py-1 text-[11px] rounded-xs font-inter-tight transition-all cursor-pointer ${
+                      className={`py-1 text-eyebrow rounded-xs font-inter-tight transition-all cursor-pointer ${
                         activeLangTab === 'profile'
                           ? 'bg-graphite text-signal-lime font-medium border border-signal-lime/40'
                           : 'text-ash hover:text-chalk'
@@ -670,7 +682,7 @@ export function PremiumAsciiControls({ instanceId, widgetId, config }: PremiumAs
                     <button
                       type="button"
                       onClick={() => setActiveLangTab('catalog')}
-                      className={`py-1 text-[11px] rounded-xs font-inter-tight transition-all cursor-pointer ${
+                      className={`py-1 text-eyebrow rounded-xs font-inter-tight transition-all cursor-pointer ${
                         activeLangTab === 'catalog'
                           ? 'bg-graphite text-signal-lime font-medium border border-signal-lime/40'
                           : 'text-ash hover:text-chalk'
@@ -730,7 +742,7 @@ export function PremiumAsciiControls({ instanceId, widgetId, config }: PremiumAs
                             className={`w-3.5 h-3.5 object-contain shrink-0 ${isHidden ? 'opacity-30 grayscale' : ''}`}
                             unoptimized
                           />
-                          <span className="text-[11px] truncate flex-1 font-mono">{langName}</span>
+                          <span className="text-eyebrow truncate flex-1 font-mono">{langName}</span>
                           {!isHidden ? (
                             <Check size={10} className="text-signal-lime shrink-0" />
                           ) : (
@@ -1021,26 +1033,26 @@ export function PremiumAsciiControls({ instanceId, widgetId, config }: PremiumAs
             type="button"
             title="Widget aparece instantaneamente em modo estático"
             onClick={() => updateWidgetConfig(instanceId, { animated: false })}
-            className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-[10px] font-inter-tight leading-tight ${
+            className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-caption font-inter-tight leading-tight ${
               !animated
                 ? 'bg-signal-lime text-black border-signal-lime font-bold'
                 : 'bg-graphite text-ash border-graphite hover:border-ash hover:text-chalk'
             }`}
           >
-            <Ban className="w-[18px] h-[18px] mb-1" />
+            <Ban className="w-4.5 h-4.5 mb-1" />
             <span>{t('editor.animation.none', 'Sem animação')}</span>
           </button>
           <button
             type="button"
             title="Efeito progressivo de contagem de números e preenchimento de barras ASCII"
             onClick={() => updateWidgetConfig(instanceId, { animated: true })}
-            className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-[10px] font-inter-tight leading-tight ${
+            className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-caption font-inter-tight leading-tight ${
               animated
                 ? 'bg-signal-lime text-black border-signal-lime font-bold'
                 : 'bg-graphite text-ash border-graphite hover:border-ash hover:text-chalk'
             }`}
           >
-            <Sparkles className="w-[18px] h-[18px] mb-1" />
+            <Sparkles className="w-4.5 h-4.5 mb-1" />
             <span>{t('editor.premiumascii.animatedTitle', 'Animar Números e Barras')}</span>
           </button>
         </div>

@@ -115,7 +115,7 @@ export function TractionBar({ metrics = DEFAULT_LANDING_METRICS }: TractionBarPr
                     className="w-4 h-4 opacity-90 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-200"
                     aria-hidden="true"
                   />
-                  <span className="font-jetbrains-mono text-[10px] tracking-[0.25em] uppercase text-ash group-hover:text-signal-lime transition-colors">
+                  <span className="font-jetbrains-mono text-caption tracking-[0.25em] uppercase text-ash group-hover:text-signal-lime transition-colors">
                     [ 0{i + 1} ]
                   </span>
                 </div>
@@ -136,7 +136,7 @@ export function TractionBar({ metrics = DEFAULT_LANDING_METRICS }: TractionBarPr
                 </div>
 
                 <span
-                  className={`font-inter-tight font-medium text-[11px] sm:text-[12px] uppercase tracking-[0.14em] mt-1 transition-colors whitespace-nowrap ${
+                  className={`font-inter-tight font-medium text-eyebrow sm:text-note uppercase tracking-[0.14em] mt-1 transition-colors whitespace-nowrap ${
                     stat.accent
                       ? 'text-signal-lime group-hover:text-chalk'
                       : 'text-bone group-hover:text-white'
@@ -145,7 +145,7 @@ export function TractionBar({ metrics = DEFAULT_LANDING_METRICS }: TractionBarPr
                   {stat.label}
                 </span>
 
-                <span className="font-jetbrains-mono text-[10px] text-ash/80 mt-0.5 hidden sm:inline group-hover:text-ash transition-colors whitespace-nowrap">
+                <span className="font-jetbrains-mono text-caption text-ash/80 mt-0.5 hidden sm:inline group-hover:text-ash transition-colors whitespace-nowrap">
                   {stat.subtext}
                 </span>
               </motion.div>

@@ -325,12 +325,13 @@ Verified telemetry with GitAscii Pro! #buildinpublic #github #developer`
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in">
       <div
+        role="presentation"
         className="relative w-full max-w-4xl rounded-2xl bg-[#0f0f10] border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between p-4 sm:p-5 border-b border-white/10 bg-[#141416]">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-[#c5ff4a]/10 text-[#c5ff4a] border border-[#c5ff4a]/20">
+            <div className="p-1.5 rounded-lg bg-signal-lime/10 text-signal-lime border border-signal-lime/20">
               <Share2 className="w-4 h-4" />
             </div>
             <div>
@@ -342,7 +343,7 @@ Verified telemetry with GitAscii Pro! #buildinpublic #github #developer`
                   {t('pro.reports.png_dimension_badge', '1200×630 PNG')}
                 </ProBadge>
               </div>
-              <p className="text-[11px] text-[#8a8a8a]">
+              <p className="text-eyebrow text-smoke">
                 {t(
                   'pro.share.modal_subtitle',
                   'High-resolution proof of reach ready for Twitter/X, LinkedIn, and GitHub.'
@@ -354,21 +355,23 @@ Verified telemetry with GitAscii Pro! #buildinpublic #github #developer`
           <div className="flex items-center gap-3">
             <div className="flex items-center bg-white/5 p-0.5 rounded-lg border border-white/10 text-xs font-mono">
               <button
+                type="button"
                 onClick={() => setTheme('cyber')}
                 className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                   theme === 'cyber'
-                    ? 'bg-[#c5ff4a] text-black font-semibold shadow-xs'
-                    : 'text-[#8a8a8a] hover:text-white'
+                    ? 'bg-signal-lime text-black font-semibold shadow-xs'
+                    : 'text-smoke hover:text-white'
                 }`}
               >
                 {t('pro.share.theme_cyber', 'Cyber Lime')}
               </button>
               <button
+                type="button"
                 onClick={() => setTheme('minimal')}
                 className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                   theme === 'minimal'
                     ? 'bg-white text-black font-semibold shadow-xs'
-                    : 'text-[#8a8a8a] hover:text-white'
+                    : 'text-smoke hover:text-white'
                 }`}
               >
                 {t('pro.share.theme_minimal', 'Minimal Slate')}
@@ -376,8 +379,9 @@ Verified telemetry with GitAscii Pro! #buildinpublic #github #developer`
             </div>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[#8a8a8a] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-smoke hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               title={t('pro.share.close_modal', 'Close modal')}
             >
               <X className="w-4 h-4" />
@@ -394,7 +398,7 @@ Verified telemetry with GitAscii Pro! #buildinpublic #github #developer`
             />
           </div>
 
-          <p className="text-[11px] font-mono text-[#71717a] text-center">
+          <p className="text-eyebrow font-mono text-[#71717a] text-center">
             {t(
               'pro.share.canvas_hint',
               'Rendered natively at 1200×630. Crisp on all social retina feeds and messaging platforms.'
@@ -405,6 +409,7 @@ Verified telemetry with GitAscii Pro! #buildinpublic #github #developer`
         <div className="p-4 sm:p-5 border-t border-white/10 bg-[#141416] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={handleCopyShareText}
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-white/80 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition-colors cursor-pointer"
             >
@@ -421,6 +426,7 @@ Verified telemetry with GitAscii Pro! #buildinpublic #github #developer`
             </button>
 
             <button
+              type="button"
               onClick={handleShareTwitter}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#1d9bf0]/15 hover:bg-[#1d9bf0]/25 border border-[#1d9bf0]/30 rounded-lg transition-colors cursor-pointer"
             >
@@ -431,6 +437,7 @@ Verified telemetry with GitAscii Pro! #buildinpublic #github #developer`
 
           <div className="flex items-center gap-2.5">
             <button
+              type="button"
               onClick={handleCopyImage}
               disabled={generating}
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/15 rounded-lg transition-all cursor-pointer"
@@ -438,7 +445,7 @@ Verified telemetry with GitAscii Pro! #buildinpublic #github #developer`
               {copiedImage ? (
                 <Check className="w-3.5 h-3.5 text-emerald-400" />
               ) : (
-                <ImageIcon className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                <ImageIcon className="w-3.5 h-3.5 text-signal-lime" />
               )}
               <span>
                 {copiedImage
@@ -448,9 +455,10 @@ Verified telemetry with GitAscii Pro! #buildinpublic #github #developer`
             </button>
 
             <button
+              type="button"
               onClick={handleDownload}
               disabled={generating}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-black bg-[#c5ff4a] hover:bg-[#b0f533] rounded-lg transition-all shadow-[0_0_15px_rgba(197,255,74,0.2)] cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-black bg-signal-lime hover:bg-signal-lime-hover rounded-lg transition-all shadow-[0_0_15px_rgba(197,255,74,0.2)] cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{t('pro.share.download_png', 'Download PNG')}</span>

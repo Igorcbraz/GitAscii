@@ -147,11 +147,11 @@ export const EmailNotificationsDashboard: React.FC = () => {
   }
 
   return (
-    <div className="flex-1 flex h-screen overflow-hidden bg-[#0a0a0a] max-w-full">
-      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-[#080808] border-r border-white/[0.06] select-none p-3 space-y-4">
+    <div className="flex-1 flex h-screen overflow-hidden bg-ink max-w-full">
+      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-pitch border-r border-white/[0.06] select-none p-3 space-y-4">
         <div className="space-y-4">
           <div className="space-y-0.5 pt-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#555] px-1 pb-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-flint px-1 pb-1 block">
               {t('pro.emails.sections', 'E-mail Management')}
             </span>
             <nav className="space-y-0.5">
@@ -165,17 +165,17 @@ export const EmailNotificationsDashboard: React.FC = () => {
                     className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded text-xs transition-colors text-left cursor-pointer ${
                       isActive
                         ? 'bg-white/[0.07] text-white font-medium'
-                        : 'text-[#666] hover:text-[#bbb] hover:bg-white/[0.03]'
+                        : 'text-pewter hover:text-[#bbb] hover:bg-white/[0.03]'
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span className={isActive ? 'text-[#c5ff4a]' : 'text-[#555]'}>
+                      <span className={isActive ? 'text-signal-lime' : 'text-flint'}>
                         {sec.icon}
                       </span>
                       <span>{sec.label}</span>
                     </div>
                     {sec.badge !== undefined && (
-                      <span className="px-1.5 py-px rounded text-[9px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 font-bold">
+                      <span className="px-1.5 py-px rounded text-micro font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 font-bold">
                         {sec.badge}
                       </span>
                     )}
@@ -187,7 +187,7 @@ export const EmailNotificationsDashboard: React.FC = () => {
         </div>
       </aside>
 
-      <div className="flex-1 flex flex-col h-screen overflow-y-auto overflow-x-hidden min-w-0 max-w-full bg-[#0a0a0a]">
+      <div className="flex-1 flex flex-col h-screen overflow-y-auto overflow-x-hidden min-w-0 max-w-full bg-ink">
         <ProHeader
           title={t('pro.emails.title', 'Email Notifications & Dispatch Logs')}
           subtitle={t(
@@ -198,9 +198,10 @@ export const EmailNotificationsDashboard: React.FC = () => {
             <div className="flex items-center gap-2">
               {canSendTest && activeSection === 'logs' && (
                 <button
+                  type="button"
                   onClick={handleSendTest}
                   disabled={sendingTest}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-black bg-[#c5ff4a] hover:bg-[#b0f533] rounded transition-all shadow-[0_0_10px_rgba(197,255,74,0.15)] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-black bg-signal-lime hover:bg-signal-lime-hover rounded transition-all shadow-[0_0_10px_rgba(197,255,74,0.15)] cursor-pointer"
                   title={
                     recipientEmail
                       ? t('pro.emails.send_to', 'Sends to {email}', { email: recipientEmail })
@@ -216,13 +217,14 @@ export const EmailNotificationsDashboard: React.FC = () => {
                 </button>
               )}
               <button
+                type="button"
                 onClick={fetchEmails}
                 disabled={refreshing}
-                className="p-2 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#7a7a7a] hover:text-white transition-all cursor-pointer"
+                className="p-2 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-ash hover:text-white transition-all cursor-pointer"
                 title={t('pro.emails.refresh_title', 'Refresh logs')}
               >
                 <RefreshCw
-                  className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#c5ff4a]' : ''}`}
+                  className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-signal-lime' : ''}`}
                 />
               </button>
             </div>
@@ -232,17 +234,18 @@ export const EmailNotificationsDashboard: React.FC = () => {
         <div className="md:hidden flex items-center gap-1 px-4 py-2.5 border-b border-white/[0.06] overflow-x-auto">
           {sections.map((sec) => (
             <button
+              type="button"
               key={sec.id}
               onClick={() => setActiveSection(sec.id)}
               className={`px-3 py-1 rounded text-xs font-medium whitespace-nowrap flex items-center gap-1.5 transition-all cursor-pointer ${
                 activeSection === sec.id
-                  ? 'bg-[#c5ff4a] text-black font-bold'
-                  : 'text-[#777] hover:text-white'
+                  ? 'bg-signal-lime text-black font-bold'
+                  : 'text-steel hover:text-white'
               }`}
             >
               {sec.label}
               {sec.badge !== undefined && (
-                <span className="px-1 py-px rounded text-[9px] bg-emerald-500 text-black font-mono font-bold">
+                <span className="px-1 py-px rounded text-micro bg-emerald-500 text-black font-mono font-bold">
                   {sec.badge}
                 </span>
               )}

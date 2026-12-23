@@ -74,7 +74,7 @@ export function WhyGitAscii({ metrics = DEFAULT_LANDING_METRICS }: WhyGitAsciiPr
     >
       <div className="mx-auto w-full max-w-7xl space-y-12">
         <AnimatedContainer className="mx-auto max-w-3xl text-center space-y-4">
-          <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-[0.22em] text-ash block">
+          <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-stamp text-ash block">
             {t('landing.why.eyebrow', '[ WHY GITASCII ]')}
           </span>
 
@@ -103,12 +103,12 @@ export function WhyGitAscii({ metrics = DEFAULT_LANDING_METRICS }: WhyGitAsciiPr
         </AnimatedContainer>
 
         <div className="pt-8 text-center flex flex-col items-center gap-3">
-          <span className="font-jetbrains-mono text-[12px] text-ash">
+          <span className="font-jetbrains-mono text-note text-ash">
             Want to see a direct technical breakdown against traditional README builders?
           </span>
           <Link
             href="/vs"
-            className="inline-flex items-center gap-2 font-jetbrains-mono text-[12px] uppercase tracking-wider text-signal-lime hover:text-chalk font-semibold transition-colors"
+            className="inline-flex items-center gap-2 font-jetbrains-mono text-note uppercase tracking-wider text-signal-lime hover:text-chalk font-semibold transition-colors"
           >
             <span>Compare GitAscii vs Readme.so vs GPRM Matrix</span>
             <span aria-hidden="true">→</span>

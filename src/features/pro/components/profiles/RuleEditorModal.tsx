@@ -144,7 +144,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
       <div className="w-full max-w-xl rounded-2xl bg-[#0f0f10] border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         <div className="flex items-center justify-between p-4 border-b border-white/10 bg-[#141416]">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-[#c5ff4a]/10 text-[#c5ff4a] border border-[#c5ff4a]/20">
+            <div className="p-1.5 rounded-lg bg-signal-lime/10 text-signal-lime border border-signal-lime/20">
               <Zap className="w-4 h-4" />
             </div>
             <div>
@@ -153,7 +153,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
                   ? t('pro.dynamic.edit_rule_title', 'Edit Dynamic Rule')
                   : t('pro.dynamic.new_rule_title', 'New Dynamic Switching Rule')}
               </h3>
-              <p className="text-[11px] text-[#8a8a8a]">
+              <p className="text-eyebrow text-smoke">
                 {t(
                   'pro.dynamic.modal_subtitle',
                   'Configure conditional schedule triggers to automatically switch profiles.'
@@ -164,7 +164,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#8a8a8a] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-smoke hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -179,7 +179,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-[11px] font-semibold text-white/90">
+              <label className="text-eyebrow font-semibold text-white/90">
                 {t('pro.dynamic.rule_name_label', 'Rule Name')}
               </label>
               <input
@@ -190,13 +190,13 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
                   'pro.dynamic.rule_name_placeholder',
                   'e.g. Workday Focus, Hackathon Special'
                 )}
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-[#555] focus:outline-none focus:border-[#c5ff4a]/60 text-xs"
+                className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-flint focus:outline-none focus:border-signal-lime/60 text-xs"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[11px] font-semibold text-white/90">
+              <label className="text-eyebrow font-semibold text-white/90">
                 {t('pro.dynamic.target_profile_label', 'Target Profile to Display')}
               </label>
               <CustomSelect
@@ -213,7 +213,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-[11px] font-semibold text-white/90">
+              <label className="text-eyebrow font-semibold text-white/90">
                 {t('pro.dynamic.rule_type_label', 'Trigger Condition Type')}
               </label>
               <CustomSelect
@@ -225,10 +225,10 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-semibold text-white/90">
+                <label className="text-eyebrow font-semibold text-white/90">
                   {t('pro.dynamic.priority_label', 'Evaluation Priority')}
                 </label>
-                <span className="text-[10px] font-mono text-[#c5ff4a]">{priority}</span>
+                <span className="text-caption font-mono text-signal-lime">{priority}</span>
               </div>
               <input
                 type="range"
@@ -236,9 +236,9 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
                 max="100"
                 value={priority}
                 onChange={(e) => setPriority(Number(e.target.value))}
-                className="w-full accent-[#c5ff4a] cursor-pointer"
+                className="w-full accent-signal-lime cursor-pointer"
               />
-              <span className="text-[10px] text-[#7a7a7a] block">
+              <span className="text-caption text-ash block">
                 {t(
                   'pro.dynamic.priority_desc',
                   'Higher priority rules evaluate first (100 = highest).'
@@ -249,14 +249,14 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
 
           {(ruleType === 'work_hours' || ruleType === 'custom') && (
             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
-              <span className="text-[11px] font-semibold text-white/90 flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#c5ff4a]" />
+              <span className="text-eyebrow font-semibold text-white/90 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-signal-lime" />
                 {t('pro.dynamic.schedule_window', 'Schedule Time Window')}
               </span>
 
               {ruleType === 'custom' && (
                 <div className="space-y-1.5">
-                  <label className="text-[10px] text-[#8a8a8a] uppercase tracking-wider block">
+                  <label className="text-caption text-smoke uppercase tracking-wider block">
                     {t('pro.dynamic.active_days', 'Active Days')}
                   </label>
                   <div className="flex items-center gap-1.5 flex-wrap">
@@ -275,8 +275,8 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
                           }}
                           className={`px-2.5 py-1 rounded-md text-xs font-mono transition-all cursor-pointer ${
                             isSelected
-                              ? 'bg-[#c5ff4a] text-black font-semibold shadow-xs'
-                              : 'bg-white/5 text-[#7a7a7a] hover:text-white'
+                              ? 'bg-signal-lime text-black font-semibold shadow-xs'
+                              : 'bg-white/5 text-ash hover:text-white'
                           }`}
                         >
                           {d.label}
@@ -289,25 +289,25 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#8a8a8a] uppercase tracking-wider block">
+                  <label className="text-caption text-smoke uppercase tracking-wider block">
                     {t('pro.dynamic.start_time', 'Start Time')}
                   </label>
                   <input
                     type="time"
                     value={startTime}
                     onChange={(e) => setStartTime(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#c5ff4a]/60"
+                    className="w-full px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-signal-lime/60"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#8a8a8a] uppercase tracking-wider block">
+                  <label className="text-caption text-smoke uppercase tracking-wider block">
                     {t('pro.dynamic.end_time', 'End Time')}
                   </label>
                   <input
                     type="time"
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#c5ff4a]/60"
+                    className="w-full px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-signal-lime/60"
                   />
                 </div>
               </div>
@@ -317,7 +317,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
           {ruleType === 'event' && (
             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-white/90">
+                <label className="text-eyebrow font-semibold text-white/90">
                   {t('pro.dynamic.event_name', 'Event / Campaign Name')}
                 </label>
                 <input
@@ -328,13 +328,13 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
                     'pro.dynamic.event_placeholder',
                     'e.g. Hackathon 2026, Black Friday, Vacation'
                   )}
-                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-[#555] focus:outline-none focus:border-[#c5ff4a]/60 text-xs"
+                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-flint focus:outline-none focus:border-signal-lime/60 text-xs"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#8a8a8a] uppercase tracking-wider block">
+                  <label className="text-caption text-smoke uppercase tracking-wider block">
                     {t('pro.dynamic.start_timestamp', 'Start Timestamp')}
                   </label>
                   <CustomDatePicker
@@ -344,7 +344,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[10px] text-[#8a8a8a] uppercase tracking-wider block">
+                  <label className="text-caption text-smoke uppercase tracking-wider block">
                     {t('pro.dynamic.end_timestamp', 'End Timestamp')}
                   </label>
                   <CustomDatePicker
@@ -360,7 +360,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
           {ruleType === 'temporary' && (
             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
               <div className="space-y-1">
-                <label className="text-[10px] text-[#8a8a8a] uppercase tracking-wider block">
+                <label className="text-caption text-smoke uppercase tracking-wider block">
                   {t('pro.dynamic.expires_at', 'Expires At Timestamp')}
                 </label>
                 <CustomDatePicker
@@ -368,7 +368,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
                   onChange={setExpiresAt}
                   placeholder={t('pro.dynamic.pick_expiration', 'Pick expiration date & time')}
                 />
-                <span className="text-[10px] text-[#7a7a7a] block mt-1">
+                <span className="text-caption text-ash block mt-1">
                   {t(
                     'pro.dynamic.expires_desc',
                     'Once this date is reached, this rule automatically deactivates.'
@@ -380,7 +380,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-[11px] font-semibold text-white/90">
+              <label className="text-eyebrow font-semibold text-white/90">
                 {t('pro.dynamic.override_tz', 'Timezone Override (Optional)')}
               </label>
               <CustomSelect
@@ -397,7 +397,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[11px] font-semibold text-white/90">
+              <label className="text-eyebrow font-semibold text-white/90">
                 {t('pro.dynamic.description', 'Description & Notes')}
               </label>
               <input
@@ -408,7 +408,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
                   'pro.dynamic.desc_placeholder',
                   'Internal note on why this rule exists'
                 )}
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-[#555] focus:outline-none focus:border-[#c5ff4a]/60 text-xs"
+                className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-flint focus:outline-none focus:border-signal-lime/60 text-xs"
               />
             </div>
           </div>
@@ -424,7 +424,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
             <button
               type="submit"
               disabled={ruleSubmitting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#c5ff4a] hover:bg-[#b0f533] text-black font-semibold transition-all cursor-pointer text-xs shadow-[0_0_12px_rgba(197,255,74,0.2)] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-signal-lime hover:bg-signal-lime-hover text-black font-semibold transition-all cursor-pointer text-xs shadow-[0_0_12px_rgba(197,255,74,0.2)] disabled:opacity-50"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>

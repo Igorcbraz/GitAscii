@@ -467,7 +467,7 @@ export function EditorToolbar({
         <Github size={12} />
       )
 
-    const btnClass = `flex items-center gap-1.5 px-2.5 h-[30px] font-inter-tight font-medium text-[10px] uppercase tracking-[0.08em] transition-all ${
+    const btnClass = `flex items-center gap-1.5 px-2.5 h-7.5 font-inter-tight font-medium text-caption uppercase tracking-[0.08em] transition-all ${
       commitStatus === 'success'
         ? 'bg-signal-lime text-black glow-lime'
         : commitStatus === 'error'
@@ -480,6 +480,7 @@ export function EditorToolbar({
     if (!isDev) {
       return (
         <button
+          type="button"
           onClick={handleCommitToGithub}
           id="tour-commit-button"
           data-testid="commit-github-btn"
@@ -502,6 +503,7 @@ export function EditorToolbar({
         title={buttonTitle}
       >
         <button
+          type="button"
           onClick={handleCommitToGithub}
           disabled={isCommitDisabled}
           aria-label={baseLabel}
@@ -513,6 +515,7 @@ export function EditorToolbar({
         </button>
 
         <button
+          type="button"
           onClick={() => setShowDevDropdown((v) => !v)}
           disabled={commitStatus === 'committing'}
           className={`${btnClass} px-1.5 rounded-r-sm`}
@@ -527,12 +530,13 @@ export function EditorToolbar({
         {showDevDropdown && (
           <div className="absolute top-full right-0 mt-1.5 z-[400] min-w-[200px] bg-carbon border border-graphite rounded-sm shadow-[0_8px_24px_rgba(0,0,0,0.6)] overflow-hidden">
             <div className="px-3 py-1.5 border-b border-graphite flex items-center gap-1.5">
-              <span className="text-[9px] font-mono font-bold text-signal-lime uppercase tracking-widest">
+              <span className="text-micro font-mono font-bold text-signal-lime uppercase tracking-widest">
                 {t('editor.toolbar.dev_mode_badge', 'DEV MODE')}
               </span>
             </div>
 
             <button
+              type="button"
               onClick={() => {
                 setShowDevDropdown(false)
                 handleCommitToGithub()
@@ -551,6 +555,7 @@ export function EditorToolbar({
             </button>
 
             <button
+              type="button"
               onClick={handleFakeCommit}
               className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left text-note font-inter-tight text-white hover:bg-graphite transition-colors cursor-pointer border-t border-graphite/50"
             >
@@ -571,7 +576,11 @@ export function EditorToolbar({
         )}
 
         {showDevDropdown && (
-          <div className="fixed inset-0 z-[399]" onClick={() => setShowDevDropdown(false)} />
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 z-[399]"
+            onClick={() => setShowDevDropdown(false)}
+          />
         )}
       </div>
     )
@@ -592,7 +601,7 @@ export function EditorToolbar({
             <div className="w-5 h-5 bg-signal-lime flex items-center justify-center font-mono font-bold text-xs text-black shrink-0">
               G
             </div>
-            <span className="font-mono text-[13px] font-semibold text-white tracking-tight hidden sm:block">
+            <span className="font-mono text-label font-semibold text-white tracking-tight hidden sm:block">
               GitAscii
             </span>
           </Link>
@@ -616,13 +625,14 @@ export function EditorToolbar({
                 />
               ) : (
                 <button
+                  type="button"
                   onClick={() => {
                     useEditorStore.getState().saveLocalDraft()
                     setIsLoginLoading(true)
                     window.location.href = API_ENDPOINTS.AUTH.LOGIN(profilePath)
                   }}
                   disabled={isLoginLoading}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-graphite/60 bg-onyx px-3 h-[30px] w-[116px] font-inter-tight text-[11px] font-medium text-white transition-all duration-200 hover:border-graphite hover:shadow-[0_0_12px_rgba(197,255,74,0.12)] active:scale-[0.98] group cursor-pointer disabled:opacity-60 disabled:hover:scale-100 overflow-hidden relative"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-graphite/60 bg-onyx px-3 h-7.5 w-[116px] font-inter-tight text-eyebrow font-medium text-white transition-all duration-200 hover:border-graphite hover:shadow-[0_0_12px_rgba(197,255,74,0.12)] active:scale-98 group cursor-pointer disabled:opacity-60 disabled:hover:scale-100 overflow-hidden relative"
                 >
                   <div className="absolute inset-0 bg-signal-lime/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                   {isLoginLoading ? (
@@ -632,7 +642,7 @@ export function EditorToolbar({
                   )}
                   <span className="font-inter-tight font-medium text-white tracking-wide z-10">
                     Log
-                    <span className="font-pt-serif italic text-signal-lime ml-0.5 font-light text-[13px]">
+                    <span className="font-pt-serif italic text-signal-lime ml-0.5 font-light text-label">
                       in
                     </span>
                   </span>
@@ -644,6 +654,7 @@ export function EditorToolbar({
 
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center gap-1.5">
           <button
+            type="button"
             onClick={embedded ? undefined : () => setCommandPaletteOpen(true)}
             disabled={embedded}
             data-testid="command-palette-btn"
@@ -653,25 +664,26 @@ export function EditorToolbar({
                 ? t('editor.toolbar.search_commands', 'Search widgets, templates...')
                 : t('editor.toolbar.search_shortcut', 'Global Search (Ctrl+K)')
             }
-            className={`flex items-center gap-2 w-64 xl:w-80 px-2.5 h-[30px] rounded-sm bg-onyx border border-graphite/60 text-ash transition-all duration-200 ${
+            className={`flex items-center gap-2 w-64 xl:w-80 px-2.5 h-7.5 rounded-sm bg-onyx border border-graphite/60 text-ash transition-all duration-200 ${
               embedded
                 ? 'opacity-60 cursor-not-allowed'
                 : 'hover:border-graphite hover:bg-carbon/60 hover:text-chalk cursor-pointer group'
             }`}
           >
             <Search size={12} className="shrink-0 text-fog/80" />
-            <span className="font-inter-tight text-[11px] text-fog/80 flex-1 text-left">
+            <span className="font-inter-tight text-eyebrow text-fog/80 flex-1 text-left">
               {t('editor.toolbar.search_commands', 'Search widgets, templates...')}
             </span>
-            <kbd className="flex items-center gap-0.5 bg-void-black border border-graphite/40 text-fog/60 text-[9px] px-1.5 py-0.5 rounded-[2px] font-inter-tight shrink-0 leading-none">
+            <kbd className="flex items-center gap-0.5 bg-void-black border border-graphite/40 text-fog/60 text-micro px-1.5 py-0.5 rounded-xs font-inter-tight shrink-0 leading-none">
               <Command size={8} />K
             </kbd>
           </button>
 
           <button
+            type="button"
             onClick={() => window.dispatchEvent(new CustomEvent(EDITOR_EVENTS.START_TOUR))}
             title={t('editor.toolbar.tour', 'Take Tour')}
-            className="h-[30px] w-[30px] flex items-center justify-center text-ash/70 hover:text-signal-lime hover:bg-graphite/40 rounded-sm transition-all duration-150 cursor-pointer"
+            className="h-7.5 w-7.5 flex items-center justify-center text-ash/70 hover:text-signal-lime hover:bg-graphite/40 rounded-sm transition-all duration-150 cursor-pointer"
           >
             <Info size={13} />
           </button>
@@ -689,10 +701,11 @@ export function EditorToolbar({
 
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={handleExport}
                 data-testid="export-layout-btn"
                 title={t('editor.toolbar.export_json', 'Export Layout (JSON)')}
-                className="flex items-center gap-1.5 px-2.5 h-[30px] rounded-sm font-inter-tight font-medium text-[10px] uppercase tracking-[0.08em] transition-all duration-150 cursor-pointer bg-onyx text-ash border border-graphite/60 hover:border-graphite hover:bg-graphite/60 hover:text-chalk"
+                className="flex items-center gap-1.5 px-2.5 h-7.5 rounded-sm font-inter-tight font-medium text-caption uppercase tracking-[0.08em] transition-all duration-150 cursor-pointer bg-onyx text-ash border border-graphite/60 hover:border-graphite hover:bg-graphite/60 hover:text-chalk"
               >
                 <Download size={12} />
                 <span className="hidden sm:inline">
@@ -704,7 +717,7 @@ export function EditorToolbar({
           </div>
         ) : (
           <div className="flex items-center ml-auto pr-3 gap-2">
-            <div className="px-2.5 py-1 bg-signal-lime/10 border border-signal-lime/30 text-signal-lime font-jetbrains-mono text-[9px] uppercase tracking-[0.12em] hidden sm:flex items-center gap-1.5 rounded-[2px]">
+            <div className="px-2.5 py-1 bg-signal-lime/10 border border-signal-lime/30 text-signal-lime font-jetbrains-mono text-micro uppercase tracking-[0.12em] hidden sm:flex items-center gap-1.5 rounded-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-signal-lime animate-pulse" />
               <span>Interactive Demo</span>
             </div>

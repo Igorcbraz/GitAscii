@@ -129,6 +129,14 @@ export function LayersPanel() {
 
             return (
               <div
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault()
+                    e.currentTarget.click()
+                  }
+                }}
                 key={widget.instanceId}
                 draggable
                 onDragStart={(e) => handleDragStart(e, displayIndex)}
@@ -169,6 +177,7 @@ export function LayersPanel() {
                           className="w-full bg-void-black text-chalk border border-signal-lime px-1.5 py-0.5 text-note font-inter-tight rounded-xs focus:outline-none"
                         />
                         <button
+                          type="button"
                           onClick={(e) => {
                             e.stopPropagation()
                             handleSaveRename(widget.instanceId)
@@ -184,6 +193,7 @@ export function LayersPanel() {
                           {displayName}
                         </span>
                         <button
+                          type="button"
                           onClick={(e) => {
                             e.stopPropagation()
                             handleStartRename(widget)
@@ -199,10 +209,12 @@ export function LayersPanel() {
                 </div>
 
                 <div
+                  role="presentation"
                   className="flex items-center gap-1 shrink-0"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button
+                    type="button"
                     onClick={() => toggleWidgetVisibility(widget.instanceId)}
                     title={
                       widget.visible
@@ -217,6 +229,7 @@ export function LayersPanel() {
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => toggleWidgetLock(widget.instanceId)}
                     title={
                       widget.locked
@@ -231,6 +244,7 @@ export function LayersPanel() {
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => removeWidget(widget.instanceId)}
                     title={t('editor.canvas.delete_layer', 'Excluir camada')}
                     className="p-1 rounded hover:bg-red-500/20 text-ash hover:text-red-400 transition-colors"

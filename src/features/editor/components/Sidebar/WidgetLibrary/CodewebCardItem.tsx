@@ -18,6 +18,14 @@ export function CodewebCardItem({ item, onAdd, onHover, onLeave }: CodewebCardIt
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault()
+          e.currentTarget.click()
+        }
+      }}
       draggable
       onDragStart={(e) => handleWidgetDragStart(e, item)}
       onDragEnd={handleWidgetDragEnd}
@@ -25,7 +33,7 @@ export function CodewebCardItem({ item, onAdd, onHover, onLeave }: CodewebCardIt
       data-testid={`add-widget-${item.id}`}
       onMouseEnter={(e) => onHover(item, e.currentTarget.getBoundingClientRect())}
       onMouseLeave={onLeave}
-      className="group relative p-3 border border-white/10 hover:border-white/20 bg-[#08080d] hover:bg-[#0c0c14] transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] rounded-2xl cursor-pointer flex items-center justify-between shadow-xs hover:-translate-y-0.5 overflow-hidden hover:shadow-[0_8px_24px_rgba(108,195,130,0.15)]"
+      className="group relative p-3 border border-white/10 hover:border-white/20 bg-[#08080d] hover:bg-[#0c0c14] transition-all duration-300 ease-out-expo rounded-2xl cursor-pointer flex items-center justify-between shadow-xs hover:-translate-y-0.5 overflow-hidden hover:shadow-[0_8px_24px_rgba(108,195,130,0.15)]"
     >
       <div className="absolute -left-4 -top-4 w-20 h-20 bg-[radial-gradient(circle,rgba(108,195,130,0.2)_0%,transparent_70%)] opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
       <div className="absolute -right-4 -bottom-4 w-20 h-20 bg-[radial-gradient(circle,rgba(230,100,115,0.15)_0%,transparent_70%)] opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -46,7 +54,10 @@ export function CodewebCardItem({ item, onAdd, onHover, onLeave }: CodewebCardIt
         </div>
       </div>
       <div className="flex items-center gap-1 shrink-0 relative z-10">
-        <button className="text-white/40 group-hover:text-white transition-colors duration-300 p-1">
+        <button
+          type="button"
+          className="text-white/40 group-hover:text-white transition-colors duration-300 p-1"
+        >
           <Plus size={15} />
         </button>
       </div>

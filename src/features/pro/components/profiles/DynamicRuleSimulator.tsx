@@ -46,53 +46,60 @@ export const DynamicRuleSimulator: React.FC<DynamicRuleSimulatorProps> = ({
     : `/api/${encodeURIComponent(username || 'user')}?dynamic=1&t=${Date.now()}`
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+    <div className="p-4 sm:p-5 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
       <div className="flex items-center justify-between border-b border-white/5 pb-3">
         <div className="flex items-center gap-2">
-          <Flame className="w-4 h-4 text-[#c5ff4a]" />
+          <Flame className="w-4 h-4 text-signal-lime" />
           <h3 className="text-xs font-bold text-white">
             {t('pro.dynamic.simulator_title', 'Dynamic Preview & Simulator')}
           </h3>
         </div>
         <button
+          type="button"
           onClick={() => onRunSimulation()}
           disabled={simulating}
-          className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-[#8a8a8a] hover:text-white transition-colors cursor-pointer"
+          className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-smoke hover:text-white transition-colors cursor-pointer"
           title={t('pro.dynamic.re_evaluate', 'Re-evaluate simulation')}
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${simulating ? 'animate-spin text-[#c5ff4a]' : ''}`} />
+          <RefreshCw
+            className={`w-3.5 h-3.5 ${simulating ? 'animate-spin text-signal-lime' : ''}`}
+          />
         </button>
       </div>
 
       <div className="space-y-1.5">
-        <span className="text-[10px] uppercase font-mono text-[#7a7a7a] tracking-wider block">
+        <span className="text-caption uppercase font-mono text-ash tracking-wider block">
           {t('pro.dynamic.quick_presets', 'Quick Simulation Presets')}
         </span>
         <div className="grid grid-cols-2 gap-1.5">
           <button
+            type="button"
             onClick={() => onQuickPreset('now')}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-mono rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-white/90 border border-white/5 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-eyebrow font-mono rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-white/90 border border-white/5 transition-colors cursor-pointer"
           >
-            <Zap className="w-3.5 h-3.5 text-[#c5ff4a] shrink-0" />
+            <Zap className="w-3.5 h-3.5 text-signal-lime shrink-0" />
             <span className="truncate">{t('pro.dynamic.preset_now', 'Right Now')}</span>
           </button>
           <button
+            type="button"
             onClick={() => onQuickPreset('work')}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-mono rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-white/90 border border-white/5 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-eyebrow font-mono rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-white/90 border border-white/5 transition-colors cursor-pointer"
           >
             <Clock className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
             <span className="truncate">{t('pro.dynamic.preset_work', 'Tuesday 2:30 PM')}</span>
           </button>
           <button
+            type="button"
             onClick={() => onQuickPreset('weekend')}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-mono rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-white/90 border border-white/5 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-eyebrow font-mono rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-white/90 border border-white/5 transition-colors cursor-pointer"
           >
             <Sun className="w-3.5 h-3.5 text-amber-400 shrink-0" />
             <span className="truncate">{t('pro.dynamic.preset_weekend', 'Saturday 3:00 PM')}</span>
           </button>
           <button
+            type="button"
             onClick={() => onQuickPreset('night')}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-mono rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-white/90 border border-white/5 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-eyebrow font-mono rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-white/90 border border-white/5 transition-colors cursor-pointer"
           >
             <Moon className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
             <span className="truncate">{t('pro.dynamic.preset_night', 'Late Night')}</span>
@@ -102,7 +109,7 @@ export const DynamicRuleSimulator: React.FC<DynamicRuleSimulatorProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
         <div className="space-y-1.5">
-          <label className="text-[#8a8a8a] text-[10px] font-mono block">
+          <label className="text-smoke text-caption font-mono block">
             {t('pro.dynamic.test_date_time', 'Simulated Date & Time')}
           </label>
           <CustomDatePicker
@@ -117,7 +124,7 @@ export const DynamicRuleSimulator: React.FC<DynamicRuleSimulatorProps> = ({
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[#8a8a8a] text-[10px] font-mono block">
+          <label className="text-smoke text-caption font-mono block">
             {t('pro.dynamic.test_timezone', 'Timezone')}
           </label>
           <CustomSelect
@@ -134,7 +141,7 @@ export const DynamicRuleSimulator: React.FC<DynamicRuleSimulatorProps> = ({
       {simResult && (
         <div className="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.08] space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-mono text-[#7a7a7a] tracking-wider">
+            <span className="text-caption uppercase font-mono text-ash tracking-wider">
               {t('pro.dynamic.selected_profile', 'Selected Dynamic Profile')}
             </span>
             <ProBadge variant={simResult.isFallback ? 'muted' : 'lime'} size="sm">
@@ -148,28 +155,28 @@ export const DynamicRuleSimulator: React.FC<DynamicRuleSimulatorProps> = ({
             <span className="text-sm font-bold text-white font-mono">
               /{simResult.selectedProfileSlug}
             </span>
-            <span className="text-xs text-[#8a8a8a]">
+            <span className="text-xs text-smoke">
               ({profiles.find((p) => p.slug === simResult.selectedProfileSlug)?.name || 'Profile'})
             </span>
           </div>
 
-          <p className="text-[11px] text-[#c5ff4a] font-mono leading-relaxed">
+          <p className="text-eyebrow text-signal-lime font-mono leading-relaxed">
             {simResult.evaluationReason}
           </p>
 
           {simResult.evaluatedRules.length > 0 && (
             <div className="pt-2 border-t border-white/5 space-y-1.5">
-              <span className="text-[10px] font-mono text-[#7a7a7a] uppercase tracking-wider block">
+              <span className="text-caption font-mono text-ash uppercase tracking-wider block">
                 {t('pro.dynamic.evaluation_trace', 'Priority Evaluation Trace')}
               </span>
-              <div className="space-y-1 max-h-32 overflow-y-auto font-mono text-[10px]">
+              <div className="space-y-1 max-h-32 overflow-y-auto font-mono text-caption">
                 {simResult.evaluatedRules.map((step) => (
                   <div
                     key={step.ruleId}
                     className={`p-1.5 rounded flex items-center justify-between gap-2 ${
                       step.matched
-                        ? 'bg-[#c5ff4a]/10 text-[#c5ff4a] border border-[#c5ff4a]/20'
-                        : 'text-[#7a7a7a] bg-white/[0.01]'
+                        ? 'bg-signal-lime/10 text-signal-lime border border-signal-lime/20'
+                        : 'text-ash bg-white/[0.01]'
                     }`}
                   >
                     <span className="truncate">
@@ -191,8 +198,8 @@ export const DynamicRuleSimulator: React.FC<DynamicRuleSimulatorProps> = ({
 
         {!previewLoaded && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 z-10 bg-[#09090b]/80 backdrop-blur-xs">
-            <span className="w-4 h-4 border-2 border-[#c5ff4a] border-t-transparent rounded-full animate-spin" />
-            <span className="text-[10px] font-mono text-[#8a8a8a]">
+            <span className="w-4 h-4 border-2 border-signal-lime border-t-transparent rounded-full animate-spin" />
+            <span className="text-caption font-mono text-smoke">
               {t('pro.dynamic.rendering_card', 'Rendering live card...')}
             </span>
           </div>

@@ -75,7 +75,7 @@ export function ProfileErrorScreen({
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12 sm:px-6">
         <div className="w-full max-w-xl mx-auto flex flex-col items-center text-center">
           <div className="animate-in fade-in slide-in-from-bottom-3 duration-500 fill-mode-both mb-6">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-onyx/90 border border-graphite text-eyebrow font-medium uppercase tracking-[0.22em] text-ash shadow-inner">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-onyx/90 border border-graphite text-eyebrow font-medium uppercase tracking-stamp text-ash shadow-inner">
               {isNotFound ? (
                 <>
                   <UserX size={13} className="text-signal-lime shrink-0" />

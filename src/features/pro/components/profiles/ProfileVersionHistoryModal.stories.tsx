@@ -61,7 +61,7 @@ const meta: Meta<typeof ProfileVersionHistoryModal> = {
   beforeEach: () => mockVersions(versions),
   decorators: [
     (Story) => (
-      <div className="bg-[#080808] p-8 text-white min-h-[600px] flex items-center justify-center">
+      <div className="bg-pitch p-8 text-white min-h-[600px] flex items-center justify-center">
         <Story />
       </div>
     ),

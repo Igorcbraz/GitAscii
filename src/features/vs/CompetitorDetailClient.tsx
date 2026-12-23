@@ -65,7 +65,7 @@ export function CompetitorDetailClient({ data, allCompetitors }: CompetitorDetai
       </div>
 
       <section className="py-16 px-6 max-w-4xl mx-auto text-center">
-        <span className="font-jetbrains-mono text-caption uppercase tracking-[0.22em] text-ash mb-4 block">
+        <span className="font-jetbrains-mono text-caption uppercase tracking-stamp text-ash mb-4 block">
           {t('vs_detail.detailed_comparison_badge', '[ DETAILED COMPARISON ]')}
         </span>
         <h1 className="font-pt-serif font-light text-4xl md:text-5xl leading-tight mb-6">

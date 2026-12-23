@@ -12,7 +12,7 @@ const meta: Meta<typeof ProStatCard> = {
   },
   decorators: [
     (Story) => (
-      <div className="p-8 bg-[#0a0a0a] text-white w-[340px]">
+      <div className="p-8 bg-ink text-white w-[340px]">
         <Story />
       </div>
     ),

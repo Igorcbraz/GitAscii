@@ -373,6 +373,7 @@ export function PokemonCardControls({ instanceId, config }: { instanceId: string
           onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
         />
         <button
+          type="button"
           onClick={() => handleSearch()}
           className="bg-signal-lime text-black px-3 py-1.5 rounded-xs font-medium hover:opacity-90 cursor-pointer"
           disabled={loading}
@@ -405,6 +406,7 @@ export function PokemonCardControls({ instanceId, config }: { instanceId: string
       >
         {SUGGESTED_POKEMON.map((name) => (
           <button
+            type="button"
             key={name}
             onClick={() => {
               if (!isDraggingSuggestions) {
@@ -450,11 +452,19 @@ export function PokemonCardControls({ instanceId, config }: { instanceId: string
         >
           {cards.map((c: any) => (
             <div
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault()
+                  e.currentTarget.click()
+                }
+              }}
               key={c.id}
               onClick={() => {
                 if (!isDragging) selectCard(c)
               }}
-              className="w-24 h-36 shrink-0 hover:ring-2 hover:ring-signal-lime rounded-xs overflow-hidden bg-graphite transition-transform hover:scale-[1.02]"
+              className="w-24 h-36 shrink-0 hover:ring-2 hover:ring-signal-lime rounded-xs overflow-hidden bg-graphite transition-transform hover:scale-102"
             >
               {c.image && (
                 <Image
@@ -487,6 +497,7 @@ export function PokemonCardControls({ instanceId, config }: { instanceId: string
           <div className="flex items-center justify-between text-ash font-inter-tight text-eyebrow uppercase tracking-wider font-medium">
             <span>{t('editor.pokemon.interactive_preview', 'Pré-visualização Interativa')}</span>
             <button
+              type="button"
               onClick={resetVisualState}
               className="flex items-center gap-1 text-signal-lime hover:underline cursor-pointer"
             >
@@ -496,6 +507,14 @@ export function PokemonCardControls({ instanceId, config }: { instanceId: string
 
           <div className="flex justify-center">
             <div
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault()
+                  e.currentTarget.click()
+                }
+              }}
               ref={cardRef}
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}

@@ -111,7 +111,7 @@ export function CodewebDevControls({ instanceId, widgetId, config }: CodewebDevC
             <button
               type="button"
               onClick={() => handleUpdate({ renderMode: 'multi' })}
-              className={`py-1.5 rounded-xs text-[11px] transition-all cursor-pointer border text-center ${
+              className={`py-1.5 rounded-xs text-eyebrow transition-all cursor-pointer border text-center ${
                 renderMode === 'multi'
                   ? 'bg-signal-lime text-black border-signal-lime font-bold'
                   : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -122,7 +122,7 @@ export function CodewebDevControls({ instanceId, widgetId, config }: CodewebDevC
             <button
               type="button"
               onClick={() => handleUpdate({ renderMode: 'grid' })}
-              className={`py-1.5 rounded-xs text-[11px] transition-all cursor-pointer border text-center ${
+              className={`py-1.5 rounded-xs text-eyebrow transition-all cursor-pointer border text-center ${
                 renderMode === 'grid'
                   ? 'bg-signal-lime text-black border-signal-lime font-bold'
                   : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -133,7 +133,7 @@ export function CodewebDevControls({ instanceId, widgetId, config }: CodewebDevC
             <button
               type="button"
               onClick={() => handleUpdate({ renderMode: 'single' })}
-              className={`py-1.5 rounded-xs text-[11px] transition-all cursor-pointer border text-center ${
+              className={`py-1.5 rounded-xs text-eyebrow transition-all cursor-pointer border text-center ${
                 renderMode === 'single'
                   ? 'bg-signal-lime text-black border-signal-lime font-bold'
                   : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -242,14 +242,14 @@ export function CodewebDevControls({ instanceId, widgetId, config }: CodewebDevC
                     key={p.id}
                     type="button"
                     onClick={() => togglePlatform(p.id)}
-                    className={`py-1 px-2 rounded-xs text-[11px] font-medium border text-left transition-all cursor-pointer flex items-center justify-between ${
+                    className={`py-1 px-2 rounded-xs text-eyebrow font-medium border text-left transition-all cursor-pointer flex items-center justify-between ${
                       isActive
                         ? 'bg-signal-lime/15 text-signal-lime border-signal-lime/60'
                         : 'bg-graphite text-ash/60 border-graphite hover:border-slate'
                     }`}
                   >
                     <span>{p.label}</span>
-                    <span className="text-[10px]">{isActive ? '✓' : '+'}</span>
+                    <span className="text-caption">{isActive ? '✓' : '+'}</span>
                   </button>
                 )
               })}
@@ -502,7 +502,7 @@ export function CodewebDevControls({ instanceId, widgetId, config }: CodewebDevC
                 href={EXTERNAL_LINKS.GIPHY}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] text-signal-lime hover:underline"
+                className="inline-flex items-center gap-1 text-eyebrow text-signal-lime hover:underline"
               >
                 <span>GIPHY</span>
                 <ExternalLink size={10} />
@@ -532,7 +532,7 @@ export function CodewebDevControls({ instanceId, widgetId, config }: CodewebDevC
                 href={EXTERNAL_LINKS.LUCIDE_ICONS}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] text-signal-lime hover:underline"
+                className="inline-flex items-center gap-1 text-eyebrow text-signal-lime hover:underline"
               >
                 <span>{t('editor.codeweb.view_icons', 'Ver ícones (Lucide)')}</span>
                 <ExternalLink size={10} />
@@ -569,7 +569,7 @@ export function CodewebDevControls({ instanceId, widgetId, config }: CodewebDevC
                 href={EXTERNAL_LINKS.GIPHY}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] text-signal-lime hover:underline"
+                className="inline-flex items-center gap-1 text-eyebrow text-signal-lime hover:underline"
               >
                 <span>GIPHY</span>
                 <ExternalLink size={10} />
@@ -599,7 +599,7 @@ export function CodewebDevControls({ instanceId, widgetId, config }: CodewebDevC
                 href={EXTERNAL_LINKS.LUCIDE_ICONS}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] text-signal-lime hover:underline"
+                className="inline-flex items-center gap-1 text-eyebrow text-signal-lime hover:underline"
               >
                 <span>{t('editor.codeweb.view_icons', 'Ver ícones (Lucide)')}</span>
                 <ExternalLink size={10} />
@@ -636,7 +636,7 @@ export function CodewebDevControls({ instanceId, widgetId, config }: CodewebDevC
                 href={EXTERNAL_LINKS.GIPHY}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] text-signal-lime hover:underline"
+                className="inline-flex items-center gap-1 text-eyebrow text-signal-lime hover:underline"
               >
                 <span>GIPHY</span>
                 <ExternalLink size={10} />
@@ -734,7 +734,7 @@ export function CodewebDevControls({ instanceId, widgetId, config }: CodewebDevC
                 key={a}
                 type="button"
                 onClick={() => handleUpdate({ align: a })}
-                className={`py-1 rounded-xs text-[11px] capitalize font-medium border transition-all cursor-pointer ${
+                className={`py-1 rounded-xs text-eyebrow capitalize font-medium border transition-all cursor-pointer ${
                   align === a
                     ? 'bg-signal-lime text-black border-signal-lime font-bold'
                     : 'bg-graphite text-ash border-graphite hover:border-slate'
@@ -985,6 +985,7 @@ function CodewebBentoControls({
           <div className="mt-2 text-note text-signal-lime bg-signal-lime/10 p-2 rounded-xs border border-signal-lime/20 flex items-center justify-between">
             <span>{t('editor.ascii.image_uploaded', 'Imagem carregada com sucesso!')}</span>
             <button
+              type="button"
               onClick={() => handleUpdate({ uploadedImageData: '', sourceType: 'avatar' })}
               className="text-ash hover:text-chalk cursor-pointer"
             >
@@ -1017,7 +1018,7 @@ function CodewebBentoControls({
           <button
             type="button"
             onClick={() => handleUpdate({ displayMode: 'both' })}
-            className={`py-1.5 rounded-xs text-[11px] font-medium transition-all cursor-pointer border text-center ${
+            className={`py-1.5 rounded-xs text-eyebrow font-medium transition-all cursor-pointer border text-center ${
               displayMode === 'both'
                 ? 'bg-graphite text-signal-lime border-signal-lime/40 font-bold'
                 : 'text-ash hover:text-chalk border-transparent'
@@ -1028,7 +1029,7 @@ function CodewebBentoControls({
           <button
             type="button"
             onClick={() => handleUpdate({ displayMode: 'logo' })}
-            className={`py-1.5 rounded-xs text-[11px] font-medium transition-all cursor-pointer border text-center ${
+            className={`py-1.5 rounded-xs text-eyebrow font-medium transition-all cursor-pointer border text-center ${
               displayMode === 'logo'
                 ? 'bg-graphite text-signal-lime border-signal-lime/40 font-bold'
                 : 'text-ash hover:text-chalk border-transparent'
@@ -1039,7 +1040,7 @@ function CodewebBentoControls({
           <button
             type="button"
             onClick={() => handleUpdate({ displayMode: 'name' })}
-            className={`py-1.5 rounded-xs text-[11px] font-medium transition-all cursor-pointer border text-center ${
+            className={`py-1.5 rounded-xs text-eyebrow font-medium transition-all cursor-pointer border text-center ${
               displayMode === 'name'
                 ? 'bg-graphite text-signal-lime border-signal-lime/40 font-bold'
                 : 'text-ash hover:text-chalk border-transparent'
@@ -1068,6 +1069,7 @@ function CodewebBentoControls({
             </span>
             {selectedTechs.length > 0 && (
               <button
+                type="button"
                 onClick={clearAll}
                 className="text-caption text-red-400 hover:underline cursor-pointer"
               >
@@ -1095,6 +1097,14 @@ function CodewebBentoControls({
                 const iconCode = iconId === 'reactnative' ? 'react' : iconId
                 return (
                   <div
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault()
+                        e.currentTarget.click()
+                      }
+                    }}
                     key={techId}
                     onClick={() => toggleTech(techId)}
                     className="group flex items-center gap-1 bg-graphite border border-signal-lime/40 text-signal-lime px-2 py-0.5 rounded-xs text-eyebrow font-jetbrains-mono cursor-pointer hover:bg-red-500/20 hover:border-red-500 hover:text-red-400 transition-colors"

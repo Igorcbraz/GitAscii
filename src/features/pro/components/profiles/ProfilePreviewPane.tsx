@@ -75,10 +75,10 @@ export const ProfilePreviewPane: React.FC<ProfilePreviewPaneProps> = ({
   }
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-[#111111] border border-white/[0.08] flex flex-col h-full min-h-0 shadow-xs">
+    <div className="p-4 sm:p-5 rounded-2xl bg-charcoal border border-white/[0.08] flex flex-col h-full min-h-0 shadow-xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-white/5 pb-3 shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-xl bg-[#c5ff4a]/10 text-[#c5ff4a] border border-[#c5ff4a]/20">
+          <div className="p-1.5 rounded-xl bg-signal-lime/10 text-signal-lime border border-signal-lime/20">
             <Sparkles className="w-3.5 h-3.5" />
           </div>
           <div>
@@ -90,7 +90,7 @@ export const ProfilePreviewPane: React.FC<ProfilePreviewPaneProps> = ({
                 {t('pro.profiles.live_card_badge', 'Live Card')}
               </ProBadge>
             </div>
-            <p className="text-[10px] font-mono text-[#8a8a8a]">
+            <p className="text-caption font-mono text-smoke">
               /api/{effectiveUsername}
               {!isDefaultProfile ? `/${selectedProfile.slug}` : ''}
             </p>
@@ -99,8 +99,9 @@ export const ProfilePreviewPane: React.FC<ProfilePreviewPaneProps> = ({
 
         <div className="flex items-center gap-1.5">
           <button
+            type="button"
             onClick={onRefreshPreview}
-            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[#8a8a8a] hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-smoke hover:text-white transition-colors cursor-pointer"
             title={t('pro.profiles.force_rerender', 'Force re-render SVG badge')}
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -108,7 +109,7 @@ export const ProfilePreviewPane: React.FC<ProfilePreviewPaneProps> = ({
 
           <Link
             href={publicEditorUrl}
-            className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-black bg-[#c5ff4a] hover:bg-[#b0f533] rounded-lg transition-all shadow-[0_0_10px_rgba(197,255,74,0.2)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-black bg-signal-lime hover:bg-signal-lime-hover rounded-lg transition-all shadow-[0_0_10px_rgba(197,255,74,0.2)] cursor-pointer"
           >
             <span>{t('pro.profiles.editor_btn', 'Editor')}</span>
             <ExternalLink className="w-3 h-3" />
@@ -121,8 +122,8 @@ export const ProfilePreviewPane: React.FC<ProfilePreviewPaneProps> = ({
 
         {!imageLoaded && !imageError && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 z-10 bg-[#09090b]/80 backdrop-blur-xs">
-            <span className="w-5 h-5 border-2 border-[#c5ff4a] border-t-transparent rounded-full animate-spin" />
-            <span className="text-[11px] font-mono text-[#8a8a8a]">
+            <span className="w-5 h-5 border-2 border-signal-lime border-t-transparent rounded-full animate-spin" />
+            <span className="text-eyebrow font-mono text-smoke">
               {t('pro.profiles.synthesizing', 'Synthesizing dynamic SVG badge...')}
             </span>
           </div>
@@ -155,7 +156,7 @@ export const ProfilePreviewPane: React.FC<ProfilePreviewPaneProps> = ({
             <p className="text-xs font-semibold text-white">
               {t('pro.profiles.preview_rendering', 'Preview Rendering')}
             </p>
-            <p className="text-[11px] text-[#8a8a8a] max-w-sm">
+            <p className="text-eyebrow text-smoke max-w-sm">
               {t(
                 'pro.profiles.preview_rendering_desc',
                 'Open this profile in the Visual Editor to customize widgets and initial layout.'
@@ -176,31 +177,34 @@ export const ProfilePreviewPane: React.FC<ProfilePreviewPaneProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1 bg-white/5 p-0.5 rounded-lg border border-white/10 text-xs font-mono">
             <button
+              type="button"
               onClick={() => onSetEmbedType('markdown')}
               className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                 embedType === 'markdown'
-                  ? 'bg-[#c5ff4a] text-black font-semibold shadow-xs'
-                  : 'text-[#8a8a8a] hover:text-white'
+                  ? 'bg-signal-lime text-black font-semibold shadow-xs'
+                  : 'text-smoke hover:text-white'
               }`}
             >
               {t('pro.profiles.snippet_markdown', 'Markdown')}
             </button>
             <button
+              type="button"
               onClick={() => onSetEmbedType('html')}
               className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                 embedType === 'html'
                   ? 'bg-white text-black font-semibold shadow-xs'
-                  : 'text-[#8a8a8a] hover:text-white'
+                  : 'text-smoke hover:text-white'
               }`}
             >
               {t('pro.profiles.snippet_html', 'HTML')}
             </button>
             <button
+              type="button"
               onClick={() => onSetEmbedType('url')}
               className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                 embedType === 'url'
                   ? 'bg-white text-black font-semibold shadow-xs'
-                  : 'text-[#8a8a8a] hover:text-white'
+                  : 'text-smoke hover:text-white'
               }`}
             >
               {t('pro.profiles.snippet_raw_url', 'Raw URL')}
@@ -208,6 +212,7 @@ export const ProfilePreviewPane: React.FC<ProfilePreviewPaneProps> = ({
           </div>
 
           <button
+            type="button"
             onClick={onCopySnippet}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium text-white/90 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition-colors cursor-pointer"
           >
@@ -224,14 +229,14 @@ export const ProfilePreviewPane: React.FC<ProfilePreviewPaneProps> = ({
           </button>
         </div>
 
-        <div className="p-3 rounded-xl bg-[#09090b] border border-white/[0.08] font-mono text-[11px] text-[#bbb] overflow-x-auto select-all">
+        <div className="p-3 rounded-xl bg-[#09090b] border border-white/[0.08] font-mono text-eyebrow text-[#bbb] overflow-x-auto select-all">
           <code>{getEmbedSnippet()}</code>
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5 font-mono text-[11px] shrink-0 mt-3">
+      <div className="grid grid-cols-3 gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5 font-mono text-eyebrow shrink-0 mt-3">
         <div>
-          <span className="text-[#7a7a7a] text-[10px] block">
+          <span className="text-ash text-caption block">
             {t('pro.profiles.lifetime_views', 'Profile Lifetime Views')}
           </span>
           <span className="text-white font-bold">
@@ -239,15 +244,15 @@ export const ProfilePreviewPane: React.FC<ProfilePreviewPaneProps> = ({
           </span>
         </div>
         <div>
-          <span className="text-[#7a7a7a] text-[10px] block">
+          <span className="text-ash text-caption block">
             {t('pro.profiles.active_widgets', 'Active Widgets')}
           </span>
-          <span className="text-[#c5ff4a] font-bold">
+          <span className="text-signal-lime font-bold">
             {selectedProfile.widgetsCount || 3} {t('pro.common.widgets', 'Widgets')}
           </span>
         </div>
         <div>
-          <span className="text-[#7a7a7a] text-[10px] block">
+          <span className="text-ash text-caption block">
             {t('pro.profiles.last_sync', 'Last Sync')}
           </span>
           <span className="text-white/80 font-medium">

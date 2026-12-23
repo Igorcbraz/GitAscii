@@ -78,10 +78,10 @@ export const DuplicateProfileModal: React.FC<DuplicateProfileModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in">
-      <div className="w-full max-w-md p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-5 shadow-2xl relative">
+      <div className="w-full max-w-md p-6 rounded-2xl bg-charcoal border border-white/10 space-y-5 shadow-2xl relative">
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-2">
-            <Copy className="w-4 h-4 text-[#c5ff4a]" />
+            <Copy className="w-4 h-4 text-signal-lime" />
             <h3 className="text-base font-bold text-white">
               {t('pro.profiles.duplicate_modal_title', 'Duplicate Profile: /{slug}', {
                 slug: sourceProfile.slug,
@@ -89,8 +89,9 @@ export const DuplicateProfileModal: React.FC<DuplicateProfileModalProps> = ({
             </h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-[#8a8a8a] hover:text-white cursor-pointer"
+            className="p-1 rounded-lg text-smoke hover:text-white cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -104,19 +105,19 @@ export const DuplicateProfileModal: React.FC<DuplicateProfileModalProps> = ({
 
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
-            <span className="text-[10px] uppercase font-mono text-[#7a7a7a] tracking-wider block">
+            <span className="text-caption uppercase font-mono text-ash tracking-wider block">
               {t('pro.profiles.cloning_source', 'Cloning Source')}
             </span>
             <p className="text-white font-medium text-xs">
               {sourceProfile.name}{' '}
-              <span className="text-[#8a8a8a] font-mono">
+              <span className="text-smoke font-mono">
                 ({sourceProfile.widgetsCount} {t('pro.profiles.widgets_count', 'widgets')})
               </span>
             </p>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[#8a8a8a] font-medium">
+            <label className="text-smoke font-medium">
               {t('pro.profiles.new_profile_name', 'New Profile Name')}
             </label>
             <input
@@ -128,35 +129,35 @@ export const DuplicateProfileModal: React.FC<DuplicateProfileModalProps> = ({
                   setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '-'))
                 }
               }}
-              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-[#c5ff4a] focus:outline-none"
+              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-signal-lime focus:outline-none"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[#8a8a8a] font-medium">
+            <label className="text-smoke font-medium">
               {t('pro.profiles.new_profile_slug', 'New URL Slug')}
             </label>
             <input
               type="text"
               value={slug}
               onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''))}
-              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white font-mono focus:border-[#c5ff4a] focus:outline-none"
+              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white font-mono focus:border-signal-lime focus:outline-none"
               required
             />
-            <span className="text-[11px] text-[#7a7a7a] font-mono block">
+            <span className="text-eyebrow text-ash font-mono block">
               {t('pro.profiles.path_prefix', 'Path:')} /api/{username}/{slug || '[slug]'}
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[#8a8a8a] font-medium">
+            <label className="text-smoke font-medium">
               {t('pro.profiles.field_description', 'Description (Optional)')}
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-[#c5ff4a] focus:outline-none h-16 resize-none"
+              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-signal-lime focus:outline-none h-16 resize-none"
             />
           </div>
 
@@ -171,7 +172,7 @@ export const DuplicateProfileModal: React.FC<DuplicateProfileModalProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 text-xs font-semibold text-black bg-[#c5ff4a] hover:bg-[#b0f533] rounded-lg transition-all cursor-pointer shadow-[0_0_12px_rgba(197,255,74,0.2)]"
+              className="px-4 py-2 text-xs font-semibold text-black bg-signal-lime hover:bg-signal-lime-hover rounded-lg transition-all cursor-pointer shadow-[0_0_12px_rgba(197,255,74,0.2)]"
             >
               {submitting
                 ? t('pro.dialog.processing', 'Processing...')

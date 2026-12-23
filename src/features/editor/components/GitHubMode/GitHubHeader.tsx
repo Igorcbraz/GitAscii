@@ -17,6 +17,7 @@ export function GitHubHeader({ username, avatarUrl }: GitHubHeaderProps) {
     <header className="w-full bg-[#010409] border-b border-[#30363d] px-4 lg:px-6 h-[62px] flex items-center justify-between shrink-0 select-none">
       <div className="flex items-center gap-4">
         <button
+          type="button"
           className="lg:hidden text-[#f0f6fc] p-1 cursor-default"
           aria-label={t('common.toggle_menu', 'Toggle menu')}
         >
@@ -37,11 +38,11 @@ export function GitHubHeader({ username, avatarUrl }: GitHubHeaderProps) {
       </div>
 
       <div className="hidden md:flex flex-1 max-w-[272px] lg:max-w-[544px] mx-4">
-        <div className="w-full flex items-center h-[30px] bg-[#010409] border border-[#30363d] rounded-md px-3 text-[13px] text-[#9198a1]">
+        <div className="w-full flex items-center h-7.5 bg-[#010409] border border-[#30363d] rounded-md px-3 text-label text-[#9198a1]">
           <Search size={16} className="shrink-0 mr-2 opacity-70" />
           <span>{t('github_mode.header.search_placeholder', 'Type / to search')}</span>
           <div className="ml-auto flex items-center">
-            <kbd className="border border-[#30363d] rounded px-1 text-[11px] text-[#9198a1] font-sans">
+            <kbd className="border border-[#30363d] rounded px-1 text-eyebrow text-[#9198a1] font-sans">
               /
             </kbd>
           </div>
@@ -65,6 +66,7 @@ export function GitHubHeader({ username, avatarUrl }: GitHubHeaderProps) {
         </nav>
 
         <button
+          type="button"
           className="text-[#f0f6fc] hover:text-[#9198a1] transition-colors p-1 cursor-default relative"
           aria-label={t('github_mode.header.notifications', 'Notifications')}
         >
@@ -73,6 +75,7 @@ export function GitHubHeader({ username, avatarUrl }: GitHubHeaderProps) {
         </button>
 
         <button
+          type="button"
           className="flex items-center text-[#f0f6fc] hover:text-[#9198a1] transition-colors cursor-default"
           aria-label={t('github_mode.header.create_new', 'Create new')}
         >
@@ -81,13 +84,14 @@ export function GitHubHeader({ username, avatarUrl }: GitHubHeaderProps) {
         </button>
 
         <button
+          type="button"
           className="cursor-default"
           aria-label={t('github_mode.header.view_profile', 'View profile')}
         >
           <img
             src={avatarUrl}
             alt={username}
-            className="w-[20px] h-[20px] rounded-full border border-[#30363d]"
+            className="w-5 h-5 rounded-full border border-[#30363d]"
           />
         </button>
       </div>

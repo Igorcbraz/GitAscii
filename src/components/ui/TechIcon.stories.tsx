@@ -15,7 +15,7 @@ const meta: Meta<typeof TechIcon> = {
   },
   decorators: [
     (Story) => (
-      <div className="p-6 bg-carbon border border-graphite min-h-[100px] flex items-center justify-center">
+      <div className="p-6 bg-carbon border border-graphite min-h-25 flex items-center justify-center">
         <Story />
       </div>
     ),
@@ -40,7 +40,7 @@ export const AllIconsGrid: Story = {
         {icons.map((icon) => (
           <div
             key={icon}
-            className="flex flex-col items-center gap-2 border border-graphite p-4 bg-onyx min-w-[100px]"
+            className="flex flex-col items-center gap-2 border border-graphite p-4 bg-onyx min-w-25"
           >
             <TechIcon {...args} name={icon} className="size-8 text-signal-lime" />
             <span className="font-jetbrains-mono text-caption text-ash">{icon}</span>

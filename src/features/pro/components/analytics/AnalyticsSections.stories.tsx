@@ -18,7 +18,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="min-h-screen bg-[#080808] p-8 text-white">
+      <div className="min-h-screen bg-pitch p-8 text-white">
         <Story />
       </div>
     ),

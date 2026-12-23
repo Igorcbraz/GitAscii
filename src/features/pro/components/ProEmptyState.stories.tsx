@@ -12,7 +12,7 @@ const meta: Meta<typeof ProEmptyState> = {
   },
   decorators: [
     (Story) => (
-      <div className="p-8 bg-[#0a0a0a] text-white w-[500px]">
+      <div className="p-8 bg-ink text-white w-[500px]">
         <Story />
       </div>
     ),
@@ -35,7 +35,7 @@ export const NoErrorsHealthy: Story = {
 
 export const NoEmailsDispatched: Story = {
   args: {
-    icon: <BellOff className="w-6 h-6 text-[#8a8a8a]" />,
+    icon: <BellOff className="w-6 h-6 text-smoke" />,
     title: 'No Dispatched Notifications',
     description:
       'You have not received any email alerts yet. Automated alerts will appear here when widget outages or monthly reports trigger.',
@@ -46,7 +46,7 @@ export const NoEmailsDispatched: Story = {
 
 export const NoTrafficYet: Story = {
   args: {
-    icon: <Activity className="w-6 h-6 text-[#c5ff4a]" />,
+    icon: <Activity className="w-6 h-6 text-signal-lime" />,
     title: 'Awaiting First Telemetry',
     description:
       'Embed your SVG profile URL on your GitHub profile README. Once visitors load your profile, real-time analytics will populate here.',

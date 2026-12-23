@@ -100,8 +100,8 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
     <section id="overview" className="w-full space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
         <div className="flex items-center gap-2">
-          <Layers className="w-3.5 h-3.5 text-[#c5ff4a]" />
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+          <Layers className="w-3.5 h-3.5 text-signal-lime" />
+          <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
             {t('pro.health.tab_overview', 'Profiles Health Matrix')}
           </h3>
         </div>
@@ -113,9 +113,10 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
       <div className="relative w-full">
         {canScrollLeft && (
           <button
+            type="button"
             onClick={() => handleScrollMatrixBy(-360)}
             aria-label={t('common.scroll_left', 'Scroll left')}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-8 h-8 rounded-full bg-black/80 border border-white/20 text-[#c5ff4a] hover:border-[#c5ff4a] shadow-lg backdrop-blur-md transition-all cursor-pointer"
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-8 h-8 rounded-full bg-black/80 border border-white/20 text-signal-lime hover:border-signal-lime shadow-lg backdrop-blur-md transition-all cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -123,9 +124,10 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
 
         {canScrollRight && (
           <button
+            type="button"
             onClick={() => handleScrollMatrixBy(360)}
             aria-label={t('common.scroll_right', 'Scroll right')}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-8 h-8 rounded-full bg-black/80 border border-white/20 text-[#c5ff4a] hover:border-[#c5ff4a] shadow-lg backdrop-blur-md transition-all cursor-pointer"
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-8 h-8 rounded-full bg-black/80 border border-white/20 text-signal-lime hover:border-signal-lime shadow-lg backdrop-blur-md transition-all cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -168,7 +170,7 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
             return (
               <div
                 key={prof.profileSlug}
-                className="p-4 rounded bg-[#0c0c0c] border border-white/[0.06] hover:border-white/[0.12] transition-all flex flex-col justify-between space-y-4 relative overflow-hidden flex-shrink-0 w-[min(100%,520px)] h-[480px]"
+                className="p-4 rounded bg-obsidian border border-white/[0.06] hover:border-white/[0.12] transition-all flex flex-col justify-between space-y-4 relative overflow-hidden flex-shrink-0 w-[min(100%,520px)] h-[480px]"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-3">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -183,7 +185,7 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
                           /{prof.profileSlug}
                         </h4>
                         {prof.isDefault && (
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-white/10 text-white font-semibold">
+                          <span className="px-1.5 py-0.2 rounded text-micro font-mono bg-white/10 text-white font-semibold">
                             DEFAULT
                           </span>
                         )}
@@ -200,7 +202,7 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
                           {hasErrors ? 'INCIDENT DETECTED' : prof.status.toUpperCase()}
                         </ProBadge>
                       </div>
-                      <span className="text-[10px] font-mono text-[#7a7a7a] block truncate">
+                      <span className="text-caption font-mono text-ash block truncate">
                         /api/{effectiveUsername}
                         {!isDefault ? `/${prof.profileSlug}` : ''}
                       </span>
@@ -210,7 +212,7 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
                   <div className="flex items-center gap-2">
                     <Link
                       href={editorUrl}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-black bg-[#c5ff4a] hover:bg-[#b0f533] rounded transition-all"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-black bg-signal-lime hover:bg-signal-lime-hover rounded transition-all"
                     >
                       <span>{t('pro.profiles.editor_btn', 'Editor')}</span>
                       <ExternalLink className="w-3 h-3" />
@@ -218,7 +220,7 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
                     <Link
                       href={`/${effectiveUsername}/${prof.profileSlug}.svg`}
                       target="_blank"
-                      className="p-1.5 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-[#8a8a8a] hover:text-white transition-colors"
+                      className="p-1.5 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-smoke hover:text-white transition-colors"
                       title={t('pro.health.open_svg_tab', 'Open Live SVG in new tab')}
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -227,8 +229,8 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
                 </div>
 
                 <div className="grid grid-cols-4 gap-px bg-white/[0.04] rounded overflow-hidden text-center font-mono text-xs">
-                  <div className="bg-[#0c0c0c] py-2">
-                    <span className="text-[10px] text-[#7a7a7a] block uppercase">
+                  <div className="bg-obsidian py-2">
+                    <span className="text-caption text-ash block uppercase">
                       {t('pro.health.th_health', 'Health')}
                     </span>
                     <span
@@ -239,20 +241,20 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
                         : `${prof.healthScore ?? 100}%`}
                     </span>
                   </div>
-                  <div className="bg-[#0c0c0c] py-2">
-                    <span className="text-[10px] text-[#7a7a7a] block uppercase">
+                  <div className="bg-obsidian py-2">
+                    <span className="text-caption text-ash block uppercase">
                       {t('pro.health.th_renders', 'Publish Runs')}
                     </span>
                     <span className="font-bold text-white">{prof.totalRenders || 0}</span>
                   </div>
-                  <div className="bg-[#0c0c0c] py-2">
-                    <span className="text-[10px] text-[#7a7a7a] block uppercase">
+                  <div className="bg-obsidian py-2">
+                    <span className="text-caption text-ash block uppercase">
                       {t('pro.health.th_latency', 'Publish Time')}
                     </span>
                     <span className="font-bold text-white">{prof.avgRenderDurationMs || 24}ms</span>
                   </div>
-                  <div className="bg-[#0c0c0c] py-2">
-                    <span className="text-[10px] text-[#7a7a7a] block uppercase">
+                  <div className="bg-obsidian py-2">
+                    <span className="text-caption text-ash block uppercase">
                       {t('common.status', 'Status')}
                     </span>
                     <span
@@ -265,7 +267,7 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#080808] border border-white/[0.08] p-3 flex flex-col items-center justify-center h-[280px] relative overflow-hidden w-full select-none">
+                <div className="rounded-xl bg-pitch border border-white/[0.08] p-3 flex flex-col items-center justify-center h-[280px] relative overflow-hidden w-full select-none">
                   <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
 
                   <div className="relative z-10 w-full h-full flex items-center justify-center overflow-hidden">
@@ -277,7 +279,7 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
                         <p className="text-xs font-semibold text-white">
                           {t('pro.profiles.preview_rendering', 'Preview Rendering')}
                         </p>
-                        <p className="text-[11px] text-[#8a8a8a] max-w-sm">
+                        <p className="text-eyebrow text-smoke max-w-sm">
                           {t(
                             'pro.profiles.preview_rendering_desc',
                             'Open this profile in the Visual Editor to customize widgets and initial layout.'
@@ -414,8 +416,9 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
                       </span>
                     </div>
                     <button
+                      type="button"
                       onClick={() => onSelectError(profileActiveErrs[0])}
-                      className="text-[11px] underline text-rose-400 hover:text-white cursor-pointer"
+                      className="text-eyebrow underline text-rose-400 hover:text-white cursor-pointer"
                     >
                       View Logs
                     </button>
@@ -431,7 +434,7 @@ export const HealthOverviewSection: React.FC<HealthOverviewSectionProps> = ({
                         )}
                       </span>
                     </div>
-                    <span className="text-[10px] text-white/60">
+                    <span className="text-caption text-white/60">
                       {t('pro.health.zero_errors_24h', '0 errors in 24h')}
                     </span>
                   </div>

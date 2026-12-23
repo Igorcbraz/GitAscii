@@ -78,7 +78,7 @@ export const StrobiSpeechBubble = React.memo(function StrobiSpeechBubble({
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-start gap-2 min-w-0">
             <div className="mt-0.5">{getMoodIcon(message.mood)}</div>
-            <p className="font-inter-tight text-[12px] text-pearl font-normal leading-relaxed">
+            <p className="font-inter-tight text-note text-pearl font-normal leading-relaxed">
               {displayedText}
               {displayedText.length < fullText.length && (
                 <span className="inline-block w-1.5 h-3 ml-0.5 bg-signal-lime animate-pulse align-middle" />
@@ -89,7 +89,7 @@ export const StrobiSpeechBubble = React.memo(function StrobiSpeechBubble({
           <button
             type="button"
             onClick={onDismiss}
-            className="shrink-0 -mr-1 -mt-1 w-5 h-5 rounded-full flex items-center justify-center text-ash/60 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer text-[13px] leading-none"
+            className="shrink-0 -mr-1 -mt-1 w-5 h-5 rounded-full flex items-center justify-center text-ash/60 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer text-label leading-none"
             aria-label={t('mascot.close_tip', 'Close tip')}
             title={t('mascot.close', 'Close')}
           >
@@ -99,7 +99,7 @@ export const StrobiSpeechBubble = React.memo(function StrobiSpeechBubble({
 
         {message.shortcut && (
           <div className="mt-2 inline-flex items-center">
-            <span className="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] font-jetbrains-mono text-[9px] text-signal-lime uppercase tracking-wider">
+            <span className="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] font-jetbrains-mono text-micro text-signal-lime uppercase tracking-wider">
               {message.shortcut}
             </span>
           </div>
@@ -112,7 +112,7 @@ export const StrobiSpeechBubble = React.memo(function StrobiSpeechBubble({
                 key={act.id}
                 type="button"
                 onClick={act.onClick}
-                className="px-2 py-0.5 rounded text-[10px] font-jetbrains-mono transition-colors cursor-pointer bg-white/[0.06] hover:bg-white/[0.12] text-pearl border border-white/[0.08]"
+                className="px-2 py-0.5 rounded text-caption font-jetbrains-mono transition-colors cursor-pointer bg-white/[0.06] hover:bg-white/[0.12] text-pearl border border-white/[0.08]"
               >
                 {act.label}
               </button>

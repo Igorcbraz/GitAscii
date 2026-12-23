@@ -269,9 +269,10 @@ export const WidgetErrorsDashboard: React.FC = () => {
         actions={
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={handleSimulateError}
               disabled={simulating}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#c5ff4a] bg-[#c5ff4a]/10 hover:bg-[#c5ff4a]/20 border border-[#c5ff4a]/30 rounded-lg transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-signal-lime bg-signal-lime/10 hover:bg-signal-lime/20 border border-signal-lime/30 rounded-lg transition-all cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
               <span>
@@ -282,6 +283,7 @@ export const WidgetErrorsDashboard: React.FC = () => {
             </button>
             {selectedIds.size > 0 && (
               <button
+                type="button"
                 onClick={promptDeleteSelected}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 text-xs font-medium transition-all cursor-pointer shadow-xs"
                 title={`${t('pro.errors.delete_btn', 'Delete')} (${selectedIds.size})`}
@@ -294,20 +296,24 @@ export const WidgetErrorsDashboard: React.FC = () => {
             )}
             {errors.length > 0 && (
               <button
+                type="button"
                 onClick={promptClearAll}
-                className="p-2 rounded-lg bg-white/5 hover:bg-rose-500/20 border border-white/10 hover:border-rose-500/30 text-[#8a8a8a] hover:text-rose-400 transition-all cursor-pointer"
+                className="p-2 rounded-lg bg-white/5 hover:bg-rose-500/20 border border-white/10 hover:border-rose-500/30 text-smoke hover:text-rose-400 transition-all cursor-pointer"
                 title={t('pro.errors.clear_all_confirm', 'Clear All')}
               >
                 <Trash2 className="w-4 h-4" />
               </button>
             )}
             <button
+              type="button"
               onClick={fetchErrors}
               disabled={refreshing}
-              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[#8a8a8a] hover:text-white transition-all cursor-pointer"
+              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-smoke hover:text-white transition-all cursor-pointer"
               title={t('pro.errors.refresh_title', 'Refresh telemetry')}
             >
-              <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-[#c5ff4a]' : ''}`} />
+              <RefreshCw
+                className={`w-4 h-4 ${refreshing ? 'animate-spin text-signal-lime' : ''}`}
+              />
             </button>
           </div>
         }
@@ -323,19 +329,21 @@ export const WidgetErrorsDashboard: React.FC = () => {
         {selectedIds.size > 0 && (
           <div className="p-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3 text-xs animate-fade-in">
             <div className="flex items-center gap-2 text-white font-mono text-xs">
-              <span className="font-medium text-[#c5ff4a]">{selectedIds.size}</span>{' '}
+              <span className="font-medium text-signal-lime">{selectedIds.size}</span>{' '}
               {t('pro.errors.of_selected', 'of {count} selected', {
                 count: String(filteredErrors.length),
               })}
             </div>
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={() => setSelectedIds(new Set())}
-                className="px-2 py-0.5 text-xs text-[#8a8a8a] hover:text-white hover:bg-white/5 rounded transition-colors cursor-pointer"
+                className="px-2 py-0.5 text-xs text-smoke hover:text-white hover:bg-white/5 rounded transition-colors cursor-pointer"
               >
                 {t('pro.errors.clear_selection', 'Clear Selection')}
               </button>
               <button
+                type="button"
                 onClick={promptDeleteSelected}
                 className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-white bg-rose-600 hover:bg-rose-500 rounded-md transition-all shadow-xs cursor-pointer"
               >

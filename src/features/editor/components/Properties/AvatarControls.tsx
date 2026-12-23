@@ -138,6 +138,7 @@ export function AvatarControls({ instanceId, config }: AvatarControlsProps) {
           <div className="mt-2 text-note text-signal-lime bg-signal-lime/10 p-2 rounded border border-signal-lime/20 flex items-center justify-between">
             <span>{t('editor.ascii.image_uploaded', 'Imagem carregada com sucesso!')}</span>
             <button
+              type="button"
               onClick={() => updateWidgetConfig(instanceId, { uploadedImageData: '' })}
               className="text-ash hover:text-chalk cursor-pointer"
             >

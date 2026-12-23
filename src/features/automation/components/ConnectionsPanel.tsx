@@ -113,6 +113,7 @@ export function ConnectionsPanel({
             />
           </label>
           <button
+            type="button"
             disabled={!enabled}
             onClick={async () => {
               try {
@@ -191,6 +192,7 @@ export function ConnectionsPanel({
                   </p>
                 </div>
                 <button
+                  type="button"
                   disabled={busy !== null}
                   onClick={() => void revoke(connection.id)}
                   className="rounded border border-graphite px-4 py-2 hover:border-chalk disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-signal-lime"
@@ -205,7 +207,11 @@ export function ConnectionsPanel({
           {error && (
             <div role="alert" className="mt-4 space-y-3">
               <p>{error}</p>
-              <button onClick={() => void load()} className="text-signal-lime underline">
+              <button
+                type="button"
+                onClick={() => void load()}
+                className="text-signal-lime underline"
+              >
                 {t('automation.retry', 'Try again')}
               </button>
             </div>

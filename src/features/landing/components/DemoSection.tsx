@@ -33,7 +33,7 @@ export default function DemoSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
           <div className="flex flex-col items-start text-left">
-            <span className="font-inter-tight text-eyebrow uppercase tracking-[0.22em] text-ash mb-4">
+            <span className="font-inter-tight text-eyebrow uppercase tracking-stamp text-ash mb-4">
               {t('landing.demo.eyebrow', '[ SEE IT IN ACTION ]')}
             </span>
             <h2 className="font-pt-serif font-light text-heading text-chalk leading-[0.9] tracking-tight">
@@ -43,7 +43,7 @@ export default function DemoSection() {
               </span>
             </h2>
           </div>
-          <div className="font-inter-tight text-eyebrow uppercase tracking-[0.22em] text-ash shrink-0 hidden md:block">
+          <div className="font-inter-tight text-eyebrow uppercase tracking-stamp text-ash shrink-0 hidden md:block">
             [ B 01 ]
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function DemoSection() {
             </div>
 
             <div className="p-6 md:p-8 flex flex-col gap-6 bg-onyx flex-1 overflow-x-auto min-w-0">
-              <div className="font-jetbrains-mono text-label md:text-body leading-relaxed w-full min-w-[320px]">
+              <div className="font-jetbrains-mono text-label md:text-body leading-relaxed w-full min-w-80">
                 <div className="text-bone mb-6 flex items-center">
                   <span className="text-signal-lime mr-2">~</span>
                   <span className="text-ash mr-2">❯</span>
@@ -111,12 +111,13 @@ export default function DemoSection() {
           <div className="lg:col-span-5 flex flex-col min-w-0">
             <div className="relative group/embed flex-1 bg-graphite border border-iron rounded-none p-6 font-jetbrains-mono text-eyebrow sm:text-note flex flex-col justify-center min-w-0 min-h-55">
               <button
+                type="button"
                 onClick={handleCopy}
                 aria-label={t(
                   'landing.demo.copy_aria',
                   'Copy embed markdown code snippet to clipboard'
                 )}
-                className="absolute top-4 right-4 p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center bg-onyx hover:bg-iron border border-graphite text-ash hover:text-signal-lime transition-all duration-200 cursor-pointer rounded-none hover:shadow-[0_0_8px_rgba(197,255,74,0.3)]"
+                className="absolute top-4 right-4 p-2.5 min-w-10 min-h-10 flex items-center justify-center bg-onyx hover:bg-iron border border-graphite text-ash hover:text-signal-lime transition-all duration-200 cursor-pointer rounded-none hover:shadow-[0_0_8px_rgba(197,255,74,0.3)]"
                 title={t('common.copy_code', 'Copy code')}
               >
                 {copied ? <Check size={14} className="text-signal-lime" /> : <Copy size={14} />}

@@ -19,7 +19,7 @@ export function UnsubscribeClient({ status, email, username }: UnsubscribeClient
       <div className="w-full max-w-md rounded-xl border border-[#27272a] bg-[#131316] p-8 shadow-2xl">
         <div className="mb-6 flex items-center justify-between border-b border-[#27272a] pb-4">
           <Link href="/" className="font-mono text-xl font-bold tracking-tight text-white">
-            GIT<span className="text-[#c5ff4a]">ASCII</span>
+            GIT<span className="text-signal-lime">ASCII</span>
           </Link>
           <span className="rounded bg-[#1f1f23] px-2 py-1 font-mono text-xs text-[#a1a1aa]">
             {t('unsubscribe.badge', 'EMAIL PREFERENCES')}
@@ -28,7 +28,7 @@ export function UnsubscribeClient({ status, email, username }: UnsubscribeClient
 
         {status === 'success' ? (
           <div>
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1c2e17] text-[#c5ff4a]">
+            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1c2e17] text-signal-lime">
               ✓
             </div>
             <h1 className="mb-2 text-xl font-bold text-white">
@@ -92,7 +92,7 @@ export function UnsubscribeClient({ status, email, username }: UnsubscribeClient
         <div className="mt-8 border-t border-[#27272a] pt-6 text-center">
           <Link
             href="/"
-            className="inline-block rounded-lg bg-[#c5ff4a] px-6 py-2.5 text-sm font-bold text-[#09090b] transition hover:bg-[#d6ff70]"
+            className="inline-block rounded-lg bg-signal-lime px-6 py-2.5 text-sm font-bold text-[#09090b] transition hover:bg-[#d6ff70]"
           >
             {t('unsubscribe.return_button', 'Return to GitAscii')}
           </Link>

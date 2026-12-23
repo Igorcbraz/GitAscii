@@ -38,6 +38,7 @@ export function GitHubProfileTabs() {
             const Icon = tab.icon
             return (
               <button
+                type="button"
                 key={tab.label}
                 className={`relative flex items-center gap-1.5 px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors cursor-default ${
                   tab.active ? 'text-[#f0f6fc]' : 'text-[#9198a1] hover:text-[#f0f6fc]'
@@ -46,12 +47,12 @@ export function GitHubProfileTabs() {
                 <Icon size={16} className="shrink-0" />
                 <span>{tab.label}</span>
                 {tab.count !== undefined && (
-                  <span className="px-1.5 py-0.5 text-xs font-medium bg-[#30363d] rounded-full min-w-[20px] text-center">
+                  <span className="px-1.5 py-0.5 text-xs font-medium bg-[#30363d] rounded-full min-w-5 text-center">
                     {tab.count}
                   </span>
                 )}
                 {tab.active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#f78166] rounded-full" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#f78166] rounded-full" />
                 )}
               </button>
             )

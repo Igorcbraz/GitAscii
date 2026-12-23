@@ -112,6 +112,7 @@ export function GodProfileControls({ instanceId, widgetId, config }: GodProfileC
               {t('editor.godprofile.terminal_lines', 'Terminal Lines')}
             </label>
             <button
+              type="button"
               onClick={() => updateTerminalCommands([...terminalCommands, ''])}
               className="text-caption text-signal-lime flex items-center gap-1 hover:underline cursor-pointer"
             >
@@ -134,6 +135,7 @@ export function GodProfileControls({ instanceId, widgetId, config }: GodProfileC
                   className="flex-1 bg-graphite border border-graphite text-chalk text-note px-2 py-1 rounded-xs focus:border-signal-lime focus:outline-none"
                 />
                 <button
+                  type="button"
                   onClick={() => {
                     const copy = terminalCommands.filter((_, idx) => idx !== i)
                     updateTerminalCommands(copy)
@@ -175,6 +177,7 @@ export function GodProfileControls({ instanceId, widgetId, config }: GodProfileC
               const iconCode = tech.id === 'reactnative' ? 'react' : tech.id
               return (
                 <button
+                  type="button"
                   key={tech.id}
                   onClick={() => toggleMarqueeLang(tech.id)}
                   className={`flex items-center gap-1.5 p-1.5 rounded-xs border text-eyebrow text-left font-medium transition-all cursor-pointer ${
@@ -212,6 +215,7 @@ export function GodProfileControls({ instanceId, widgetId, config }: GodProfileC
                   const iconCode = tech.id === 'reactnative' ? 'react' : tech.id
                   return (
                     <button
+                      type="button"
                       key={tech.id}
                       onClick={() => toggleNeuralTech(category, tech.id)}
                       className={`flex items-center gap-1.5 p-1.5 rounded-xs border text-eyebrow text-left font-medium transition-all cursor-pointer ${

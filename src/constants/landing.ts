@@ -12,14 +12,14 @@ export interface TemplateShowcaseItem {
 export const TEMPLATES_SHOWCASE_LIST: readonly TemplateShowcaseItem[] = [
   {
     name: 'Terminal',
-    gradient: 'from-[#000000] to-[#1a1a2e]',
+    gradient: 'from-void-black to-[#1a1a2e]',
     accent: '#c5ff4a',
     tags: ['Classic', 'CLI'],
     preview: 'root@host:~$ ./run\n[OK] System Ready\n> Executing ASCII...',
   },
   {
     name: 'Minimal',
-    gradient: 'from-[#ffffff] to-[#f5f5f5]',
+    gradient: 'from-chalk to-[#f5f5f5]',
     accent: '#000000',
     tags: ['Clean', 'Light'],
     preview: '      .       \n    .   .     \n  .       .   ',
@@ -68,7 +68,7 @@ export const TEMPLATES_SHOWCASE_LIST: readonly TemplateShowcaseItem[] = [
   },
   {
     name: 'Matrix',
-    gradient: 'from-[#000000] to-[#001100]',
+    gradient: 'from-void-black to-[#001100]',
     accent: '#00ff00',
     tags: ['Hacker', 'Green'],
     preview: '01010101 00000000\n11111111 10101010\n00000000 11111111',
@@ -89,7 +89,7 @@ export const TEMPLATES_SHOWCASE_LIST: readonly TemplateShowcaseItem[] = [
   },
   {
     name: 'Portfolio',
-    gradient: 'from-[#0a0a0a] to-[#1a1a2e]',
+    gradient: 'from-ink to-[#1a1a2e]',
     accent: '#c5ff4a',
     tags: ['Pro', 'Lime'],
     preview: "HELLO WORLD.\nI MAKE THINGS.\nLET'S TALK.",
@@ -413,7 +413,7 @@ export const POPULAR_TEMPLATES: readonly PopularTemplateItem[] = [
   {
     id: 'terminal',
     name: 'Terminal CLI',
-    bg: 'bg-[#000000]',
+    bg: 'bg-void-black',
     border: 'border-signal-lime/30',
     accent: '#c5ff4a',
     text: '#ffffff',
@@ -443,7 +443,7 @@ export const POPULAR_TEMPLATES: readonly PopularTemplateItem[] = [
   {
     id: 'minimal',
     name: 'Minimal Light',
-    bg: 'bg-[#ffffff]',
+    bg: 'bg-chalk',
     border: 'border-black/30',
     accent: '#000000',
     text: '#222222',

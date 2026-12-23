@@ -165,6 +165,7 @@ export function WidgetLibrary() {
     <aside className="w-full lg:w-75 h-full bg-onyx border-r-0 lg:border-r border-graphite flex flex-col shrink-0">
       <div className="flex border-b border-graphite bg-void-black">
         <button
+          type="button"
           onClick={() => setSidebarTab('widgets')}
           data-testid="widgets-tab-btn"
           data-strobi-context="widgets"
@@ -177,6 +178,7 @@ export function WidgetLibrary() {
           {t('editor.sidebar.widgets', 'Widgets')}
         </button>
         <button
+          type="button"
           onClick={() => setSidebarTab('templates')}
           data-testid="templates-tab-btn"
           data-strobi-context="templates"
@@ -224,6 +226,14 @@ export function WidgetLibrary() {
                     />
                   ))}
                 <div
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault()
+                      e.currentTarget.click()
+                    }
+                  }}
                   onClick={() => setIsFeaturedWidgetModalOpen(true)}
                   className="group relative p-3 border border-dashed border-graphite hover:border-signal-lime bg-void-black/30 hover:bg-signal-lime/5 rounded-xs flex items-center justify-between cursor-pointer transition-all duration-300"
                 >
@@ -236,7 +246,7 @@ export function WidgetLibrary() {
                         <h4 className="font-inter-tight font-medium text-label text-ash group-hover:text-chalk transition-colors">
                           {t('editor.sidebar.featured_slot', 'Espaço Disponível')}
                         </h4>
-                        <span className="text-[9px] font-inter-tight font-medium text-signal-lime bg-signal-lime/10 border border-signal-lime/20 px-1.5 py-0.5 rounded-xs shrink-0 whitespace-nowrap">
+                        <span className="text-micro font-inter-tight font-medium text-signal-lime bg-signal-lime/10 border border-signal-lime/20 px-1.5 py-0.5 rounded-xs shrink-0 whitespace-nowrap">
                           {t('editor.sidebar.announce', 'Anuncie Aqui')}
                         </span>
                       </div>
@@ -281,7 +291,7 @@ export function WidgetLibrary() {
                     className="flex w-full items-center gap-1.5 mb-2 px-0.5 cursor-pointer"
                   >
                     <Zap size={10} className="text-signal-lime shrink-0" />
-                    <span className="font-inter-tight text-caption font-medium text-signal-lime uppercase tracking-[0.16em]">
+                    <span className="font-inter-tight text-caption font-medium text-signal-lime uppercase tracking-eyebrow">
                       {t('editor.sidebar.native_category', 'GitAscii Native')}
                     </span>
                     <span className="ml-auto font-inter-tight text-caption text-ash/50">
@@ -333,10 +343,11 @@ export function WidgetLibrary() {
                             </AnimatePresence>
                             {items.length > 5 && (
                               <button
+                                type="button"
                                 onClick={() =>
                                   setExpandedLists((prev) => ({ ...prev, native: !prev.native }))
                                 }
-                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-eyebrow border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-out-expo hover:-translate-y-0.5"
                               >
                                 {expandedLists['native']
                                   ? t('editor.sidebar.show_less', 'Mostrar menos')
@@ -354,10 +365,11 @@ export function WidgetLibrary() {
 
                 <div className="order-1">
                   <button
+                    type="button"
                     onClick={() => toggleSection('premiumascii')}
                     className="w-full flex items-center gap-1.5 mb-2 px-0.5 cursor-pointer group"
                   >
-                    <span className="font-inter-tight text-caption font-medium text-[#3fb950] uppercase tracking-[0.16em]">
+                    <span className="font-inter-tight text-caption font-medium text-[#3fb950] uppercase tracking-eyebrow">
                       {t('editor.sidebar.premiumascii_category', 'ASCII Premium Kit')}
                     </span>
                     <a
@@ -425,13 +437,14 @@ export function WidgetLibrary() {
                             </AnimatePresence>
                             {items.length > 3 && (
                               <button
+                                type="button"
                                 onClick={() =>
                                   setExpandedLists((prev) => ({
                                     ...prev,
                                     premiumascii: !prev.premiumascii,
                                   }))
                                 }
-                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-eyebrow border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-out-expo hover:-translate-y-0.5"
                               >
                                 {expandedLists['premiumascii']
                                   ? t('editor.sidebar.show_less', 'Mostrar menos')
@@ -455,10 +468,11 @@ export function WidgetLibrary() {
 
                 <div className="order-2">
                   <button
+                    type="button"
                     onClick={() => toggleSection('asciiprofile')}
                     className="w-full flex items-center gap-1.5 mb-2 px-0.5 cursor-pointer group"
                   >
-                    <span className="font-inter-tight text-caption font-medium text-[#ffa657] uppercase tracking-[0.16em]">
+                    <span className="font-inter-tight text-caption font-medium text-[#ffa657] uppercase tracking-eyebrow">
                       {t('editor.sidebar.asciiprofile_category', 'ASCII Profile Kit')}
                     </span>
                     <a
@@ -525,13 +539,14 @@ export function WidgetLibrary() {
                             </AnimatePresence>
                             {items.length > 3 && (
                               <button
+                                type="button"
                                 onClick={() =>
                                   setExpandedLists((prev) => ({
                                     ...prev,
                                     asciiprofile: !prev.asciiprofile,
                                   }))
                                 }
-                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-eyebrow border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-out-expo hover:-translate-y-0.5"
                               >
                                 {expandedLists['asciiprofile']
                                   ? t('editor.sidebar.show_less', 'Mostrar menos')
@@ -549,11 +564,12 @@ export function WidgetLibrary() {
 
                 <div className="order-7">
                   <button
+                    type="button"
                     onClick={() => toggleSection('godprofile')}
                     className="w-full flex items-center gap-1.5 mb-2 px-0.5 cursor-pointer group"
                   >
                     <Sparkles size={10} className="text-[#b6a891] shrink-0" />
-                    <span className="font-inter-tight text-caption font-medium text-[#d4d4d8] uppercase tracking-[0.16em] group-hover:text-[#b6a891] transition-colors">
+                    <span className="font-inter-tight text-caption font-medium text-[#d4d4d8] uppercase tracking-eyebrow group-hover:text-[#b6a891] transition-colors">
                       {t('editor.sidebar.godprofile_category', 'God Profile (B&W Edition)')}
                     </span>
                     <a
@@ -619,13 +635,14 @@ export function WidgetLibrary() {
                             </AnimatePresence>
                             {items.length > 3 && (
                               <button
+                                type="button"
                                 onClick={() =>
                                   setExpandedLists((prev) => ({
                                     ...prev,
                                     godprofile: !prev.godprofile,
                                   }))
                                 }
-                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-eyebrow border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-out-expo hover:-translate-y-0.5"
                               >
                                 {expandedLists['godprofile']
                                   ? t('editor.sidebar.show_less', 'Mostrar menos')
@@ -643,6 +660,7 @@ export function WidgetLibrary() {
 
                 <div className="order-4">
                   <button
+                    type="button"
                     onClick={() => toggleSection('controlplane')}
                     className="w-full flex items-center gap-2 mb-2 px-1 py-1.5 bg-[#030d1a] border border-[#0A2744] hover:border-[#00E5FF]/40 rounded-none cursor-pointer group transition-all duration-300 relative overflow-hidden"
                   >
@@ -651,7 +669,7 @@ export function WidgetLibrary() {
                       <span className="w-1.5 h-1.5 bg-[#00E5FF] group-hover:shadow-[0_0_8px_#00E5FF] transition-all" />
                     </div>
                     <span
-                      className="font-mono text-[11px] font-semibold text-[#00E5FF] uppercase tracking-[0.16em] group-hover:text-[#66B2FF] transition-colors"
+                      className="font-mono text-eyebrow font-semibold text-[#00E5FF] uppercase tracking-eyebrow group-hover:text-[#66B2FF] transition-colors"
                       style={{ textShadow: '0 0 8px rgba(0,229,255,0.4)' }}
                     >
                       {t('editor.sidebar.controlplane_category', 'Control Plane Toolkit')}
@@ -719,13 +737,14 @@ export function WidgetLibrary() {
                             </AnimatePresence>
                             {items.length > 3 && (
                               <button
+                                type="button"
                                 onClick={() =>
                                   setExpandedLists((prev) => ({
                                     ...prev,
                                     controlplane: !prev.controlplane,
                                   }))
                                 }
-                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-eyebrow border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-out-expo hover:-translate-y-0.5"
                               >
                                 {expandedLists['controlplane']
                                   ? t('editor.sidebar.show_less', 'Mostrar menos')
@@ -743,6 +762,7 @@ export function WidgetLibrary() {
 
                 <div className="order-3">
                   <button
+                    type="button"
                     onClick={() => toggleSection('codeweb')}
                     className="w-full flex items-center gap-2 mb-2 px-1 py-1.5 bg-[#0a0a14] border border-[#1e1e38] hover:border-[#6cc382]/40 rounded-xl cursor-pointer group transition-all duration-300 relative overflow-hidden"
                   >
@@ -751,7 +771,7 @@ export function WidgetLibrary() {
                       <span className="w-1.5 h-1.5 bg-[#6cc382] group-hover:shadow-[0_0_8px_#6cc382] transition-all rounded-full" />
                     </div>
                     <span
-                      className="font-mono text-[11px] font-semibold text-[#6cc382] uppercase tracking-[0.16em] group-hover:text-[#a0e8b0] transition-colors"
+                      className="font-mono text-eyebrow font-semibold text-[#6cc382] uppercase tracking-eyebrow group-hover:text-[#a0e8b0] transition-colors"
                       style={{ textShadow: '0 0 8px rgba(108,195,130,0.4)' }}
                     >
                       {t('editor.sidebar.codeweb_category', 'Codeweb Studio')}
@@ -819,13 +839,14 @@ export function WidgetLibrary() {
                             </AnimatePresence>
                             {items.length > 3 && (
                               <button
+                                type="button"
                                 onClick={() =>
                                   setExpandedLists((prev) => ({
                                     ...prev,
                                     codeweb: !prev.codeweb,
                                   }))
                                 }
-                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-eyebrow border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-out-expo hover:-translate-y-0.5"
                               >
                                 {expandedLists['codeweb']
                                   ? t('editor.sidebar.show_less', 'Mostrar menos')
@@ -843,6 +864,7 @@ export function WidgetLibrary() {
 
                 <div className="order-9">
                   <button
+                    type="button"
                     onClick={() => toggleSection('surveillance')}
                     className="w-full flex items-center gap-2 mb-2 px-1 py-1.5 bg-[#050308] border border-[#1a1424] hover:border-[#55ffff]/40 rounded-none cursor-pointer group transition-all duration-300 relative overflow-hidden"
                   >
@@ -851,7 +873,7 @@ export function WidgetLibrary() {
                       <span className="w-1.5 h-1.5 bg-[#55ffff] group-hover:shadow-[0_0_8px_#55ffff] transition-all rounded-none" />
                     </div>
                     <span
-                      className="font-mono text-[11px] font-semibold text-[#55ffff] uppercase tracking-[0.16em] group-hover:text-[#e6fbfb] transition-colors"
+                      className="font-mono text-eyebrow font-semibold text-[#55ffff] uppercase tracking-eyebrow group-hover:text-[#e6fbfb] transition-colors"
                       style={{ textShadow: '0 0 8px rgba(85,255,255,0.4)' }}
                     >
                       {t('editor.sidebar.surveillance_category', 'rugbedbugg')}
@@ -919,13 +941,14 @@ export function WidgetLibrary() {
                             </AnimatePresence>
                             {items.length > 3 && (
                               <button
+                                type="button"
                                 onClick={() =>
                                   setExpandedLists((prev) => ({
                                     ...prev,
                                     surveillance: !prev.surveillance,
                                   }))
                                 }
-                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-eyebrow border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-out-expo hover:-translate-y-0.5"
                               >
                                 {expandedLists['surveillance']
                                   ? t('editor.sidebar.show_less', 'Mostrar menos')
@@ -962,13 +985,13 @@ export function WidgetLibrary() {
                     >
                       <div className="flex items-center gap-1.5">
                         <span
-                          className="w-[10px] h-[10px] rounded-full border border-[rgba(0,0,0,0.4)]"
+                          className="w-2.5 h-2.5 rounded-full border border-void-black/40"
                           style={{
                             background: 'radial-gradient(circle at 35% 35%, #FF8C8C, #E03030)',
                           }}
                         />
                         <span
-                          className="text-[11px] font-bold tracking-wide"
+                          className="text-eyebrow font-bold tracking-wide"
                           style={{
                             fontFamily: 'Tahoma, Arial, sans-serif',
                             color: '#FFFFFF',
@@ -980,7 +1003,7 @@ export function WidgetLibrary() {
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span
-                          className="text-[9px]"
+                          className="text-micro"
                           style={{
                             fontFamily: 'Tahoma, Arial, sans-serif',
                             color: 'rgba(255,255,255,0.8)',
@@ -1043,13 +1066,14 @@ export function WidgetLibrary() {
                             </AnimatePresence>
                             {items.length > 3 && (
                               <button
+                                type="button"
                                 onClick={() =>
                                   setExpandedLists((prev) => ({
                                     ...prev,
                                     'windows-xp': !prev['windows-xp'],
                                   }))
                                 }
-                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-eyebrow border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-out-expo hover:-translate-y-0.5"
                               >
                                 {expandedLists['windows-xp']
                                   ? t('editor.sidebar.show_less', 'Mostrar menos')
@@ -1134,13 +1158,14 @@ export function WidgetLibrary() {
                               </AnimatePresence>
                               {items.length > 3 && (
                                 <button
+                                  type="button"
                                   onClick={() =>
                                     setExpandedLists((prev) => ({
                                       ...prev,
                                       minecraft: !prev.minecraft,
                                     }))
                                   }
-                                  className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                  className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-eyebrow border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-out-expo hover:-translate-y-0.5"
                                 >
                                   {expandedLists['minecraft']
                                     ? t('editor.sidebar.show_less', 'Mostrar menos')
@@ -1207,7 +1232,7 @@ export function WidgetLibrary() {
                     className="flex w-full items-center gap-1.5 mb-2 px-0.5 cursor-pointer"
                   >
                     <Sparkles size={10} className="text-violet-400 shrink-0" />
-                    <span className="font-inter-tight text-caption font-medium text-violet-400 uppercase tracking-[0.16em]">
+                    <span className="font-inter-tight text-caption font-medium text-violet-400 uppercase tracking-eyebrow">
                       {t('editor.sidebar.community_category', 'Community & External')}
                     </span>
                     <span className="ml-auto font-inter-tight text-caption text-ash/50">
@@ -1259,13 +1284,14 @@ export function WidgetLibrary() {
                             </AnimatePresence>
                             {items.length > 5 && (
                               <button
+                                type="button"
                                 onClick={() =>
                                   setExpandedLists((prev) => ({
                                     ...prev,
                                     external: !prev.external,
                                   }))
                                 }
-                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-eyebrow border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-out-expo hover:-translate-y-0.5"
                               >
                                 {expandedLists['external']
                                   ? t('editor.sidebar.show_less', 'Mostrar menos')
@@ -1308,7 +1334,7 @@ export function WidgetLibrary() {
                 <button
                   type="button"
                   onClick={() => setIsCommunityWidgetModalOpen(true)}
-                  className="w-full text-left group relative p-2.5 border border-graphite bg-void-black/60 hover:bg-onyx hover:border-pearl transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] rounded-xs cursor-pointer flex items-center gap-2.5 hover:-translate-y-0.5"
+                  className="w-full text-left group relative p-2.5 border border-graphite bg-void-black/60 hover:bg-onyx hover:border-pearl transition-all duration-300 ease-out-expo rounded-xs cursor-pointer flex items-center gap-2.5 hover:-translate-y-0.5"
                 >
                   <div className="p-1.5 rounded-xs bg-graphite group-hover:bg-slate text-pearl group-hover:text-chalk transition-colors duration-300 shrink-0">
                     <GitFork size={14} />

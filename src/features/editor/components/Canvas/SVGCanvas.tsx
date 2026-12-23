@@ -995,6 +995,14 @@ export function SVGCanvas() {
 
             return (
               <div
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault()
+                    e.currentTarget.click()
+                  }
+                }}
                 key={widget.instanceId}
                 id={`overlay-widget-${widget.instanceId}`}
                 data-testid={`canvas-widget-${widget.widgetId}`}
@@ -1252,6 +1260,7 @@ export function SVGCanvas() {
 
                 {editingText?.instanceId === widget.instanceId && (
                   <div
+                    role="presentation"
                     className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-carbon/95 p-4 rounded-sm shadow-2xl"
                     onMouseDown={(e) => e.stopPropagation()}
                     onClick={(e) => e.stopPropagation()}
@@ -1295,11 +1304,12 @@ export function SVGCanvas() {
       </div>
 
       <div
+        role="presentation"
         className="fixed bottom-20 right-4 lg:bottom-14 lg:left-81 lg:right-auto z-40 flex flex-col items-end lg:items-start select-none"
         onClick={(e) => e.stopPropagation()}
       >
         {isLayersOpen && (
-          <div className="mb-3 w-[320px] max-h-130 bg-onyx/95 backdrop-blur-xl border border-graphite rounded-sm shadow-[0_10px_40px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-200">
+          <div className="mb-3 w-80 max-h-130 bg-onyx/95 backdrop-blur-xl border border-graphite rounded-sm shadow-[0_10px_40px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-200">
             <div className="flex items-center justify-between px-3.5 py-2.5 bg-void-black border-b border-graphite">
               <div className="flex items-center gap-2">
                 <Layers size={14} className="text-signal-lime" />
@@ -1311,6 +1321,7 @@ export function SVGCanvas() {
                 </span>
               </div>
               <button
+                type="button"
                 onClick={() => setIsLayersOpen(false)}
                 className="text-ash hover:text-chalk p-1 rounded hover:bg-graphite transition-colors cursor-pointer"
                 title={t('editor.canvas.close_layers', 'Close layers panel')}
@@ -1345,7 +1356,7 @@ export function SVGCanvas() {
           <Layers size={20} className="transition-transform group-hover:scale-110" />
 
           {!isLayersOpen && config.widgets.length > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-signal-lime text-[9px] font-bold font-jetbrains-mono text-black shadow-md">
+            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-signal-lime text-micro font-bold font-jetbrains-mono text-black shadow-md">
               {config.widgets.length}
             </span>
           )}

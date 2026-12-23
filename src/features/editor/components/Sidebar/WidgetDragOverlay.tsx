@@ -89,11 +89,11 @@ export function WidgetDragOverlay() {
     >
       <div className="flex flex-col gap-1.5 p-3 min-w-[220px] max-w-[280px] bg-carbon/95 border-2 border-signal-lime/80 rounded-sm shadow-[0_20px_40px_rgba(0,0,0,0.8),0_0_25px_rgba(197,255,74,0.3)] backdrop-blur-md">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 px-1.5 py-0.5 rounded-[2px] bg-signal-lime text-black font-inter-tight font-bold text-[9px] uppercase tracking-wider">
+          <div className="flex items-center gap-1.5 px-1.5 py-0.5 rounded-xs bg-signal-lime text-black font-inter-tight font-bold text-micro uppercase tracking-wider">
             <Move size={9} strokeWidth={3} />
             <span>{t('editor.sidebar.drop_on_canvas', 'DROP ON CANVAS')}</span>
           </div>
-          <span className="font-jetbrains-mono text-[9px] text-ash/80">
+          <span className="font-jetbrains-mono text-micro text-ash/80">
             {draggingWidget.width}×{draggingWidget.height}
           </span>
         </div>
@@ -103,7 +103,7 @@ export function WidgetDragOverlay() {
             <Layers size={13} />
           </div>
           <div className="min-w-0">
-            <span className="font-inter-tight font-semibold text-[12px] text-white truncate block">
+            <span className="font-inter-tight font-semibold text-note text-white truncate block">
               {draggingWidget.name}
             </span>
             <span className="font-jetbrains-mono text-[9.5px] text-signal-lime/80">

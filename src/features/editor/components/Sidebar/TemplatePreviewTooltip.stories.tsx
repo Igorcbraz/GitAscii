@@ -14,7 +14,7 @@ const meta: Meta<typeof TemplatePreviewTooltip> = {
     (Story) => {
       useEditorStore.getState().initEditor(mockConfig, mockGithubData)
       return (
-        <div className="p-4 w-[320px] bg-onyx border border-graphite text-white">
+        <div className="p-4 w-80 bg-onyx border border-graphite text-white">
           <Story />
         </div>
       )

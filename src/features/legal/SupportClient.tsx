@@ -45,7 +45,7 @@ export function SupportClient() {
         </div>
 
         <div className="mb-12">
-          <span className="font-inter-tight text-eyebrow font-medium uppercase tracking-[0.22em] text-ash mb-4 block">
+          <span className="font-inter-tight text-eyebrow font-medium uppercase tracking-stamp text-ash mb-4 block">
             {t('support.tag', '[ HELP & CUSTOMER SERVICE ]')}
           </span>
           <h1 className="font-pt-serif font-light text-4xl sm:text-heading-sm leading-tight tracking-heading-sm text-chalk mb-4">

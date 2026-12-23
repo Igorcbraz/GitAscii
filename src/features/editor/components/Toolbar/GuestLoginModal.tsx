@@ -63,6 +63,7 @@ export function GuestLoginModal({ isOpen, onClose, username }: GuestLoginModalPr
     <>
       <span hidden data-strobi-blocking />
       <div
+        aria-hidden="true"
         className={`fixed inset-0 z-110 bg-black/80 backdrop-blur-xs transition-opacity duration-200 ${
           isClosing ? 'opacity-0' : 'opacity-100'
         }`}
@@ -81,6 +82,7 @@ export function GuestLoginModal({ isOpen, onClose, username }: GuestLoginModalPr
               </span>
             </div>
             <button
+              type="button"
               onClick={handleClose}
               className="p-1 rounded text-ash hover:text-white hover:bg-graphite transition-colors cursor-pointer"
               title={t('common.close', 'Fechar')}
@@ -116,7 +118,7 @@ export function GuestLoginModal({ isOpen, onClose, username }: GuestLoginModalPr
                         <span className="font-inter-tight font-semibold text-body text-white">
                           {t(item.titleKey, item.defaultTitle)}
                         </span>
-                        <span className="text-[10px] font-jetbrains-mono text-signal-lime font-bold uppercase tracking-wider bg-signal-lime/10 px-1.5 py-0.5 rounded-xs">
+                        <span className="text-caption font-jetbrains-mono text-signal-lime font-bold uppercase tracking-wider bg-signal-lime/10 px-1.5 py-0.5 rounded-xs">
                           {item.badge}
                         </span>
                       </div>
@@ -132,6 +134,7 @@ export function GuestLoginModal({ isOpen, onClose, username }: GuestLoginModalPr
 
           <div className="px-5 py-3.5 border-t border-graphite bg-onyx/40 flex items-center justify-between gap-3">
             <button
+              type="button"
               onClick={handleClose}
               className="px-3.5 py-1.5 rounded-sm text-note font-inter-tight text-ash hover:text-white hover:bg-graphite transition-colors cursor-pointer"
             >
@@ -139,6 +142,7 @@ export function GuestLoginModal({ isOpen, onClose, username }: GuestLoginModalPr
             </button>
 
             <button
+              type="button"
               onClick={handleLogin}
               disabled={isConnecting}
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-signal-lime text-black font-inter-tight font-semibold text-note hover:brightness-110 transition-all cursor-pointer disabled:opacity-60"

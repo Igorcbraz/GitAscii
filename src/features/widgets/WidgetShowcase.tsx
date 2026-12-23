@@ -244,7 +244,7 @@ export function WidgetShowcase() {
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <span
-                  className="inline-flex items-center gap-1.5 font-sans text-[11px] font-bold text-white uppercase tracking-widest px-3 py-1.5"
+                  className="inline-flex items-center gap-1.5 font-sans text-eyebrow font-bold text-white uppercase tracking-widest px-3 py-1.5"
                   style={{
                     background: 'linear-gradient(180deg, #2989f5 0%, #1461d3 50%, #0c4fbf 100%)',
                     boxShadow:
@@ -391,7 +391,7 @@ export function WidgetShowcase() {
                     {Object.hasOwn(WIDGET_DOCS_MAP, widget.id) && (
                       <Link
                         href={`/widgets/${widget.id}`}
-                        className="w-full inline-flex items-center justify-center gap-2 font-bold text-[12px] uppercase py-1.5 px-4 cursor-pointer transition-all active:translate-y-px"
+                        className="w-full inline-flex items-center justify-center gap-2 font-bold text-note uppercase py-1.5 px-4 cursor-pointer transition-all active:translate-y-px"
                         style={{
                           fontFamily: 'Tahoma, Arial, sans-serif',
                           color: '#000000',
@@ -410,7 +410,7 @@ export function WidgetShowcase() {
                     <button
                       type="button"
                       onClick={() => editWidget(widget.id)}
-                      className="w-full inline-flex items-center justify-center gap-2 font-bold text-[12px] py-1.5 px-4 cursor-pointer transition-all active:translate-y-px"
+                      className="w-full inline-flex items-center justify-center gap-2 font-bold text-note py-1.5 px-4 cursor-pointer transition-all active:translate-y-px"
                       style={{
                         fontFamily: 'Tahoma, Arial, sans-serif',
                         color: '#000000',
@@ -437,7 +437,7 @@ export function WidgetShowcase() {
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <span
-                  className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white uppercase tracking-widest px-3 py-1.5"
+                  className="inline-flex items-center gap-1.5 text-eyebrow font-bold text-white uppercase tracking-widest px-3 py-1.5"
                   style={{
                     backgroundColor: '#6b6b6b',
                     boxShadow:
@@ -492,7 +492,7 @@ export function WidgetShowcase() {
                       href={widget.githubSourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 transition-colors text-[#55ffff] hover:text-white text-[11px]"
+                      className="flex items-center gap-1 transition-colors text-[#55ffff] hover:text-white text-eyebrow"
                     >
                       <Github className="size-3.5" />
                       <span>{t('widget_showcase.view_source', 'View Source Code ↗')}</span>
@@ -565,7 +565,7 @@ export function WidgetShowcase() {
                     {Object.hasOwn(WIDGET_DOCS_MAP, widget.id) && (
                       <Link
                         href={`/widgets/${widget.id}`}
-                        className="w-full inline-flex items-center justify-center gap-2 font-bold text-[12px] uppercase py-2 px-4 cursor-pointer transition-all active:translate-y-px"
+                        className="w-full inline-flex items-center justify-center gap-2 font-bold text-note uppercase py-2 px-4 cursor-pointer transition-all active:translate-y-px"
                         style={{
                           color: '#ffffff',
                           backgroundColor: '#6b6b6b',
@@ -582,7 +582,7 @@ export function WidgetShowcase() {
                     <button
                       type="button"
                       onClick={() => editWidget(widget.id)}
-                      className="w-full inline-flex items-center justify-center gap-2 font-bold text-[12px] uppercase py-2 px-4 cursor-pointer transition-all active:translate-y-px"
+                      className="w-full inline-flex items-center justify-center gap-2 font-bold text-note uppercase py-2 px-4 cursor-pointer transition-all active:translate-y-px"
                       style={{
                         color: '#ffffff',
                         backgroundColor: '#4a4a4a',

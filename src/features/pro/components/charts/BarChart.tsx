@@ -29,9 +29,9 @@ export const HourlyBarChart: React.FC<HourlyBarChartProps> = ({
 
   return (
     <div className={`space-y-3 ${className}`}>
-      <div className="flex items-center justify-between text-[11px] font-mono text-[#8a8a8a] bg-white/[0.02] border border-white/5 px-2.5 py-1.5 rounded-lg">
+      <div className="flex items-center justify-between text-eyebrow font-mono text-smoke bg-white/[0.02] border border-white/5 px-2.5 py-1.5 rounded-lg">
         <div className="flex items-center gap-1.5">
-          <Sparkles className="w-3 h-3 text-[#c5ff4a]" />
+          <Sparkles className="w-3 h-3 text-signal-lime" />
           <span>{t('pro.charts.peak_traffic_window', 'Peak Traffic Window:')}</span>
         </div>
         <span className="text-white font-bold">
@@ -59,15 +59,15 @@ export const HourlyBarChart: React.FC<HourlyBarChartProps> = ({
                 key={d.hour}
                 className="flex-1 flex flex-col items-center justify-end group h-full relative"
               >
-                <div className="absolute -top-14 opacity-0 group-hover:opacity-100 transition-opacity bg-[#1c1c1c] text-white border border-white/15 text-[10px] font-mono px-2.5 py-1.5 rounded-lg shadow-2xl pointer-events-none whitespace-nowrap z-30 space-y-0.5">
-                  <div className="font-bold text-[#c5ff4a] flex items-center justify-between gap-2">
+                <div className="absolute -top-14 opacity-0 group-hover:opacity-100 transition-opacity bg-[#1c1c1c] text-white border border-white/15 text-caption font-mono px-2.5 py-1.5 rounded-lg shadow-2xl pointer-events-none whitespace-nowrap z-30 space-y-0.5">
+                  <div className="font-bold text-signal-lime flex items-center justify-between gap-2">
                     <span>{formatUtcHourToLocal(d.hour)}</span>
                     <span>
                       {d.views.toLocaleString()} {t('pro.common.views', 'views')}
                     </span>
                   </div>
-                  <div className="text-[#8a8a8a] text-[9px] flex gap-2">
-                    <span className="text-[#c5ff4a]">
+                  <div className="text-smoke text-micro flex gap-2">
+                    <span className="text-signal-lime">
                       {t('pro.charts.direct_label', 'Direct:')} {d.directViews}
                     </span>
                     <span className="text-purple-400">
@@ -79,14 +79,14 @@ export const HourlyBarChart: React.FC<HourlyBarChartProps> = ({
                 <div
                   style={{ height: `${heightPct}%` }}
                   className={`w-full rounded-t-sm overflow-hidden flex flex-col justify-end transition-all duration-300 group-hover:brightness-125 ${
-                    isPeak ? 'ring-1 ring-[#c5ff4a]' : ''
+                    isPeak ? 'ring-1 ring-signal-lime' : ''
                   }`}
                 >
                   {d.views > 0 ? (
                     <>
                       <div
                         style={{ height: `${directPct}%` }}
-                        className="w-full bg-[#c5ff4a]/85 transition-all"
+                        className="w-full bg-signal-lime/85 transition-all"
                       />
                       <div
                         style={{ height: `${camoPct}%` }}
@@ -103,7 +103,7 @@ export const HourlyBarChart: React.FC<HourlyBarChartProps> = ({
         </div>
       </div>
 
-      <div className="flex justify-between text-[10px] font-mono text-[#7a7a7a] px-1 border-t border-white/5 pt-1.5">
+      <div className="flex justify-between text-caption font-mono text-ash px-1 border-t border-white/5 pt-1.5">
         <span>00h</span>
         <span>04h</span>
         <span>08h</span>
@@ -113,9 +113,9 @@ export const HourlyBarChart: React.FC<HourlyBarChartProps> = ({
         <span>23h</span>
       </div>
 
-      <div className="flex items-center justify-between text-[10px] font-mono text-[#8a8a8a] pt-1">
+      <div className="flex items-center justify-between text-caption font-mono text-smoke pt-1">
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#c5ff4a]" />
+          <span className="w-2 h-2 rounded-full bg-signal-lime" />
           <span>{t('pro.charts.direct_traffic', 'Direct Traffic')}</span>
         </div>
         <div className="flex items-center gap-1.5">
@@ -165,14 +165,14 @@ export const DimensionRanking: React.FC<DimensionRankingProps> = ({
   const displayed = expanded ? filtered : filtered.slice(0, maxItems)
 
   if (!items || items.length === 0) {
-    return <div className="text-xs text-[#8a8a8a] py-6 text-center">{effectiveEmptyMessage}</div>
+    return <div className="text-xs text-smoke py-6 text-center">{effectiveEmptyMessage}</div>
   }
 
   return (
     <div className={`space-y-3 ${className}`}>
       {showSearch && items.length > 5 && (
         <div className="relative">
-          <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#777]" />
+          <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-steel" />
           <input
             type="text"
             placeholder={t('pro.charts.search_dim', 'Search {label}...', {
@@ -180,7 +180,7 @@ export const DimensionRanking: React.FC<DimensionRankingProps> = ({
             })}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-[#666] focus:outline-none focus:border-[#c5ff4a]/50"
+            className="w-full bg-white/5 border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-pewter focus:outline-none focus:border-signal-lime/50"
           />
         </div>
       )}
@@ -194,7 +194,7 @@ export const DimensionRanking: React.FC<DimensionRankingProps> = ({
             <div key={item.key || idx} className="space-y-1 group">
               <div className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-mono text-[11px] text-[#7a7a7a] w-5 flex-shrink-0">
+                  <span className="font-mono text-eyebrow text-ash w-5 flex-shrink-0">
                     {idx + 1}.
                   </span>
 
@@ -212,15 +212,15 @@ export const DimensionRanking: React.FC<DimensionRankingProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 font-mono text-[11px] flex-shrink-0">
+                <div className="flex items-center gap-2 font-mono text-eyebrow flex-shrink-0">
                   <span className="text-white font-medium">{item.count.toLocaleString()}</span>
-                  <span className="text-[#8a8a8a]">({item.percentage}%)</span>
+                  <span className="text-smoke">({item.percentage}%)</span>
                 </div>
               </div>
 
               <div className="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
                 <div
-                  className="h-full bg-[#c5ff4a]/80 group-hover:bg-[#c5ff4a] rounded-full transition-all duration-500"
+                  className="h-full bg-signal-lime/80 group-hover:bg-signal-lime rounded-full transition-all duration-500"
                   style={{ width: `${Math.max(item.percentage, 2)}%` }}
                 />
               </div>
@@ -231,8 +231,9 @@ export const DimensionRanking: React.FC<DimensionRankingProps> = ({
 
       {filtered.length > maxItems && (
         <button
+          type="button"
           onClick={() => setExpanded(!expanded)}
-          className="w-full text-center py-1.5 text-xs font-mono text-[#c5ff4a] hover:underline cursor-pointer pt-1"
+          className="w-full text-center py-1.5 text-xs font-mono text-signal-lime hover:underline cursor-pointer pt-1"
         >
           {expanded
             ? t('pro.charts.show_fewer', 'Show fewer')
@@ -274,10 +275,10 @@ export const StackedRatioBar: React.FC<StackedRatioBarProps> = ({
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: colorLeft }} />
           <span className="text-white font-medium">{labelLeft}</span>
-          <span className="text-[#8a8a8a]">({pctLeft}%)</span>
+          <span className="text-smoke">({pctLeft}%)</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-[#8a8a8a]">({pctRight}%)</span>
+          <span className="text-smoke">({pctRight}%)</span>
           <span className="text-white font-medium">{labelRight}</span>
           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: colorRight }} />
         </div>

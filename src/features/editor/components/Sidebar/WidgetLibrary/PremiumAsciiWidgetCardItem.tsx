@@ -67,6 +67,14 @@ export function PremiumAsciiWidgetCardItem({
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault()
+          e.currentTarget.click()
+        }
+      }}
       key={item.id}
       draggable
       onDragStart={(e) => handleWidgetDragStart(e, item)}
@@ -86,7 +94,7 @@ export function PremiumAsciiWidgetCardItem({
       />
 
       <div className="flex items-center justify-between px-3 py-1.5 bg-[#161b22] border-b border-[#30363d] group-hover:border-[#3fb950]/40 transition-colors select-none relative z-10">
-        <div className="flex items-center gap-1.5 text-[10px]">
+        <div className="flex items-center gap-1.5 text-caption">
           <div className="flex gap-1 text-[8px] font-bold text-[#8b949e]">
             <span className="text-[#ff5f56]">●</span>
             <span className="text-[#ffbd2e]">●</span>
@@ -95,7 +103,7 @@ export function PremiumAsciiWidgetCardItem({
           <span className="text-[#3fb950] font-semibold ml-1">{meta.cmd}</span>
         </div>
 
-        <span className="text-[9px] px-1.5 py-0.2 bg-[#3fb950]/10 text-[#3fb950] border border-[#3fb950]/25 rounded-xs font-semibold">
+        <span className="text-micro px-1.5 py-0.2 bg-[#3fb950]/10 text-[#3fb950] border border-[#3fb950]/25 rounded-xs font-semibold">
           {item.badge?.text || meta.tag}
         </span>
       </div>
@@ -114,7 +122,8 @@ export function PremiumAsciiWidgetCardItem({
           </div>
 
           <button
-            className="h-6.5 px-2 rounded-xs bg-[#161b22] hover:bg-[#3fb950] border border-[#30363d] hover:border-[#3fb950] text-[#8b949e] hover:text-black flex items-center gap-1 text-[10px] font-bold transition-all shrink-0 cursor-pointer"
+            type="button"
+            className="h-6.5 px-2 rounded-xs bg-[#161b22] hover:bg-[#3fb950] border border-[#30363d] hover:border-[#3fb950] text-[#8b949e] hover:text-black flex items-center gap-1 text-caption font-bold transition-all shrink-0 cursor-pointer"
             onClick={(e) => {
               e.stopPropagation()
               onAdd(item.id)
@@ -126,7 +135,7 @@ export function PremiumAsciiWidgetCardItem({
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5 px-2 py-1 bg-[#090d12] border border-[#21262d] group-hover:border-[#3fb950]/30 rounded-xs text-[10px] text-[#8b949e] group-hover:text-[#c9d1d9] transition-colors truncate">
+        <div className="flex items-center gap-1.5 px-2 py-1 bg-[#090d12] border border-[#21262d] group-hover:border-[#3fb950]/30 rounded-xs text-caption text-[#8b949e] group-hover:text-[#c9d1d9] transition-colors truncate">
           <span className="text-[#3fb950] font-bold">›</span>
           <span className="truncate">{meta.highlight}</span>
         </div>

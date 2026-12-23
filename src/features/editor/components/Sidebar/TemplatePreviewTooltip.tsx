@@ -107,7 +107,7 @@ export function TemplatePreviewTooltip({
       <div className="flex items-center justify-between pb-2 mb-2 border-b border-graphite gap-2">
         <div className="flex items-center gap-1.5 overflow-hidden">
           <span className="w-1.5 h-1.5 rounded-full bg-signal-lime animate-pulse shrink-0" />
-          <span className="font-inter-tight text-caption font-medium uppercase tracking-[0.16em] text-signal-lime truncate">
+          <span className="font-inter-tight text-caption font-medium uppercase tracking-eyebrow text-signal-lime truncate">
             [ {t('editor.sidebar.preview', 'PREVIEW')}: {template.name} ]
           </span>
           {template.categoryUrl ? (
@@ -118,13 +118,13 @@ export function TemplatePreviewTooltip({
               aria-label={t('editor.sidebar.open_author_profile', 'Open {author} profile', {
                 author: categoryLabel,
               })}
-              className="inline-flex items-center gap-1 text-[9px] font-jetbrains-mono font-semibold px-1.5 py-0.5 rounded-xs border bg-carbon text-ash border-graphite uppercase tracking-wider shrink-0 hover:border-signal-lime hover:text-signal-lime"
+              className="inline-flex items-center gap-1 text-micro font-jetbrains-mono font-semibold px-1.5 py-0.5 rounded-xs border bg-carbon text-ash border-graphite uppercase tracking-wider shrink-0 hover:border-signal-lime hover:text-signal-lime"
             >
               {categoryLabel}
               <ExternalLink size={9} />
             </a>
           ) : (
-            <span className="text-[9px] font-jetbrains-mono font-semibold px-1.5 py-0.5 rounded-xs border bg-carbon text-ash border-graphite uppercase tracking-wider shrink-0">
+            <span className="text-micro font-jetbrains-mono font-semibold px-1.5 py-0.5 rounded-xs border bg-carbon text-ash border-graphite uppercase tracking-wider shrink-0">
               {categoryLabel}
             </span>
           )}

@@ -227,7 +227,7 @@ export function EditionControls({ instanceId, config, widgetId }: Props) {
               }`}
             >
               <span className="truncate">{r.name}</span>
-              <span className="shrink-0 flex items-center gap-0.5 font-jetbrains-mono text-[10px]">
+              <span className="shrink-0 flex items-center gap-0.5 font-jetbrains-mono text-caption">
                 <Star size={10} />
                 {r.stargazers_count}
               </span>
@@ -283,7 +283,7 @@ export function EditionControls({ instanceId, config, widgetId }: Props) {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-eyebrow">
             <span className="text-ash">{t('editor.properties.edition.nba_team', 'NBA Team')}</span>
-            <span className="text-chalk font-jetbrains-mono text-[10px]">{team[0]}</span>
+            <span className="text-chalk font-jetbrains-mono text-caption">{team[0]}</span>
           </div>
           <div className="relative">
             <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-ash" />
@@ -339,7 +339,7 @@ export function EditionControls({ instanceId, config, widgetId }: Props) {
                       23
                     </text>
                   </svg>
-                  <span className="font-jetbrains-mono text-[9px]">{code}</span>
+                  <span className="font-jetbrains-mono text-micro">{code}</span>
                 </button>
               )
             })}
@@ -725,7 +725,7 @@ export function EditionControls({ instanceId, config, widgetId }: Props) {
                 title={label}
                 aria-pressed={active}
                 onClick={() => set('passColor', tone.id)}
-                className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xs text-[10px] font-inter-tight transition-all cursor-pointer border ${
+                className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xs text-caption font-inter-tight transition-all cursor-pointer border ${
                   active
                     ? 'border-signal-lime bg-signal-lime/15 text-signal-lime font-bold'
                     : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -811,7 +811,7 @@ export function EditionControls({ instanceId, config, widgetId }: Props) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => set('passClass', cls.id)}
-                className={`py-1.5 px-1 rounded-xs text-[10px] font-jetbrains-mono transition-all cursor-pointer border ${
+                className={`py-1.5 px-1 rounded-xs text-caption font-jetbrains-mono transition-all cursor-pointer border ${
                   active
                     ? 'bg-signal-lime text-black border-signal-lime font-bold'
                     : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'

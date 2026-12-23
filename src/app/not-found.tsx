@@ -69,7 +69,7 @@ export default function NotFound() {
 
           <div className="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center">
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both delay-150 mb-6">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm bg-onyx/90 border border-graphite/80 text-eyebrow font-jetbrains-mono uppercase tracking-[0.22em] text-ash shadow-2xl backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm bg-onyx/90 border border-graphite/80 text-eyebrow font-jetbrains-mono uppercase tracking-stamp text-ash shadow-2xl backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-signal-lime animate-pulse" />
                 {t('not_found.eyebrow', '[ 404 — ROUTE NOT FOUND ]')}
               </span>
@@ -106,7 +106,7 @@ export default function NotFound() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="shrink-0 bg-signal-lime text-black font-inter-tight font-bold text-label py-3.5 px-5 rounded-r-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_12px_rgba(197,255,74,0.3)] hover:shadow-[0_0_20px_rgba(197,255,74,0.6)] disabled:opacity-75 disabled:cursor-not-allowed"
+                  className="shrink-0 bg-signal-lime text-black font-inter-tight font-bold text-label py-3.5 px-5 rounded-r-sm hover:brightness-110 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_12px_rgba(197,255,74,0.3)] hover:shadow-[0_0_20px_rgba(197,255,74,0.6)] disabled:opacity-75 disabled:cursor-not-allowed"
                 >
                   {isLoading ? (
                     <>

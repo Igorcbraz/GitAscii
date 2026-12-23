@@ -287,7 +287,7 @@ export function TemplateLibrarySection({
           data-testid="import-layout-btn"
           onClick={handleImportClick}
           title={t('editor.sidebar.import_template_desc', 'Carregar template de arquivo JSON')}
-          className="flex items-center justify-center gap-1.5 py-2 text-[11px] border border-graphite hover:text-signal-lime cursor-pointer"
+          className="flex items-center justify-center gap-1.5 py-2 text-eyebrow border border-graphite hover:text-signal-lime cursor-pointer"
         >
           <Upload size={13} />
           {t('editor.sidebar.import_template', 'Importar Template')}
@@ -300,7 +300,7 @@ export function TemplateLibrarySection({
             'editor.sidebar.export_template_desc',
             'Exportar layout atual como template reutilizável'
           )}
-          className="flex items-center justify-center gap-1.5 py-2 text-[11px] border border-graphite hover:text-signal-lime cursor-pointer"
+          className="flex items-center justify-center gap-1.5 py-2 text-eyebrow border border-graphite hover:text-signal-lime cursor-pointer"
         >
           <Download size={13} />
           {t('editor.sidebar.export_template', 'Exportar Template')}
@@ -310,7 +310,7 @@ export function TemplateLibrarySection({
       <div className="label-stamp mb-2">
         {t('editor.sidebar.preset_templates', '[ PRESET TEMPLATES ]')}
       </div>
-      <p className="text-[11px] leading-tight text-ash font-inter-tight mb-2">
+      <p className="text-eyebrow leading-tight text-ash font-inter-tight mb-2">
         {t(
           'editor.sidebar.templates_desc',
           'Switching templates updates colors and layout while preserving your GitHub data.'
@@ -372,7 +372,7 @@ export function TemplateLibrarySection({
               <div>
                 <div className="flex items-center gap-1.5 mb-1 px-0.5">
                   <Zap size={10} className="text-signal-lime shrink-0" />
-                  <span className="font-inter-tight text-caption font-medium text-signal-lime uppercase tracking-[0.16em]">
+                  <span className="font-inter-tight text-caption font-medium text-signal-lime uppercase tracking-eyebrow">
                     {t('editor.sidebar.native_category', 'GitAscii Native')}
                   </span>
                   <span className="ml-auto font-inter-tight text-caption text-ash/50">
@@ -403,7 +403,7 @@ export function TemplateLibrarySection({
                 <div className="border-t border-graphite/50 mb-1.5" />
                 <div className="flex items-center gap-1.5 mb-1 px-0.5">
                   <Sparkles size={10} className="text-violet-400 shrink-0" />
-                  <span className="font-inter-tight text-caption font-medium text-violet-400 uppercase tracking-[0.16em]">
+                  <span className="font-inter-tight text-caption font-medium text-violet-400 uppercase tracking-eyebrow">
                     {t('editor.sidebar.community_templates', 'Community')}
                   </span>
                   <span className="ml-auto font-inter-tight text-caption text-ash/50">
@@ -433,7 +433,7 @@ export function TemplateLibrarySection({
               <div>
                 <div className="border-t border-graphite/50 mb-1.5" />
                 <div className="flex items-center gap-1.5 mb-1 px-0.5">
-                  <span className="font-inter-tight text-caption font-medium text-[#ffa657] uppercase tracking-[0.16em]">
+                  <span className="font-inter-tight text-caption font-medium text-[#ffa657] uppercase tracking-eyebrow">
                     {t('editor.sidebar.asciiprofile_category', 'ASCII Profile Kit')}
                   </span>
                   <span className="ml-auto font-inter-tight text-caption text-ash/50">
@@ -464,7 +464,7 @@ export function TemplateLibrarySection({
                 <div className="border-t border-graphite/50 mb-1.5" />
                 <div className="flex items-center gap-1.5 mb-1 px-0.5">
                   <span
-                    className="font-mono text-caption font-semibold text-[#6cc382] uppercase tracking-[0.16em]"
+                    className="font-mono text-caption font-semibold text-[#6cc382] uppercase tracking-eyebrow"
                     style={{ textShadow: '0 0 8px rgba(108,195,130,0.4)' }}
                   >
                     {t('editor.sidebar.codeweb_category', 'Codeweb Studio')}
@@ -497,7 +497,7 @@ export function TemplateLibrarySection({
                 <div className="border-t border-graphite/50 mb-1.5" />
                 <div className="flex items-center gap-1.5 mb-1 px-0.5">
                   <span
-                    className="font-mono text-caption font-semibold text-[#2989f5] uppercase tracking-[0.16em]"
+                    className="font-mono text-caption font-semibold text-[#2989f5] uppercase tracking-eyebrow"
                     style={{ textShadow: '0 0 8px rgba(41,137,245,0.4)' }}
                   >
                     {t('editor.sidebar.winxp_category', 'Windows XP Retro')}
@@ -530,7 +530,7 @@ export function TemplateLibrarySection({
                 <div className="border-t border-graphite/50 mb-1.5" />
                 <div className="flex items-center gap-1.5 mb-1 px-0.5">
                   <span
-                    className="font-mono text-caption font-semibold text-[#55ffff] uppercase tracking-[0.16em]"
+                    className="font-mono text-caption font-semibold text-[#55ffff] uppercase tracking-eyebrow"
                     style={{ textShadow: '0 0 8px rgba(85,255,255,0.4)' }}
                   >
                     {t('editor.sidebar.surveillance_category', 'rugbedbugg')}
@@ -563,7 +563,7 @@ export function TemplateLibrarySection({
                 <div className="border-t border-graphite/50 mb-1.5" />
                 <div className="flex items-center gap-1.5 mb-1 px-0.5">
                   <Sparkles size={10} className="text-[#b6a891] shrink-0" />
-                  <span className="font-inter-tight text-caption font-medium text-[#d4d4d8] uppercase tracking-[0.16em]">
+                  <span className="font-inter-tight text-caption font-medium text-[#d4d4d8] uppercase tracking-eyebrow">
                     {t('editor.sidebar.godprofile_category', 'God Profile (B&W Edition)')}
                   </span>
                   <span className="ml-auto font-inter-tight text-caption text-ash/50">
@@ -594,7 +594,7 @@ export function TemplateLibrarySection({
                 <div className="border-t border-graphite/50 mb-1.5" />
                 <div className="flex items-center gap-1.5 mb-1 px-0.5">
                   <span
-                    className="font-mono text-caption font-semibold text-[#00E5FF] uppercase tracking-[0.16em]"
+                    className="font-mono text-caption font-semibold text-[#00E5FF] uppercase tracking-eyebrow"
                     style={{ textShadow: '0 0 8px rgba(0,229,255,0.4)' }}
                   >
                     {t('editor.sidebar.controlplane_category', 'Control Plane Toolkit')}
@@ -627,7 +627,7 @@ export function TemplateLibrarySection({
                 <div className="border-t border-graphite/50 mb-1.5" />
                 <div className="flex items-center gap-1.5 mb-1 px-0.5">
                   <Sparkles size={10} className="text-signal-lime shrink-0" />
-                  <span className="font-inter-tight text-caption font-semibold text-signal-lime uppercase tracking-[0.16em]">
+                  <span className="font-inter-tight text-caption font-semibold text-signal-lime uppercase tracking-eyebrow">
                     {group.label}
                   </span>
                   <span className="ml-auto font-inter-tight text-caption text-ash/70">
@@ -659,7 +659,7 @@ export function TemplateLibrarySection({
       <button
         type="button"
         onClick={() => setIsContributeModalOpen(true)}
-        className="w-full text-left group block p-2.5 border border-signal-lime/60 bg-signal-lime/5 hover:bg-signal-lime/15 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] rounded-none cursor-pointer hover:shadow-[0_0_20px_rgba(197,255,74,0.15)] hover:-translate-y-0.5"
+        className="w-full text-left group block p-2.5 border border-signal-lime/60 bg-signal-lime/5 hover:bg-signal-lime/15 transition-all duration-300 ease-out-expo rounded-none cursor-pointer hover:shadow-[0_0_20px_rgba(197,255,74,0.15)] hover:-translate-y-0.5"
       >
         <div className="flex items-center gap-2.5">
           <div className="p-1.5 rounded-xs bg-signal-lime text-black shrink-0">
@@ -694,6 +694,7 @@ export function TemplateLibrarySection({
         createPortal(
           <>
             <div
+              aria-hidden="true"
               className="fixed inset-0 z-100 bg-black/70 backdrop-blur-sm transition-opacity duration-200"
               onClick={() => setShowCategoryPicker(false)}
             />
@@ -706,6 +707,7 @@ export function TemplateLibrarySection({
                   )}
                 </h3>
                 <button
+                  type="button"
                   onClick={() => setShowCategoryPicker(false)}
                   className="p-1 rounded text-ash hover:text-chalk transition-colors cursor-pointer"
                 >
@@ -740,7 +742,7 @@ export function TemplateLibrarySection({
                       checked={pendingWidgetCategory === opt.value}
                       onChange={() => setPendingWidgetCategory(opt.value)}
                       className={
-                        opt.value === 'community' ? 'accent-violet-400' : 'accent-[#c5ff4a]'
+                        opt.value === 'community' ? 'accent-violet-400' : 'accent-signal-lime'
                       }
                     />
                     <span className="font-inter-tight text-label font-medium">

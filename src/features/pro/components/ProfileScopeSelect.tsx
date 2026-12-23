@@ -104,19 +104,19 @@ export const ProfileScopeSelect: React.FC<ProfileScopeSelectProps> = ({
         className="w-full flex items-center justify-between gap-2 p-2 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/[0.15] transition-colors text-left group cursor-pointer focus:outline-none"
       >
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-5 h-5 rounded bg-white/[0.06] border border-white/[0.08] flex items-center justify-center flex-shrink-0 text-[#8a8a8a] group-hover:text-white transition-colors">
+          <div className="w-5 h-5 rounded bg-white/[0.06] border border-white/[0.08] flex items-center justify-center flex-shrink-0 text-smoke group-hover:text-white transition-colors">
             {selectedOption.slug === 'all' ? (
-              <Layers className="w-3 h-3 text-[#c5ff4a]" />
+              <Layers className="w-3 h-3 text-signal-lime" />
             ) : (
               <User className="w-3 h-3 text-cyan-400" />
             )}
           </div>
 
           <div className="min-w-0">
-            <span className="text-[11px] font-medium text-white/90 truncate block leading-tight">
+            <span className="text-eyebrow font-medium text-white/90 truncate block leading-tight">
               {selectedOption.name}
             </span>
-            <span className="text-[9px] font-mono text-[#666] truncate block leading-tight">
+            <span className="text-micro font-mono text-pewter truncate block leading-tight">
               {selectedOption.slug === 'all'
                 ? t('pro.scope.all_profiles', 'All profiles')
                 : `@${selectedOption.slug}`}
@@ -125,7 +125,7 @@ export const ProfileScopeSelect: React.FC<ProfileScopeSelectProps> = ({
         </div>
 
         <ChevronDown
-          className={`w-3 h-3 text-[#666] group-hover:text-[#aaa] transition-transform duration-150 flex-shrink-0 ${
+          className={`w-3 h-3 text-pewter group-hover:text-[#aaa] transition-transform duration-150 flex-shrink-0 ${
             isOpen ? 'rotate-180 text-white' : ''
           }`}
         />
@@ -136,7 +136,7 @@ export const ProfileScopeSelect: React.FC<ProfileScopeSelectProps> = ({
           role="listbox"
           className="absolute left-0 right-0 top-full mt-1 z-50 rounded-lg bg-[#141414] border border-white/10 shadow-xl p-1 space-y-0.5 max-h-60 overflow-y-auto"
         >
-          <div className="px-2 py-1 text-[9px] font-mono font-medium uppercase tracking-wider text-[#555]">
+          <div className="px-2 py-1 text-micro font-mono font-medium uppercase tracking-wider text-flint">
             {t('pro.scope.select_title', 'Select Profile Scope')}
           </div>
 
@@ -156,13 +156,13 @@ export const ProfileScopeSelect: React.FC<ProfileScopeSelectProps> = ({
                 className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-left text-xs transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-white/[0.08] text-white font-medium'
-                    : 'text-[#888] hover:text-white hover:bg-white/[0.04]'
+                    : 'text-stone hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-4 h-4 rounded bg-white/[0.04] flex items-center justify-center flex-shrink-0 text-[#777]">
+                  <div className="w-4 h-4 rounded bg-white/[0.04] flex items-center justify-center flex-shrink-0 text-steel">
                     {opt.slug === 'all' ? (
-                      <Layers className="w-2.5 h-2.5 text-[#c5ff4a]" />
+                      <Layers className="w-2.5 h-2.5 text-signal-lime" />
                     ) : (
                       <User className="w-2.5 h-2.5 text-cyan-400" />
                     )}
@@ -170,14 +170,14 @@ export const ProfileScopeSelect: React.FC<ProfileScopeSelectProps> = ({
 
                   <div className="min-w-0">
                     <span
-                      className={`text-[11px] truncate block ${isSelected ? 'text-white font-medium' : 'text-[#bbb]'}`}
+                      className={`text-eyebrow truncate block ${isSelected ? 'text-white font-medium' : 'text-[#bbb]'}`}
                     >
                       {opt.name}
                     </span>
                   </div>
                 </div>
 
-                {isSelected && <Check className="w-3 h-3 text-[#c5ff4a] flex-shrink-0" />}
+                {isSelected && <Check className="w-3 h-3 text-signal-lime flex-shrink-0" />}
               </button>
             )
           })}

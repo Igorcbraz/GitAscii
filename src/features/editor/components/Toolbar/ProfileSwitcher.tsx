@@ -157,19 +157,19 @@ export function ProfileSwitcher({
     return (
       <Link
         href="/pro/profiles"
-        className="group inline-flex items-center gap-1.5 px-2 h-[30px] rounded-xs bg-transparent hover:bg-white/5 border border-transparent hover:border-graphite/40 transition-all duration-150 cursor-pointer select-none"
+        className="group inline-flex items-center gap-1.5 px-2 h-7.5 rounded-xs bg-transparent hover:bg-white/5 border border-transparent hover:border-graphite/40 transition-all duration-150 cursor-pointer select-none"
         title={t(
           'editor.profile_switcher.pro_only_tooltip',
           'Multi-Profiles is exclusive to GitAscii Pro. Click to unlock!'
         )}
       >
-        <span className="font-jetbrains-mono text-[10px] text-ash/70 group-hover:text-ash uppercase tracking-wider">
+        <span className="font-jetbrains-mono text-caption text-ash/70 group-hover:text-ash uppercase tracking-wider">
           {t('editor.profile_switcher.profile_label', 'profile')}:
         </span>
-        <span className="font-jetbrains-mono text-[11px] text-fog group-hover:text-white transition-colors">
+        <span className="font-jetbrains-mono text-eyebrow text-fog group-hover:text-white transition-colors">
           {currentProfileSlug}
         </span>
-        <span className="inline-flex items-center gap-0.5 text-signal-lime/80 group-hover:text-signal-lime font-mono text-[9px] font-semibold tracking-wider ml-0.5 transition-colors">
+        <span className="inline-flex items-center gap-0.5 text-signal-lime/80 group-hover:text-signal-lime font-mono text-micro font-semibold tracking-wider ml-0.5 transition-colors">
           <Lock size={8} className="shrink-0" />
           <span>PRO</span>
         </span>
@@ -180,18 +180,19 @@ export function ProfileSwitcher({
   return (
     <div className="relative" ref={containerRef}>
       <button
+        type="button"
         data-testid="profile-switcher-trigger"
         onClick={() => {
           if (!isOpen) loadProfiles()
           setIsOpen((prev) => !prev)
         }}
-        className="inline-flex items-center gap-1 px-2 h-[30px] rounded-xs bg-transparent hover:bg-white/5 border border-transparent hover:border-graphite/40 transition-all duration-150 cursor-pointer select-none"
+        className="inline-flex items-center gap-1 px-2 h-7.5 rounded-xs bg-transparent hover:bg-white/5 border border-transparent hover:border-graphite/40 transition-all duration-150 cursor-pointer select-none"
         title={t('editor.profile_switcher.switch_title', 'Switch profile')}
       >
-        <span className="font-jetbrains-mono text-[10px] text-ash/70 uppercase tracking-wider">
+        <span className="font-jetbrains-mono text-caption text-ash/70 uppercase tracking-wider">
           {t('editor.profile_switcher.profile_label', 'profile')}:
         </span>
-        <span className="font-jetbrains-mono text-[11px] font-medium text-white max-w-[100px] truncate">
+        <span className="font-jetbrains-mono text-eyebrow font-medium text-white max-w-25 truncate">
           {currentProfileSlug}
         </span>
         <ChevronDown
@@ -203,11 +204,11 @@ export function ProfileSwitcher({
       {isOpen && (
         <div className="absolute top-full right-0 mt-1.5 z-[500] w-60 bg-void-black/95 backdrop-blur-md border border-graphite/80 rounded-xs shadow-[0_12px_32px_rgba(0,0,0,0.9)] overflow-hidden animate-in fade-in zoom-in-95 duration-100">
           <div className="px-3 py-2 border-b border-graphite/60 flex items-center justify-between">
-            <span className="font-inter-tight text-[10px] uppercase font-bold tracking-wider text-ash flex items-center gap-1.5">
+            <span className="font-inter-tight text-caption uppercase font-bold tracking-wider text-ash flex items-center gap-1.5">
               <Sparkles size={10} className="text-signal-lime" />
               {t('editor.profile_switcher.pro_profiles', 'Pro Profiles')}
             </span>
-            <span className="font-mono text-[9px] px-1.5 py-0.2 rounded-xs text-signal-lime font-medium border border-signal-lime/20 bg-signal-lime/5">
+            <span className="font-mono text-micro px-1.5 py-0.2 rounded-xs text-signal-lime font-medium border border-signal-lime/20 bg-signal-lime/5">
               {profiles.length} / {MAX_PROFILES_PER_USER}
             </span>
           </div>
@@ -237,6 +238,7 @@ export function ProfileSwitcher({
                   p.slug === 'default' ? 'gitascii.json' : `gitascii_${p.slug}.json`
                 return (
                   <button
+                    type="button"
                     key={p.slug}
                     onClick={() => handleProfileSwitch(p.slug)}
                     className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xs text-left transition-colors cursor-pointer ${
@@ -249,7 +251,7 @@ export function ProfileSwitcher({
                       <div className="font-jetbrains-mono text-[11.5px] truncate flex items-center gap-1.5">
                         <span>{p.name || p.slug}</span>
                         {p.isDefault && (
-                          <span className="text-[9px] px-1 py-0.2 rounded-xs bg-graphite text-ash font-mono">
+                          <span className="text-micro px-1 py-0.2 rounded-xs bg-graphite text-ash font-mono">
                             default
                           </span>
                         )}
@@ -313,8 +315,9 @@ export function ProfileSwitcher({
               </form>
             ) : (
               <button
+                type="button"
                 onClick={() => setIsCreating(true)}
-                className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-xs border border-dashed border-graphite/70 hover:border-signal-lime/50 text-ash/80 hover:text-signal-lime bg-transparent font-inter-tight text-[11px] font-medium transition-colors cursor-pointer"
+                className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-xs border border-dashed border-graphite/70 hover:border-signal-lime/50 text-ash/80 hover:text-signal-lime bg-transparent font-inter-tight text-eyebrow font-medium transition-colors cursor-pointer"
               >
                 <Plus size={11} />
                 <span>{t('editor.profile_switcher.new_profile', 'New Profile')}</span>

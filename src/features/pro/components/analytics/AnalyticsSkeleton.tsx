@@ -79,26 +79,26 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
   ]
 
   return (
-    <div className="flex-1 flex h-screen overflow-hidden bg-[#0a0a0a]">
-      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-[#080808] border-r border-white/[0.06] select-none p-3 space-y-4">
+    <div className="flex-1 flex h-screen overflow-hidden bg-ink">
+      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-pitch border-r border-white/[0.06] select-none p-3 space-y-4">
         <div className="space-y-4">
           <div className="space-y-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#666] px-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-pewter px-1 block">
               {t('pro.analytics.scope', 'Scope')}
             </span>
             <div className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] text-xs">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#c5ff4a]/60 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-signal-lime/60 animate-pulse" />
                 <span className="text-[#ccc] font-medium text-xs">
                   {t('pro.analytics.all_profiles_combined', 'All Profiles Combined')}
                 </span>
               </div>
-              <ChevronDown className="w-3.5 h-3.5 text-[#666]" />
+              <ChevronDown className="w-3.5 h-3.5 text-pewter" />
             </div>
           </div>
 
           <div className="space-y-0.5 pt-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#666] px-1 pb-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-pewter px-1 pb-1 block">
               {t('pro.analytics.sections', 'Sections')}
             </span>
             <nav className="space-y-0.5">
@@ -108,11 +108,13 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                   <div
                     key={sec.id}
                     className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors ${
-                      isFirst ? 'bg-white/[0.08] text-white font-medium' : 'text-[#777]'
+                      isFirst ? 'bg-white/[0.08] text-white font-medium' : 'text-steel'
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span className={isFirst ? 'text-[#c5ff4a]' : 'text-[#666]'}>{sec.icon}</span>
+                      <span className={isFirst ? 'text-signal-lime' : 'text-pewter'}>
+                        {sec.icon}
+                      </span>
                       <span>{sec.label}</span>
                     </div>
 
@@ -128,7 +130,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5 text-[10px] font-mono text-[#777] flex items-center justify-between">
+        <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5 text-caption font-mono text-steel flex items-center justify-between">
           <span>{t('pro.analytics.retention', 'Retention')}</span>
           <span className="text-emerald-400">{t('pro.analytics.pro_retention', '90d Pro')}</span>
         </div>
@@ -149,7 +151,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                     key={r.id}
                     type="button"
                     className={`px-2.5 py-1 text-xs font-mono rounded-md transition-colors ${
-                      r.id === '30d' ? 'bg-white/[0.08] text-white font-medium' : 'text-[#777]'
+                      r.id === '30d' ? 'bg-white/[0.08] text-white font-medium' : 'text-steel'
                     }`}
                   >
                     {r.label}
@@ -164,14 +166,14 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
           }
           actions={
             <div className="flex items-center gap-2">
-              <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-[#8a8a8a]">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#c5ff4a]" />
+              <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-smoke">
+                <RefreshCw className="w-3.5 h-3.5 animate-spin text-signal-lime" />
               </div>
 
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs font-medium">
-                <Download className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                <Download className="w-3.5 h-3.5 text-signal-lime" />
                 <span>{t('pro.analytics.export', 'Export')}</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#8a8a8a]" />
+                <ChevronDown className="w-3.5 h-3.5 text-smoke" />
               </div>
             </div>
           }
@@ -184,7 +186,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                 <span className="text-[#ccc]">
                   {t('pro.analytics.all_profiles_combined', 'All Profiles Combined')}
                 </span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#666]" />
+                <ChevronDown className="w-3.5 h-3.5 text-pewter" />
               </div>
             </div>
 
@@ -194,7 +196,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                   <span
                     key={r.id}
                     className={`px-2 py-1 text-xs font-mono rounded-md ${
-                      r.id === '30d' ? 'bg-white/[0.08] text-white' : 'text-[#777]'
+                      r.id === '30d' ? 'bg-white/[0.08] text-white' : 'text-steel'
                     }`}
                   >
                     {r.label}
@@ -207,7 +209,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
           <section className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-[#c5ff4a]" />
+                <Layers className="w-4 h-4 text-signal-lime" />
                 <h2 className="text-sm font-semibold text-white uppercase tracking-wider">
                   {t('pro.overview.title', 'Overview')}
                 </h2>
@@ -218,24 +220,24 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-white/[0.06] rounded overflow-hidden border border-white/[0.08]">
-              <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1.5 font-mono">
+              <div className="bg-obsidian px-4 py-3.5 space-y-1.5 font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-semibold tracking-wider text-[#777]">
+                  <span className="text-caption uppercase font-semibold tracking-wider text-steel">
                     {t('pro.kpi.total_requests', 'Total Image Requests')}
                   </span>
-                  <div className="p-1 rounded bg-[#c5ff4a]/10 border border-[#c5ff4a]/20">
-                    <Eye className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                  <div className="p-1 rounded bg-signal-lime/10 border border-signal-lime/20">
+                    <Eye className="w-3.5 h-3.5 text-signal-lime" />
                   </div>
                 </div>
-                <ProSkeleton className="h-7 w-24 bg-[#c5ff4a]/10" />
-                <span className="text-[10px] text-[#777] block font-medium">
+                <ProSkeleton className="h-7 w-24 bg-signal-lime/10" />
+                <span className="text-caption text-steel block font-medium">
                   {t('pro.analytics.observed_30d', '30d observed')}
                 </span>
               </div>
 
-              <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1.5 font-mono">
+              <div className="bg-obsidian px-4 py-3.5 space-y-1.5 font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-semibold tracking-wider text-[#777]">
+                  <span className="text-caption uppercase font-semibold tracking-wider text-steel">
                     {t('pro.kpi.unique_visitors', 'Est. Unique Sources')}
                   </span>
                   <div className="p-1 rounded bg-white/[0.04] border border-white/10">
@@ -243,14 +245,14 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                   </div>
                 </div>
                 <ProSkeleton className="h-7 w-20" />
-                <span className="text-[10px] text-cyan-400/80 block font-medium">
+                <span className="text-caption text-cyan-400/80 block font-medium">
                   {t('pro.analytics.hyperloglog_hashed', 'HyperLogLog Hashed')}
                 </span>
               </div>
 
-              <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1.5 font-mono">
+              <div className="bg-obsidian px-4 py-3.5 space-y-1.5 font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-semibold tracking-wider text-[#777]">
+                  <span className="text-caption uppercase font-semibold tracking-wider text-steel">
                     {t('pro.kpi.cache_validation', 'Cache Validation (304)')}
                   </span>
                   <div className="p-1 rounded bg-cyan-500/10 border border-cyan-500/20">
@@ -258,14 +260,14 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                   </div>
                 </div>
                 <ProSkeleton className="h-7 w-16" />
-                <span className="text-[10px] text-[#777] block font-medium">
+                <span className="text-caption text-steel block font-medium">
                   {t('pro.analytics.not_modified_304', '304 Not Modified')}
                 </span>
               </div>
 
-              <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1.5 font-mono">
+              <div className="bg-obsidian px-4 py-3.5 space-y-1.5 font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-semibold tracking-wider text-[#777]">
+                  <span className="text-caption uppercase font-semibold tracking-wider text-steel">
                     {t('pro.kpi.avg_render', 'Avg. Server Latency')}
                   </span>
                   <div className="p-1 rounded bg-amber-500/10 border border-amber-500/20">
@@ -273,14 +275,14 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                   </div>
                 </div>
                 <ProSkeleton className="h-7 w-16" />
-                <span className="text-[10px] text-[#777] block font-medium">
+                <span className="text-caption text-steel block font-medium">
                   {t('pro.analytics.edge_speed_sub30', '< 30ms Edge Speed')}
                 </span>
               </div>
 
-              <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1.5 font-mono">
+              <div className="bg-obsidian px-4 py-3.5 space-y-1.5 font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-semibold tracking-wider text-[#777]">
+                  <span className="text-caption uppercase font-semibold tracking-wider text-steel">
                     {t('pro.analytics.recent_viewers', 'Requests (Last 30m)')}
                   </span>
                   <div className="p-1 rounded bg-emerald-500/10 border border-emerald-500/20">
@@ -288,42 +290,42 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                   </div>
                 </div>
                 <ProSkeleton className="h-7 w-16" />
-                <span className="text-[10px] text-emerald-400/80 block font-medium">
+                <span className="text-caption text-emerald-400/80 block font-medium">
                   {t('pro.analytics.rolling_30m_window', 'Rolling 30m Window')}
                 </span>
               </div>
 
-              <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1.5 font-mono">
+              <div className="bg-obsidian px-4 py-3.5 space-y-1.5 font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-semibold tracking-wider text-[#777]">
+                  <span className="text-caption uppercase font-semibold tracking-wider text-steel">
                     {t('pro.analytics.daily_avg_views', 'Daily Avg. Requests')}
                   </span>
                   <div className="p-1 rounded bg-white/[0.04] border border-white/10">
-                    <TrendingUp className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                    <TrendingUp className="w-3.5 h-3.5 text-signal-lime" />
                   </div>
                 </div>
                 <ProSkeleton className="h-7 w-20" />
-                <span className="text-[10px] text-[#777] block font-medium">
+                <span className="text-caption text-steel block font-medium">
                   {t('pro.analytics.per_day_average', 'Per Day Average')}
                 </span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.04] rounded overflow-hidden border border-white/[0.05]">
-              <div className="bg-[#0c0c0c] px-4 py-2.5 flex items-center justify-between text-xs font-mono">
-                <span className="text-[#666] text-[11px]">
+              <div className="bg-obsidian px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+                <span className="text-pewter text-eyebrow">
                   {t('pro.insights.peak_day', 'Peak Day:')}
                 </span>
                 <ProSkeleton className="h-3.5 w-16" />
               </div>
-              <div className="bg-[#0c0c0c] px-4 py-2.5 flex items-center justify-between text-xs font-mono">
-                <span className="text-[#666] text-[11px]">
+              <div className="bg-obsidian px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+                <span className="text-pewter text-eyebrow">
                   {t('pro.insights.peak_hour', 'Peak Hour:')}
                 </span>
                 <ProSkeleton className="h-3.5 w-20" />
               </div>
-              <div className="bg-[#0c0c0c] px-4 py-2.5 flex items-center justify-between text-xs font-mono">
-                <span className="text-[#666] text-[11px]">
+              <div className="bg-obsidian px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+                <span className="text-pewter text-eyebrow">
                   {t('pro.insights.top_country', 'Top Country:')}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -331,8 +333,8 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                   <ProSkeleton className="h-3.5 w-24" />
                 </div>
               </div>
-              <div className="bg-[#0c0c0c] px-4 py-2.5 flex items-center justify-between text-xs font-mono">
-                <span className="text-[#666] text-[11px]">
+              <div className="bg-obsidian px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+                <span className="text-pewter text-eyebrow">
                   {t('pro.insights.top_referrer', 'Top Referrer:')}
                 </span>
                 <ProSkeleton className="h-3.5 w-20" />
@@ -343,7 +345,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
           <section className="space-y-6">
             <div className="flex items-center justify-between border-b border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-[#c5ff4a]" />
+                <TrendingUp className="w-4 h-4 text-signal-lime" />
                 <h2 className="text-sm font-semibold text-white uppercase tracking-wider">
                   {t('pro.trends.title', 'Traffic & Engagement Trends')}
                 </h2>
@@ -351,13 +353,13 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
               <ProBadge variant="lime">{t('pro.trends.time_series', 'Time Series')}</ProBadge>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-xl bg-[#111111] border border-white/[0.08] space-y-3">
+            <div className="p-4 sm:p-5 rounded-xl bg-charcoal border border-white/[0.08] space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 className="text-sm font-semibold text-white">
                     {t('pro.trends.daily_volume', 'Daily Traffic Volume')}
                   </h3>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t(
                       'pro.trends.daily_volume_sub',
                       'Observed analytics badge fetches, including GitHub Camo and direct requests.'
@@ -402,7 +404,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                   </svg>
                 </div>
 
-                <div className="flex justify-between text-[9px] font-mono text-[#555] pt-1 mt-auto border-t border-white/5 z-10">
+                <div className="flex justify-between text-micro font-mono text-flint pt-1 mt-auto border-t border-white/5 z-10">
                   {[...Array(6)].map((_, i) => (
                     <ProSkeleton key={i} className="h-2.5 w-10" />
                   ))}
@@ -411,14 +413,14 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+              <div className="lg:col-span-2 p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
                 <div className="flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-[#c5ff4a]" />
+                  <Flame className="w-4 h-4 text-signal-lime" />
                   <h3 className="text-sm font-semibold text-white">
                     {t('pro.trends.matrix_title', '24x7 Weekly Activity Matrix')}
                   </h3>
                 </div>
-                <p className="text-xs text-[#8a8a8a]">
+                <p className="text-xs text-smoke">
                   {t(
                     'pro.trends.matrix_sub',
                     'Audience density mapped by weekday and hour of day. Spot prime time slots for GitHub profile updates.'
@@ -428,12 +430,12 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                 <div className="space-y-1.5 pt-2">
                   {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, dIdx) => (
                     <div key={day} className="flex items-center gap-1.5">
-                      <span className="w-7 text-[10px] font-mono text-[#666]">{day}</span>
+                      <span className="w-7 text-caption font-mono text-pewter">{day}</span>
                       <div className="flex-1 grid grid-cols-24 gap-1">
                         {[...Array(24)].map((_, h) => (
                           <div
                             key={h}
-                            className="h-3.5 rounded-[2px] bg-white/[0.03] animate-pulse"
+                            className="h-3.5 rounded-xs bg-white/[0.03] animate-pulse"
                             style={{
                               animationDelay: `${dIdx * 40 + h * 20}ms`,
                               opacity: 0.2 + ((dIdx + h) % 4) * 0.15,
@@ -446,15 +448,15 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4 flex flex-col justify-between">
+              <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#c5ff4a]" />
+                    <Clock className="w-4 h-4 text-signal-lime" />
                     <h3 className="text-sm font-semibold text-white">
                       {t('pro.trends.today_pulse', "Today's Hourly Pulse")}
                     </h3>
                   </div>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t(
                       'pro.trends.today_pulse_sub',
                       '24-hour volume split by Direct traffic vs Camo Proxy.'
@@ -469,7 +471,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                   ].map((val, idx) => (
                     <div key={idx} className="flex-1 flex flex-col justify-end h-full">
                       <div
-                        className="w-full bg-[#c5ff4a]/20 rounded-t-[2px] animate-pulse"
+                        className="w-full bg-signal-lime/20 rounded-t-xs animate-pulse"
                         style={{ height: `${val}%` }}
                       />
                     </div>
@@ -482,7 +484,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
           <section className="space-y-6">
             <div className="flex items-center justify-between border-b border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <Globe2 className="w-4 h-4 text-[#c5ff4a]" />
+                <Globe2 className="w-4 h-4 text-signal-lime" />
                 <h2 className="text-sm font-semibold text-white uppercase tracking-wider">
                   {t('pro.geo.title', 'Geographic Reach')}
                 </h2>
@@ -491,12 +493,12 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+              <div className="lg:col-span-2 p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-white">
                     {t('pro.geo.intensity_title', 'Global Visitor Intensity')}
                   </h3>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t(
                       'pro.geo.intensity_sub',
                       'Vector 2D choropleth highlighting country traffic density. Hover over regions for granular stats.'
@@ -506,16 +508,16 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
 
                 <div className="h-[340px] rounded-xl bg-white/[0.02] border border-white/5 flex items-center justify-center relative overflow-hidden">
                   <Globe2 className="w-24 h-24 text-white/[0.05] animate-pulse" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111] via-transparent to-transparent opacity-60" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent opacity-60" />
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-5">
+              <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-5">
                 <div>
                   <h3 className="text-sm font-semibold text-white">
                     {t('pro.geo.top_countries', 'Top Visitor Countries')}
                   </h3>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t('pro.geo.top_countries_sub', 'Ranked by volume and unique visitor shares.')}
                   </p>
                 </div>
@@ -555,7 +557,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
           <section className="space-y-6">
             <div className="flex items-center justify-between border-b border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-[#c5ff4a]" />
+                <Cpu className="w-4 h-4 text-signal-lime" />
                 <h2 className="text-sm font-semibold text-white uppercase tracking-wider">
                   {t('pro.technology.title', 'Technology & Platform Environment')}
                 </h2>
@@ -564,12 +566,12 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+              <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-white">
                     {t('pro.technology.delivery_mode', 'Delivery Mode')}
                   </h3>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t(
                       'pro.technology.delivery_mode_sub',
                       'GitHub Camo Proxy vs Direct browser delivery.'
@@ -579,7 +581,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
 
                 <div className="h-[150px] flex items-center justify-center">
                   <div
-                    className="w-28 h-28 rounded-full border-8 border-white/[0.05] border-t-[#c5ff4a]/40 border-r-purple-400/40 animate-spin"
+                    className="w-28 h-28 rounded-full border-8 border-white/[0.05] border-t-signal-lime/40 border-r-purple-400/40 animate-spin"
                     style={{ animationDuration: '3s' }}
                   />
                 </div>
@@ -593,12 +595,12 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+              <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-white">
                     {t('pro.technology.os_title', 'Operating Systems')}
                   </h3>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t('pro.technology.os_sub', 'Visitor platform breakdown.')}
                   </p>
                 </div>
@@ -616,12 +618,12 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+              <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-white">
                     {t('pro.technology.browsers_title', 'Browsers & Locales')}
                   </h3>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t('pro.technology.browsers_sub', 'Client browsers and preferred languages.')}
                   </p>
                 </div>
@@ -658,7 +660,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
           <section className="space-y-6">
             <div className="flex items-center justify-between border-b border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <Compass className="w-4 h-4 text-[#c5ff4a]" />
+                <Compass className="w-4 h-4 text-signal-lime" />
                 <h2 className="text-sm font-semibold text-white uppercase tracking-wider">
                   {t('pro.sources.title', 'Referral Sources & Channels')}
                 </h2>
@@ -667,12 +669,12 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+              <div className="lg:col-span-2 p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-white">
                     {t('pro.sources.top_referrers', 'Top Referrers')}
                   </h3>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t(
                       'pro.sources.top_referrers_sub',
                       'Where your README badge and profile views originate from.'
@@ -693,17 +695,17 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+              <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-white">
                     {t('pro.sources.channel_dist', 'Channel Distribution')}
                   </h3>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t('pro.sources.channel_dist_sub', 'Categorized traffic channels.')}
                   </p>
                 </div>
 
-                <div className="h-[160px] flex items-center justify-center">
+                <div className="h-40 flex items-center justify-center">
                   <div
                     className="w-32 h-32 rounded-full border-8 border-white/[0.05] border-t-emerald-400/40 border-r-cyan-400/40 animate-spin"
                     style={{ animationDuration: '4s' }}
@@ -716,7 +718,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
           <section className="space-y-6">
             <div className="flex items-center justify-between border-b border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <Laptop className="w-4 h-4 text-[#c5ff4a]" />
+                <Laptop className="w-4 h-4 text-signal-lime" />
                 <h2 className="text-sm font-semibold text-white uppercase tracking-wider">
                   {t('pro.profiles.perf_title', 'Profile Performance & Cache Efficiency')}
                 </h2>
@@ -724,12 +726,12 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
               <ProBadge variant="lime">{t('pro.profiles.badge_multi', 'Multi-Profile')}</ProBadge>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4 overflow-x-auto">
+            <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4 overflow-x-auto">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   {t('pro.profiles.matrix_title', 'Profile Breakdown Matrix')}
                 </h3>
-                <p className="text-xs text-[#8a8a8a] mt-0.5">
+                <p className="text-xs text-smoke mt-0.5">
                   {t(
                     'pro.profiles.matrix_sub',
                     'Comparative analytics across all configured GitAscii profiles.'
@@ -739,7 +741,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
 
               <table className="w-full text-left text-xs font-mono">
                 <thead>
-                  <tr className="border-b border-white/10 text-[#8a8a8a]">
+                  <tr className="border-b border-white/10 text-smoke">
                     <th className="pb-3 font-semibold">
                       {t('pro.table.profile_name', 'Profile Name')}
                     </th>
@@ -789,16 +791,16 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
           <section className="space-y-6 pt-4 border-t border-white/5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-3">
               <div className="flex items-center gap-2.5">
-                <Activity className="w-5 h-5 text-[#c5ff4a]" />
+                <Activity className="w-5 h-5 text-signal-lime" />
                 <div>
                   <h2 className="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
                     <span>{t('pro.stream.title', 'Live Telemetry & Real-Time Stream')}</span>
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping mr-1.5" />
                       {t('pro.stream.stream_active', 'STREAM ACTIVE')}
                     </span>
                   </h2>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t(
                       'pro.stream.subtitle',
                       'Real-time edge ingestion stream, request pulse, and latency observability.'
@@ -821,7 +823,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                 },
                 {
                   label: t('pro.stream.render_latency_label', 'Edge Render Latency'),
-                  icon: <Zap className="w-4 h-4 text-[#c5ff4a]" />,
+                  icon: <Zap className="w-4 h-4 text-signal-lime" />,
                 },
                 {
                   label: t('pro.stream.ratio_label', 'Validation 304 Ratio'),
@@ -834,9 +836,9 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-[#111] border border-white/10 space-y-2"
+                  className="p-4 rounded-xl bg-charcoal border border-white/10 space-y-2"
                 >
-                  <div className="flex items-center justify-between text-xs text-[#8a8a8a]">
+                  <div className="flex items-center justify-between text-xs text-smoke">
                     <span className="font-semibold uppercase tracking-wider">{item.label}</span>
                     {item.icon}
                   </div>
@@ -846,13 +848,13 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
               ))}
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+            <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-semibold text-white">
                     {t('pro.stream.feed_title', 'Live Event Stream Feed')}
                   </h3>
-                  <p className="text-xs text-[#8a8a8a] mt-0.5">
+                  <p className="text-xs text-smoke mt-0.5">
                     {t(
                       'pro.stream.feed_sub',
                       'Anonymized, real-time incoming request telemetry across edge points.'
@@ -865,7 +867,7 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs font-mono">
                   <thead>
-                    <tr className="border-b border-white/10 text-[#8a8a8a]">
+                    <tr className="border-b border-white/10 text-smoke">
                       <th className="pb-3 font-semibold">{t('pro.table.time', 'Time')}</th>
                       <th className="pb-3 font-semibold">{t('pro.table.profile', 'Profile')}</th>
                       <th className="pb-3 font-semibold">{t('pro.table.location', 'Location')}</th>
@@ -911,11 +913,11 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
           </section>
 
           <div className="space-y-3 pt-2 pb-4 border-t border-white/[0.06] text-xs">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-[11px] text-[#666]">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-eyebrow text-pewter">
               <div className="flex items-center gap-2 min-w-0">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>
-                  <strong className="text-[#888]">
+                  <strong className="text-stone">
                     {t('pro.privacy.title', 'LGPD & GDPR Privacy-by-Design:')}{' '}
                   </strong>
                   {t(
@@ -924,15 +926,15 @@ export const AnalyticsDashboardSkeleton: React.FC = () => {
                   )}
                 </span>
               </div>
-              <span className="text-[11px] text-emerald-400 font-mono whitespace-nowrap shrink-0">
+              <span className="text-eyebrow text-emerald-400 font-mono whitespace-nowrap shrink-0">
                 {t('pro.privacy.learn_how', 'Learn how')}
               </span>
             </div>
 
-            <div className="flex items-start gap-2 text-[11px] text-[#555] leading-relaxed">
+            <div className="flex items-start gap-2 text-eyebrow text-flint leading-relaxed">
               <Info className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
               <span>
-                <strong className="text-[#777]">
+                <strong className="text-steel">
                   {t(
                     'pro.notice.observed_vs_real_title',
                     'Observed HTTP Requests vs. Real Visitors:'

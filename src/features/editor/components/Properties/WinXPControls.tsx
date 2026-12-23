@@ -71,7 +71,7 @@ export function WinXPControls({ instanceId, widgetId, config }: WinXPControlsPro
                   background: `linear-gradient(135deg, ${theme.titleGradientStart} 0%, ${theme.titleGradientEnd} 100%)`,
                 }}
               />
-              <span className="truncate text-[11px]">{theme.name}</span>
+              <span className="truncate text-eyebrow">{theme.name}</span>
             </button>
           )
         })}
@@ -417,7 +417,7 @@ export function WinXPControls({ instanceId, widgetId, config }: WinXPControlsPro
               <button
                 type="button"
                 onClick={() => handleUpdate({ selectedRepos: [] })}
-                className="text-[10px] text-[#60a5fa] hover:underline"
+                className="text-caption text-[#60a5fa] hover:underline"
               >
                 Limpar seleção
               </button>
@@ -440,6 +440,14 @@ export function WinXPControls({ instanceId, widgetId, config }: WinXPControlsPro
               const isChecked = selectedRepos.includes(repo.name)
               return (
                 <div
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault()
+                      e.currentTarget.click()
+                    }
+                  }}
                   key={repo.name}
                   onClick={() => toggleRepo(repo.name)}
                   className={`flex items-center justify-between p-1.5 rounded-xs cursor-pointer text-caption transition-colors ${
@@ -449,7 +457,7 @@ export function WinXPControls({ instanceId, widgetId, config }: WinXPControlsPro
                   }`}
                 >
                   <span className="truncate">{repo.name}</span>
-                  <span className="text-[10px] text-[#93c5fd]">★ {repo.stargazers_count}</span>
+                  <span className="text-caption text-[#93c5fd]">★ {repo.stargazers_count}</span>
                 </div>
               )
             })}
@@ -683,7 +691,7 @@ export function WinXPControls({ instanceId, widgetId, config }: WinXPControlsPro
                 key={mode.id}
                 type="button"
                 onClick={() => handleUpdate({ langDisplayMode: mode.id })}
-                className={`py-1.5 px-1.5 rounded-xs text-[11px] transition-all border text-center ${
+                className={`py-1.5 px-1.5 rounded-xs text-eyebrow transition-all border text-center ${
                   displayMode === mode.id
                     ? 'bg-[#2989f5] text-white border-[#2989f5] font-semibold shadow-xs'
                     : 'bg-void-black text-ash border-graphite hover:text-chalk hover:border-slate'
@@ -751,7 +759,7 @@ export function WinXPControls({ instanceId, widgetId, config }: WinXPControlsPro
               {hideLangs.map((lang) => (
                 <span
                   key={lang}
-                  className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-graphite text-chalk text-[11px] rounded-xs border border-slate"
+                  className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-graphite text-chalk text-eyebrow rounded-xs border border-slate"
                 >
                   {lang}
                   <X
@@ -765,7 +773,7 @@ export function WinXPControls({ instanceId, widgetId, config }: WinXPControlsPro
           )}
 
           <div>
-            <p className="text-[11px] text-ash/80 mb-1.5">
+            <p className="text-eyebrow text-ash/80 mb-1.5">
               {t('editor.langs.quick_hide', 'Ocultar rapidamente:')}
             </p>
             <div className="flex flex-wrap gap-1">
@@ -778,7 +786,7 @@ export function WinXPControls({ instanceId, widgetId, config }: WinXPControlsPro
                     key={lang}
                     type="button"
                     onClick={() => addHideLang(lang)}
-                    className="text-[10px] bg-void-black border border-graphite hover:border-[#2989f5] hover:text-chalk text-ash px-1.5 py-0.5 rounded-xs transition-colors cursor-pointer"
+                    className="text-caption bg-void-black border border-graphite hover:border-[#2989f5] hover:text-chalk text-ash px-1.5 py-0.5 rounded-xs transition-colors cursor-pointer"
                   >
                     {lang}
                   </button>

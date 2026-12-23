@@ -20,7 +20,7 @@ export function FeaturesGrid() {
     <section id="features" className="py-16 md:py-32 relative z-10 w-full bg-carbon">
       <div className="mx-auto w-full max-w-7xl space-y-8 px-6 md:px-12">
         <AnimatedContainer className="mx-auto max-w-3xl text-center">
-          <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-[0.22em] text-ash mb-4 block">
+          <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-stamp text-ash mb-4 block">
             {t('landing.features.eyebrow', '[ WHY GITASCII ]')}
           </span>
           <h2 className="font-pt-serif font-light text-heading leading-[0.95] tracking-[-0.02em] text-chalk">

@@ -167,7 +167,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
   return (
     <aside
       id="tour-properties-sidebar"
-      className="w-full lg:w-[320px] h-full bg-onyx border-l-0 lg:border-l border-graphite flex flex-col shrink-0 overflow-y-auto"
+      className="w-full lg:w-80 h-full bg-onyx border-l-0 lg:border-l border-graphite flex flex-col shrink-0 overflow-y-auto"
       data-testid="multi-properties-panel"
     >
       <div className="p-4 border-b border-graphite flex items-center justify-between bg-void-black">
@@ -183,6 +183,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
 
         <div className="flex items-center gap-1">
           <button
+            type="button"
             onClick={() => toggleWidgetsLock(instanceIds)}
             data-testid="multi-widget-lock-btn"
             title={
@@ -198,6 +199,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
           </button>
 
           <button
+            type="button"
             onClick={() => toggleWidgetsVisibility(instanceIds)}
             data-testid="multi-widget-visible-btn"
             title={
@@ -213,6 +215,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
           </button>
 
           <button
+            type="button"
             onClick={() => removeWidgets(instanceIds)}
             data-testid="multi-widget-delete-btn"
             title={t('editor.properties.delete_all', 'Excluir Widgets Selecionados')}
@@ -259,7 +262,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
               <CategoryIcon size={14} />
               <span>{catMeta.label}</span>
             </div>
-            <p className="text-[11px] text-ash font-inter-tight leading-relaxed">
+            <p className="text-eyebrow text-ash font-inter-tight leading-relaxed">
               {t(
                 'editor.properties.same_category_desc',
                 'Todos os widgets pertencem à mesma categoria. Controles avançados compartilhados estão disponíveis abaixo.'
@@ -272,7 +275,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
               <Layers size={14} className="text-ash" />
               <span>{t('editor.properties.mixed_categories', 'Categorias Mistas')}</span>
             </div>
-            <p className="text-[11px] text-ash font-inter-tight leading-relaxed">
+            <p className="text-eyebrow text-ash font-inter-tight leading-relaxed">
               {t(
                 'editor.properties.mixed_categories_desc',
                 'Propriedades comuns (cores, bordas, dimensões, alinhamento e animações) serão aplicadas a todos simultaneamente.'
@@ -343,7 +346,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
               <button
                 type="button"
                 onClick={() => distributeWidgets(instanceIds, 'vertical')}
-                className="py-1.5 px-2 bg-graphite border border-graphite hover:border-slate text-ash hover:text-chalk rounded-xs text-[11px] font-inter-tight flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="py-1.5 px-2 bg-graphite border border-graphite hover:border-slate text-ash hover:text-chalk rounded-xs text-eyebrow font-inter-tight flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <AlignVerticalDistributeCenter size={14} />
                 <span>{t('editor.properties.distribute_v', 'Distribuir Vertical')}</span>
@@ -351,7 +354,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
               <button
                 type="button"
                 onClick={() => distributeWidgets(instanceIds, 'horizontal')}
-                className="py-1.5 px-2 bg-graphite border border-graphite hover:border-slate text-ash hover:text-chalk rounded-xs text-[11px] font-inter-tight flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="py-1.5 px-2 bg-graphite border border-graphite hover:border-slate text-ash hover:text-chalk rounded-xs text-eyebrow font-inter-tight flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <AlignHorizontalDistributeCenter size={14} />
                 <span>{t('editor.properties.distribute_h', 'Distribuir Horizontal')}</span>
@@ -499,7 +502,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
                         transparentBackground: th.background === 'transparent',
                       })
                     }
-                    className={`py-1.5 px-1 rounded-xs text-[10px] font-mono transition-all cursor-pointer border text-center truncate flex items-center justify-center gap-1.5 ${
+                    className={`py-1.5 px-1 rounded-xs text-caption font-mono transition-all cursor-pointer border text-center truncate flex items-center justify-center gap-1.5 ${
                       isActive
                         ? 'border-chalk font-bold shadow-xs'
                         : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -549,7 +552,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
                         ledColor: th.led,
                       })
                     }
-                    className={`py-1.5 px-1 rounded-xs text-[10px] font-mono transition-all cursor-pointer border text-center truncate flex items-center justify-center gap-1.5 ${
+                    className={`py-1.5 px-1 rounded-xs text-caption font-mono transition-all cursor-pointer border text-center truncate flex items-center justify-center gap-1.5 ${
                       isActive
                         ? 'border-chalk font-bold shadow-xs'
                         : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -584,7 +587,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
                     key={mode}
                     type="button"
                     onClick={() => updateWidgetsConfig(instanceIds, { modeTag: mode })}
-                    className="py-1 rounded-xs text-[10px] transition-all cursor-pointer border text-center bg-graphite text-ash border-graphite hover:border-[#55ffff] hover:text-chalk"
+                    className="py-1 rounded-xs text-caption transition-all cursor-pointer border text-center bg-graphite text-ash border-graphite hover:border-[#55ffff] hover:text-chalk"
                   >
                     {mode}
                   </button>
@@ -616,7 +619,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
                     key={sp.label}
                     type="button"
                     onClick={() => updateWidgetsConfig(instanceIds, { speedFactor: sp.val })}
-                    className="py-1 rounded-xs text-[11px] font-mono transition-all cursor-pointer border text-center bg-graphite text-ash border-graphite hover:border-signal-lime hover:text-chalk"
+                    className="py-1 rounded-xs text-eyebrow font-mono transition-all cursor-pointer border text-center bg-graphite text-ash border-graphite hover:border-signal-lime hover:text-chalk"
                   >
                     {sp.label}
                   </button>
@@ -641,21 +644,21 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
                 <button
                   type="button"
                   onClick={() => updateWidgetsConfig(instanceIds, { displayMode: 'both' })}
-                  className="py-1 rounded-xs text-[10px] text-ash hover:text-chalk border border-transparent hover:bg-graphite"
+                  className="py-1 rounded-xs text-caption text-ash hover:text-chalk border border-transparent hover:bg-graphite"
                 >
                   {t('editor.codeweb.badge_name_logo', 'Nome + Logo')}
                 </button>
                 <button
                   type="button"
                   onClick={() => updateWidgetsConfig(instanceIds, { displayMode: 'logo' })}
-                  className="py-1 rounded-xs text-[10px] text-ash hover:text-chalk border border-transparent hover:bg-graphite"
+                  className="py-1 rounded-xs text-caption text-ash hover:text-chalk border border-transparent hover:bg-graphite"
                 >
                   {t('editor.codeweb.badge_logo_only', 'Apenas Logo')}
                 </button>
                 <button
                   type="button"
                   onClick={() => updateWidgetsConfig(instanceIds, { displayMode: 'name' })}
-                  className="py-1 rounded-xs text-[10px] text-ash hover:text-chalk border border-transparent hover:bg-graphite"
+                  className="py-1 rounded-xs text-caption text-ash hover:text-chalk border border-transparent hover:bg-graphite"
                 >
                   {t('editor.codeweb.badge_name_only', 'Apenas Nome')}
                 </button>
@@ -698,25 +701,25 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
                 <button
                   type="button"
                   onClick={() => updateWidgetsConfig(instanceIds, { animated: false })}
-                  className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-[10px] font-inter-tight leading-tight ${
+                  className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-caption font-inter-tight leading-tight ${
                     selectedWidgets.every((w) => !w.config.animated)
                       ? 'bg-signal-lime text-black border-signal-lime font-bold'
                       : 'bg-graphite text-ash border-graphite hover:border-ash hover:text-chalk'
                   }`}
                 >
-                  <Ban className="w-[18px] h-[18px] mb-1" />
+                  <Ban className="w-4.5 h-4.5 mb-1" />
                   <span>{t('editor.animation.none', 'Sem animação')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => updateWidgetsConfig(instanceIds, { animated: true })}
-                  className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-[10px] font-inter-tight leading-tight ${
+                  className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-caption font-inter-tight leading-tight ${
                     selectedWidgets.every((w) => Boolean(w.config.animated))
                       ? 'bg-signal-lime text-black border-signal-lime font-bold'
                       : 'bg-graphite text-ash border-graphite hover:border-ash hover:text-chalk'
                   }`}
                 >
-                  <Sparkles className="w-[18px] h-[18px] mb-1" />
+                  <Sparkles className="w-4.5 h-4.5 mb-1" />
                   <span>{t('editor.premiumascii.animatedTitle', 'Animar Números e Barras')}</span>
                 </button>
               </div>
@@ -748,13 +751,13 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
                         animationPreviewKey: Date.now(),
                       })
                     }
-                    className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-[10px] font-inter-tight leading-tight ${
+                    className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-caption font-inter-tight leading-tight ${
                       isCurrent
                         ? 'bg-signal-lime text-black border-signal-lime font-semibold'
                         : 'bg-graphite text-ash border-graphite hover:border-ash hover:text-chalk'
                     }`}
                   >
-                    <Icon className="w-[18px] h-[18px] mb-1" />
+                    <Icon className="w-4.5 h-4.5 mb-1" />
                     <span className="leading-tight">{preset.label}</span>
                   </button>
                 )
@@ -778,7 +781,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
                         onClick={() =>
                           updateWidgetsConfig(instanceIds, { animationDuration: dp.value })
                         }
-                        className={`flex-1 py-1 rounded-xs text-[10px] font-jetbrains-mono cursor-pointer transition-all border ${
+                        className={`flex-1 py-1 rounded-xs text-caption font-jetbrains-mono cursor-pointer transition-all border ${
                           currentAnimDuration === dp.value
                             ? 'bg-signal-lime text-black border-signal-lime font-bold'
                             : 'bg-graphite text-ash border-graphite hover:border-ash hover:text-chalk'
@@ -802,7 +805,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
                         onClick={() =>
                           updateWidgetsConfig(instanceIds, { animationEasing: opt.id })
                         }
-                        className={`py-1 rounded-xs text-[10px] font-jetbrains-mono cursor-pointer transition-all border ${
+                        className={`py-1 rounded-xs text-caption font-jetbrains-mono cursor-pointer transition-all border ${
                           currentAnimEasing === opt.id
                             ? 'bg-signal-lime text-black border-signal-lime font-bold'
                             : 'bg-graphite text-ash border-graphite hover:border-ash hover:text-chalk'
@@ -831,7 +834,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
             </span>
           </div>
 
-          <p className="text-[11px] text-ash font-inter-tight leading-relaxed">
+          <p className="text-eyebrow text-ash font-inter-tight leading-relaxed">
             {t(
               'editor.properties.proportional_resize_desc',
               'Altera a escala de todos os widgets selecionados simultaneamente na mesma proporção.'

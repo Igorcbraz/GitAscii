@@ -69,7 +69,7 @@ export function AsciiProfileControls({ instanceId, widgetId, config }: AsciiProf
   ]
 
   const flatInputClass =
-    'w-full bg-graphite border border-graphite text-chalk text-[11px] px-2 py-1 rounded focus:border-signal-lime focus:outline-none'
+    'w-full bg-graphite border border-graphite text-chalk text-eyebrow px-2 py-1 rounded focus:border-signal-lime focus:outline-none'
 
   return (
     <div className="space-y-4 pt-3 border-t border-graphite font-inter-tight">
@@ -113,7 +113,7 @@ export function AsciiProfileControls({ instanceId, widgetId, config }: AsciiProf
             </div>
 
             <div>
-              <label className="text-[10px] text-ash block mb-1">
+              <label className="text-caption text-ash block mb-1">
                 {t('editor.asciiprofile.speed_shortcuts', 'Atalhos de Velocidade')}
               </label>
               <div className="grid grid-cols-5 gap-1">
@@ -127,7 +127,7 @@ export function AsciiProfileControls({ instanceId, widgetId, config }: AsciiProf
                         rowDur: preset.val,
                       })
                     }
-                    className={`py-1 text-[9px] font-semibold rounded border transition-all cursor-pointer ${
+                    className={`py-1 text-micro font-semibold rounded border transition-all cursor-pointer ${
                       stagger === preset.val
                         ? 'bg-signal-lime text-black border-signal-lime font-bold'
                         : 'bg-graphite text-ash border-graphite hover:text-chalk'
@@ -154,7 +154,7 @@ export function AsciiProfileControls({ instanceId, widgetId, config }: AsciiProf
                     onChange={(e) =>
                       updateWidgetConfig(instanceId, { stagger: Number(e.target.value) })
                     }
-                    className="w-12 bg-graphite text-chalk text-[10px] text-right font-jetbrains-mono border border-graphite focus:outline-none focus:border-signal-lime px-1 rounded"
+                    className="w-12 bg-graphite text-chalk text-caption text-right font-jetbrains-mono border border-graphite focus:outline-none focus:border-signal-lime px-1 rounded"
                   />
                   <span className="text-ash/60">s</span>
                 </div>
@@ -187,7 +187,7 @@ export function AsciiProfileControls({ instanceId, widgetId, config }: AsciiProf
                     onChange={(e) =>
                       updateWidgetConfig(instanceId, { rowDur: Number(e.target.value) })
                     }
-                    className="w-12 bg-graphite text-chalk text-[10px] text-right font-jetbrains-mono border border-graphite focus:outline-none focus:border-signal-lime px-1 rounded"
+                    className="w-12 bg-graphite text-chalk text-caption text-right font-jetbrains-mono border border-graphite focus:outline-none focus:border-signal-lime px-1 rounded"
                   />
                   <span className="text-ash/60">s</span>
                 </div>
@@ -502,7 +502,7 @@ export function AsciiProfileControls({ instanceId, widgetId, config }: AsciiProf
                       />
                     ))}
                   </div>
-                  <span className="text-[10px] font-bold uppercase truncate">{pName}</span>
+                  <span className="text-caption font-bold uppercase truncate">{pName}</span>
                 </button>
               ))}
             </div>

@@ -93,7 +93,7 @@ export const HealthSimulateModal: React.FC<HealthSimulateModalProps> = ({
               <h3 className="text-sm font-bold text-white tracking-tight">
                 {t('pro.health.simulate_modal_title', 'Simulate Failure Incident')}
               </h3>
-              <p className="text-[11px] font-mono text-[#8a8a8a]">
+              <p className="text-eyebrow font-mono text-smoke">
                 {t(
                   'pro.health.simulate_modal_sub',
                   'Trigger an artificial telemetry failure to test automated alerting and UI fallback states.'
@@ -102,8 +102,9 @@ export const HealthSimulateModal: React.FC<HealthSimulateModalProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#8a8a8a] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-smoke hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -111,7 +112,7 @@ export const HealthSimulateModal: React.FC<HealthSimulateModalProps> = ({
 
         <div className="p-5 overflow-y-auto space-y-4 text-xs">
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-white/90">
+            <label className="text-eyebrow font-semibold text-white/90">
               {t('pro.health.simulate_target_profile', 'Target Profile')}
             </label>
             <CustomSelect
@@ -122,7 +123,7 @@ export const HealthSimulateModal: React.FC<HealthSimulateModalProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-white/90">
+            <label className="text-eyebrow font-semibold text-white/90">
               {t('pro.health.simulate_target_widget', 'Target Widget')}
             </label>
             <CustomSelect
@@ -133,7 +134,7 @@ export const HealthSimulateModal: React.FC<HealthSimulateModalProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-white/90">
+            <label className="text-eyebrow font-semibold text-white/90">
               {t('pro.health.simulate_error_type', 'Error Condition Type')}
             </label>
             <CustomSelect
@@ -144,7 +145,7 @@ export const HealthSimulateModal: React.FC<HealthSimulateModalProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-white/90">
+            <label className="text-eyebrow font-semibold text-white/90">
               {t('pro.health.simulate_custom_msg', 'Custom Diagnostic Message (Optional)')}
             </label>
             <input
@@ -155,7 +156,7 @@ export const HealthSimulateModal: React.FC<HealthSimulateModalProps> = ({
                 'pro.health.simulate_msg_ph',
                 'e.g. Synthetic test incident triggered from Health Studio'
               )}
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-[#555] focus:outline-none focus:border-[#c5ff4a]/60 text-xs"
+              className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-flint focus:outline-none focus:border-signal-lime/60 text-xs"
             />
           </div>
         </div>

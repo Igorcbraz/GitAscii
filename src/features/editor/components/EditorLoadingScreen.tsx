@@ -68,7 +68,7 @@ function StepRow({ step, index }: { step: LoadStep; index: number }) {
 
       <div className="flex-1 min-w-0">
         <span
-          className="font-inter-tight text-note font-medium uppercase tracking-[0.16em] leading-none"
+          className="font-inter-tight text-note font-medium uppercase tracking-eyebrow leading-none"
           style={{
             color: isDone ? '#c5ff4a' : isError ? '#ff6b6b' : isActive ? '#ffffff' : '#525252',
           }}

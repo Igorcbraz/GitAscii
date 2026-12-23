@@ -234,12 +234,12 @@ export function MinecraftControls({ widget }: { widget: WidgetInstance }) {
                     : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
                 }`}
               >
-                <span className="flex w-full h-3 overflow-hidden rounded-[2px] border border-black/30">
+                <span className="flex w-full h-3 overflow-hidden rounded-xs border border-black/30">
                   {b.colors.map((clr) => (
                     <span key={clr} className="flex-1" style={{ backgroundColor: clr }} />
                   ))}
                 </span>
-                <span className="text-[10px]">{t(b.key, b.fallback)}</span>
+                <span className="text-caption">{t(b.key, b.fallback)}</span>
               </button>
             )
           })}
@@ -523,7 +523,7 @@ export function MinecraftControls({ widget }: { widget: WidgetInstance }) {
               <span className="text-ash">
                 {t('editor.properties.mc.pin_minecarts', 'Pin Minecarts (max 3)')}
               </span>
-              <span className="text-chalk font-jetbrains-mono text-[10px]">
+              <span className="text-chalk font-jetbrains-mono text-caption">
                 {selectedFreightRepos.length > 0
                   ? `${selectedFreightRepos.length}/3`
                   : t('editor.properties.auto', 'Automatic')}
@@ -557,7 +557,7 @@ export function MinecraftControls({ widget }: { widget: WidgetInstance }) {
                     }`}
                   >
                     <span className="truncate">{repo.name}</span>
-                    <span className="shrink-0 flex items-center gap-0.5 font-jetbrains-mono text-[10px]">
+                    <span className="shrink-0 flex items-center gap-0.5 font-jetbrains-mono text-caption">
                       <Star size={10} />
                       {repo.stargazers_count}
                     </span>

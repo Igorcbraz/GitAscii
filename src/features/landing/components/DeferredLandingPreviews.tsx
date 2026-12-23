@@ -389,7 +389,7 @@ export function DeferredInteractiveEditorDemo({ defaultUsername }: { defaultUser
                   <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/80 border border-[#dea123]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]/80 border border-[#1aab29]" />
                 </div>
-                <span className="font-jetbrains-mono text-[11px] uppercase tracking-[0.18em] text-pearl font-medium">
+                <span className="font-jetbrains-mono text-eyebrow uppercase tracking-[0.18em] text-pearl font-medium">
                   {t('landing.editor_demo.title_video', '[ PRESENTATION · GITASCII OVERVIEW ]')}
                 </span>
               </div>

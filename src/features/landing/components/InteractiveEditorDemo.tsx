@@ -15,7 +15,7 @@ const LazyEditorLayout = dynamic(
     loading: () => (
       <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-black text-ash font-jetbrains-mono">
         <span className="w-6 h-6 border-2 border-signal-lime border-t-transparent rounded-full animate-spin" />
-        <span className="text-[12px] uppercase tracking-widest text-pearl">
+        <span className="text-note uppercase tracking-widest text-pearl">
           [ Initializing Interactive Studio Sandbox... ]
         </span>
       </div>
@@ -156,7 +156,7 @@ export function InteractiveEditorDemo({
 
                 <div className="flex items-center gap-2">
                   <Terminal size={12} className="text-signal-lime shrink-0" />
-                  <span className="font-jetbrains-mono text-[11px] uppercase tracking-[0.18em] text-pearl font-medium">
+                  <span className="font-jetbrains-mono text-eyebrow uppercase tracking-[0.18em] text-pearl font-medium">
                     {activeView === 'video'
                       ? t('landing.editor_demo.title_video', '[ PRESENTATION · GITASCII OVERVIEW ]')
                       : t(
@@ -164,7 +164,7 @@ export function InteractiveEditorDemo({
                           '[ LIVE INTERACTIVE STUDIO SANDBOX ]'
                         )}
                   </span>
-                  <span className="hidden sm:inline-block px-2 py-0.5 bg-signal-lime/10 border border-signal-lime/30 text-signal-lime font-jetbrains-mono text-[10px] uppercase tracking-wider">
+                  <span className="hidden sm:inline-block px-2 py-0.5 bg-signal-lime/10 border border-signal-lime/30 text-signal-lime font-jetbrains-mono text-caption uppercase tracking-wider">
                     {activeView === 'video'
                       ? t('landing.editor_demo.status_video', 'Video Preview')
                       : shouldLoadEditor
@@ -195,6 +195,14 @@ export function InteractiveEditorDemo({
             >
               {activeView === 'video' ? (
                 <div
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault()
+                      e.currentTarget.click()
+                    }
+                  }}
                   className="relative w-full h-full flex items-center justify-center bg-black overflow-hidden"
                   onMouseMove={handleVideoInteraction}
                   onClick={handleVideoInteraction}
@@ -273,7 +281,7 @@ export function InteractiveEditorDemo({
                             <span className="font-inter-tight text-[15px] sm:text-base font-semibold text-pearl leading-tight">
                               {t('landing.editor_demo.play_cta', 'Watch the Full Demo')}
                             </span>
-                            <span className="font-jetbrains-mono text-[10px] uppercase tracking-[0.18em] text-signal-lime/80">
+                            <span className="font-jetbrains-mono text-caption uppercase tracking-[0.18em] text-signal-lime/80">
                               {t(
                                 'landing.editor_demo.play_subtitle',
                                 '[ GitAscii · 40s overview ]'
@@ -296,7 +304,7 @@ export function InteractiveEditorDemo({
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-black/30 text-ash font-jetbrains-mono select-none">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-2 h-2 rounded-full bg-signal-lime animate-ping" />
-                    <span className="text-[13px] uppercase tracking-[0.2em] text-signal-lime font-medium">
+                    <span className="text-label uppercase tracking-[0.2em] text-signal-lime font-medium">
                       {t('landing.editor_demo.standby_title', '[ STANDBY · ZERO CPU MODE ]')}
                     </span>
                   </div>
@@ -306,7 +314,7 @@ export function InteractiveEditorDemo({
                       'Interactive canvas engine activates automatically as you scroll into this sandbox zone.'
                     )}
                   </p>
-                  <div className="flex items-center gap-2 text-[11px] text-pearl/50 border border-white/10 px-3 py-1.5 bg-white/5">
+                  <div className="flex items-center gap-2 text-eyebrow text-pearl/50 border border-white/10 px-3 py-1.5 bg-white/5">
                     <span>{t('landing.editor_demo.target_profile', 'Target profile:')}</span>
                     <span className="text-signal-lime">@{defaultUsername}</span>
                     <span>&bull;</span>
@@ -352,8 +360,9 @@ export function InteractiveEditorDemo({
               />
 
               <button
+                type="button"
                 onClick={() => setActiveView('video')}
-                className={`relative z-10 flex-1 min-w-[150px] sm:min-w-[170px] flex items-center justify-center gap-2.5 px-5 sm:px-7 py-2.5 rounded-full font-inter-tight text-[11px] sm:text-label font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-colors duration-200 cursor-pointer whitespace-nowrap ${
+                className={`relative z-10 flex-1 min-w-[150px] sm:min-w-[170px] flex items-center justify-center gap-2.5 px-5 sm:px-7 py-2.5 rounded-full font-inter-tight text-eyebrow sm:text-label font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                   activeView === 'video' ? 'text-signal-lime' : 'text-ash hover:text-pearl'
                 }`}
               >
@@ -369,11 +378,12 @@ export function InteractiveEditorDemo({
               </button>
 
               <button
+                type="button"
                 onClick={() => {
                   setShouldLoadEditor(true)
                   setActiveView('demo')
                 }}
-                className={`relative z-10 flex-1 min-w-[150px] sm:min-w-[170px] flex items-center justify-center gap-2.5 px-5 sm:px-7 py-2.5 rounded-full font-inter-tight text-[11px] sm:text-label font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-colors duration-200 cursor-pointer whitespace-nowrap ${
+                className={`relative z-10 flex-1 min-w-[150px] sm:min-w-[170px] flex items-center justify-center gap-2.5 px-5 sm:px-7 py-2.5 rounded-full font-inter-tight text-eyebrow sm:text-label font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                   activeView === 'demo' ? 'text-signal-lime' : 'text-ash hover:text-pearl'
                 }`}
               >

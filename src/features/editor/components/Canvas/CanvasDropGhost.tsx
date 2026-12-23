@@ -100,7 +100,7 @@ export function CanvasDropGhost({ containerRef, zoom }: CanvasDropGhostProps) {
       }}
       className="pointer-events-none rounded-xs border-2 border-dashed border-signal-lime bg-signal-lime/10 shadow-[0_0_25px_rgba(197,255,74,0.35)] items-center justify-center transition-opacity duration-100"
     >
-      <div className="px-3 py-1 rounded-xs bg-void-black/95 border border-signal-lime text-signal-lime font-jetbrains-mono text-[10px] font-bold tracking-wider uppercase shadow-xl flex items-center gap-1.5">
+      <div className="px-3 py-1 rounded-xs bg-void-black/95 border border-signal-lime text-signal-lime font-jetbrains-mono text-caption font-bold tracking-wider uppercase shadow-xl flex items-center gap-1.5">
         <Plus size={11} strokeWidth={3} />
         <span>
           {t('editor.canvas.drop_here', 'DROP HERE')} ({draggingWidget.width}×

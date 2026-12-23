@@ -13,11 +13,11 @@ export default function TemplatesShowcase() {
     <section id="templates" className="bg-carbon py-24 relative z-10">
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center justify-center px-4 py-1.5 border border-signal-lime text-signal-lime rounded-none text-eyebrow font-inter-tight font-medium tracking-[0.22em] bg-transparent mb-8 uppercase">
+          <div className="inline-flex items-center justify-center px-4 py-1.5 border border-signal-lime text-signal-lime rounded-none text-eyebrow font-inter-tight font-medium tracking-stamp bg-transparent mb-8 uppercase">
             {t('landing.templates.badge', '[ 13 TEMPLATES ]')}
           </div>
 
-          <span className="font-inter-tight text-eyebrow uppercase tracking-[0.22em] text-ash mb-4">
+          <span className="font-inter-tight text-eyebrow uppercase tracking-stamp text-ash mb-4">
             {t('landing.templates.eyebrow', '[ CHOOSE YOUR STYLE ]')}
           </span>
           <h2 className="font-pt-serif font-light text-heading text-chalk leading-[0.9] tracking-tight mb-6">
@@ -81,7 +81,7 @@ export default function TemplatesShowcase() {
             rel="noopener noreferrer"
             className="bg-onyx border-2 border-signal-lime rounded-none transition-all duration-300 cursor-pointer group flex flex-col hover:shadow-[0_0_30px_rgba(197,255,74,0.2)]"
           >
-            <div className="h-40 w-full bg-linear-to-br from-[#0a0a0a] to-[#1a1a0a] relative overflow-hidden flex items-center justify-center">
+            <div className="h-40 w-full bg-linear-to-br from-ink to-[#1a1a0a] relative overflow-hidden flex items-center justify-center">
               <div className="flex flex-col items-center gap-3 group-hover:scale-110 transition-transform duration-500">
                 <div className="p-3 rounded-full bg-signal-lime/10 border border-signal-lime/30 group-hover:bg-signal-lime/20 transition-colors">
                   <GitFork size={28} className="text-signal-lime" />

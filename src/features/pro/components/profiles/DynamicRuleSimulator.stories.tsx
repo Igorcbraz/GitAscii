@@ -116,7 +116,7 @@ const meta = {
   parameters: { layout: 'centered' },
   decorators: [
     (Story) => (
-      <div className="bg-[#080808] p-8 text-white max-w-2xl w-full">
+      <div className="bg-pitch p-8 text-white max-w-2xl w-full">
         <Story />
       </div>
     ),

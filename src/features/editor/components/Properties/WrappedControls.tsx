@@ -240,13 +240,13 @@ export function WrappedControls({ widget }: { widget: WidgetInstance }) {
                 key={key}
                 aria-pressed={active}
                 onClick={() => set('wrapPalette', key)}
-                className={`flex flex-col items-center gap-1 p-1.5 rounded-xs text-[10px] transition-all cursor-pointer border ${
+                className={`flex flex-col items-center gap-1 p-1.5 rounded-xs text-caption transition-all cursor-pointer border ${
                   active
                     ? 'border-signal-lime bg-signal-lime/15 text-signal-lime font-bold'
                     : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
                 }`}
               >
-                <span className="flex w-full h-3 overflow-hidden rounded-[2px] border border-black/30">
+                <span className="flex w-full h-3 overflow-hidden rounded-xs border border-black/30">
                   {colors.map((fill) => (
                     <span key={fill} className="flex-1" style={{ backgroundColor: fill }} />
                   ))}
@@ -751,7 +751,7 @@ export function WrappedControls({ widget }: { widget: WidgetInstance }) {
                     }`}
                   >
                     <span className="truncate">{r.name}</span>
-                    <span className="shrink-0 flex items-center gap-0.5 font-jetbrains-mono text-[10px]">
+                    <span className="shrink-0 flex items-center gap-0.5 font-jetbrains-mono text-caption">
                       <Star size={10} />
                       {r.stargazers_count}
                     </span>

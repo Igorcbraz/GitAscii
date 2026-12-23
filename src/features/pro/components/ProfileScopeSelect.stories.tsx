@@ -18,7 +18,7 @@ const meta: Meta<typeof ProfileScopeSelect> = {
   },
   decorators: [
     (Story) => (
-      <div className="p-8 bg-[#0a0a0a] text-white w-[300px]">
+      <div className="p-8 bg-ink text-white w-[300px]">
         <Story />
       </div>
     ),

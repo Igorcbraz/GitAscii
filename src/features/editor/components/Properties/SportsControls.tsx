@@ -160,7 +160,7 @@ export function SportsControls({
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-eyebrow">
           <span className="text-ash">{t('editor.properties.f1.constructor', 'Constructor')}</span>
-          <span className="text-chalk font-jetbrains-mono text-[10px]">{team[0]}</span>
+          <span className="text-chalk font-jetbrains-mono text-caption">{team[0]}</span>
         </div>
         <div className="grid grid-cols-2 gap-1 p-1 bg-carbon rounded-xs border border-graphite">
           {constructors.map(([name, color]) => {

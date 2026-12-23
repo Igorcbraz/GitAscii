@@ -49,20 +49,21 @@ export default function LanguageSelector({
   return (
     <div ref={containerRef} className={`relative inline-block text-left z-50 ${className}`}>
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label={t('common.select_language', 'Select language')}
         aria-expanded={isOpen}
-        className="inline-flex items-center justify-center gap-1.5 px-2.5 h-[32px] rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] text-xs font-mono text-[#8a8a8a] transition-colors hover:text-white cursor-pointer group"
+        className="inline-flex items-center justify-center gap-1.5 px-2.5 h-8 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] text-xs font-mono text-smoke transition-colors hover:text-white cursor-pointer group"
       >
         <Globe
-          className="w-3.5 h-3.5 text-[#777] group-hover:text-white transition-colors"
+          className="w-3.5 h-3.5 text-steel group-hover:text-white transition-colors"
           aria-hidden="true"
         />
-        <span className="uppercase tracking-wider text-[11px] group-hover:text-white transition-colors">
+        <span className="uppercase tracking-wider text-eyebrow group-hover:text-white transition-colors">
           {language}
         </span>
         <ChevronDown
-          className={`w-3 h-3 text-[#666] transition-transform duration-150 ${isOpen ? 'rotate-180 text-white' : 'group-hover:text-white'}`}
+          className={`w-3 h-3 text-pewter transition-transform duration-150 ${isOpen ? 'rotate-180 text-white' : 'group-hover:text-white'}`}
           aria-hidden="true"
         />
       </button>
@@ -76,6 +77,7 @@ export default function LanguageSelector({
           <div className="py-0.5 space-y-0.5" role="menu" aria-orientation="vertical">
             {languagesList.map((lang) => (
               <button
+                type="button"
                 key={lang.code}
                 onClick={() => {
                   setLanguage(lang.code)
@@ -84,7 +86,7 @@ export default function LanguageSelector({
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-xs transition-colors cursor-pointer ${
                   lang.code === language
                     ? 'bg-white/10 text-white font-medium'
-                    : 'text-[#888] hover:bg-white/[0.04] hover:text-white'
+                    : 'text-stone hover:bg-white/[0.04] hover:text-white'
                 }`}
                 role="menuitem"
               >
@@ -93,7 +95,7 @@ export default function LanguageSelector({
                   <span>{lang.label}</span>
                 </div>
                 {lang.code === language && (
-                  <Check className="w-3.5 h-3.5 text-[#c5ff4a] shrink-0" />
+                  <Check className="w-3.5 h-3.5 text-signal-lime shrink-0" />
                 )}
               </button>
             ))}

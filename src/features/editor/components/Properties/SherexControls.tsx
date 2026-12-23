@@ -229,7 +229,7 @@ export function SherexControls({ widget }: { widget: WidgetInstance }) {
                     }`}
                   >
                     <span className="truncate">{repo.name}</span>
-                    <span className="shrink-0 flex items-center gap-0.5 font-jetbrains-mono text-[10px]">
+                    <span className="shrink-0 flex items-center gap-0.5 font-jetbrains-mono text-caption">
                       <Star size={10} />
                       {repo.stargazers_count}
                     </span>

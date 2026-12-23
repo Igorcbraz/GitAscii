@@ -189,6 +189,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                   onMouseLeave={handleMouseLeave}
                 >
                   <button
+                    type="button"
                     onClick={() => setActiveDropdown(isOpened ? null : section.key)}
                     className={`group inline-flex items-center gap-1.5 px-3 py-1.5 font-inter-tight text-label font-medium uppercase tracking-[0.18em] transition-colors duration-200 cursor-pointer ${
                       isOpened || hasActiveChild
@@ -228,11 +229,11 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                         <div className="rounded-sm border border-graphite/80 bg-onyx/95 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.95)] overflow-hidden">
                           <div className="flex items-center justify-between px-4 py-2 bg-void-black border-b border-graphite/70 select-none">
                             <div className="flex items-center gap-2">
-                              <span className="font-jetbrains-mono text-[10px] uppercase text-ash tracking-widest">
+                              <span className="font-jetbrains-mono text-caption uppercase text-ash tracking-widest">
                                 {`// ${t(section.key, section.defaultLabel)}`}
                               </span>
                             </div>
-                            <span className="font-jetbrains-mono text-[9px] text-ash uppercase tracking-widest">
+                            <span className="font-jetbrains-mono text-micro text-ash uppercase tracking-widest">
                               GITASCII
                             </span>
                           </div>
@@ -252,7 +253,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                                   <div className="absolute top-0 right-0 w-36 h-36 bg-signal-lime/5 rounded-full blur-2xl pointer-events-none group-hover:bg-signal-lime/10 transition-colors" />
 
                                   <div className="flex items-center justify-between z-10">
-                                    <span className="font-jetbrains-mono text-[9px] uppercase tracking-widest text-signal-lime font-medium">
+                                    <span className="font-jetbrains-mono text-micro uppercase tracking-widest text-signal-lime font-medium">
                                       {item.badge ? `[ ${item.badge} ]` : '[ FEATURED ]'}
                                     </span>
                                     {item.isExternal ? (
@@ -268,7 +269,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                                         {t(`landing.navbar.item.${item.key}`, item.defaultTitle)}
                                       </span>
                                     </h4>
-                                    <p className="font-inter-tight text-[12px] text-bone/80 mt-1 leading-relaxed group-hover:text-white transition-colors">
+                                    <p className="font-inter-tight text-note text-bone/80 mt-1 leading-relaxed group-hover:text-white transition-colors">
                                       {t(`landing.navbar.item.${item.key}_desc`, item.defaultDesc)}
                                     </p>
                                   </div>
@@ -291,12 +292,12 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                                         {t(`landing.navbar.item.${item.key}`, item.defaultTitle)}
                                       </span>
                                       {item.badge && (
-                                        <span className="font-jetbrains-mono text-[9px] text-ash uppercase">
+                                        <span className="font-jetbrains-mono text-micro text-ash uppercase">
                                           · {item.badge}
                                         </span>
                                       )}
                                     </div>
-                                    <p className="font-inter-tight text-[12px] text-ash mt-0.5 leading-snug line-clamp-1 group-hover:text-bone transition-colors">
+                                    <p className="font-inter-tight text-note text-ash mt-0.5 leading-snug line-clamp-1 group-hover:text-bone transition-colors">
                                       {t(`landing.navbar.item.${item.key}_desc`, item.defaultDesc)}
                                     </p>
                                   </div>
@@ -342,7 +343,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                                   href={section.footerLink.href}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="font-inter-tight text-[12px] text-ash hover:text-signal-lime flex items-center gap-1.5 transition-colors duration-200 group"
+                                  className="font-inter-tight text-note text-ash hover:text-signal-lime flex items-center gap-1.5 transition-colors duration-200 group"
                                   onClick={() => setActiveDropdown(null)}
                                 >
                                   <span>
@@ -353,7 +354,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                               ) : (
                                 <Link
                                   href={section.footerLink.href}
-                                  className="font-inter-tight text-[12px] text-ash hover:text-signal-lime flex items-center gap-1.5 transition-colors duration-200 group"
+                                  className="font-inter-tight text-note text-ash hover:text-signal-lime flex items-center gap-1.5 transition-colors duration-200 group"
                                   onClick={() => setActiveDropdown(null)}
                                 >
                                   <span>
@@ -378,7 +379,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
               href={EXTERNAL_LINKS.GITHUB_REPO}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-2.5 h-[32px] font-inter-tight text-label font-medium text-ash transition-all duration-200 hover:text-white active:scale-[0.98] cursor-pointer group"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 h-8 font-inter-tight text-label font-medium text-ash transition-all duration-200 hover:text-white active:scale-98 cursor-pointer group"
               title={t('common.star_github', 'Star on GitHub')}
               aria-label={t('common.star_github', 'Star on GitHub')}
             >
@@ -389,7 +390,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
               <span className="h-3 w-px bg-graphite/60 mx-0.5" />
               <div className="flex items-center gap-1 text-ash group-hover:text-signal-lime transition-colors">
                 <Star className="size-3 fill-current" />
-                <span className="font-jetbrains-mono text-[11px]">{stars ?? ''}</span>
+                <span className="font-jetbrains-mono text-eyebrow">{stars ?? ''}</span>
               </div>
             </a>
 
@@ -402,7 +403,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                 onNavigate={navigateToGithubLogin}
                 rel="nofollow"
                 onClick={() => setIsLoginLoading(true)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-graphite/70 bg-gradient-to-r from-onyx via-carbon to-onyx px-3 h-[32px] w-[130px] font-inter-tight text-label font-medium text-white transition-all duration-300 ease-in-out hover:border-graphite hover:bg-carbon hover:shadow-[0_0_14px_rgba(197,255,74,0.15)] active:scale-[0.98] group cursor-pointer overflow-hidden relative"
+                className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-graphite/70 bg-gradient-to-r from-onyx via-carbon to-onyx px-3 h-8 w-[130px] font-inter-tight text-label font-medium text-white transition-all duration-300 ease-in-out hover:border-graphite hover:bg-carbon hover:shadow-[0_0_14px_rgba(197,255,74,0.15)] active:scale-98 group cursor-pointer overflow-hidden relative"
               >
                 <div className="absolute inset-0 bg-signal-lime/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 {isLoginLoading ? (
@@ -412,7 +413,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                 )}
                 <span className="font-inter-tight font-medium text-white tracking-wide z-10">
                   Log
-                  <span className="font-pt-serif italic text-signal-lime ml-0.5 font-light text-[14px]">
+                  <span className="font-pt-serif italic text-signal-lime ml-0.5 font-light text-body">
                     in
                   </span>
                 </span>
@@ -421,7 +422,8 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
           </div>
 
           <button
-            className="md:hidden text-white cursor-pointer transition-colors duration-300 ease-in-out hover:text-signal-lime min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-sm"
+            type="button"
+            className="md:hidden text-white cursor-pointer transition-colors duration-300 ease-in-out hover:text-signal-lime min-w-11 min-h-11 flex items-center justify-center p-2 rounded-sm"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={t('common.toggle_menu', 'Toggle menu')}
           >
@@ -434,7 +436,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
             {NAVBAR_DROPDOWN_SECTIONS.map((section) => (
               <div key={section.key} className="flex flex-col gap-2">
                 <div className="flex items-center gap-2 pb-1 border-b border-graphite/40">
-                  <span className="font-jetbrains-mono text-[10px] text-signal-lime font-bold uppercase tracking-widest">
+                  <span className="font-jetbrains-mono text-caption text-signal-lime font-bold uppercase tracking-widest">
                     ● {t(section.key, section.defaultLabel)}
                   </span>
                 </div>
@@ -497,7 +499,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
               <Link
                 href="/pro"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="inline-flex items-center justify-center gap-2 rounded-sm border border-signal-lime/40 bg-signal-lime/10 px-5 py-3 font-jetbrains-mono text-label font-bold text-signal-lime transition-all duration-300 w-full min-h-[44px] shadow-[0_0_12px_rgba(197,255,74,0.15)]"
+                className="inline-flex items-center justify-center gap-2 rounded-sm border border-signal-lime/40 bg-signal-lime/10 px-5 py-3 font-jetbrains-mono text-label font-bold text-signal-lime transition-all duration-300 w-full min-h-11 shadow-[0_0_12px_rgba(197,255,74,0.15)]"
               >
                 <Zap className="size-4 text-signal-lime" />
                 <span>{t('landing.nav.pro_dashboard', 'GITASCII PRO DASHBOARD')}</span>
@@ -508,7 +510,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                   <Link
                     href={`/${session.username}`}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="inline-flex items-center justify-center gap-2 rounded-sm border border-signal-lime/30 bg-onyx px-5 py-3 font-inter-tight text-label font-medium text-white hover:text-signal-lime transition-all duration-300 w-full min-h-[44px]"
+                    className="inline-flex items-center justify-center gap-2 rounded-sm border border-signal-lime/30 bg-onyx px-5 py-3 font-inter-tight text-label font-medium text-white hover:text-signal-lime transition-all duration-300 w-full min-h-11"
                   >
                     <Layers className="size-4 text-signal-lime" />
                     <span>{t('landing.nav.go_to_editor', 'Go to Editor')}</span>
@@ -517,18 +519,19 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                   <Link
                     href="/pro"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="inline-flex items-center justify-center gap-2 rounded-sm border border-signal-lime/40 bg-signal-lime/10 px-5 py-3 font-jetbrains-mono text-label font-bold text-signal-lime hover:bg-signal-lime/20 transition-all duration-300 w-full min-h-[44px] shadow-[0_0_12px_rgba(197,255,74,0.15)]"
+                    className="inline-flex items-center justify-center gap-2 rounded-sm border border-signal-lime/40 bg-signal-lime/10 px-5 py-3 font-jetbrains-mono text-label font-bold text-signal-lime hover:bg-signal-lime/20 transition-all duration-300 w-full min-h-11 shadow-[0_0_12px_rgba(197,255,74,0.15)]"
                   >
                     <Zap className="size-4 text-signal-lime" />
                     <span>{t('landing.nav.go_to_pro_dashboard', 'Go to Pro Dashboard')}</span>
                   </Link>
 
                   <button
+                    type="button"
                     onClick={() => {
                       setIsMobileMenuOpen(false)
                       handleLogout()
                     }}
-                    className="inline-flex items-center justify-center gap-2 rounded-sm border border-graphite bg-red-500/10 px-5 py-3 font-inter-tight text-label font-medium text-red-400 hover:bg-red-500/20 transition-all duration-300 w-full cursor-pointer min-h-[44px]"
+                    className="inline-flex items-center justify-center gap-2 rounded-sm border border-graphite bg-red-500/10 px-5 py-3 font-inter-tight text-label font-medium text-red-400 hover:bg-red-500/20 transition-all duration-300 w-full cursor-pointer min-h-11"
                   >
                     <LogOut className="size-4" />
                     <span>{t('editor.toolbar.logout', 'Sign Out')}</span>
@@ -541,7 +544,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                   onNavigate={navigateToGithubLogin}
                   rel="nofollow"
                   onClick={() => setIsLoginLoading(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-sm bg-signal-lime px-5 py-3 font-inter-tight text-label font-bold text-black transition-all duration-300 ease-in-out hover:brightness-110 w-full text-center cursor-pointer min-h-[44px]"
+                  className="inline-flex items-center justify-center gap-2 rounded-sm bg-signal-lime px-5 py-3 font-inter-tight text-label font-bold text-black transition-all duration-300 ease-in-out hover:brightness-110 w-full text-center cursor-pointer min-h-11"
                 >
                   {isLoginLoading ? (
                     <span className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
@@ -563,7 +566,7 @@ export default function Navbar({ initialStars }: { initialStars?: number } = {})
                 href={EXTERNAL_LINKS.GITHUB_REPO}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-graphite bg-onyx px-5 py-2.5 font-inter-tight text-label font-medium text-white transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] hover:border-signal-lime hover:bg-onyx/80 hover:shadow-[0_0_12px_rgba(197,255,74,0.4)] w-full text-center cursor-pointer group"
+                className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-graphite bg-onyx px-5 py-2.5 font-inter-tight text-label font-medium text-white transition-all duration-300 ease-in-out hover:scale-102 active:scale-98 hover:border-signal-lime hover:bg-onyx/80 hover:shadow-[0_0_12px_rgba(197,255,74,0.4)] w-full text-center cursor-pointer group"
               >
                 <Github className="size-4 text-ash group-hover:text-white transition-colors duration-300 ease-in-out" />
                 <span className="transition-colors duration-300 ease-in-out">

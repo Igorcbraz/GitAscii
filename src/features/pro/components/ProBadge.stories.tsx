@@ -11,7 +11,7 @@ const meta: Meta<typeof ProBadge> = {
   },
   decorators: [
     (Story) => (
-      <div className="p-8 bg-[#0a0a0a] text-white flex items-center justify-center gap-4">
+      <div className="p-8 bg-ink text-white flex items-center justify-center gap-4">
         <Story />
       </div>
     ),

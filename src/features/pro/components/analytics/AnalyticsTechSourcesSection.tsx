@@ -24,7 +24,7 @@ export const AnalyticsTechSourcesSection: React.FC<AnalyticsTechSourcesSectionPr
       <section className="space-y-6 scroll-mt-6">
         <div className="flex items-center justify-between border-b border-white/5 pb-2">
           <div className="flex items-center gap-2">
-            <Compass className="w-4 h-4 text-[#c5ff4a]" />
+            <Compass className="w-4 h-4 text-signal-lime" />
             <h2 className="text-sm font-semibold text-white uppercase tracking-wider">
               {t('pro.analytics.tech_title', 'Observed Request Metadata')}
             </h2>
@@ -35,12 +35,12 @@ export const AnalyticsTechSourcesSection: React.FC<AnalyticsTechSourcesSectionPr
         </div>
 
         <div className="grid grid-cols-1 gap-6">
-          <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+          <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
             <div>
               <h3 className="text-sm font-semibold text-white">
                 {t('pro.analytics.delivery_mode', 'Request Delivery Mode')}
               </h3>
-              <p className="text-xs text-[#8a8a8a] mt-0.5">
+              <p className="text-xs text-smoke mt-0.5">
                 {t(
                   'pro.analytics.delivery_mode_desc',
                   'GitHub Camo Proxy (README views) vs Direct HTTP (Portfolio / external embeds).'
@@ -90,7 +90,7 @@ export const AnalyticsTechSourcesSection: React.FC<AnalyticsTechSourcesSectionPr
       <section id="sources" className="space-y-6 scroll-mt-6">
         <div className="flex items-center justify-between border-b border-white/5 pb-2">
           <div className="flex items-center gap-2">
-            <Compass className="w-4 h-4 text-[#c5ff4a]" />
+            <Compass className="w-4 h-4 text-signal-lime" />
             <h2 className="text-sm font-semibold text-white uppercase tracking-wider">
               {t('pro.analytics.sources_title', 'Inbound Sources & Channels')}
             </h2>
@@ -99,12 +99,12 @@ export const AnalyticsTechSourcesSection: React.FC<AnalyticsTechSourcesSectionPr
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+          <div className="lg:col-span-2 p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
             <div>
               <h3 className="text-sm font-semibold text-white">
                 {t('pro.analytics.top_referrers', 'Inbound Sources & Referrers')}
               </h3>
-              <p className="text-xs text-[#8a8a8a] mt-0.5">
+              <p className="text-xs text-smoke mt-0.5">
                 {t(
                   'pro.analytics.top_referrers_desc',
                   'Where your README badge and profile requests originate from.'
@@ -120,12 +120,12 @@ export const AnalyticsTechSourcesSection: React.FC<AnalyticsTechSourcesSectionPr
             />
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+          <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
             <div>
               <h3 className="text-sm font-semibold text-white">
                 {t('pro.analytics.channel_dist', 'Traffic Channel Distribution')}
               </h3>
-              <p className="text-xs text-[#8a8a8a] mt-0.5">
+              <p className="text-xs text-smoke mt-0.5">
                 {t('pro.analytics.channel_dist_desc', 'Categorized traffic channels.')}
               </p>
             </div>

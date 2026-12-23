@@ -10,7 +10,7 @@ const meta: Meta<typeof CanvasStatusBar> = {
   },
   decorators: [
     (Story) => (
-      <div className="w-full flex items-end justify-center min-h-[100px] border border-graphite bg-black">
+      <div className="w-full flex items-end justify-center min-h-25 border border-graphite bg-black">
         <Story />
       </div>
     ),

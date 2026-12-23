@@ -111,7 +111,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
                 key={mode}
                 type="button"
                 onClick={() => handleUpdate({ modeTag: mode })}
-                className={`py-1 rounded-xs text-[10px] transition-all cursor-pointer border text-center ${
+                className={`py-1 rounded-xs text-caption transition-all cursor-pointer border text-center ${
                   modeTag === mode
                     ? 'bg-[#55ffff] text-black border-[#55ffff] font-bold'
                     : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -347,7 +347,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
             <button
               type="button"
               onClick={() => handleUpdate({ displayMode: 'both' })}
-              className={`py-1.5 rounded-xs text-[11px] font-medium transition-all cursor-pointer border text-center ${
+              className={`py-1.5 rounded-xs text-eyebrow font-medium transition-all cursor-pointer border text-center ${
                 displayMode === 'both'
                   ? 'bg-graphite text-[#55ffff] border-[#55ffff]/40 font-bold'
                   : 'text-ash hover:text-chalk border-transparent'
@@ -358,7 +358,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
             <button
               type="button"
               onClick={() => handleUpdate({ displayMode: 'logo' })}
-              className={`py-1.5 rounded-xs text-[11px] font-medium transition-all cursor-pointer border text-center ${
+              className={`py-1.5 rounded-xs text-eyebrow font-medium transition-all cursor-pointer border text-center ${
                 displayMode === 'logo'
                   ? 'bg-graphite text-[#55ffff] border-[#55ffff]/40 font-bold'
                   : 'text-ash hover:text-chalk border-transparent'
@@ -369,7 +369,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
             <button
               type="button"
               onClick={() => handleUpdate({ displayMode: 'name' })}
-              className={`py-1.5 rounded-xs text-[11px] font-medium transition-all cursor-pointer border text-center ${
+              className={`py-1.5 rounded-xs text-eyebrow font-medium transition-all cursor-pointer border text-center ${
                 displayMode === 'name'
                   ? 'bg-graphite text-[#55ffff] border-[#55ffff]/40 font-bold'
                   : 'text-ash hover:text-chalk border-transparent'
@@ -389,7 +389,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
               <button
                 type="button"
                 onClick={() => handleUpdate({ workflow: [] })}
-                className="text-[10px] text-red-400 hover:underline cursor-pointer"
+                className="text-caption text-red-400 hover:underline cursor-pointer"
               >
                 {t('editor.surveillance.clear', 'Limpar')}
               </button>
@@ -401,7 +401,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
               return (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-1.5 bg-[#050308] border border-[#55ffff]/30 px-2 py-0.5 text-[10px] text-[#e6fbfb]"
+                  className="inline-flex items-center gap-1.5 bg-[#050308] border border-[#55ffff]/30 px-2 py-0.5 text-caption text-[#e6fbfb]"
                 >
                   <img
                     src={`https://skillicons.dev/icons?i=${info.id === 'reactnative' ? 'react' : info.id}&theme=dark`}
@@ -454,7 +454,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
               <button
                 type="button"
                 onClick={() => handleUpdate({ languages: [] })}
-                className="text-[10px] text-red-400 hover:underline cursor-pointer"
+                className="text-caption text-red-400 hover:underline cursor-pointer"
               >
                 {t('editor.surveillance.clear', 'Limpar')}
               </button>
@@ -466,7 +466,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
               return (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-1.5 bg-[#050308] border border-[#c084fc]/30 px-2 py-0.5 text-[10px] text-[#d8b4fe]"
+                  className="inline-flex items-center gap-1.5 bg-[#050308] border border-[#c084fc]/30 px-2 py-0.5 text-caption text-[#d8b4fe]"
                 >
                   <img
                     src={`https://skillicons.dev/icons?i=${info.id === 'reactnative' ? 'react' : info.id}&theme=dark`}
@@ -515,7 +515,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
             <label className="text-eyebrow text-ash font-medium">
               {t('editor.surveillance.tech_catalog', 'Catálogo de Tecnologias')}
             </label>
-            <span className="text-[10px] text-ash">
+            <span className="text-caption text-ash">
               {t('editor.surveillance.click_to_add', 'Clique para adicionar')}
             </span>
           </div>
@@ -532,7 +532,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveTechCategory(cat.id)}
-                className={`px-2 py-1 rounded-xs text-[10px] transition-all cursor-pointer whitespace-nowrap border ${
+                className={`px-2 py-1 rounded-xs text-caption transition-all cursor-pointer whitespace-nowrap border ${
                   activeTechCategory === cat.id
                     ? 'bg-[#55ffff]/15 text-[#55ffff] border-[#55ffff]/40 font-bold'
                     : 'bg-graphite text-ash border-transparent hover:text-chalk'
@@ -553,7 +553,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
                 'editor.surveillance.search_catalog',
                 'Buscar no catálogo (ex: React, Rust, Docker)...'
               )}
-              className="w-full bg-graphite border border-graphite text-chalk text-[11px] pl-8 pr-2 py-1.5 rounded-xs focus:border-[#55ffff] focus:outline-none"
+              className="w-full bg-graphite border border-graphite text-chalk text-eyebrow pl-8 pr-2 py-1.5 rounded-xs focus:border-[#55ffff] focus:outline-none"
             />
           </div>
 
@@ -584,7 +584,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
                       }
                     }
                   }}
-                  className={`flex items-center gap-1.5 p-1 rounded-xs text-[10px] transition-all cursor-pointer border text-left truncate ${
+                  className={`flex items-center gap-1.5 p-1 rounded-xs text-caption transition-all cursor-pointer border text-left truncate ${
                     isSelected
                       ? 'bg-[#55ffff]/20 text-[#55ffff] border-[#55ffff]/50 font-bold'
                       : 'bg-graphite/40 text-ash border-graphite/30 hover:border-slate hover:text-chalk'
@@ -631,7 +631,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
           />
         </div>
 
-        <div className="p-2.5 bg-[#050308] border border-[#55ffff]/20 text-[11px] text-ash space-y-1">
+        <div className="p-2.5 bg-[#050308] border border-[#55ffff]/20 text-eyebrow text-ash space-y-1">
           <div className="text-[#55ffff] font-bold">» Live Session Metrics:</div>
           <div>• Repos: {githubData?.user.public_repos ?? 0}</div>
           <div>• Stars: {githubData?.totalStars ?? 0}</div>
@@ -694,7 +694,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
             <button
               type="button"
               onClick={setRandomQuote}
-              className="text-[10px] text-[#55ffff] hover:underline cursor-pointer"
+              className="text-caption text-[#55ffff] hover:underline cursor-pointer"
             >
               {t('editor.surveillance.random_quote', '🎲 Random Quote')}
             </button>
@@ -776,7 +776,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
             <button
               type="button"
               onClick={() => handleModeChange('grid')}
-              className={`py-1.5 rounded-xs text-[11px] transition-all cursor-pointer border text-center ${
+              className={`py-1.5 rounded-xs text-eyebrow transition-all cursor-pointer border text-center ${
                 renderMode === 'grid'
                   ? 'bg-[#55ffff] text-black border-[#55ffff] font-bold'
                   : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -787,7 +787,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
             <button
               type="button"
               onClick={() => handleModeChange('single')}
-              className={`py-1.5 rounded-xs text-[11px] transition-all cursor-pointer border text-center ${
+              className={`py-1.5 rounded-xs text-eyebrow transition-all cursor-pointer border text-center ${
                 renderMode === 'single'
                   ? 'bg-[#55ffff] text-black border-[#55ffff] font-bold'
                   : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -813,7 +813,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
                   key={feed.id}
                   type="button"
                   onClick={() => handleUpdate({ selectedFeed: feed.id })}
-                  className={`py-1 rounded-xs text-[10px] transition-all cursor-pointer border text-center ${
+                  className={`py-1 rounded-xs text-caption transition-all cursor-pointer border text-center ${
                     selectedFeed === feed.id
                       ? 'bg-[#55ffff] text-black border-[#55ffff] font-bold'
                       : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
@@ -859,7 +859,7 @@ export function SurveillanceControls({ instanceId, widgetId, config }: Surveilla
                     referenceTag: p.ref,
                   })
                 }
-                className={`py-1.5 px-2 rounded-xs text-[10px] transition-all cursor-pointer border text-left truncate ${
+                className={`py-1.5 px-2 rounded-xs text-caption transition-all cursor-pointer border text-left truncate ${
                   title === p.label
                     ? 'bg-[#55ffff]/15 text-[#55ffff] border-[#55ffff] font-bold'
                     : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'

@@ -298,7 +298,7 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-[11px] uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-eyebrow uppercase tracking-[0.2em]">
             <TerminalIcon className="w-3.5 h-3.5" />
             <span>{t('landing.editor_demo.badge', '[ LIVE EDITOR SANDBOX ]')}</span>
           </div>
@@ -330,13 +330,13 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
               <div className="h-4 w-px bg-graphite hidden sm:block" />
 
               <div className="flex items-center gap-2">
-                <span className="font-jetbrains-mono text-[11px] uppercase tracking-wider text-ash hidden md:inline">
+                <span className="font-jetbrains-mono text-eyebrow uppercase tracking-wider text-ash hidden md:inline">
                   Template:
                 </span>
                 <select
                   value={activeThemeId}
                   onChange={(e) => setActiveThemeId(e.target.value)}
-                  className="bg-carbon border border-graphite text-chalk font-jetbrains-mono text-[11px] px-2.5 py-1 uppercase tracking-wider focus:border-signal-lime focus:outline-none cursor-pointer"
+                  className="bg-carbon border border-graphite text-chalk font-jetbrains-mono text-eyebrow px-2.5 py-1 uppercase tracking-wider focus:border-signal-lime focus:outline-none cursor-pointer"
                 >
                   {DEMO_THEMES.map((th) => (
                     <option key={th.id} value={th.id} className="bg-carbon text-chalk">
@@ -349,8 +349,9 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
 
             <div className="flex items-center bg-carbon border border-graphite p-0.5">
               <button
+                type="button"
                 onClick={() => setViewMode('gitascii')}
-                className={`px-3 py-1 font-jetbrains-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 py-1 font-jetbrains-mono text-eyebrow uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
                   viewMode === 'gitascii'
                     ? 'bg-signal-lime text-carbon font-semibold shadow-xs'
                     : 'text-ash hover:text-chalk'
@@ -360,8 +361,9 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                 <span>Canvas</span>
               </button>
               <button
+                type="button"
                 onClick={() => setViewMode('github')}
-                className={`px-3 py-1 font-jetbrains-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 py-1 font-jetbrains-mono text-eyebrow uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
                   viewMode === 'github'
                     ? 'bg-signal-lime text-carbon font-semibold shadow-xs'
                     : 'text-ash hover:text-chalk'
@@ -373,8 +375,9 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="hidden lg:flex items-center gap-1 bg-carbon border border-graphite px-2 py-1 font-jetbrains-mono text-[11px]">
+              <div className="hidden lg:flex items-center gap-1 bg-carbon border border-graphite px-2 py-1 font-jetbrains-mono text-eyebrow">
                 <button
+                  type="button"
                   onClick={() => setZoomLevel((z) => Math.max(50, z - 10))}
                   className="text-ash hover:text-chalk cursor-pointer"
                   title="Zoom Out"
@@ -383,6 +386,7 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                 </button>
                 <span className="text-ash/80 px-1">{zoomLevel}%</span>
                 <button
+                  type="button"
                   onClick={() => setZoomLevel((z) => Math.min(150, z + 10))}
                   className="text-ash hover:text-chalk cursor-pointer"
                   title="Zoom In"
@@ -392,8 +396,9 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
               </div>
 
               <button
+                type="button"
                 onClick={handleScrollToHero}
-                className="px-3.5 py-1.5 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-[12px] uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                className="px-3.5 py-1.5 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-note uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
               >
                 <span>Launch Studio</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -401,9 +406,9 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
             </div>
           </div>
 
-          <div className="bg-onyx border-b border-graphite px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-[12px] font-inter-tight select-none">
+          <div className="bg-onyx border-b border-graphite px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-note font-inter-tight select-none">
             <div className="flex items-center gap-2">
-              <span className="text-signal-lime font-jetbrains-mono font-semibold uppercase tracking-wider text-[11px]">
+              <span className="text-signal-lime font-jetbrains-mono font-semibold uppercase tracking-wider text-eyebrow">
                 [ SANDBOX PREVIEW ]
               </span>
               <span className="text-pearl">
@@ -412,8 +417,9 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-ash font-jetbrains-mono text-[11px]">
+            <div className="flex items-center gap-2 text-ash font-jetbrains-mono text-eyebrow">
               <button
+                type="button"
                 onClick={handleCopy}
                 className="hover:text-signal-lime flex items-center gap-1 cursor-pointer transition-colors"
               >
@@ -431,11 +437,11 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
             <div className="lg:col-span-3 bg-void-black/80 border-b lg:border-b-0 lg:border-r border-graphite p-4 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between pb-2 border-b border-graphite">
-                  <div className="flex items-center gap-2 text-chalk font-inter-tight font-semibold text-[13px]">
+                  <div className="flex items-center gap-2 text-chalk font-inter-tight font-semibold text-label">
                     <Grid className="w-4 h-4 text-signal-lime" />
                     <span>Widget Library</span>
                   </div>
-                  <span className="font-jetbrains-mono text-[10px] text-ash uppercase">
+                  <span className="font-jetbrains-mono text-caption text-ash uppercase">
                     {activeWidgetIds.length}/{CATALOG_WIDGETS.length} Active
                   </span>
                 </div>
@@ -447,16 +453,17 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search 70+ widgets..."
-                    className="w-full pl-8 pr-3 py-1.5 bg-carbon border border-graphite text-[12px] text-chalk font-jetbrains-mono focus:border-signal-lime focus:outline-none"
+                    className="w-full pl-8 pr-3 py-1.5 bg-carbon border border-graphite text-note text-chalk font-jetbrains-mono focus:border-signal-lime focus:outline-none"
                   />
                 </div>
 
                 <div className="flex gap-1 overflow-x-auto pb-1 no-scrollbar">
                   {['all', 'essential', 'stats', 'interactive'].map((cat) => (
                     <button
+                      type="button"
                       key={cat}
                       onClick={() => setActiveCategory(cat)}
-                      className={`px-2 py-0.5 text-[10px] font-jetbrains-mono uppercase tracking-wider border transition-colors cursor-pointer shrink-0 ${
+                      className={`px-2 py-0.5 text-caption font-jetbrains-mono uppercase tracking-wider border transition-colors cursor-pointer shrink-0 ${
                         activeCategory === cat
                           ? 'border-signal-lime bg-signal-lime/10 text-chalk'
                           : 'border-graphite bg-carbon text-ash hover:text-chalk'
@@ -473,6 +480,17 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                     const isSelected = selectedInstanceId === `demo-${widget.id}`
                     return (
                       <div
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (
+                            e.target === e.currentTarget &&
+                            (e.key === 'Enter' || e.key === ' ')
+                          ) {
+                            e.preventDefault()
+                            e.currentTarget.click()
+                          }
+                        }}
                         key={widget.id}
                         onClick={() => {
                           if (!isActive) toggleWidget(widget.id)
@@ -488,22 +506,23 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-inter-tight font-medium text-[12px] text-chalk truncate">
+                            <span className="font-inter-tight font-medium text-note text-chalk truncate">
                               {widget.name}
                             </span>
                             {isActive && <Check className="w-3 h-3 text-signal-lime shrink-0" />}
                           </div>
-                          <span className="font-jetbrains-mono text-[10px] text-ash truncate block">
+                          <span className="font-jetbrains-mono text-caption text-ash truncate block">
                             {widget.desc}
                           </span>
                         </div>
 
                         <button
+                          type="button"
                           onClick={(e) => {
                             e.stopPropagation()
                             toggleWidget(widget.id)
                           }}
-                          className={`px-2 py-1 text-[10px] font-jetbrains-mono uppercase tracking-wider border shrink-0 transition-colors ${
+                          className={`px-2 py-1 text-caption font-jetbrains-mono uppercase tracking-wider border shrink-0 transition-colors ${
                             isActive
                               ? 'border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20'
                               : 'border-signal-lime/40 bg-signal-lime/10 text-signal-lime hover:bg-signal-lime/20'
@@ -520,7 +539,7 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
               <div className="pt-3 border-t border-graphite">
                 <Link
                   href="/widgets"
-                  className="w-full py-2 bg-carbon hover:bg-onyx text-ash hover:text-signal-lime border border-graphite text-[11px] font-jetbrains-mono uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2 bg-carbon hover:bg-onyx text-ash hover:text-signal-lime border border-graphite text-eyebrow font-jetbrains-mono uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span>Browse 70+ Widget Catalog</span>
                   <ArrowRight className="w-3 h-3" />
@@ -542,7 +561,7 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                   />
                 ) : (
                   /* GitHub Profile Mockup View */
-                  <div className="w-full max-w-[720px] bg-[#0d1117] border border-[#30363d] p-4 text-[#c9d1d9] font-sans text-[12px] space-y-4">
+                  <div className="w-full max-w-[720px] bg-[#0d1117] border border-[#30363d] p-4 text-[#c9d1d9] font-sans text-note space-y-4">
                     <div className="flex items-center gap-3 pb-3 border-b border-[#30363d]">
                       <div className="w-8 h-8 rounded-full bg-carbon border border-graphite overflow-hidden">
                         <Image
@@ -556,12 +575,12 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                       </div>
                       <div>
                         <div className="font-semibold text-white">Igor Braz</div>
-                        <div className="text-[11px] text-[#8b949e]">Igorcbraz / README.md</div>
+                        <div className="text-eyebrow text-[#8b949e]">Igorcbraz / README.md</div>
                       </div>
                     </div>
 
                     <div className="p-3 bg-[#161b22] border border-[#30363d] rounded-md">
-                      <div className="font-mono text-[11px] text-[#8b949e] mb-2 flex items-center gap-1">
+                      <div className="font-mono text-eyebrow text-[#8b949e] mb-2 flex items-center gap-1">
                         <Code2 className="w-3 h-3 text-signal-lime" />
                         <span>Rendered &lt;picture&gt; SVG preview on github.com</span>
                       </div>
@@ -575,7 +594,7 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                 )}
               </div>
 
-              <div className="pt-3 flex items-center justify-between text-ash font-jetbrains-mono text-[11px]">
+              <div className="pt-3 flex items-center justify-between text-ash font-jetbrains-mono text-eyebrow">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-signal-lime animate-pulse" />
                   <span>Canvas Width: 800px · Responsive SVG</span>
@@ -587,17 +606,17 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
             <div className="lg:col-span-3 bg-void-black/80 border-t lg:border-t-0 lg:border-l border-graphite p-4 flex flex-col justify-between">
               <div className="space-y-5">
                 <div className="flex items-center justify-between pb-2 border-b border-graphite">
-                  <div className="flex items-center gap-2 text-chalk font-inter-tight font-semibold text-[13px]">
+                  <div className="flex items-center gap-2 text-chalk font-inter-tight font-semibold text-label">
                     <Sliders className="w-4 h-4 text-signal-lime" />
                     <span>Properties Inspector</span>
                   </div>
-                  <span className="font-jetbrains-mono text-[10px] text-signal-lime uppercase">
+                  <span className="font-jetbrains-mono text-caption text-signal-lime uppercase">
                     Live
                   </span>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="font-jetbrains-mono text-[11px] uppercase tracking-wider text-ash flex items-center gap-1.5">
+                  <label className="font-jetbrains-mono text-eyebrow uppercase tracking-wider text-ash flex items-center gap-1.5">
                     <Palette className="w-3.5 h-3.5 text-signal-lime" />
                     Palette Presets
                   </label>
@@ -605,6 +624,7 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                   <div className="grid grid-cols-2 gap-2">
                     {DEMO_THEMES.map((th) => (
                       <button
+                        type="button"
                         key={th.id}
                         onClick={() => setActiveThemeId(th.id)}
                         className={`p-2 border text-left flex items-center gap-2 transition-all cursor-pointer ${
@@ -617,13 +637,13 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                           className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20"
                           style={{ backgroundColor: th.accent }}
                         />
-                        <span className="font-jetbrains-mono text-[10px] truncate">{th.name}</span>
+                        <span className="font-jetbrains-mono text-caption truncate">{th.name}</span>
                       </button>
                     ))}
                   </div>
                 </div>
 
-                <div className="p-3 bg-carbon border border-graphite space-y-2 font-jetbrains-mono text-[11px]">
+                <div className="p-3 bg-carbon border border-graphite space-y-2 font-jetbrains-mono text-eyebrow">
                   <div className="flex justify-between">
                     <span className="text-ash">Accent:</span>
                     <span style={{ color: activeTheme.accent }}>{activeTheme.accent}</span>
@@ -643,14 +663,14 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
                 </div>
 
                 <div className="p-3 bg-onyx border border-signal-lime/30 space-y-1.5">
-                  <span className="font-jetbrains-mono text-[10px] text-signal-lime uppercase tracking-wider block">
+                  <span className="font-jetbrains-mono text-caption text-signal-lime uppercase tracking-wider block">
                     Active Widget
                   </span>
-                  <div className="font-inter-tight font-medium text-[13px] text-chalk">
+                  <div className="font-inter-tight font-medium text-label text-chalk">
                     {CATALOG_WIDGETS.find((w) => `demo-${w.id}` === selectedInstanceId)?.name ||
                       'Stats Card'}
                   </div>
-                  <p className="font-inter-tight text-[11px] text-ash">
+                  <p className="font-inter-tight text-eyebrow text-ash">
                     SVG vectors re-render on the fly at 60fps on every configuration update.
                   </p>
                 </div>
@@ -658,8 +678,9 @@ export function LandingMiniEditor({ readmesCount = 12400 }: { readmesCount?: num
 
               <div className="pt-3 border-t border-graphite space-y-2">
                 <button
+                  type="button"
                   onClick={handleScrollToHero}
-                  className="w-full py-2.5 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-[13px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-2.5 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-label flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Wand2 className="w-4 h-4" />
                   <span>Open with Your GitHub</span>

@@ -28,11 +28,11 @@ export const EmailNotificationsDashboardSkeleton: React.FC = () => {
   ]
 
   return (
-    <div className="flex-1 flex h-screen overflow-hidden bg-[#0a0a0a] max-w-full">
-      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-[#080808] border-r border-white/[0.06] select-none p-3 space-y-4">
+    <div className="flex-1 flex h-screen overflow-hidden bg-ink max-w-full">
+      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-pitch border-r border-white/[0.06] select-none p-3 space-y-4">
         <div className="space-y-4">
           <div className="space-y-0.5 pt-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#555] px-1 pb-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-flint px-1 pb-1 block">
               {t('pro.emails.nav_management', 'E-mail Management')}
             </span>
             <nav className="space-y-0.5">
@@ -40,11 +40,11 @@ export const EmailNotificationsDashboardSkeleton: React.FC = () => {
                 <div
                   key={sec.id}
                   className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded text-xs ${
-                    sec.active ? 'bg-white/[0.07] text-white font-medium' : 'text-[#666]'
+                    sec.active ? 'bg-white/[0.07] text-white font-medium' : 'text-pewter'
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className={sec.active ? 'text-[#c5ff4a]' : 'text-[#555]'}>
+                    <span className={sec.active ? 'text-signal-lime' : 'text-flint'}>
                       {sec.icon}
                     </span>
                     <span>{sec.label}</span>
@@ -55,13 +55,13 @@ export const EmailNotificationsDashboardSkeleton: React.FC = () => {
             </nav>
           </div>
         </div>
-        <div className="flex items-center justify-between px-1 pb-1 text-[10px] font-mono text-[#555]">
+        <div className="flex items-center justify-between px-1 pb-1 text-caption font-mono text-flint">
           <span>{t('pro.emails.delivery_sla', 'Delivery SLA')}</span>
           <ProSkeleton className="h-2.5 w-8 bg-emerald-500/10" />
         </div>
       </aside>
 
-      <div className="flex-1 flex flex-col h-screen overflow-y-auto overflow-x-hidden min-w-0 max-w-full bg-[#0a0a0a]">
+      <div className="flex-1 flex flex-col h-screen overflow-y-auto overflow-x-hidden min-w-0 max-w-full bg-ink">
         <ProHeader
           title={t('pro.emails.title', 'Email Notifications & Dispatch Logs')}
           subtitle={t(
@@ -70,12 +70,12 @@ export const EmailNotificationsDashboardSkeleton: React.FC = () => {
           )}
           actions={
             <div className="flex items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-black bg-[#c5ff4a] rounded shadow-[0_0_10px_rgba(197,255,74,0.15)]">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-black bg-signal-lime rounded shadow-[0_0_10px_rgba(197,255,74,0.15)]">
                 <Send className="w-3.5 h-3.5" />
                 <span>{t('pro.emails.send_test_btn', 'Send Test Digest')}</span>
               </div>
-              <div className="p-2 rounded bg-white/[0.04] border border-white/[0.08] text-[#7a7a7a]">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#c5ff4a]" />
+              <div className="p-2 rounded bg-white/[0.04] border border-white/[0.08] text-ash">
+                <RefreshCw className="w-3.5 h-3.5 animate-spin text-signal-lime" />
               </div>
             </div>
           }
@@ -103,32 +103,32 @@ export const EmailNotificationsDashboardSkeleton: React.FC = () => {
                 sub: t('pro.emails.kpi_dkim_sub', 'DKIM & SPF'),
               },
             ].map(({ label, sub, emerald, lime }) => (
-              <div key={label} className="bg-[#0c0c0c] px-5 py-4 space-y-1 font-mono">
-                <span className="text-[9px] uppercase tracking-widest text-[#555]">{label}</span>
+              <div key={label} className="bg-obsidian px-5 py-4 space-y-1 font-mono">
+                <span className="text-micro uppercase tracking-widest text-flint">{label}</span>
                 <ProSkeleton
-                  className={`h-6 w-16 ${emerald ? 'bg-emerald-500/10' : lime ? 'bg-[#c5ff4a]/10' : ''}`}
+                  className={`h-6 w-16 ${emerald ? 'bg-emerald-500/10' : lime ? 'bg-signal-lime/10' : ''}`}
                 />
-                <span className="text-[10px] text-[#555] block">{sub}</span>
+                <span className="text-caption text-flint block">{sub}</span>
               </div>
             ))}
           </div>
 
           <div className="flex items-center gap-2.5 px-4 py-2.5 rounded border border-white/[0.06]">
-            <Mail className="w-3.5 h-3.5 text-[#c5ff4a] shrink-0" />
+            <Mail className="w-3.5 h-3.5 text-signal-lime shrink-0" />
             <span className="text-xs font-semibold text-white">
               {t('pro.emails.active_recipient_label', 'Active Recipient:')}
             </span>
-            <ProSkeleton className="h-4 w-48 bg-[#c5ff4a]/10 rounded" />
+            <ProSkeleton className="h-4 w-48 bg-signal-lime/10 rounded" />
             <ProBadge variant="emerald" size="sm">
               {t('pro.emails.verified_inbox', 'Verified Inbox')}
             </ProBadge>
           </div>
 
-          <section className="rounded border border-white/[0.06] bg-[#0c0c0c]">
+          <section className="rounded border border-white/[0.06] bg-obsidian">
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06]">
               <div className="flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-[#c5ff4a]" />
-                <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+                <Mail className="w-3.5 h-3.5 text-signal-lime" />
+                <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
                   {t('pro.emails.history_title', 'Dispatch History')}
                 </h3>
               </div>
@@ -140,8 +140,8 @@ export const EmailNotificationsDashboardSkeleton: React.FC = () => {
                 ].map((tab, idx) => (
                   <span
                     key={tab}
-                    className={`px-2.5 py-0.5 text-[10px] font-mono font-medium rounded-sm ${
-                      idx === 0 ? 'bg-[#c5ff4a] text-black font-semibold' : 'text-[#555]'
+                    className={`px-2.5 py-0.5 text-caption font-mono font-medium rounded-sm ${
+                      idx === 0 ? 'bg-signal-lime text-black font-semibold' : 'text-flint'
                     }`}
                   >
                     {tab}
@@ -153,7 +153,7 @@ export const EmailNotificationsDashboardSkeleton: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs font-mono">
                 <thead>
-                  <tr className="border-b border-white/[0.05] text-[#555] text-[10px] uppercase tracking-wider">
+                  <tr className="border-b border-white/[0.05] text-flint text-caption uppercase tracking-wider">
                     <th className="py-2.5 px-4">
                       {t('pro.emails.th_template', 'Template / Event')}
                     </th>
@@ -174,7 +174,7 @@ export const EmailNotificationsDashboardSkeleton: React.FC = () => {
                         <div className="flex items-center gap-2">
                           <span
                             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                              item.isDigest ? 'bg-[#c5ff4a]' : 'bg-rose-400'
+                              item.isDigest ? 'bg-signal-lime' : 'bg-rose-400'
                             }`}
                           />
                           <ProSkeleton className="h-3 w-28" />
@@ -184,7 +184,7 @@ export const EmailNotificationsDashboardSkeleton: React.FC = () => {
                         <ProSkeleton className="h-3 w-52" />
                       </td>
                       <td className="py-2.5 px-4">
-                        <ProSkeleton className="h-3 w-16 bg-[#c5ff4a]/10" />
+                        <ProSkeleton className="h-3 w-16 bg-signal-lime/10" />
                       </td>
                       <td className="py-2.5 px-4">
                         <ProBadge variant={item.status} size="sm">
@@ -205,8 +205,8 @@ export const EmailNotificationsDashboardSkeleton: React.FC = () => {
 
           <div className="flex items-center gap-2 pb-2">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
-            <p className="text-[11px] text-[#5a5a5a]">
-              <strong className="text-[#7a7a7a]">
+            <p className="text-eyebrow text-[#5a5a5a]">
+              <strong className="text-ash">
                 {t('pro.emails.footer_notice_title', 'Resend SLA & Delivery:')}{' '}
               </strong>
               {t(

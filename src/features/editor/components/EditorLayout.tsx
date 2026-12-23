@@ -498,7 +498,7 @@ export function EditorLayout({
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-6">
           <div className="flex flex-col items-center w-full max-w-2xl mx-auto">
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both delay-100 mb-8">
-              <span className="flex items-center gap-2 font-inter-tight text-eyebrow font-medium uppercase tracking-[0.22em] text-ash">
+              <span className="flex items-center gap-2 font-inter-tight text-eyebrow font-medium uppercase tracking-stamp text-ash">
                 <Terminal size={11} className="text-signal-lime shrink-0" />
                 {t('editor.onboarding.eyebrow', '[ GITASCII · NEW PROFILE ]')}
               </span>
@@ -520,6 +520,7 @@ export function EditorLayout({
             </p>
             <div className="animate-in fade-in slide-in-from-bottom-8 duration-700 fill-mode-both delay-500 flex flex-col gap-3 w-full">
               <button
+                type="button"
                 onClick={() => {
                   const config = generateBestProfile(githubData)
                   config.username = username
@@ -533,7 +534,7 @@ export function EditorLayout({
                   }
                   setShowOnboarding(false)
                 }}
-                className="group relative w-full flex items-center gap-5 px-6 py-5 bg-signal-lime text-black rounded-sm shadow-[0_0_20px_rgba(197,255,74,0.3)] hover:shadow-[0_0_32px_rgba(197,255,74,0.55)] hover:brightness-105 hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 cursor-pointer text-left"
+                className="group relative w-full flex items-center gap-5 px-6 py-5 bg-signal-lime text-black rounded-sm shadow-[0_0_20px_rgba(197,255,74,0.3)] hover:shadow-[0_0_32px_rgba(197,255,74,0.55)] hover:brightness-105 hover:scale-101 active:scale-99 transition-all duration-300 cursor-pointer text-left"
               >
                 <div className="shrink-0 w-10 h-10 bg-black/15 rounded-sm flex items-center justify-center">
                   <Sparkles size={20} className="text-black" />
@@ -556,6 +557,7 @@ export function EditorLayout({
               </button>
 
               <button
+                type="button"
                 onClick={() => {
                   const config = createConfiguration(
                     githubData.user.id,
@@ -662,6 +664,7 @@ export function EditorLayout({
           <div className="flex items-center gap-3 shrink-0">
             {!session && (
               <button
+                type="button"
                 onClick={() => {
                   useEditorStore.getState().saveLocalDraft()
                   const returnPath =
@@ -674,6 +677,7 @@ export function EditorLayout({
               </button>
             )}
             <button
+              type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('openExportGuide'))}
               className="flex items-center gap-1 text-caption text-ash hover:text-white transition-colors cursor-pointer"
             >
@@ -739,6 +743,7 @@ export function EditorLayout({
           </div>
           <div className="lg:hidden flex border-t border-graphite bg-void-black shrink-0 pb-safe z-50">
             <button
+              type="button"
               onClick={() => setActiveMobilePanel('widgets')}
               className={`flex-1 flex flex-col items-center justify-center py-2 text-caption font-medium uppercase tracking-wider transition-colors ${
                 activeMobilePanel === 'widgets' ? 'text-signal-lime' : 'text-ash'
@@ -748,6 +753,7 @@ export function EditorLayout({
               {t('editor.mobile.widgets', 'Widgets')}
             </button>
             <button
+              type="button"
               onClick={() => setActiveMobilePanel('canvas')}
               className={`flex-1 flex flex-col items-center justify-center py-2 text-caption font-medium uppercase tracking-wider transition-colors ${
                 activeMobilePanel === 'canvas' ? 'text-signal-lime' : 'text-ash'
@@ -757,6 +763,7 @@ export function EditorLayout({
               {t('editor.mobile.canvas', 'Canvas')}
             </button>
             <button
+              type="button"
               onClick={() => setActiveMobilePanel('properties')}
               className={`flex-1 flex flex-col items-center justify-center py-2 text-caption font-medium uppercase tracking-wider transition-colors ${
                 activeMobilePanel === 'properties' ? 'text-signal-lime' : 'text-ash'

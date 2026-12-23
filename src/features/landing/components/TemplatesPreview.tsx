@@ -86,7 +86,7 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-3xl mx-auto space-y-4"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-[11px] uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-eyebrow uppercase tracking-[0.2em]">
             <LayoutTemplate className="w-3.5 h-3.5" />
             <ShinyText speed={3}>
               [ <AnimatedCounter value={count} suffix="+" />{' '}
@@ -132,10 +132,10 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-graphite/80">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-jetbrains-mono text-[11px] text-signal-lime uppercase tracking-wider">
+                      <span className="font-jetbrains-mono text-eyebrow text-signal-lime uppercase tracking-wider">
                         [ tpl:
                       </span>
-                      <span className="px-2 py-0.5 bg-carbon border border-graphite rounded-none font-jetbrains-mono text-[10px] uppercase text-ash">
+                      <span className="px-2 py-0.5 bg-carbon border border-graphite rounded-none font-jetbrains-mono text-caption uppercase text-ash">
                         {t(
                           'landing.templates.widgets_placed',
                           `${activeTemplate.layout.length} Widgets Placed`,
@@ -152,7 +152,7 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
 
                   <div className="flex items-center gap-2 bg-carbon px-3 py-1.5 border border-graphite">
                     <Palette size={13} className="text-ash" />
-                    <span className="font-jetbrains-mono text-[10px] text-ash uppercase">
+                    <span className="font-jetbrains-mono text-caption text-ash uppercase">
                       {t('landing.templates.palette', 'Palette:')}
                     </span>
                     <div className="flex items-center gap-1.5">
@@ -175,7 +175,7 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
                   </div>
                 </div>
 
-                <p className="font-inter-tight text-[13px] text-bone leading-relaxed">
+                <p className="font-inter-tight text-label text-bone leading-relaxed">
                   {activeTemplate.description}
                 </p>
 
@@ -199,20 +199,20 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="font-jetbrains-mono text-[10px] uppercase text-ash mr-1 flex items-center gap-1">
+                  <span className="font-jetbrains-mono text-caption uppercase text-ash mr-1 flex items-center gap-1">
                     <Layers size={10} className="text-signal-lime" />
                     {t('landing.templates.included', 'Included:')}
                   </span>
                   {activeTemplate.layout.slice(0, 6).map((w, wIdx) => (
                     <span
                       key={wIdx}
-                      className="px-2 py-0.5 border border-graphite rounded-none font-jetbrains-mono text-[9px] uppercase text-pearl bg-carbon"
+                      className="px-2 py-0.5 border border-graphite rounded-none font-jetbrains-mono text-micro uppercase text-pearl bg-carbon"
                     >
                       {w.widgetId}
                     </span>
                   ))}
                   {activeTemplate.layout.length > 6 && (
-                    <span className="px-2 py-0.5 border border-graphite rounded-none font-jetbrains-mono text-[9px] uppercase text-ash bg-carbon">
+                    <span className="px-2 py-0.5 border border-graphite rounded-none font-jetbrains-mono text-micro uppercase text-ash bg-carbon">
                       {t(
                         'landing.templates.more_widgets',
                         `+${activeTemplate.layout.length - 6} more`,
@@ -225,11 +225,11 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
                 </div>
 
                 <div className="pt-3 border-t border-graphite/60 flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-jetbrains-mono text-[11px] text-ash">
+                  <span className="font-jetbrains-mono text-eyebrow text-ash">
                     {t('landing.templates.engine_layout', 'Engine Layout:')}{' '}
                     <code className="text-signal-lime">{activeTemplate.id}.json</code>
                   </span>
-                  <span className="font-jetbrains-mono text-[10px] text-signal-lime uppercase">
+                  <span className="font-jetbrains-mono text-caption text-signal-lime uppercase">
                     {t('landing.templates.vector_mode', '[ Pixel-Perfect Vector Mode ]')}
                   </span>
                 </div>
@@ -244,7 +244,7 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex flex-col justify-between gap-3"
           >
-            <div className="flex items-center justify-between px-1 pb-2 border-b border-graphite text-ash font-jetbrains-mono text-[11px] uppercase relative">
+            <div className="flex items-center justify-between px-1 pb-2 border-b border-graphite text-ash font-jetbrains-mono text-eyebrow uppercase relative">
               <span>{t('landing.templates.presets_header', 'Layout Presets')}</span>
               <span>
                 {t(
@@ -300,13 +300,13 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
                         />
                         <div className="min-w-0">
                           <h4
-                            className={`font-inter-tight font-semibold text-[13px] truncate transition-colors ${
+                            className={`font-inter-tight font-semibold text-label truncate transition-colors ${
                               isSelected ? 'text-signal-lime' : 'text-chalk'
                             }`}
                           >
                             {template.name}
                           </h4>
-                          <p className="font-inter-tight text-[11px] text-ash truncate mt-0.5">
+                          <p className="font-inter-tight text-eyebrow text-ash truncate mt-0.5">
                             {template.description}
                           </p>
                         </div>
@@ -314,7 +314,7 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
 
                       <div className="flex items-center gap-1.5 shrink-0">
                         <span
-                          className={`font-jetbrains-mono text-[9px] uppercase px-2 py-0.5 border ${
+                          className={`font-jetbrains-mono text-micro uppercase px-2 py-0.5 border ${
                             isSelected
                               ? 'border-signal-lime/40 bg-signal-lime/10 text-signal-lime'
                               : 'border-graphite bg-carbon text-ash'
@@ -337,7 +337,7 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
                     <Grid size={13} />
                   </div>
                   <div>
-                    <h4 className="font-inter-tight font-semibold text-[12px] text-signal-lime leading-tight group-hover:text-signal-lime-hover transition-colors truncate">
+                    <h4 className="font-inter-tight font-semibold text-note text-signal-lime leading-tight group-hover:text-signal-lime-hover transition-colors truncate">
                       {t(
                         'landing.templates.more_templates',
                         `+${Object.values(TEMPLATE_PRESETS).filter((p) => p.id !== 'blank').length - templateList.length} Templates Disponíveis`,
@@ -349,12 +349,12 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
                         }
                       )}
                     </h4>
-                    <p className="font-inter-tight text-[10px] text-ash leading-tight mt-0.5">
+                    <p className="font-inter-tight text-caption text-ash leading-tight mt-0.5">
                       {t('landing.templates.more_templates_desc', 'Explore o diretório completo')}
                     </p>
                   </div>
                 </div>
-                <span className="font-jetbrains-mono text-[9px] text-signal-lime uppercase px-2 py-0.5 border border-signal-lime/40 bg-signal-lime/10 flex items-center gap-1 shrink-0 group-hover:border-signal-lime transition-colors">
+                <span className="font-jetbrains-mono text-micro text-signal-lime uppercase px-2 py-0.5 border border-signal-lime/40 bg-signal-lime/10 flex items-center gap-1 shrink-0 group-hover:border-signal-lime transition-colors">
                   <span>{t('landing.templates.more_templates_badge', 'Explorar')}</span>
                   <span
                     aria-hidden="true"

@@ -107,7 +107,7 @@ export function GitFutCardControls({ instanceId, config }: { instanceId: string;
             <Shield size={14} className="text-amber-400" />
             <span>{t('editor.gitfut.country_title', 'Bandeira')}</span>
           </div>
-          <span className="text-[10px] font-jetbrains-mono text-ash/80 flex items-center gap-1">
+          <span className="text-caption font-jetbrains-mono text-ash/80 flex items-center gap-1">
             {activeCountry ? (
               <>
                 <img
@@ -158,7 +158,7 @@ export function GitFutCardControls({ instanceId, config }: { instanceId: string;
             <button
               type="button"
               onClick={() => handleCountrySelect('')}
-              className="text-[11px] font-inter-tight text-ash hover:text-amber-300 underline cursor-pointer"
+              className="text-eyebrow font-inter-tight text-ash hover:text-amber-300 underline cursor-pointer"
             >
               {t('editor.gitfut.reset_country', 'Remover override')}
             </button>
@@ -190,7 +190,7 @@ export function GitFutCardControls({ instanceId, config }: { instanceId: string;
               <button
                 type="button"
                 onClick={resetVisualState}
-                className="flex items-center gap-1 text-emerald-400 hover:underline cursor-pointer text-[11px]"
+                className="flex items-center gap-1 text-emerald-400 hover:underline cursor-pointer text-eyebrow"
               >
                 <RotateCcw size={12} /> {t('editor.gitfut.reset', 'Resetar Ângulo')}
               </button>
@@ -198,6 +198,14 @@ export function GitFutCardControls({ instanceId, config }: { instanceId: string;
 
             <div className="flex justify-center py-1">
               <div
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault()
+                    e.currentTarget.click()
+                  }
+                }}
                 ref={cardRef}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
@@ -259,13 +267,13 @@ export function GitFutCardControls({ instanceId, config }: { instanceId: string;
             <Trophy size={13} className="text-emerald-400" />
             {t('editor.gitfut.how_scouting_works', 'Como funciona o cálculo das notas (/99)')}
           </span>
-          <span className="font-jetbrains-mono text-[10px] text-emerald-400">
+          <span className="font-jetbrains-mono text-caption text-emerald-400">
             {showSignals ? '[-]' : '[+]'}
           </span>
         </button>
 
         {showSignals && (
-          <div className="mt-2 p-2.5 rounded-xs bg-[#05140b] border border-emerald-500/20 space-y-2 text-[11px] font-jetbrains-mono text-ash/90">
+          <div className="mt-2 p-2.5 rounded-xs bg-[#05140b] border border-emerald-500/20 space-y-2 text-eyebrow font-jetbrains-mono text-ash/90">
             <div className="grid grid-cols-2 gap-2">
               <div className="p-1.5 rounded bg-black/40 border border-emerald-500/10">
                 <span className="text-emerald-400 font-bold">PAC (Pace):</span>{' '}
@@ -292,7 +300,7 @@ export function GitFutCardControls({ instanceId, config }: { instanceId: string;
                 {t('editor.gitfut.phy_desc', 'Contribuições vitalícias')}
               </div>
             </div>
-            <p className="text-[10px] text-emerald-300/80 pt-1 border-t border-emerald-500/10">
+            <p className="text-caption text-emerald-300/80 pt-1 border-t border-emerald-500/10">
               {t(
                 'editor.gitfut.special_cards',
                 '* Cartas especiais: Bronze (≤64), Silver (65–74), Gold (75–84), TOTY (85–89), Icon (90+).'

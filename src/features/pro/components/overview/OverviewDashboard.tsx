@@ -80,7 +80,7 @@ export const OverviewDashboard: React.FC = () => {
         )}
         actions={
           <div className="flex items-center gap-2.5">
-            <div className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] text-[11px] font-mono text-[#8a8a8a]">
+            <div className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] text-eyebrow font-mono text-smoke">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-white/80">
                 {t('pro.overview.live_indicator', 'Edge Telemetry Live')}
@@ -88,13 +88,14 @@ export const OverviewDashboard: React.FC = () => {
             </div>
 
             <button
+              type="button"
               onClick={() => fetchData(false)}
               disabled={refreshing}
-              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[#8a8a8a] hover:text-white transition-all cursor-pointer disabled:opacity-50"
+              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-smoke hover:text-white transition-all cursor-pointer disabled:opacity-50"
               title={t('pro.overview.refresh_title', 'Refresh dashboard metrics')}
             >
               <RefreshCw
-                className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#c5ff4a]' : ''}`}
+                className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-signal-lime' : ''}`}
               />
             </button>
 
@@ -103,7 +104,7 @@ export const OverviewDashboard: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white/90 hover:text-white transition-all"
             >
               <span>{t('pro.overview.analytics_btn', 'Analytics')}</span>
-              <ArrowRight className="w-3 h-3 text-[#c5ff4a]" />
+              <ArrowRight className="w-3 h-3 text-signal-lime" />
             </Link>
           </div>
         }
@@ -114,6 +115,7 @@ export const OverviewDashboard: React.FC = () => {
           <div className="p-3 rounded bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs flex items-center justify-between">
             <span>{error}</span>
             <button
+              type="button"
               onClick={() => fetchData(false)}
               className="underline hover:text-rose-300 cursor-pointer"
             >
@@ -126,11 +128,11 @@ export const OverviewDashboard: React.FC = () => {
 
         <OverviewQuickInsights data={data} />
 
-        <section className="rounded border border-white/[0.06] bg-[#0c0c0c] p-4 sm:p-5 space-y-3">
+        <section className="rounded border border-white/[0.06] bg-obsidian p-4 sm:p-5 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-white/[0.06] pb-3">
             <div>
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                <TrendingUp className="w-3.5 h-3.5 text-signal-lime" />
                 <h2 className="text-xs font-semibold text-white tracking-tight">
                   {t('pro.overview.chart_title', 'Traffic & Engagement Trends')}
                 </h2>
@@ -138,7 +140,7 @@ export const OverviewDashboard: React.FC = () => {
                   {t('pro.overview.chart_badge', '30 Days')}
                 </ProBadge>
               </div>
-              <p className="text-[11px] text-[#666] mt-0.5">
+              <p className="text-eyebrow text-pewter mt-0.5">
                 {t(
                   'pro.overview.chart_subtitle',
                   'Aggregated daily profile badge impressions, unique visitors, and cache volume.'
@@ -148,7 +150,7 @@ export const OverviewDashboard: React.FC = () => {
 
             <div className="flex items-center gap-2.5">
               {data?.avgDailyViews !== undefined && (
-                <div className="text-[10px] font-mono text-[#8a8a8a] bg-white/[0.03] border border-white/5 px-2 py-0.5 rounded">
+                <div className="text-caption font-mono text-smoke bg-white/[0.03] border border-white/5 px-2 py-0.5 rounded">
                   {t('pro.overview.avg_label', 'Avg:')}{' '}
                   <span className="text-white font-bold">
                     {data.avgDailyViews.toLocaleString()}
@@ -158,7 +160,7 @@ export const OverviewDashboard: React.FC = () => {
               )}
               <Link
                 href="/pro/analytics"
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#c5ff4a] hover:underline"
+                className="inline-flex items-center gap-1 text-eyebrow font-medium text-signal-lime hover:underline"
               >
                 <span>{t('pro.overview.deep_dive', 'Deep Dive')}</span>
                 <ArrowRight className="w-3 h-3" />
@@ -182,7 +184,7 @@ export const OverviewDashboard: React.FC = () => {
         </div>
 
         {socialProof && socialProof.count > 0 && (
-          <div className="flex items-center justify-center py-3 border border-white/[0.04] bg-[#0a0a0a] rounded">
+          <div className="flex items-center justify-center py-3 border border-white/[0.04] bg-ink rounded">
             <ProSocialProof
               count={socialProof.count}
               usernames={socialProof.usernames}
@@ -191,11 +193,11 @@ export const OverviewDashboard: React.FC = () => {
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-[11px] text-[#666] pt-1 pb-2">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-eyebrow text-pewter pt-1 pb-2">
           <div className="flex items-center gap-2 min-w-0">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span className="truncate">
-              <strong className="text-[#888]">
+              <strong className="text-stone">
                 {t('pro.overview.privacy_title', 'LGPD & GDPR Compliant:')}
               </strong>{' '}
               {t(
@@ -205,7 +207,7 @@ export const OverviewDashboard: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 text-[10px] font-mono shrink-0 text-[#666]">
+          <div className="flex items-center gap-2.5 text-caption font-mono shrink-0 text-pewter">
             <Link href="/pro/analytics" className="hover:text-white transition-colors">
               {t('pro.sidebar.nav.analytics', 'Analytics')}
             </Link>

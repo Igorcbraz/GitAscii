@@ -85,10 +85,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       case 'primary':
       default:
         return {
-          icon: <Info className="w-5 h-5 text-[#c5ff4a]" />,
-          iconBg: 'bg-[#c5ff4a]/10 border-[#c5ff4a]/20',
+          icon: <Info className="w-5 h-5 text-signal-lime" />,
+          iconBg: 'bg-signal-lime/10 border-signal-lime/20',
           btnConfirm:
-            'bg-[#c5ff4a] hover:bg-[#b0f533] text-black font-semibold shadow-[0_0_15px_rgba(197,255,74,0.25)]',
+            'bg-signal-lime hover:bg-signal-lime-hover text-black font-semibold shadow-[0_0_15px_rgba(197,255,74,0.25)]',
         }
     }
   }
@@ -100,7 +100,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       data-strobi-blocking
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-fade-in"
     >
-      <div className="w-full max-w-md p-6 rounded-2xl bg-[#111111] border border-white/10 shadow-2xl space-y-5 relative">
+      <div className="w-full max-w-md p-6 rounded-2xl bg-charcoal border border-white/10 shadow-2xl space-y-5 relative">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className={`p-2.5 rounded-xl border ${styles.iconBg} shrink-0`}>{styles.icon}</div>
@@ -109,9 +109,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={handleClose}
             disabled={isLoading}
-            className="p-1 rounded-lg text-[#8a8a8a] hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50 cursor-pointer"
+            className="p-1 rounded-lg text-smoke hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -123,6 +124,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
         <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-white/5">
           <button
+            type="button"
             onClick={handleClose}
             disabled={isLoading}
             className="px-4 py-2 text-xs font-medium text-white/80 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition-all disabled:opacity-50 cursor-pointer"
@@ -130,6 +132,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             {resolvedCancelLabel}
           </button>
           <button
+            type="button"
             onClick={() => void onConfirm()}
             disabled={isLoading}
             className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs rounded-lg transition-all border border-transparent disabled:opacity-50 cursor-pointer ${styles.btnConfirm}`}

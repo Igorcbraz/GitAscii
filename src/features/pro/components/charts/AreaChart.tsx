@@ -81,7 +81,7 @@ export const AreaChart: React.FC<AreaChartProps> = ({
     return (
       <div
         style={{ height }}
-        className={`flex items-center justify-center text-xs text-[#8a8a8a] bg-white/[0.02] rounded-xl border border-white/5 ${className}`}
+        className={`flex items-center justify-center text-xs text-smoke bg-white/[0.02] rounded-xl border border-white/5 ${className}`}
       >
         {t(
           'pro.charts.no_timeseries_data',
@@ -137,23 +137,25 @@ export const AreaChart: React.FC<AreaChartProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
+            type="button"
             onClick={() => setActiveSeries((s) => ({ ...s, views: !s.views }))}
-            className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono transition-all cursor-pointer border ${
+            className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-eyebrow font-mono transition-all cursor-pointer border ${
               activeSeries.views
-                ? 'bg-[#c5ff4a]/15 border-[#c5ff4a]/40 text-[#c5ff4a]'
-                : 'bg-white/5 border-white/5 text-[#666]'
+                ? 'bg-signal-lime/15 border-signal-lime/40 text-signal-lime'
+                : 'bg-white/5 border-white/5 text-pewter'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#c5ff4a]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-signal-lime" />
             <span>{t('pro.common.views', 'Views')}</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveSeries((s) => ({ ...s, uniques: !s.uniques }))}
-            className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono transition-all cursor-pointer border ${
+            className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-eyebrow font-mono transition-all cursor-pointer border ${
               activeSeries.uniques
                 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'
-                : 'bg-white/5 border-white/5 text-[#666]'
+                : 'bg-white/5 border-white/5 text-pewter'
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -161,11 +163,12 @@ export const AreaChart: React.FC<AreaChartProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveSeries((s) => ({ ...s, cacheHits: !s.cacheHits }))}
-            className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono transition-all cursor-pointer border ${
+            className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-eyebrow font-mono transition-all cursor-pointer border ${
               activeSeries.cacheHits
                 ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-400'
-                : 'bg-white/5 border-white/5 text-[#666]'
+                : 'bg-white/5 border-white/5 text-pewter'
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
@@ -173,11 +176,12 @@ export const AreaChart: React.FC<AreaChartProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveSeries((s) => ({ ...s, camoViews: !s.camoViews }))}
-            className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono transition-all cursor-pointer border ${
+            className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-eyebrow font-mono transition-all cursor-pointer border ${
               activeSeries.camoViews
                 ? 'bg-purple-500/15 border-purple-500/40 text-purple-400'
-                : 'bg-white/5 border-white/5 text-[#666]'
+                : 'bg-white/5 border-white/5 text-pewter'
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
@@ -186,7 +190,7 @@ export const AreaChart: React.FC<AreaChartProps> = ({
         </div>
 
         {showPreviousPeriod && (
-          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#777]">
+          <div className="flex items-center gap-1.5 text-eyebrow font-mono text-steel">
             <span className="w-3 h-0.5 bg-white/40 border-t border-dashed border-white/60" />
             <span>{t('pro.stat.prev_period', 'Prev. Period')}</span>
           </div>
@@ -195,19 +199,19 @@ export const AreaChart: React.FC<AreaChartProps> = ({
 
       {activePoint && hoverIndex !== null && (
         <div
-          className="absolute z-20 pointer-events-none transform -translate-x-1/2 bg-[#1c1c1c]/95 border border-white/15 px-3 py-2 rounded-lg shadow-2xl backdrop-blur-md text-[11px] space-y-1"
+          className="absolute z-20 pointer-events-none transform -translate-x-1/2 bg-[#1c1c1c]/95 border border-white/15 px-3 py-2 rounded-lg shadow-2xl backdrop-blur-md text-eyebrow space-y-1"
           style={{
             left: `${Math.min(85, Math.max(15, (getX(hoverIndex) / width) * 100))}%`,
             top: '26px',
           }}
         >
-          <div className="font-mono text-[#8a8a8a] text-[10px] border-b border-white/5 pb-0.5 flex items-center justify-between gap-2">
+          <div className="font-mono text-smoke text-caption border-b border-white/5 pb-0.5 flex items-center justify-between gap-2">
             <span>{formatXAxisDate(activePoint.date)}</span>
-            <span className="text-[#666]">{activePoint.date}</span>
+            <span className="text-pewter">{activePoint.date}</span>
           </div>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 font-mono text-[10px]">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 font-mono text-caption">
             <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#c5ff4a]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-signal-lime" />
               <span className="text-white font-bold">
                 {activePoint.views.toLocaleString()} {t('pro.common.views', 'views')}
               </span>
@@ -232,7 +236,7 @@ export const AreaChart: React.FC<AreaChartProps> = ({
             </div>
           </div>
           {showPreviousPeriod && activePoint.previousPeriodViews !== undefined && (
-            <div className="text-[9px] font-mono text-[#8a8a8a] pt-0.5 border-t border-white/5 flex items-center justify-between">
+            <div className="text-micro font-mono text-smoke pt-0.5 border-t border-white/5 flex items-center justify-between">
               <span>{t('pro.stat.prev_label', 'Prev:')}</span>
               <span className="text-white/80">
                 {activePoint.previousPeriodViews.toLocaleString()} {t('pro.common.views', 'views')}

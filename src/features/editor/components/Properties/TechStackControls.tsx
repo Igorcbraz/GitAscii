@@ -110,6 +110,7 @@ export function TechStackControls({ instanceId, config }: TechStackControlsProps
           </span>
           {selectedTechs.length > 0 && (
             <button
+              type="button"
               onClick={clearAll}
               className="text-caption text-red-400 hover:underline cursor-pointer"
             >
@@ -131,6 +132,14 @@ export function TechStackControls({ instanceId, config }: TechStackControlsProps
               const info = TECH_CATALOG.find((t) => t.id === techId)
               return (
                 <div
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault()
+                      e.currentTarget.click()
+                    }
+                  }}
                   key={techId}
                   onClick={() => toggleTech(techId)}
                   className="group flex items-center gap-1 bg-graphite border border-signal-lime/40 text-signal-lime px-2 py-0.5 rounded-xs text-eyebrow font-jetbrains-mono cursor-pointer hover:bg-red-500/20 hover:border-red-500 hover:text-red-400 transition-colors"
@@ -252,6 +261,7 @@ export function TechStackControls({ instanceId, config }: TechStackControlsProps
         <div className="flex gap-1 overflow-x-auto pb-1 text-caption">
           {(['all', 'languages', 'frontend', 'backend', 'devops'] as const).map((cat) => (
             <button
+              type="button"
               key={cat}
               onClick={() => setActiveCategory(cat)}
               className={`px-2 py-0.5 rounded-xs capitalize shrink-0 transition-colors cursor-pointer border ${
@@ -270,6 +280,14 @@ export function TechStackControls({ instanceId, config }: TechStackControlsProps
             const isSelected = selectedTechs.includes(tech.id)
             return (
               <div
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault()
+                    e.currentTarget.click()
+                  }
+                }}
                 key={tech.id}
                 onClick={() => toggleTech(tech.id)}
                 className={`p-2 rounded-xs border flex flex-col items-center justify-center gap-1 cursor-pointer transition-all duration-150 relative ${

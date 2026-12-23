@@ -340,11 +340,11 @@ export function WidgetPreviewTooltip({
       <div className="flex items-center justify-between pb-2 mb-2 border-b border-graphite gap-2">
         <div className="flex items-center gap-1.5 overflow-hidden">
           <span className="w-1.5 h-1.5 rounded-full bg-signal-lime animate-pulse shrink-0" />
-          <span className="font-inter-tight text-caption font-medium uppercase tracking-[0.16em] text-signal-lime truncate">
+          <span className="font-inter-tight text-caption font-medium uppercase tracking-eyebrow text-signal-lime truncate">
             [ {t('editor.sidebar.preview', 'PREVIEW')}: {translatedName} ]
           </span>
           {widgetItem.badge && (
-            <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded border bg-emerald-500/10 text-emerald-400 border-emerald-500/30 uppercase tracking-wider shrink-0">
+            <span className="text-micro font-semibold px-1.5 py-0.5 rounded border bg-emerald-500/10 text-emerald-400 border-emerald-500/30 uppercase tracking-wider shrink-0">
               {translatedBadgeText}
             </span>
           )}
@@ -358,7 +358,7 @@ export function WidgetPreviewTooltip({
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-6 gap-2 animate-fade-in text-center">
             <div className="w-6 h-6 border-2 border-signal-lime/20 border-t-signal-lime rounded-full animate-spin" />
-            <span className="font-jetbrains-mono text-[10px] text-signal-lime tracking-widest uppercase animate-pulse">
+            <span className="font-jetbrains-mono text-caption text-signal-lime tracking-widest uppercase animate-pulse">
               [ {t('editor.sidebar.loading_preview', 'Carregando recurso externo...')} ]
             </span>
           </div>

@@ -77,7 +77,7 @@ export default function GuidesPage() {
       </div>
 
       <section className="py-16 px-6 max-w-5xl mx-auto text-center">
-        <span className="font-jetbrains-mono text-caption uppercase tracking-[0.22em] text-ash mb-4 block">
+        <span className="font-jetbrains-mono text-caption uppercase tracking-stamp text-ash mb-4 block">
           {t('guides.curated_knowledge', '[ CURATED KNOWLEDGE BASE & RESOURCES ]')}
         </span>
         <h1 className="font-pt-serif font-light text-4xl md:text-heading-lg leading-tight mb-6">
@@ -139,7 +139,7 @@ export default function GuidesPage() {
                 <span className="font-jetbrains-mono text-caption text-signal-lime uppercase tracking-widest bg-carbon px-2.5 py-1 border border-graphite">
                   [ {guide.publisherBadge} ]
                 </span>
-                <span className="font-jetbrains-mono text-[11px] text-ash uppercase tracking-wider">
+                <span className="font-jetbrains-mono text-eyebrow text-ash uppercase tracking-wider">
                   {guide.readTime}
                 </span>
               </div>

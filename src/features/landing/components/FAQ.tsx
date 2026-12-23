@@ -36,7 +36,7 @@ export function FAQ() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-center mb-16 space-y-4"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-[11px] uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-eyebrow uppercase tracking-[0.2em]">
             <HelpCircle className="w-3.5 h-3.5" />
             <ShinyText speed={3}>{t('landing.faq.eyebrow', '[ QUESTIONS & ANSWERS ]')}</ShinyText>
           </div>
@@ -96,8 +96,9 @@ export function FAQ() {
                     : 'bg-carbon/60 border-graphite hover:border-ash/60 hover:bg-onyx/50'
                 }`}
               >
-                <h3 className="m-0 text-[16px] font-normal">
+                <h3 className="m-0 text-base font-normal">
                   <button
+                    type="button"
                     onClick={() => toggleOpen(index)}
                     data-faq-trigger="true"
                     aria-expanded={isOpen}
@@ -109,7 +110,7 @@ export function FAQ() {
                         {qNumber}
                       </span>
                       <span
-                        className={`font-inter-tight font-medium text-[15px] sm:text-[16px] transition-colors duration-200 ${
+                        className={`font-inter-tight font-medium text-[15px] sm:text-base transition-colors duration-200 ${
                           isOpen ? 'text-signal-lime' : 'text-chalk group-hover:text-white'
                         }`}
                       >

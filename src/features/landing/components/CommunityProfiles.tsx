@@ -180,7 +180,7 @@ export function CommunityProfiles({
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-3xl mx-auto space-y-4"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-[11px] uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-eyebrow uppercase tracking-[0.2em]">
             <Users className="w-3.5 h-3.5" />
             <ShinyText speed={3}>
               [ <AnimatedCounter value={resolvedProfilesCount} suffix="+" />{' '}
@@ -211,7 +211,7 @@ export function CommunityProfiles({
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex flex-col justify-between gap-3"
           >
-            <div className="flex items-center justify-between px-1 pb-2 border-b border-graphite text-ash font-jetbrains-mono text-[11px] uppercase relative">
+            <div className="flex items-center justify-between px-1 pb-2 border-b border-graphite text-ash font-jetbrains-mono text-eyebrow uppercase relative">
               <span>{t('landing.community.verified_devs', 'Verified Developers')}</span>
               <span>
                 {t(
@@ -236,7 +236,7 @@ export function CommunityProfiles({
                     onClick={() => handleSelectProfile(p.username)}
                     whileHover={{ x: 4 }}
                     transition={{ duration: 0.15 }}
-                    className={`p-3 border transition-colors duration-200 cursor-pointer relative overflow-hidden select-none flex-1 min-h-[64px] flex flex-col justify-center ${
+                    className={`p-3 border transition-colors duration-200 cursor-pointer relative overflow-hidden select-none flex-1 min-h-16 flex flex-col justify-center ${
                       isSelected
                         ? 'bg-onyx border-signal-lime shadow-[0_0_20px_rgba(197,255,74,0.12)]'
                         : 'bg-carbon/70 border-graphite hover:border-ash/60 hover:bg-onyx/50'
@@ -274,17 +274,17 @@ export function CommunityProfiles({
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
                             <span
-                              className={`font-inter-tight font-semibold text-[13px] truncate transition-colors ${
+                              className={`font-inter-tight font-semibold text-label truncate transition-colors ${
                                 isSelected ? 'text-signal-lime' : 'text-chalk'
                               }`}
                             >
                               @{p.username}
                             </span>
-                            <span className="font-jetbrains-mono text-[10px] text-ash shrink-0">
+                            <span className="font-jetbrains-mono text-caption text-ash shrink-0">
                               [ 0{idx + 1} ]
                             </span>
                           </div>
-                          <span className="font-inter-tight text-[11px] text-ash truncate block">
+                          <span className="font-inter-tight text-eyebrow text-ash truncate block">
                             {p.role}
                           </span>
                         </div>
@@ -292,7 +292,7 @@ export function CommunityProfiles({
 
                       <div className="flex flex-col items-end shrink-0 gap-1">
                         <span
-                          className={`font-jetbrains-mono text-[9px] uppercase px-2 py-0.5 border ${
+                          className={`font-jetbrains-mono text-micro uppercase px-2 py-0.5 border ${
                             isSelected
                               ? 'border-signal-lime/40 bg-signal-lime/10 text-signal-lime'
                               : 'border-graphite bg-carbon text-ash'
@@ -308,21 +308,21 @@ export function CommunityProfiles({
 
               <Link
                 href="/explore"
-                className="p-3 border border-dashed border-signal-lime/50 bg-signal-lime/5 hover:bg-signal-lime/10 hover:border-signal-lime transition-all duration-300 cursor-pointer flex items-center justify-between group min-h-[64px] select-none"
+                className="p-3 border border-dashed border-signal-lime/50 bg-signal-lime/5 hover:bg-signal-lime/10 hover:border-signal-lime transition-all duration-300 cursor-pointer flex items-center justify-between group min-h-16 select-none"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="p-2 rounded-xs bg-signal-lime text-black shrink-0 group-hover:scale-105 transition-transform">
                     <Users size={14} />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="font-inter-tight font-semibold text-[13px] text-signal-lime leading-tight group-hover:text-signal-lime-hover transition-colors truncate">
+                    <h4 className="font-inter-tight font-semibold text-label text-signal-lime leading-tight group-hover:text-signal-lime-hover transition-colors truncate">
                       {t(
                         'landing.community.more_profiles',
                         `+${remainingProfilesCount} Perfis Disponíveis`,
                         { count: String(remainingProfilesCount) }
                       )}
                     </h4>
-                    <p className="font-inter-tight text-[11px] text-ash leading-tight mt-0.5 truncate">
+                    <p className="font-inter-tight text-eyebrow text-ash leading-tight mt-0.5 truncate">
                       {t(
                         'landing.community.more_profiles_desc',
                         'Explore a galeria completa da comunidade'
@@ -330,7 +330,7 @@ export function CommunityProfiles({
                     </p>
                   </div>
                 </div>
-                <span className="font-jetbrains-mono text-[9px] text-signal-lime uppercase px-2 py-0.5 border border-signal-lime/40 bg-signal-lime/10 flex items-center gap-1 shrink-0 group-hover:border-signal-lime transition-colors">
+                <span className="font-jetbrains-mono text-micro text-signal-lime uppercase px-2 py-0.5 border border-signal-lime/40 bg-signal-lime/10 flex items-center gap-1 shrink-0 group-hover:border-signal-lime transition-colors">
                   <span>{t('landing.community.more_profiles_badge', 'Explorar')}</span>
                   <span
                     aria-hidden="true"
@@ -381,12 +381,12 @@ export function CommunityProfiles({
                         <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
                           @{activeProfile.username}
                         </h3>
-                        <span className="px-2 py-0.5 rounded-full bg-signal-lime/10 border border-signal-lime/30 text-signal-lime text-[10px] font-jetbrains-mono uppercase tracking-wider flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full bg-signal-lime/10 border border-signal-lime/30 text-signal-lime text-caption font-jetbrains-mono uppercase tracking-wider flex items-center gap-1">
                           <CheckCircle2 size={10} />
                           {t('landing.community.verified_badge', 'Verified')}
                         </span>
                       </div>
-                      <p className="font-inter-tight text-[13px] text-ash mt-0.5">
+                      <p className="font-inter-tight text-label text-ash mt-0.5">
                         {activeProfile.role}
                       </p>
                     </div>
@@ -397,7 +397,7 @@ export function CommunityProfiles({
                       href={githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 border border-graphite bg-carbon hover:border-signal-lime text-ash hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 font-jetbrains-mono text-[11px]"
+                      className="p-2 border border-graphite bg-carbon hover:border-signal-lime text-ash hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 font-jetbrains-mono text-eyebrow"
                       title={t('landing.community.view_profile', 'View GitHub Profile')}
                     >
                       <Github size={14} />
@@ -407,7 +407,7 @@ export function CommunityProfiles({
                   </div>
                 </div>
 
-                <div className="my-1 py-2 px-3 bg-carbon border border-graphite/70 flex flex-wrap items-center justify-between gap-3 font-jetbrains-mono text-[11px]">
+                <div className="my-1 py-2 px-3 bg-carbon border border-graphite/70 flex flex-wrap items-center justify-between gap-3 font-jetbrains-mono text-eyebrow">
                   <div className="flex items-center gap-2 text-ash uppercase">
                     <span>{t('landing.community.applied_template', 'Applied Template:')}</span>
                     <span className="text-signal-lime font-bold">{activeProfile.templateId}</span>
@@ -463,7 +463,7 @@ export function CommunityProfiles({
                       <span className="font-jetbrains-mono text-caption text-ash block">
                         ~/gitascii/api/{activeProfile.username}?template={activeProfile.templateId}
                       </span>
-                      <span className="font-jetbrains-mono text-[10px] text-signal-lime uppercase block">
+                      <span className="font-jetbrains-mono text-caption text-signal-lime uppercase block">
                         {t('landing.community.vector_ready', '[ Vector Ready on Edge CDN ]')}
                       </span>
                     </div>
@@ -474,12 +474,12 @@ export function CommunityProfiles({
                   {activeProfile.tags.map((tag, tagIdx) => (
                     <span
                       key={tagIdx}
-                      className="px-2 py-0.5 border border-graphite rounded-none font-jetbrains-mono text-[9px] uppercase text-pearl bg-carbon"
+                      className="px-2 py-0.5 border border-graphite rounded-none font-jetbrains-mono text-micro uppercase text-pearl bg-carbon"
                     >
                       {tag}
                     </span>
                   ))}
-                  <span className="px-2 py-0.5 border border-graphite rounded-none font-jetbrains-mono text-[9px] uppercase text-ash tracking-wider bg-carbon flex items-center gap-1">
+                  <span className="px-2 py-0.5 border border-graphite rounded-none font-jetbrains-mono text-micro uppercase text-ash tracking-wider bg-carbon flex items-center gap-1">
                     <Layers size={10} className="text-signal-lime" />
                     {t(
                       'landing.community.modules_active',
@@ -492,11 +492,11 @@ export function CommunityProfiles({
                 </div>
 
                 <div className="pt-3 border-t border-graphite/60 flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-jetbrains-mono text-[11px] text-ash">
+                  <span className="font-jetbrains-mono text-eyebrow text-ash">
                     {t('landing.community.live_cdn_endpoint', 'Live CDN Endpoint:')}{' '}
                     <code className="text-signal-lime">/api/{activeProfile.username}</code>
                   </span>
-                  <span className="font-jetbrains-mono text-[10px] text-signal-lime uppercase">
+                  <span className="font-jetbrains-mono text-caption text-signal-lime uppercase">
                     {t('landing.community.dynamic_readme', '[ Dynamic GitHub README ]')}
                   </span>
                 </div>
@@ -509,7 +509,7 @@ export function CommunityProfiles({
           <Magnet distance={80} strength={0.2}>
             <Link
               href="/explore"
-              className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-[14px] uppercase tracking-wider transition-colors shadow-[0_0_20px_rgba(197,255,74,0.2)]"
+              className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-body uppercase tracking-wider transition-colors shadow-[0_0_20px_rgba(197,255,74,0.2)]"
             >
               <span>
                 {t('landing.community.explore_all', 'Explore All Verified Community Profiles')}
@@ -517,7 +517,7 @@ export function CommunityProfiles({
               <span aria-hidden="true">→</span>
             </Link>
           </Magnet>
-          <span className="block font-jetbrains-mono text-[11px] text-ash mt-3">
+          <span className="block font-jetbrains-mono text-eyebrow text-ash mt-3">
             {t(
               'landing.community.join_text',
               `Join ${resolvedUsersCount}+ developers building live dynamic profile cards.`,

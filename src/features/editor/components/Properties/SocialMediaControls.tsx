@@ -114,7 +114,7 @@ export function SocialMediaControls({ instanceId, config }: SocialMediaControlsP
               <div className="text-eyebrow text-chalk font-semibold leading-tight">
                 {selectedBadgeStyleObj.name}
               </div>
-              <div className="text-[9px] text-ash">{selectedBadgeStyleObj.info}</div>
+              <div className="text-micro text-ash">{selectedBadgeStyleObj.info}</div>
             </div>
           </div>
           <ChevronDown
@@ -147,7 +147,7 @@ export function SocialMediaControls({ instanceId, config }: SocialMediaControlsP
                     </span>
                     <span className="text-eyebrow font-medium truncate">{item.name}</span>
                   </div>
-                  <span className="text-[9px] text-ash shrink-0">{item.info}</span>
+                  <span className="text-micro text-ash shrink-0">{item.info}</span>
                 </button>
               )
             })}
@@ -171,6 +171,14 @@ export function SocialMediaControls({ instanceId, config }: SocialMediaControlsP
 
             return (
               <div
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault()
+                    e.currentTarget.click()
+                  }
+                }}
                 key={platform.id}
                 onClick={() => toggleSocial(platform.id)}
                 className={`p-2 rounded-xs border flex items-center justify-between cursor-pointer transition-all duration-150 ${
@@ -233,6 +241,7 @@ export function SocialMediaControls({ instanceId, config }: SocialMediaControlsP
                       {platform.label}
                     </span>
                     <button
+                      type="button"
                       onClick={() => toggleSocial(platformId)}
                       className="text-ash hover:text-red-400 p-0.5 transition-colors cursor-pointer"
                       title={t('common.delete', 'Remover')}

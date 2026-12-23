@@ -537,7 +537,7 @@ export function IpodControls({ widget }: { widget: WidgetInstance }) {
                     }`}
                   >
                     <span className="truncate">{repo.name}</span>
-                    <span className="shrink-0 flex items-center gap-0.5 font-jetbrains-mono text-[10px]">
+                    <span className="shrink-0 flex items-center gap-0.5 font-jetbrains-mono text-caption">
                       <Star size={10} />
                       {repo.stargazers_count}
                     </span>
@@ -598,7 +598,7 @@ export function IpodControls({ widget }: { widget: WidgetInstance }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => set('ipodFinish', fin.id)}
-                className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xs text-[10px] transition-all cursor-pointer border ${
+                className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xs text-caption transition-all cursor-pointer border ${
                   active
                     ? 'border-signal-lime bg-signal-lime/15 text-signal-lime font-bold'
                     : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'

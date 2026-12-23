@@ -49,7 +49,7 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
             label: t('pro.emails.attempts', 'Log entries'),
             value: String(emails.length),
             sub: t('pro.emails.audit_log', 'Audit Log'),
-            subColor: 'text-[#7a7a7a]',
+            subColor: 'text-ash',
           },
           {
             label: t('pro.emails.accepted', 'Accepted'),
@@ -62,8 +62,8 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
             label: t('pro.emails.test_digest_quota', 'Test digest quota'),
             value: `${testDigestCount} / 3`,
             sub: t('pro.emails.test_digest_window', '90-day limit'),
-            subColor: 'text-[#7a7a7a]',
-            valueColor: 'text-[#c5ff4a]',
+            subColor: 'text-ash',
+            valueColor: 'text-signal-lime',
           },
           {
             label: t('pro.emails.sending_label', 'Sending'),
@@ -71,24 +71,24 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
               ? t('pro.emails.configured', 'Configured')
               : t('pro.emails.unavailable', 'Unavailable'),
             sub: 'Resend',
-            subColor: 'text-[#7a7a7a]',
+            subColor: 'text-ash',
           },
         ].map(({ label, value, sub, subColor, valueColor }) => (
-          <div key={label} className="bg-[#0c0c0c] px-5 py-4 space-y-1 font-mono">
-            <span className="text-[9px] uppercase tracking-widest text-[#555]">{label}</span>
+          <div key={label} className="bg-obsidian px-5 py-4 space-y-1 font-mono">
+            <span className="text-micro uppercase tracking-widest text-flint">{label}</span>
             <p className={`text-xl font-bold ${valueColor ?? 'text-white'}`}>{value}</p>
-            <span className={`text-[10px] block ${subColor}`}>{sub}</span>
+            <span className={`text-caption block ${subColor}`}>{sub}</span>
           </div>
         ))}
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 px-4 py-2.5 rounded border border-white/[0.06]">
         <div className="flex items-center gap-2 flex-wrap min-w-0 flex-1">
-          <Mail className="w-3.5 h-3.5 text-[#c5ff4a] shrink-0" />
+          <Mail className="w-3.5 h-3.5 text-signal-lime shrink-0" />
           <span className="text-xs font-semibold text-white">
             {t('pro.emails.active_recipient', 'Active Recipient:')}
           </span>
-          <span className="font-mono text-xs text-[#c5ff4a] truncate max-w-xs">
+          <span className="font-mono text-xs text-signal-lime truncate max-w-xs">
             {recipientEmail || '—'}
           </span>
           {recipientSuppressed ? (
@@ -97,12 +97,12 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
             </ProBadge>
           ) : null}
           {testDigestCount >= 3 && (
-            <span className="text-[10px] font-mono text-emerald-400/90 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+            <span className="text-caption font-mono text-emerald-400/90 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
               {t('pro.emails.quota_reached', 'Quota 3/3')}
             </span>
           )}
         </div>
-        <p className="text-[11px] text-[#5a5a5a] shrink-0 hidden sm:block">
+        <p className="text-eyebrow text-[#5a5a5a] shrink-0 hidden sm:block">
           {recipientEmail
             ? t('pro.emails.recipient_use', 'Failure alerts and test digests use this address.')
             : t('pro.emails.recipient_required', 'Add a recipient in the email settings.')}
@@ -121,11 +121,11 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
           onAction={canSendTest ? onSendTest : undefined}
         />
       ) : (
-        <section className="rounded border border-white/[0.06] bg-[#0c0c0c]">
+        <section className="rounded border border-white/[0.06] bg-obsidian">
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06]">
             <div className="flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-[#c5ff4a]" />
-              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+              <Mail className="w-3.5 h-3.5 text-signal-lime" />
+              <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
                 {t('pro.emails.dispatch_history', 'Dispatch History')}
               </h3>
             </div>
@@ -138,11 +138,12 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
                 ] as const
               ).map(({ key, label }) => (
                 <button
+                  type="button"
                   key={key}
                   onClick={() => setFilter(key)}
-                  className={`px-2.5 py-0.5 text-[10px] font-mono font-medium rounded-sm transition-all cursor-pointer ${
+                  className={`px-2.5 py-0.5 text-caption font-mono font-medium rounded-sm transition-all cursor-pointer ${
                     filter === key
-                      ? 'bg-[#c5ff4a] text-black font-semibold'
+                      ? 'bg-signal-lime text-black font-semibold'
                       : 'text-[#6a6a6a] hover:text-white'
                   }`}
                 >
@@ -155,7 +156,7 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-mono">
               <thead>
-                <tr className="border-b border-white/[0.05] text-[#555] text-[10px] uppercase tracking-wider">
+                <tr className="border-b border-white/[0.05] text-flint text-caption uppercase tracking-wider">
                   <th className="py-2.5 px-4">{t('pro.emails.th_event', 'Template / Event')}</th>
                   <th className="py-2.5 px-4">{t('pro.emails.th_subject', 'Subject')}</th>
                   <th className="py-2.5 px-4">{t('pro.emails.th_profile', 'Profile')}</th>
@@ -176,16 +177,14 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
                         <div className="flex items-center gap-2">
                           <span
                             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                              isDigest ? 'bg-[#c5ff4a]' : 'bg-rose-400'
+                              isDigest ? 'bg-signal-lime' : 'bg-rose-400'
                             }`}
                           />
                           <span className="font-semibold text-white">{email.templateName}</span>
                         </div>
                       </td>
-                      <td className="py-2.5 px-4 text-[#8a8a8a] max-w-xs truncate">
-                        {email.subject}
-                      </td>
-                      <td className="py-2.5 px-4 text-[#c5ff4a]">
+                      <td className="py-2.5 px-4 text-smoke max-w-xs truncate">{email.subject}</td>
+                      <td className="py-2.5 px-4 text-signal-lime">
                         /{email.relatedProfile || 'default'}
                       </td>
                       <td className="py-2.5 px-4">
@@ -216,8 +215,8 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
 
       <div className="flex items-center gap-2 pb-2">
         <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
-        <p className="text-[11px] text-[#5a5a5a]">
-          <strong className="text-[#7a7a7a]">
+        <p className="text-eyebrow text-[#5a5a5a]">
+          <strong className="text-ash">
             {t('pro.emails.resend_sla_title', 'Resend SLA & Delivery:')}
           </strong>{' '}
           {t(

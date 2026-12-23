@@ -40,7 +40,7 @@ export function FinalCTA({ metrics = DEFAULT_LANDING_METRICS }: FinalCTAProps) {
         className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden opacity-20"
         aria-hidden="true"
       >
-        <pre className="font-jetbrains-mono text-[10px] sm:text-xs md:text-sm leading-tight text-graphite whitespace-pre">
+        <pre className="font-jetbrains-mono text-caption sm:text-xs md:text-sm leading-tight text-graphite whitespace-pre">
           {`
      ██████╗ ██╗████████╗ █████╗ ███████╗ ██████╗██╗██╗
     ██╔════╝ ██║╚══██╔══╝██╔══██╗██╔════╝██╔════╝██║██║
@@ -61,7 +61,7 @@ export function FinalCTA({ metrics = DEFAULT_LANDING_METRICS }: FinalCTAProps) {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 max-w-4xl mx-auto text-center space-y-8 flex flex-col items-center"
       >
-        <span className="font-inter-tight text-eyebrow font-medium uppercase tracking-[0.22em] text-ash">
+        <span className="font-inter-tight text-eyebrow font-medium uppercase tracking-stamp text-ash">
           <ShinyText speed={3}>{t('landing.final_cta.eyebrow', '[ GET STARTED TODAY ]')}</ShinyText>
         </span>
 
@@ -94,6 +94,7 @@ export function FinalCTA({ metrics = DEFAULT_LANDING_METRICS }: FinalCTAProps) {
           </div>
           <Magnet distance={80} strength={0.25}>
             <button
+              type="button"
               onClick={handleScrollToHero}
               className="px-8 py-4 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-[15px] uppercase tracking-wider flex items-center gap-2.5 transition-all shadow-[0_0_25px_rgba(197,255,74,0.3)] hover:shadow-[0_0_35px_rgba(197,255,74,0.5)] cursor-pointer"
             >
@@ -114,7 +115,7 @@ export function FinalCTA({ metrics = DEFAULT_LANDING_METRICS }: FinalCTAProps) {
           </Magnet>
         </div>
 
-        <div className="pt-8 border-t border-graphite/40 w-full flex flex-wrap items-center justify-center gap-6 text-ash font-jetbrains-mono text-[11px]">
+        <div className="pt-8 border-t border-graphite/40 w-full flex flex-wrap items-center justify-center gap-6 text-ash font-jetbrains-mono text-eyebrow">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-signal-lime" />
             {t('landing.final_cta.badge_free', '100% Free & Open Source')}

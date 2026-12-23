@@ -22,7 +22,7 @@ export function EditorMascotInline({ tip }: EditorMascotInlineProps) {
       <div className="flex-1">
         <p className="font-inter-tight text-xs text-chalk leading-relaxed">{tip.message}</p>
         {tip.shortcut && (
-          <span className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-signal-lime/15 border border-signal-lime/30 font-jetbrains-mono text-[10px] text-signal-lime tracking-wide">
+          <span className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-signal-lime/15 border border-signal-lime/30 font-jetbrains-mono text-caption text-signal-lime tracking-wide">
             {tip.shortcut}
           </span>
         )}
