@@ -20,6 +20,10 @@ updates:
     ignore:
       # Keep lucide-react pinned to 0.475.0 for legacy brand icons removed in v1+
       - dependency-name: 'lucide-react'
+      # Ignore major version bumps (handled intentionally to avoid breaking changes)
+      - dependency-name: '*'
+        update-types:
+          - 'version-update:semver-major'
 
   # Maintain GitHub Actions dependencies
   - package-ecosystem: 'github-actions'
