@@ -50,7 +50,7 @@ export function HowItWorks() {
 
       <div className="max-w-7xl mx-auto space-y-24">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-[0.22em] text-ash block">
+          <span className="font-inter-tight font-medium text-eyebrow uppercase tracking-stamp text-ash block">
             {t('landing.how_it_works.eyebrow', '[ THREE STEPS ]')}
           </span>
           <h2 className="font-pt-serif font-light text-heading leading-[0.95] tracking-[-0.02em] text-chalk">

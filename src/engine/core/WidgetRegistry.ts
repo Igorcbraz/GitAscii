@@ -32,8 +32,10 @@ import { renderMarquee } from '@/features/widgets/renderers/MarqueeRenderer'
 import { renderMetroMap } from '@/features/widgets/renderers/MetroMapRenderer'
 import {
   renderMinecraftAchievement,
+  renderMinecraftBeacon,
   renderMinecraftChat,
   renderMinecraftDeathScreen,
+  renderMinecraftFreight,
   renderMinecraftHud,
   renderMinecraftInventory,
   renderMinecraftServer,
@@ -77,6 +79,7 @@ import {
   renderWinXPTaskbar,
   renderWinXPWindow,
 } from '@/features/widgets/renderers/WinXPRenderers'
+import { THEME_RENDERER_ENTRIES } from '@/features/widgets/themes'
 
 import { escapeXml } from './xmlUtils'
 
@@ -183,12 +186,16 @@ export const REGISTRY_MAP = new Map<string, WidgetRendererFn>([
   [WIDGET_IDS.AWESOME_BADGE, (w, d, g) => renderExternalWidgets(w, d, g)],
   [WIDGET_IDS.CUSTOM_IMAGE, (w, d, g) => renderExternalWidgets(w, d, g)],
 
+  [WIDGET_IDS.MINECRAFT_BEACON, renderMinecraftBeacon],
+  [WIDGET_IDS.MINECRAFT_FREIGHT, renderMinecraftFreight],
   [WIDGET_IDS.MINECRAFT_HUD, (w, d) => renderMinecraftHud(w, d)],
   [WIDGET_IDS.MINECRAFT_INVENTORY, (w, d) => renderMinecraftInventory(w, d)],
   [WIDGET_IDS.MINECRAFT_CHAT, (w, d) => renderMinecraftChat(w, d)],
   [WIDGET_IDS.MINECRAFT_ACHIEVEMENT, (w, d) => renderMinecraftAchievement(w, d)],
   [WIDGET_IDS.MINECRAFT_SERVER, (w, d) => renderMinecraftServer(w, d)],
   [WIDGET_IDS.MINECRAFT_DEATH_SCREEN, (w, d) => renderMinecraftDeathScreen(w, d)],
+
+  ...THEME_RENDERER_ENTRIES,
 ])
 
 export function renderFallbackWidget(widget: WidgetInstance, globalStyles: GlobalStyles): string {

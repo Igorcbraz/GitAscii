@@ -1,5 +1,8 @@
 'use client'
 
+import Link from 'next/link'
+import { Suspense, use } from 'react'
+
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { APP_URL } from '@/constants'
 import { ExploreCommunityGallery } from '@/features/explore/ExploreCommunityGallery'
@@ -9,30 +12,11 @@ import Navbar from '@/features/landing/components/Navbar'
 import { useI18n } from '@/i18n'
 
 interface ExploreClientPageProps {
-  profiles: CommunityProfileItem[]
+  profiles: CommunityProfileItem[] | Promise<CommunityProfileItem[]>
 }
 
 export default function ExploreClientPage({ profiles }: ExploreClientPageProps) {
   const { t } = useI18n()
-
-  const collectionLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Explore Community GitHub Profile Portfolios',
-    description:
-      'Directory of real developer profiles, GitHub READMEs, and ASCII portfolios created with GitAscii.',
-    url: `${APP_URL}/explore`,
-    mainEntity: {
-      '@type': 'ItemList',
-      numberOfItems: profiles.length,
-      itemListElement: profiles.map((p, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: `@${p.username}`,
-        url: `${APP_URL}/${p.username}`,
-      })),
-    },
-  }
 
   const breadcrumbLd = {
     '@context': 'https://schema.org',
@@ -57,10 +41,6 @@ export default function ExploreClientPage({ profiles }: ExploreClientPageProps) 
     <main className="min-h-screen bg-carbon text-chalk font-inter-tight">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
@@ -73,7 +53,7 @@ export default function ExploreClientPage({ profiles }: ExploreClientPageProps) 
       </div>
 
       <section className="py-16 px-6 max-w-5xl mx-auto text-center">
-        <span className="font-jetbrains-mono text-caption uppercase tracking-[0.22em] text-ash mb-4 block">
+        <span className="font-jetbrains-mono text-caption uppercase tracking-stamp text-ash mb-4 block">
           {t('explore.subtitle', '[ COMMUNITY GALLERY & DEVELOPER DIRECTORY ]')}
         </span>
         <h1 className="font-pt-serif font-light text-4xl md:text-heading-lg leading-tight mb-6">
@@ -88,13 +68,50 @@ export default function ExploreClientPage({ profiles }: ExploreClientPageProps) 
             'Browse authentic developer profiles and custom GitHub README layouts configured with GitAscii. Inspect live SVG stats, themes, and ASCII banners generated directly from stored application data.'
           )}
         </p>
+        <Link href="/" className="text-signal-lime underline underline-offset-4">
+          GitHub README Generator
+        </Link>
       </section>
 
       <section className="max-w-7xl mx-auto px-6 pb-20">
-        <ExploreCommunityGallery initialProfiles={profiles} />
+        <Suspense fallback={<div className="min-h-96 animate-pulse bg-onyx" aria-busy="true" />}>
+          <Directory profiles={profiles} />
+        </Suspense>
       </section>
 
       <Footer />
     </main>
+  )
+}
+
+function Directory({ profiles: source }: ExploreClientPageProps) {
+  const profiles = Array.isArray(source) ? source : use(source)
+  const collectionLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Explore Community GitHub Profile Portfolios',
+    description:
+      'Directory of real developer profiles, GitHub READMEs, and ASCII portfolios created with GitAscii.',
+    url: `${APP_URL}/explore`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: profiles.length,
+      itemListElement: profiles.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `@${p.username}`,
+        url: `${APP_URL}/${p.username}`,
+      })),
+    },
+  }
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd).replace(/</g, '\\u003c') }}
+      />
+      <ExploreCommunityGallery initialProfiles={profiles} />
+    </>
   )
 }

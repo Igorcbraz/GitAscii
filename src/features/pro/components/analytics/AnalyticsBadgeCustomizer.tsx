@@ -46,13 +46,13 @@ export const AnalyticsBadgeCustomizer: React.FC<Props> = ({
     <section id="badge" className="space-y-3 scroll-mt-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2">
         <div className="flex items-center gap-2">
-          <ScanEye className="w-4 h-4 text-[#c5ff4a]" aria-hidden="true" />
+          <ScanEye className="w-4 h-4 text-signal-lime" aria-hidden="true" />
           <h2 className="text-sm font-semibold text-white uppercase tracking-wider">
             {t('pro.analytics.badge_title', 'Analytics badge')}
           </h2>
         </div>
         <span
-          className={`text-[10px] font-mono px-1.5 py-0.5 border rounded ${status?.installed ? 'text-[#c5ff4a] border-[#c5ff4a]/40' : 'text-amber-300 border-amber-300/30'}`}
+          className={`text-caption font-mono px-1.5 py-0.5 border rounded ${status?.installed ? 'text-signal-lime border-signal-lime/40' : 'text-amber-300 border-amber-300/30'}`}
         >
           {checking
             ? t('pro.analytics.badge_checking', 'Checking README…')
@@ -80,7 +80,7 @@ export const AnalyticsBadgeCustomizer: React.FC<Props> = ({
             role="radio"
             aria-checked={style === option}
             onClick={() => onStyleChange(option)}
-            className={`min-h-24 text-left p-3 border rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#c5ff4a] ${style === option ? 'border-[#c5ff4a] bg-[#c5ff4a]/[0.06]' : 'border-white/10 bg-[#101010] hover:border-white/25'}`}
+            className={`min-h-24 text-left p-3 border rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-signal-lime ${style === option ? 'border-signal-lime bg-signal-lime/[0.06]' : 'border-white/10 bg-[#101010] hover:border-white/25'}`}
           >
             <span className="flex justify-between text-sm text-white font-medium">
               {option === 'classic'
@@ -90,7 +90,7 @@ export const AnalyticsBadgeCustomizer: React.FC<Props> = ({
                   : option === 'outline'
                     ? t('pro.analytics.badge_outline', 'Outline')
                     : t('pro.analytics.badge_invisible', 'Invisible')}
-              {style === option && <Check className="w-4 h-4 text-[#c5ff4a]" />}
+              {style === option && <Check className="w-4 h-4 text-signal-lime" />}
             </span>
             <span className="block text-xs text-[#a4a4a4] mt-1">
               {option === 'transparent'
@@ -106,9 +106,9 @@ export const AnalyticsBadgeCustomizer: React.FC<Props> = ({
                 <EyeOff className="w-4 h-4 text-[#a4a4a4]" aria-hidden="true" />
               ) : (
                 <span
-                  className={`inline-flex items-center justify-center text-[10px] tracking-wide ${option === 'compact' ? 'w-32' : 'w-full'} h-5 rounded ${option === 'outline' ? 'border border-[#c5ff4a]/60 text-white' : 'bg-[#0a0a0c] text-[#a4a4a4]'}`}
+                  className={`inline-flex items-center justify-center text-caption tracking-wide ${option === 'compact' ? 'w-32' : 'w-full'} h-5 rounded ${option === 'outline' ? 'border border-signal-lime/60 text-white' : 'bg-[#0a0a0c] text-[#a4a4a4]'}`}
                 >
-                  made with <strong className="ml-1 text-[#c5ff4a]">GitAscii</strong>
+                  made with <strong className="ml-1 text-signal-lime">GitAscii</strong>
                 </span>
               )}
             </span>
@@ -123,7 +123,7 @@ export const AnalyticsBadgeCustomizer: React.FC<Props> = ({
               type="button"
               onClick={onApply}
               disabled={!status.canWrite || saving || checking}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[#c5ff4a] text-black text-xs font-semibold disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-signal-lime text-black text-xs font-semibold disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               {status.installed
@@ -144,15 +144,15 @@ export const AnalyticsBadgeCustomizer: React.FC<Props> = ({
               href={status.installUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs text-[#c5ff4a] underline underline-offset-4"
+              className="inline-flex items-center gap-1 text-xs text-signal-lime underline underline-offset-4"
             >
               {t('pro.analytics.badge_connect', 'Connect GitHub App')}{' '}
               <ExternalLink className="w-3 h-3" />
             </a>
           )}
-          <span className="sm:ml-auto text-[11px] text-[#8a8a8a]">
+          <span className="sm:ml-auto text-eyebrow text-smoke">
             {t('pro.analytics.badge_profile_scope', 'README profile:')}{' '}
-            <code className="text-[#c5ff4a]">{profile}</code>
+            <code className="text-signal-lime">{profile}</code>
           </span>
         </div>
       )}

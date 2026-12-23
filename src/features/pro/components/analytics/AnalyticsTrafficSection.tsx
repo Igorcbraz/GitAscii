@@ -28,7 +28,7 @@ export const AnalyticsTrafficSection: React.FC<AnalyticsTrafficSectionProps> = (
     <section id="traffic" className="space-y-6 scroll-mt-6">
       <div className="flex items-center justify-between border-b border-white/5 pb-2">
         <div className="flex items-center gap-2">
-          <TrendingUp className="w-4 h-4 text-[#c5ff4a]" />
+          <TrendingUp className="w-4 h-4 text-signal-lime" />
           <h2 className="text-sm font-semibold text-white uppercase tracking-wider">
             {t('pro.overview.chart_title', 'README Badge Fetch Trends')}
           </h2>
@@ -36,7 +36,7 @@ export const AnalyticsTrafficSection: React.FC<AnalyticsTrafficSectionProps> = (
         <ProBadge variant="lime">{t('pro.analytics.time_series', 'Time Series')}</ProBadge>
       </div>
 
-      <div className="p-4 sm:p-5 rounded-xl bg-[#111111] border border-white/[0.08] space-y-3">
+      <div className="p-4 sm:p-5 rounded-xl bg-charcoal border border-white/[0.08] space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
@@ -44,14 +44,14 @@ export const AnalyticsTrafficSection: React.FC<AnalyticsTrafficSectionProps> = (
                 {t('pro.analytics.daily_traffic_volume', 'Daily Traffic Volume')}
               </h3>
               {summary?.timeSeries && summary.timeSeries.length > 0 && (
-                <span className="text-[10px] font-mono text-[#8a8a8a] bg-white/[0.04] px-1.5 py-0.5 rounded border border-white/5">
+                <span className="text-caption font-mono text-smoke bg-white/[0.04] px-1.5 py-0.5 rounded border border-white/5">
                   {range === '24h'
                     ? t('pro.analytics.last_24_hours', 'Last 24 Hours')
                     : `${summary.timeSeries[0]?.date} → ${summary.timeSeries[summary.timeSeries.length - 1]?.date}`}
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#8a8a8a] mt-0.5">
+            <p className="text-xs text-smoke mt-0.5">
               {t(
                 'pro.analytics.daily_traffic_desc',
                 'Observed requests for the analytics badge. GitHub Camo caching means these are samples, not exact human views.'
@@ -71,14 +71,14 @@ export const AnalyticsTrafficSection: React.FC<AnalyticsTrafficSectionProps> = (
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+        <div className="lg:col-span-2 p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
           <div className="flex items-center gap-2">
-            <Flame className="w-4 h-4 text-[#c5ff4a]" />
+            <Flame className="w-4 h-4 text-signal-lime" />
             <h3 className="text-sm font-semibold text-white">
               {t('pro.analytics.heatmap_title', '24x7 Badge Fetch Matrix')}
             </h3>
           </div>
-          <p className="text-xs text-[#8a8a8a]">
+          <p className="text-xs text-smoke">
             {t(
               'pro.analytics.heatmap_desc',
               'Observed badge fetches by weekday and UTC hour. This reflects proxy refresh timing, not individual viewers.'
@@ -94,15 +94,15 @@ export const AnalyticsTrafficSection: React.FC<AnalyticsTrafficSectionProps> = (
           </div>
         </div>
 
-        <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4 flex flex-col justify-between">
+        <div className="p-6 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#c5ff4a]" />
+              <Clock className="w-4 h-4 text-signal-lime" />
               <h3 className="text-sm font-semibold text-white">
                 {t('pro.analytics.hourly_title', "Today's Hourly Pulse")}
               </h3>
             </div>
-            <p className="text-xs text-[#8a8a8a] mt-0.5">
+            <p className="text-xs text-smoke mt-0.5">
               {t('pro.analytics.hourly_desc', 'Observed badge fetch volume by UTC hour.')}
             </p>
           </div>

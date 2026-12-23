@@ -38,6 +38,8 @@ export function WidgetFilterBar({
         <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-ash" />
         <input
           type="text"
+          id="editor-widget-search"
+          aria-label={searchPlaceholder}
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={searchPlaceholder}
@@ -45,6 +47,7 @@ export function WidgetFilterBar({
         />
         {searchQuery && (
           <button
+            type="button"
             onClick={() => onSearchChange('')}
             className="absolute right-2 top-1/2 -translate-y-1/2 text-ash hover:text-chalk p-0.5"
           >
@@ -66,6 +69,7 @@ export function WidgetFilterBar({
           const isActive = categoryFilter === filter.id
           return (
             <button
+              type="button"
               key={filter.id}
               onClick={() => onCategoryChange(filter.id)}
               className={`px-2 py-1 text-caption font-medium font-inter-tight rounded-xs border whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${

@@ -36,8 +36,8 @@ export const ProStatCard: React.FC<ProStatCardProps> = ({
   const getTrendBadge = () => {
     if (trend === undefined || trend === null) {
       return (
-        <div className="inline-flex items-center gap-1 text-[11px] font-mono text-[#777] bg-white/[0.03] px-1.5 py-0.5 rounded border border-white/5">
-          <Minus className="w-2.5 h-2.5 text-[#666]" />
+        <div className="inline-flex items-center gap-1 text-eyebrow font-mono text-steel bg-white/[0.03] px-1.5 py-0.5 rounded border border-white/5">
+          <Minus className="w-2.5 h-2.5 text-pewter" />
           <span>{t('pro.stat.live', 'live')}</span>
         </div>
       )
@@ -45,7 +45,7 @@ export const ProStatCard: React.FC<ProStatCardProps> = ({
 
     if (trend > 0) {
       return (
-        <div className="inline-flex items-center gap-0.5 text-[11px] font-mono font-medium text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+        <div className="inline-flex items-center gap-0.5 text-eyebrow font-mono font-medium text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
           <ArrowUpRight className="w-3 h-3" />
           <span>+{trend}%</span>
         </div>
@@ -54,7 +54,7 @@ export const ProStatCard: React.FC<ProStatCardProps> = ({
 
     if (trend < 0) {
       return (
-        <div className="inline-flex items-center gap-0.5 text-[11px] font-mono font-medium text-rose-400 bg-rose-500/10 px-1.5 py-0.5 rounded border border-rose-500/20">
+        <div className="inline-flex items-center gap-0.5 text-eyebrow font-mono font-medium text-rose-400 bg-rose-500/10 px-1.5 py-0.5 rounded border border-rose-500/20">
           <ArrowDownRight className="w-3 h-3" />
           <span>{trend}%</span>
         </div>
@@ -62,7 +62,7 @@ export const ProStatCard: React.FC<ProStatCardProps> = ({
     }
 
     return (
-      <div className="inline-flex items-center gap-0.5 text-[11px] font-mono text-[#8a8a8a] bg-white/5 px-1.5 py-0.5 rounded border border-white/5">
+      <div className="inline-flex items-center gap-0.5 text-eyebrow font-mono text-smoke bg-white/5 px-1.5 py-0.5 rounded border border-white/5">
         <Minus className="w-3 h-3" />
         <span>0%</span>
       </div>
@@ -70,19 +70,19 @@ export const ProStatCard: React.FC<ProStatCardProps> = ({
   }
 
   const iconAccent = {
-    default: 'text-[#8a8a8a] group-hover:text-white',
-    lime: 'text-[#c5ff4a]',
+    default: 'text-smoke group-hover:text-white',
+    lime: 'text-signal-lime',
     rose: 'text-rose-400',
     amber: 'text-amber-400',
   }
 
   return (
     <div
-      className={`group relative p-4 rounded-xl bg-[#111111] border border-white/[0.07] hover:border-white/15 transition-all duration-200 flex flex-col justify-between h-[132px] ${className}`}
+      className={`group relative p-4 rounded-xl bg-charcoal border border-white/[0.07] hover:border-white/15 transition-all duration-200 flex flex-col justify-between h-[132px] ${className}`}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8a8a8a] truncate">
+          <span className="text-eyebrow font-semibold uppercase tracking-wider text-smoke truncate">
             {title}
           </span>
           {description && (
@@ -92,14 +92,14 @@ export const ProStatCard: React.FC<ProStatCardProps> = ({
                 onMouseEnter={() => setShowTooltip(true)}
                 onMouseLeave={() => setShowTooltip(false)}
                 onClick={() => setShowTooltip(!showTooltip)}
-                className="text-[#555] hover:text-[#bbb] transition-colors p-0.5 focus:outline-none"
+                className="text-flint hover:text-[#bbb] transition-colors p-0.5 focus:outline-none"
                 aria-label={t('pro.stat.details_aria', 'Metric details')}
               >
                 <Info className="w-3 h-3" />
               </button>
 
               {showTooltip && (
-                <div className="absolute left-0 bottom-full mb-1.5 z-40 w-48 p-2 rounded-lg bg-[#1c1c1c] border border-white/15 shadow-2xl text-[11px] font-mono text-[#ccc] leading-snug backdrop-blur-md pointer-events-none animate-in fade-in-0 zoom-in-95">
+                <div className="absolute left-0 bottom-full mb-1.5 z-40 w-48 p-2 rounded-lg bg-[#1c1c1c] border border-white/15 shadow-2xl text-eyebrow font-mono text-[#ccc] leading-snug backdrop-blur-md pointer-events-none animate-in fade-in-0 zoom-in-95">
                   {description}
                 </div>
               )}
@@ -120,10 +120,10 @@ export const ProStatCard: React.FC<ProStatCardProps> = ({
         </span>
       </div>
 
-      <div className="pt-2 border-t border-white/[0.05] flex items-center justify-between gap-1 text-[11px] font-mono text-[#7a7a7a]">
+      <div className="pt-2 border-t border-white/[0.05] flex items-center justify-between gap-1 text-eyebrow font-mono text-ash">
         <div className="flex items-center gap-1.5 min-w-0">
           {getTrendBadge()}
-          <span className="truncate text-[10px] text-[#666]">
+          <span className="truncate text-caption text-pewter">
             {trend !== undefined && trend !== null
               ? resolvedTrendLabel
               : t('pro.stat.rolling_telemetry', 'rolling telemetry')}

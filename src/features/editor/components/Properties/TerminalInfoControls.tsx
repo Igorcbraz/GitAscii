@@ -120,7 +120,7 @@ export function TerminalInfoControls({ instanceId, config }: TerminalInfoControl
     >
       <span className="truncate mr-1">{label}</span>
       <div
-        className={`w-3.5 h-3.5 rounded-[2px] flex items-center justify-center text-[10px] ${
+        className={`w-3.5 h-3.5 rounded-xs flex items-center justify-center text-caption ${
           isActive
             ? 'bg-signal-lime text-black font-bold'
             : 'border border-graphite text-transparent'
@@ -132,9 +132,9 @@ export function TerminalInfoControls({ instanceId, config }: TerminalInfoControl
   )
 
   const flatInputClass =
-    'w-full bg-graphite border border-graphite text-chalk text-[11px] px-2.5 py-1.5 rounded-xs focus:border-signal-lime focus:outline-none shadow-none font-jetbrains-mono'
+    'w-full bg-graphite border border-graphite text-chalk text-eyebrow px-2.5 py-1.5 rounded-xs focus:border-signal-lime focus:outline-none shadow-none font-jetbrains-mono'
   const flatInputClassText =
-    'w-full bg-graphite border border-graphite text-ash text-[10px] px-2.5 py-1.5 rounded-xs focus:border-signal-lime focus:outline-none shadow-none'
+    'w-full bg-graphite border border-graphite text-ash text-caption px-2.5 py-1.5 rounded-xs focus:border-signal-lime focus:outline-none shadow-none'
 
   return (
     <div className="space-y-4 pt-3 border-t border-graphite font-inter-tight">
@@ -157,7 +157,7 @@ export function TerminalInfoControls({ instanceId, config }: TerminalInfoControl
                 key={cat}
                 type="button"
                 onClick={() => setSelectedThemeCategory(cat)}
-                className={`text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-xs font-semibold cursor-pointer border ${
+                className={`text-micro uppercase tracking-wider px-1.5 py-0.5 rounded-xs font-semibold cursor-pointer border ${
                   selectedThemeCategory === cat
                     ? 'bg-signal-lime text-black border-signal-lime'
                     : 'bg-graphite text-ash border-graphite hover:text-chalk'
@@ -188,7 +188,7 @@ export function TerminalInfoControls({ instanceId, config }: TerminalInfoControl
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`text-[11px] font-semibold truncate ${
+                    className={`text-eyebrow font-semibold truncate ${
                       isMatch ? 'text-signal-lime' : 'text-chalk'
                     }`}
                   >
@@ -255,7 +255,7 @@ export function TerminalInfoControls({ instanceId, config }: TerminalInfoControl
               <span className="text-eyebrow text-chalk font-medium block">
                 {t('editor.terminal.dot_leaders', 'Preencher Espaços com Pontos')}
               </span>
-              <span className="text-[10px] text-ash block">
+              <span className="text-caption text-ash block">
                 {t('editor.terminal.dot_leaders_desc', 'Ajusta pontilhado automático (...)')}
               </span>
             </div>

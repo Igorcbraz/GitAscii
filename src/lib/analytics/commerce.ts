@@ -31,10 +31,15 @@ export async function getGAIdentifiers(): Promise<{
   const read = (field: 'client_id' | 'session_id') =>
     new Promise<string | undefined>((resolve) => {
       const timer = window.setTimeout(() => resolve(undefined), 800)
-      window.gtag?.('get', measurementId, field, (value: unknown) => {
+      const finish = (value: unknown) => {
         window.clearTimeout(timer)
         resolve(typeof value === 'string' || typeof value === 'number' ? String(value) : undefined)
-      })
+      }
+      try {
+        window.gtag?.('get', measurementId, field, finish)
+      } catch {
+        finish(undefined)
+      }
     })
 
   const [ga_client_id, ga_session_id] = await Promise.all([read('client_id'), read('session_id')])

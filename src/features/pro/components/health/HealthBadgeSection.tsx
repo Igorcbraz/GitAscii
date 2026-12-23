@@ -29,12 +29,12 @@ export const HealthBadgeSection: React.FC<HealthBadgeSectionProps> = ({ username
 
   return (
     <section id="badge" className="w-full space-y-4 scroll-mt-6">
-      <section className="rounded border border-white/[0.06] bg-[#0c0c0c] p-4 sm:p-5 space-y-4">
+      <section className="rounded border border-white/[0.06] bg-obsidian p-4 sm:p-5 space-y-4">
         <div className="flex items-center justify-between border-b border-white/5 pb-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#c5ff4a]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-signal-lime" />
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+              <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
                 {t('pro.health.badge_title', 'Real-Time Health Status Badge')}
               </h3>
             </div>
@@ -43,7 +43,7 @@ export const HealthBadgeSection: React.FC<HealthBadgeSectionProps> = ({ username
 
         <div className="w-full space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-mono text-[#7a7a7a] tracking-wider">
+            <span className="text-caption uppercase font-mono text-ash tracking-wider">
               {t('pro.health.live_badge_preview', 'Live Uptime & Health Badge')}
             </span>
             <ProBadge variant="lime" size="sm">
@@ -61,12 +61,13 @@ export const HealthBadgeSection: React.FC<HealthBadgeSectionProps> = ({ username
 
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#8a8a8a] text-[11px] font-mono">
+              <span className="text-smoke text-eyebrow font-mono">
                 {t('pro.health.badge_markdown', 'Badge Markdown')}
               </span>
               <button
+                type="button"
                 onClick={() => handleCopy('badge_md', markdownSnippet)}
-                className="inline-flex items-center gap-1 text-[11px] font-mono text-[#c5ff4a] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-eyebrow font-mono text-signal-lime hover:underline cursor-pointer"
               >
                 {copiedKey === 'badge_md' ? (
                   <Check className="w-3 h-3 text-emerald-400" />
@@ -80,19 +81,20 @@ export const HealthBadgeSection: React.FC<HealthBadgeSectionProps> = ({ username
                 </span>
               </button>
             </div>
-            <div className="w-full p-3 rounded bg-black/50 border border-white/10 font-mono text-[11px] text-[#ccc] select-all break-all">
+            <div className="w-full p-3 rounded bg-black/50 border border-white/10 font-mono text-eyebrow text-[#ccc] select-all break-all">
               {markdownSnippet}
             </div>
           </div>
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#8a8a8a] text-[11px] font-mono">
+              <span className="text-smoke text-eyebrow font-mono">
                 {t('pro.health.direct_svg_url', 'Direct SVG URL')}
               </span>
               <button
+                type="button"
                 onClick={() => handleCopy('badge_url', badgeImgUrl)}
-                className="inline-flex items-center gap-1 text-[11px] font-mono text-[#c5ff4a] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-eyebrow font-mono text-signal-lime hover:underline cursor-pointer"
               >
                 {copiedKey === 'badge_url' ? (
                   <Check className="w-3 h-3 text-emerald-400" />
@@ -106,7 +108,7 @@ export const HealthBadgeSection: React.FC<HealthBadgeSectionProps> = ({ username
                 </span>
               </button>
             </div>
-            <div className="w-full p-3 rounded bg-black/50 border border-white/10 font-mono text-[11px] text-[#ccc] select-all break-all">
+            <div className="w-full p-3 rounded bg-black/50 border border-white/10 font-mono text-eyebrow text-[#ccc] select-all break-all">
               {badgeImgUrl}
             </div>
           </div>

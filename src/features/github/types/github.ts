@@ -116,7 +116,12 @@ export interface NormalizedGitHubData {
   developerScores?: DeveloperScores
   developerDna?: DeveloperDNA
   codingVelocity?: CodingVelocity
+  isDemo?: boolean
   contributions?: {
+    totalIssues?: number
+    totalReviews?: number
+    totalPRs?: number
+    totalCommitContributions?: number
     totalContributions: number
     weeks: Array<{
       contributionDays: Array<{

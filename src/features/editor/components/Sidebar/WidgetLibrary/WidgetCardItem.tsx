@@ -7,11 +7,12 @@ import { WIDGET_CATEGORIES, WIDGET_IDS } from '@/constants'
 import type { WidgetCatalogItem } from '../../../config/widgets'
 import { CodewebCardItem } from './CodewebCardItem'
 import { DefaultWidgetCardItem } from './DefaultWidgetCardItem'
+import { EditionCard } from './EditionCard'
 import { GitFestCardItem } from './GitFestCardItem'
 import { GitFutCardItem } from './GitFutCardItem'
 import { PokemonCardItem } from './PokemonCardItem'
 
-interface WidgetCardItemProps {
+export interface WidgetCardItemProps {
   item: WidgetCatalogItem
   onAdd: (id: string) => void
   onHover: (item: WidgetCatalogItem, rect: DOMRect) => void
@@ -19,6 +20,12 @@ interface WidgetCardItemProps {
 }
 
 export function WidgetCardItem({ item, onAdd, onHover, onLeave }: WidgetCardItemProps) {
+  if (
+    item.id === WIDGET_IDS.PRESS_NEWSPAPER ||
+    item.id === WIDGET_IDS.AIRPORT_BOARDING_PASS ||
+    item.id === WIDGET_IDS.NBA_JERSEY
+  )
+    return <EditionCard item={item} onAdd={onAdd} onHover={onHover} onLeave={onLeave} />
   if (item.id === WIDGET_IDS.GITFEST_LINEUP) {
     return <GitFestCardItem item={item} onAdd={onAdd} onHover={onHover} onLeave={onLeave} />
   }

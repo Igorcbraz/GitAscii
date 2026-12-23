@@ -2,7 +2,8 @@ import { expect, test } from '../fixtures/customFixture'
 
 test.describe('GitAscii Explore Community Gallery E2E Tests', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/explore')
+    await page.goto('/explore', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('input[placeholder*="Search"]')).toBeVisible()
   })
 
   test('should display search input, filter presets and profiles grid', async ({ page }) => {

@@ -1,12 +1,21 @@
 import { unstable_cache } from 'next/cache'
 
 import type { SavedConfiguration } from '@/engine/types'
+import { getPublicCounterStore } from '@/features/pro/server/publicCounterCache'
 import { getAppInstallations } from '@/lib/githubApp'
 import { API_ENDPOINTS } from '@/services/endpoints'
 
 import type { CommunityProfileItem } from './constants'
 
 export type { CommunityProfileItem }
+
+const DIRECTORY_COUNT_KEY = 'gitascii:public:directory-count:v1'
+
+// Reuse the last public directory scan without fetching the directory on every homepage miss.
+export async function getDirectoryCount(): Promise<number | null> {
+  const count = await getPublicCounterStore()?.get(DIRECTORY_COUNT_KEY)
+  return typeof count === 'number' && Number.isSafeInteger(count) && count >= 0 ? count : null
+}
 
 function parseConfigToProfileItem(config: SavedConfiguration): CommunityProfileItem | null {
   if (!config || !config.username) return null
@@ -53,6 +62,10 @@ async function fetchConfigFromUrl(url: string): Promise<SavedConfiguration | nul
 }
 
 async function fetchUserGitAscii(username: string): Promise<SavedConfiguration | null> {
+  const published = await fetchConfigFromUrl(
+    API_ENDPOINTS.GITHUB.RAW_PROFILE_FILE(username, 'gitascii', 'gitascii.json')
+  )
+  if (published) return published
   const urls = [
     API_ENDPOINTS.GITHUB.RAW_PROFILE_FILE(username, 'main', 'gitascii.json'),
     API_ENDPOINTS.GITHUB.RAW_PROFILE_FILE(username, 'main', '.github/gitascii.json'),
@@ -63,6 +76,31 @@ async function fetchUserGitAscii(username: string): Promise<SavedConfiguration |
   const results = await Promise.all(urls.map(fetchConfigFromUrl))
   return results.find((config) => config !== null) || null
 }
+
+// The homepage displays six cards. Never crawl every installation or legacy
+// branch on a homepage cache miss. The complete directory lives on /explore.
+export const getLandingProfiles = unstable_cache(
+  async (): Promise<CommunityProfileItem[]> => {
+    const users = await getAppInstallations()
+    const candidates = [...new Set(users)].slice(-12).reverse()
+    const profiles = await Promise.all(
+      candidates.map(async (username) => {
+        const config = await fetchConfigFromUrl(
+          API_ENDPOINTS.GITHUB.RAW_PROFILE_FILE(username, 'gitascii', 'gitascii.json')
+        )
+        if (
+          typeof config?.username !== 'string' ||
+          config.username.toLowerCase() !== username.toLowerCase()
+        )
+          return null
+        return parseConfigToProfileItem(config)
+      })
+    )
+    return profiles.filter((item): item is CommunityProfileItem => item !== null).slice(0, 6)
+  },
+  ['landing-public-profiles'],
+  { revalidate: 600 }
+)
 
 export const getStoredProfiles = unstable_cache(
   async (): Promise<CommunityProfileItem[]> => {
@@ -95,6 +133,13 @@ export const getStoredProfiles = unstable_cache(
       )
     }
 
+    if (profileMap.size > 0) {
+      try {
+        await getPublicCounterStore()?.set(DIRECTORY_COUNT_KEY, profileMap.size, { ex: 86400 })
+      } catch {
+        // The count is optional. A cache outage must not affect the public directory.
+      }
+    }
     return Array.from(profileMap.values())
   },
   ['community-profiles'],

@@ -2,19 +2,28 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { GET as getAnalytics } from '@/app/api/pro/analytics/route'
 import { POST as postDevToggle } from '@/app/api/pro/dev-toggle/route'
-import { GET as getEmails, POST as postEmails } from '@/app/api/pro/emails/route'
+import {
+  GET as getEmails,
+  PATCH as patchEmails,
+  POST as postEmails,
+} from '@/app/api/pro/emails/route'
 import { PATCH as patchError } from '@/app/api/pro/errors/[errorId]/route'
 import { GET as getErrors, POST as postErrors } from '@/app/api/pro/errors/route'
 import { GET as getOverview } from '@/app/api/pro/overview/route'
 import { DELETE as deleteProfile, PATCH as patchProfile } from '@/app/api/pro/profiles/[slug]/route'
 import { GET as getProfiles, POST as postProfiles } from '@/app/api/pro/profiles/route'
 import { GET as getReports } from '@/app/api/pro/reports/route'
+import { POST as postTelemetry } from '@/app/api/pro/telemetry/route'
 import { ingestProfileView } from '@/features/pro/server/analyticsStore'
+import * as healthMonitoring from '@/features/pro/server/healthMonitoringStore'
 import { resetProRedisMemoryStoreForTesting } from '@/features/pro/server/redisClient'
+import { verifyGitHubOidcToken } from '@/lib/githubOidc'
 
 vi.mock('@/lib/auth', () => ({
   getSession: vi.fn(),
 }))
+
+vi.mock('@/lib/githubOidc', () => ({ verifyGitHubOidcToken: vi.fn() }))
 
 vi.mock('@/lib/v2/profilePublisher', () => ({
   deletePublishedProfileV2: vi.fn().mockResolvedValue(undefined),
@@ -31,6 +40,66 @@ describe('Pro API Route Handlers Test Suite', () => {
   beforeEach(() => {
     resetProRedisMemoryStoreForTesting()
     vi.clearAllMocks()
+  })
+
+  it('scopes publication alerts to the affected profiles of the verified owner', async () => {
+    const { updateUserSettings } = await import('@/features/pro/server/entitlements')
+    await updateUserSettings('publisher', { planTier: 'pro' })
+    vi.mocked(verifyGitHubOidcToken).mockResolvedValue({
+      valid: true,
+      claims: {
+        iss: 'https://token.actions.githubusercontent.com',
+        actor: 'publisher',
+        aud: 'gitascii-pro',
+        exp: 1,
+        repository: 'publisher/publisher',
+        repository_owner: 'publisher',
+      },
+    })
+    const record = vi.spyOn(healthMonitoring, 'recordRenderTelemetry').mockResolvedValue(undefined)
+    try {
+      const failedUrl = 'https://assets.example.test/widget.svg'
+      const response = await postTelemetry(
+        new Request('https://gitascii.test/api/pro/telemetry', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer test-token' },
+          body: JSON.stringify({
+            repository: 'another-owner/another-owner',
+            status: 'published',
+            hasErrors: true,
+            failedUrls: [failedUrl],
+            profiles: [
+              { slug: 'affected', hasErrors: true, failedUrls: [failedUrl] },
+              { slug: 'healthy', hasErrors: false },
+            ],
+          }),
+        })
+      )
+      expect(response.status).toBe(200)
+      expect(record).toHaveBeenNthCalledWith(
+        1,
+        expect.objectContaining({
+          username: 'publisher',
+          profileSlug: 'affected',
+          hasErrors: true,
+          statusCode: 500,
+          notify: true,
+          widgetErrors: [expect.objectContaining({ profileSlug: 'affected' })],
+        })
+      )
+      expect(record).toHaveBeenNthCalledWith(
+        2,
+        expect.objectContaining({
+          username: 'publisher',
+          profileSlug: 'healthy',
+          hasErrors: false,
+          statusCode: 200,
+          widgetErrors: undefined,
+        })
+      )
+    } finally {
+      record.mockRestore()
+    }
   })
 
   describe('Authentication enforcement', () => {
@@ -237,30 +306,43 @@ describe('Pro API Route Handlers Test Suite', () => {
   })
 
   describe('/api/pro/emails and test digest triggers', () => {
-    it('lists email logs and allows triggering test digest', async () => {
+    it('persists Pro preferences and blocks test sends without a configured provider', async () => {
       mockedGetSession.mockResolvedValue({
         username: 'EmailAdmin',
         githubId: 444,
         email: 'admin@test.com',
       } as any)
+      const { updateUserSettings } = await import('@/features/pro/server/entitlements')
+      await updateUserSettings('EmailAdmin', { planTier: 'pro' })
 
       const getRes = await getEmails()
       expect(getRes.status).toBe(200)
       const getData = await getRes.json()
-      expect(getData.canSendTest).toBe(true)
+      expect(getData.canSendTest).toBe(false)
 
+      const headers = { Origin: 'http://localhost:3000', 'Content-Type': 'application/json' }
+      const patch = await patchEmails(
+        new Request('http://localhost:3000/api/pro/emails', {
+          method: 'PATCH',
+          headers,
+          body: JSON.stringify({
+            emailAlertsEnabled: false,
+            alertEmailAddress: 'alerts@example.com',
+          }),
+        })
+      )
+      expect(patch.status).toBe(200)
+      expect(await (await getEmails()).json()).toMatchObject({
+        emailAlertsEnabled: false,
+        recipientEmail: 'alerts@example.com',
+      })
       const postReq = new Request('http://localhost:3000/api/pro/emails', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          templateName: 'ProDigestEmail',
-          subject: 'Test Pro Digest',
-        }),
+        headers,
       })
       const postRes = await postEmails(postReq)
-      expect(postRes.status).toBe(200)
-      const postData = await postRes.json()
-      expect(postData.success).toBe(true)
+      expect(postRes.status).toBe(503)
+      expect((await (await getEmails()).json()).emails).toEqual([])
     })
   })
 

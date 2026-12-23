@@ -87,7 +87,7 @@ export const ProLayout: React.FC<ProLayoutProps> = ({ children }) => {
 
   return (
     <ProNavProvider>
-      <div className="h-screen bg-[#070707] text-[#e5e5e5] flex overflow-hidden relative">
+      <div className="h-screen bg-[#070707] text-bone flex overflow-hidden relative">
         <ProSidebar
           username={username}
           avatarUrl={avatarUrl}

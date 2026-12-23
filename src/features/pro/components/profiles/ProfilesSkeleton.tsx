@@ -13,11 +13,11 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
   const { t } = useI18n()
 
   return (
-    <div className="flex-1 flex h-screen overflow-hidden bg-[#0a0a0a] max-w-full">
-      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-[#080808] border-r border-white/[0.06] select-none p-3 space-y-4">
+    <div className="flex-1 flex h-screen overflow-hidden bg-ink max-w-full">
+      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-pitch border-r border-white/[0.06] select-none p-3 space-y-4">
         <div className="space-y-4">
           <div className="space-y-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#666] px-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-pewter px-1 block">
               {t('pro.analytics.scope', 'Scope')}
             </span>
             <div className="h-10 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-center p-2 gap-2">
@@ -30,12 +30,12 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
           </div>
 
           <div className="space-y-0.5 pt-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#666] px-1 pb-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-pewter px-1 pb-1 block">
               {t('pro.analytics.sections', 'Sections')}
             </span>
             <div className="space-y-1">
               <div className="h-8 rounded-md bg-white/[0.08] flex items-center px-2.5 gap-2">
-                <Layers className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                <Layers className="w-3.5 h-3.5 text-signal-lime" />
                 <ProSkeleton className="h-3 w-24" />
               </div>
               <div className="h-8 rounded-md bg-transparent flex items-center px-2.5 gap-2">
@@ -47,12 +47,12 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
         </div>
 
         <div className="space-y-2 px-1 pb-1">
-          <div className="flex items-center justify-between text-[10px] font-mono text-[#666]">
+          <div className="flex items-center justify-between text-caption font-mono text-pewter">
             <span>{t('pro.profiles.title', 'Profiles')}</span>
-            <span className="text-[#c5ff4a] font-semibold">1/10</span>
+            <span className="text-signal-lime font-semibold">1/10</span>
           </div>
           <div className="w-full bg-white/5 h-1 rounded-full overflow-hidden border border-white/5">
-            <div className="bg-[#c5ff4a] h-full rounded-full w-1/4 animate-pulse" />
+            <div className="bg-signal-lime h-full rounded-full w-1/4 animate-pulse" />
           </div>
         </div>
       </aside>
@@ -66,28 +66,28 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
           )}
           actions={
             <div className="flex items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-black bg-[#c5ff4a] rounded-lg shadow-[0_0_12px_rgba(197,255,74,0.2)]">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-black bg-signal-lime rounded-lg shadow-[0_0_12px_rgba(197,255,74,0.2)]">
                 <Plus className="w-3.5 h-3.5" />
                 <span>{t('pro.profiles.create_btn', 'Create Profile')}</span>
               </div>
-              <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-[#8a8a8a]">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#c5ff4a]" />
+              <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-smoke">
+                <RefreshCw className="w-3.5 h-3.5 animate-spin text-signal-lime" />
               </div>
             </div>
           }
         />
 
         <div className="p-4 sm:p-6 space-y-4 max-w-7xl mx-auto w-full">
-          <div className="p-3.5 rounded-xl bg-[#111111] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div className="p-3.5 rounded-xl bg-charcoal border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
             <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-lg bg-[#c5ff4a]/10 text-[#c5ff4a] border border-[#c5ff4a]/20">
+              <div className="p-1.5 rounded-lg bg-signal-lime/10 text-signal-lime border border-signal-lime/20">
                 <Layers className="w-3.5 h-3.5" />
               </div>
               <div>
                 <p className="font-semibold text-white text-xs">
                   {t('pro.profiles.quota_configured', 'Profiles Configured')}
                 </p>
-                <p className="text-[10px] text-[#8a8a8a]">
+                <p className="text-caption text-smoke">
                   {t(
                     'pro.profiles.quota_desc',
                     'Pro Plan includes up to 10 independent dynamic README profiles.'
@@ -96,7 +96,7 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
               </div>
             </div>
             <div className="w-full sm:w-40 bg-white/5 h-1.5 rounded-full overflow-hidden border border-white/5">
-              <div className="bg-[#c5ff4a] h-full rounded-full w-1/3 animate-pulse" />
+              <div className="bg-signal-lime h-full rounded-full w-1/3 animate-pulse" />
             </div>
           </div>
 
@@ -104,34 +104,34 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
             <div className="lg:col-span-5 space-y-2">
               <div className="flex items-center justify-between px-1 pb-0.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8a8a8a]">
+                  <span className="text-eyebrow font-semibold uppercase tracking-wider text-smoke">
                     {t('pro.profiles.title', 'Profiles')}
                   </span>
-                  <span className="text-[10px] font-mono bg-white/[0.04] border border-white/5 text-[#888] px-1.5 py-0.2 rounded">
+                  <span className="text-caption font-mono bg-white/[0.04] border border-white/5 text-stone px-1.5 py-0.2 rounded">
                     {t('pro.profiles.active_tab', 'Active')}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-0.5 bg-white/5 p-0.5 rounded-md border border-white/10 text-[10px] font-mono">
-                  <span className="px-2 py-0.5 rounded bg-[#c5ff4a] text-black font-semibold shadow-xs">
+                <div className="flex items-center gap-0.5 bg-white/5 p-0.5 rounded-md border border-white/10 text-caption font-mono">
+                  <span className="px-2 py-0.5 rounded bg-signal-lime text-black font-semibold shadow-xs">
                     {t('pro.profiles.filter_all', 'ALL')}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[#8a8a8a]">
+                  <span className="px-2 py-0.5 rounded text-smoke">
                     {t('pro.profiles.filter_active', 'ACTIVE')}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[#8a8a8a]">
+                  <span className="px-2 py-0.5 rounded text-smoke">
                     {t('pro.profiles.filter_inactive', 'INACTIVE')}
                   </span>
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <div className="p-2.5 sm:p-3 rounded-xl border bg-white/[0.04] border-[#c5ff4a]/50 ring-1 ring-[#c5ff4a]/20 shadow-xs flex items-center justify-between gap-3 relative">
+                <div className="p-2.5 sm:p-3 rounded-xl border bg-white/[0.04] border-signal-lime/50 ring-1 ring-signal-lime/20 shadow-xs flex items-center justify-between gap-3 relative">
                   <div className="min-w-0 flex items-center gap-2.5">
-                    <div className="w-2 h-2 rounded-full shrink-0 bg-[#c5ff4a] animate-pulse" />
+                    <div className="w-2 h-2 rounded-full shrink-0 bg-signal-lime animate-pulse" />
                     <div className="min-w-0 space-y-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <ProSkeleton className="h-3.5 w-24 bg-[#c5ff4a]/20" />
+                        <ProSkeleton className="h-3.5 w-24 bg-signal-lime/20" />
                         <ProBadge variant="lime" size="sm">
                           {t('pro.common.default', 'Default')}
                         </ProBadge>
@@ -139,7 +139,7 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
                           {t('pro.profiles.badge_active', 'Active')}
                         </ProBadge>
                       </div>
-                      <div className="flex items-center gap-2 text-[10px] font-mono text-[#8a8a8a]">
+                      <div className="flex items-center gap-2 text-caption font-mono text-smoke">
                         <ProSkeleton className="h-2.5 w-32" />
                       </div>
                     </div>
@@ -150,7 +150,7 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
                       <Edit className="w-3 h-3" />
                     </div>
                     <div className="p-1.5 rounded-lg bg-white/5 text-white/50">
-                      <ExternalLink className="w-3 h-3 text-[#c5ff4a]" />
+                      <ExternalLink className="w-3 h-3 text-signal-lime" />
                     </div>
                   </div>
                 </div>
@@ -158,7 +158,7 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
                 {[...Array(2)].map((_, idx) => (
                   <div
                     key={idx}
-                    className="p-2.5 sm:p-3 rounded-xl border bg-[#111111] border-white/[0.08] flex items-center justify-between gap-3"
+                    className="p-2.5 sm:p-3 rounded-xl border bg-charcoal border-white/[0.08] flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0 flex items-center gap-2.5">
                       <div className="w-2 h-2 rounded-full shrink-0 bg-white/20" />
@@ -178,7 +178,7 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
                         <Edit className="w-3 h-3" />
                       </div>
                       <div className="p-1.5 rounded-lg bg-white/5 text-white/50">
-                        <ExternalLink className="w-3 h-3 text-[#c5ff4a]" />
+                        <ExternalLink className="w-3 h-3 text-signal-lime" />
                       </div>
                     </div>
                   </div>
@@ -186,16 +186,16 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
               </div>
 
               <div className="w-full flex items-center justify-center gap-1.5 p-2 rounded-xl bg-white/[0.02] border border-dashed border-white/10 text-xs font-medium text-white/80">
-                <Plus className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                <Plus className="w-3.5 h-3.5 text-signal-lime" />
                 <span>{t('pro.profiles.create_another', 'Create Another Profile')}</span>
               </div>
             </div>
 
             <div className="lg:col-span-7 space-y-3">
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4 shadow-xs">
+              <div className="p-4 sm:p-5 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-white/5 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-1.5 rounded-xl bg-[#c5ff4a]/10 text-[#c5ff4a] border border-[#c5ff4a]/20">
+                    <div className="p-1.5 rounded-xl bg-signal-lime/10 text-signal-lime border border-signal-lime/20">
                       <Sparkles className="w-3.5 h-3.5" />
                     </div>
                     <div>
@@ -210,11 +210,11 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <div className="p-1.5 rounded-lg bg-white/5 border border-white/10 text-[#8a8a8a]">
+                    <div className="p-1.5 rounded-lg bg-white/5 border border-white/10 text-smoke">
                       <RefreshCw className="w-3.5 h-3.5" />
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-black bg-[#c5ff4a] rounded-lg shadow-[0_0_10px_rgba(197,255,74,0.2)]">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-black bg-signal-lime rounded-lg shadow-[0_0_10px_rgba(197,255,74,0.2)]">
                       <span>{t('pro.profiles.editor_btn', 'Editor')}</span>
                       <ExternalLink className="w-3 h-3" />
                     </div>
@@ -225,8 +225,8 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
                   <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
 
                   <div className="relative z-10 flex flex-col items-center justify-center gap-2.5 text-center">
-                    <span className="w-6 h-6 border-2 border-[#c5ff4a] border-t-transparent rounded-full animate-spin" />
-                    <span className="text-[11px] font-mono text-[#8a8a8a]">
+                    <span className="w-6 h-6 border-2 border-signal-lime border-t-transparent rounded-full animate-spin" />
+                    <span className="text-eyebrow font-mono text-smoke">
                       {t('pro.profiles.synthesizing_svg', 'Synthesizing dynamic SVG badge...')}
                     </span>
                   </div>
@@ -235,13 +235,13 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
                 <div className="space-y-2.5 pt-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1 bg-white/5 p-0.5 rounded-lg border border-white/10 text-xs font-mono">
-                      <span className="px-2.5 py-1 rounded-md bg-[#c5ff4a] text-black font-semibold shadow-xs">
+                      <span className="px-2.5 py-1 rounded-md bg-signal-lime text-black font-semibold shadow-xs">
                         {t('pro.snippets.markdown', 'Markdown')}
                       </span>
-                      <span className="px-2.5 py-1 rounded-md text-[#8a8a8a]">
+                      <span className="px-2.5 py-1 rounded-md text-smoke">
                         {t('pro.snippets.html', 'HTML')}
                       </span>
-                      <span className="px-2.5 py-1 rounded-md text-[#8a8a8a]">
+                      <span className="px-2.5 py-1 rounded-md text-smoke">
                         {t('pro.snippets.raw_url', 'Raw URL')}
                       </span>
                     </div>
@@ -252,26 +252,26 @@ export const ProfilesDashboardSkeleton: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[#09090b] border border-white/[0.08] font-mono text-[11px]">
+                  <div className="p-3 rounded-xl bg-[#09090b] border border-white/[0.08] font-mono text-eyebrow">
                     <ProSkeleton className="h-4 w-full" />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5 font-mono text-[11px]">
+                <div className="grid grid-cols-3 gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5 font-mono text-eyebrow">
                   <div className="space-y-1">
-                    <span className="text-[#7a7a7a] text-[10px] block">
+                    <span className="text-ash text-caption block">
                       {t('pro.profiles.metric_views', 'Profile Lifetime Views')}
                     </span>
                     <ProSkeleton className="h-4 w-16" />
                   </div>
                   <div className="space-y-1">
-                    <span className="text-[#7a7a7a] text-[10px] block">
+                    <span className="text-ash text-caption block">
                       {t('pro.profiles.metric_widgets', 'Active Widgets')}
                     </span>
-                    <ProSkeleton className="h-4 w-20 bg-[#c5ff4a]/10" />
+                    <ProSkeleton className="h-4 w-20 bg-signal-lime/10" />
                   </div>
                   <div className="space-y-1">
-                    <span className="text-[#7a7a7a] text-[10px] block">
+                    <span className="text-ash text-caption block">
                       {t('pro.profiles.metric_last_sync', 'Last Sync')}
                     </span>
                     <ProSkeleton className="h-4 w-16" />

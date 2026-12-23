@@ -356,7 +356,11 @@ export function CommandPalette({
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+        onClick={onClose}
+      />
 
       <div
         className="relative w-full max-w-160 mx-4 bg-[#0e0e0e] border border-graphite rounded-md shadow-2xl shadow-black/60 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-150"
@@ -374,6 +378,7 @@ export function CommandPalette({
           />
           {query && (
             <button
+              type="button"
               onClick={() => setQuery('')}
               className="text-fog hover:text-ash transition-colors text-caption px-1.5 py-0.5 border border-graphite/40 rounded-xs"
             >
@@ -421,6 +426,7 @@ export function CommandPalette({
 
                     return (
                       <button
+                        type="button"
                         key={cmd.id}
                         data-cmd-index={itemIndex}
                         data-testid={`cmd-${cmd.id}`}
@@ -454,7 +460,7 @@ export function CommandPalette({
                               {cmd.label}
                             </span>
                             {cmd.badge && (
-                              <span className="text-[9px] font-inter-tight font-medium text-signal-lime/70 bg-signal-lime/10 border border-signal-lime/20 px-1.5 py-0.5 rounded-xs shrink-0 uppercase tracking-wide">
+                              <span className="text-micro font-inter-tight font-medium text-signal-lime/70 bg-signal-lime/10 border border-signal-lime/20 px-1.5 py-0.5 rounded-xs shrink-0 uppercase tracking-wide">
                                 {cmd.badge}
                               </span>
                             )}

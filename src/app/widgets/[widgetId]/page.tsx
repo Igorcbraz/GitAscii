@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { APP_URL, WIDGET_DOCS_MAP, type WidgetDocData } from '@/constants'
+import { APP_URL, EXTERNAL_LINKS, WIDGET_DOCS_MAP, type WidgetDocData } from '@/constants'
 import { WidgetDetailClient } from '@/features/widgets/WidgetDetailClient'
 
 export const dynamicParams = false
@@ -26,7 +26,7 @@ export async function generateMetadata({
   const url = `${APP_URL}/widgets/${widgetId}`
 
   return {
-    title: `${data.title} | GitAscii`,
+    title: { absolute: `${data.title} | GitAscii` },
     description: data.description,
     keywords: [
       `${data.name} GitHub`,
@@ -43,11 +43,21 @@ export async function generateMetadata({
       url,
       siteName: 'GitAscii',
       type: 'website',
+      images: [
+        {
+          url: EXTERNAL_LINKS.DEFAULT_APP_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: `${data.title} | GitAscii`,
+          type: 'image/png',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${data.title} | GitAscii`,
       description: data.description,
+      images: [EXTERNAL_LINKS.DEFAULT_APP_OG_IMAGE],
     },
   }
 }
@@ -63,13 +73,10 @@ export default async function WidgetDetailPage({
 
   const allWidgets = Object.keys(widgetMap)
 
-  const softwareLd = {
+  const articleLd = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: data.title,
-    operatingSystem: 'Any',
-    applicationCategory: 'DeveloperApplication',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    '@type': 'TechArticle',
+    headline: data.title,
     description: data.description,
     url: `${APP_URL}/widgets/${data.id}`,
   }
@@ -103,7 +110,7 @@ export default async function WidgetDetailPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
       />
       <script
         type="application/ld+json"

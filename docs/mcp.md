@@ -92,7 +92,7 @@ The assistant must prepare/review the current revision and use a UUID `requestId
 4. Set `GITASCII_MCP_ENABLED=true`. The default is false; the MCP/OAuth endpoints otherwise reject use.
 5. Run `npm run test:mcp`, then project checks. Use MCP Inspector and the target clients to verify connect, reject consent, refresh, revoke, insufficient scope, expired credentials, Free/Pro boundaries and cross-account isolation.
 6. Test browser → shared draft → assistant → browser → publication with the test repository. Inspect SVGs, README, workflow and dynamic rules.
-7. Monitor tool errors, OAuth failure rates, database latency and GitHub quotas. Keep OAuth endpoints and callbacks out of response/body logging and session replay capture.
+7. Monitor OAuth failure rates, database latency and GitHub quotas. The `[MCP] Tool usage` server log records tool name, outcome, duration and successful output size for executed handlers. It omits account IDs, arguments and output content. These tools run without a GitAscii model call. Use provider dashboards for infrastructure charges and the connected assistant for any model charges. Keep OAuth endpoints and callbacks out of response/body logging and session replay capture.
 8. Promote configuration and migration to production only after staging verification. Public marketplace distribution is an additional registration/review process, not implied by deploying this endpoint.
 
 Rollback: set `GITASCII_MCP_ENABLED=false` to stop MCP and OAuth usage. Browser editing remains available. Keep additive tables until data retention and outstanding publications have been reviewed; do not delete them as part of an emergency rollback.
@@ -105,8 +105,12 @@ Maintenance: periodically remove expired authorization codes, old rate-limit row
 - Add property-specific schema descriptions for every specialized widget beyond defaults/examples.
 - Add idempotent profile deletion/default-promotion tools; these actions remain available in the browser today.
 - Optional MCP App visual UI, automatic live browser synchronization, downloadable report-image generation and notification controls are not part of this release.
-- Existing product limitations remain: recorded email alerts are not proof of delivery, custom-domain/purge flags do not constitute implemented services, and GitHub Camo does not reveal individual visitor identity.
+- Resend acceptance is recorded for widget alerts and test digests. Inbox delivery and recurring digests are not tracked by this release. Custom-domain/purge flags do not constitute implemented services, and GitHub Camo does not reveal individual visitor identity.
 
 Tests use an isolated in-memory PostgreSQL engine for actual SQL, code consumption, token rotation, revocation, account isolation, revisions, shared undo/redo and publication idempotency. No production database or real GitHub publication is needed for these tests.
 
 Local browser checks also exercised connection listing/revocation and saving a shared draft on desktop and mobile, with a synthetic session and mocked APIs. The shared-draft panel was checked for viewport containment on a 390px screen. These checks do not replace staging OAuth and real test-repository publication validation. No production migration, deployment or external publication was performed during implementation.
+
+## Email rollout
+
+Apply migration `014_email_dispatches` to the intended database before releasing the email paths. Existing linked accounts with an email at cutover are excluded from welcome mail because prior sends could not be identified reliably. Confirm the deployment has database access, a signing secret, a Resend API key and a sender on a verified domain. Use an isolated test environment to verify a new GitHub login, an authenticated publication incident, and a manual test digest. Synthetic incident controls do not trigger emails. The dashboard shows provider acceptance and identifies legacy simulated records without rewriting them. Recurring digest delivery remains unavailable.

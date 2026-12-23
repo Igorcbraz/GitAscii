@@ -1,0 +1,125 @@
+.entry {
+  display: flex;
+  color: #eee;
+  background: #161719;
+  align-items: center;
+  border-radius: 3px;
+  font:
+    500 12px/1.2 'Inter Tight',
+    Arial,
+    sans-serif;
+}
+.row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  padding: 5px 8px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition: background 0.16s;
+}
+.row strong {
+  font-weight: 600;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.row svg:first-child {
+  outline: 1px solid #8886;
+  border-radius: 2px;
+  padding: 2px;
+  flex: none;
+  transition: transform 0.2s;
+}
+.row span {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  box-shadow: 0 0 0 1px #8886;
+  flex: none;
+}
+.row img {
+  border-radius: 50%;
+}
+.entry a {
+  padding: 7px;
+}
+.entry a:hover,
+.row:hover {
+  background: #8882;
+}
+.row[aria-pressed='true'] {
+  box-shadow: inset 3px 0 currentColor;
+  background: #8882;
+}
+.row:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.entry[data-community='true'] {
+  background: #231c30;
+  color: #e7d4ff;
+}
+.entry[data-theme='asciiprofile'],
+.entry[data-theme='codeweb-dev'],
+.entry[data-theme='controlplane'] {
+  background: #0e1520;
+  color: #b1dcff;
+  font:
+    12px Consolas,
+    monospace;
+}
+.entry[data-theme='surveillance'] {
+  font:
+    12px 'Courier New',
+    monospace;
+  color: #ffc582;
+  background: #211c17;
+}
+.entry[data-theme='godprofile'] {
+  color: #ffda88;
+  background: #221f19;
+  font-family: Georgia, serif;
+}
+.entry[data-theme='windows-xp'] {
+  background: linear-gradient(#367cef, #1349b2);
+  font-family: Tahoma, sans-serif;
+  color: white;
+}
+.entry[data-theme='minecraft'] {
+  border-radius: 0;
+  background: #283622;
+  color: #c6eda0;
+  font-family: monospace;
+}
+.entry[data-theme='wrapped'] {
+  background: #d4ff49;
+  color: #1c0827;
+  font: bold 13px Arial;
+}
+.entry[data-theme='f1'] {
+  background: #171723;
+  color: white;
+  font: italic bold 13px Arial;
+  border-top: 2px solid #ed271b;
+  border-top-right-radius: 10px;
+}
+.entry[data-theme='shrek'] {
+  background: #25272b;
+  color: #e7f4ff;
+  font-family: 'Segoe UI', sans-serif;
+}
+.entry[data-theme='y2k'] {
+  background: linear-gradient(#fdfefe, #d2e2f3);
+  color: #172939;
+  font-family: Verdana, sans-serif;
+  border-radius: 7px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row:hover svg:first-child {
+    transform: scale(1.08);
+  }
+}

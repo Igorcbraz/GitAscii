@@ -49,30 +49,30 @@ export const COMPETITORS_MAP: Record<string, CompetitorData> = {
   gprm: {
     slug: 'gprm',
     name: 'GPRM (GitHub Profile README Maker)',
-    title: 'GitAscii vs GPRM — Detailed Comparison & Alternatives',
+    title: 'GPRM vs GitAscii: GitHub Profile README Generators',
     description:
-      'Compare GitAscii with GPRM (GitHub Profile README Maker). Modern visual editor vs form inputs, 13+ handcrafted theme presets, and live SVG stats.',
+      'Compare GPRM and GitAscii for a GitHub profile README. See how Markdown sections, visual layouts, ASCII art and automatic updates work before you switch.',
     summary:
-      'GPRM offers basic form inputs for creating READMEs. GitAscii elevates the experience with an interactive drag-and-drop visual canvas, instant auto-generation, 13+ theme presets, and full typography controls.',
+      'GPRM helps you assemble a Markdown profile from sections. GitAscii lets you place statistics, projects and ASCII art on a canvas. It publishes the layout as two SVGs that GitHub displays in light or dark mode.',
     prosGitAscii: [
-      'Interactive visual canvas with real-time drag-and-drop positioning.',
-      '13+ theme presets (Terminal, Minimal, Cyberpunk, Dracula, Nord, Tokyo Night, etc.).',
-      'Smart profile auto-generation based on public GitHub repository data.',
+      'Start from a public GitHub username and preview a layout before signing in.',
+      'Move and resize widgets without editing Markdown tables.',
+      'Keep the SVG files in your profile repository and refresh them with GitHub Actions.',
     ],
     comparisonPoints: [
-      { feature: 'Interface', gitascii: 'Visual Drag & Drop Canvas', competitor: 'Form Fields' },
+      { feature: 'Editor', gitascii: 'Drag-and-drop canvas', competitor: 'Section forms' },
+      { feature: 'Output', gitascii: 'README with themed SVGs', competitor: 'Markdown sections' },
       {
-        feature: 'Themes & Aesthetics',
-        gitascii: '13+ Handcrafted Themes',
-        competitor: 'Basic Styles',
+        feature: 'Layout changes',
+        gitascii: 'Edit visually and republish',
+        competitor: 'Edit the generated Markdown',
       },
-      { feature: 'ASCII Art Converter', gitascii: 'Yes', competitor: 'No' },
     ],
     faqs: [
       {
-        question: 'Can I migrate my GPRM profile to GitAscii?',
+        question: 'Can I keep my existing GPRM README?',
         answer:
-          'Yes! Simply enter your GitHub username into GitAscii and our smart generator will auto-create an optimized profile layout.',
+          'Keep a copy of your current README.md before publishing. GitAscii builds a layout from your GitHub data and does not import GPRM Markdown. To keep your text, add it back around the generated picture element after publication.',
       },
     ],
   },

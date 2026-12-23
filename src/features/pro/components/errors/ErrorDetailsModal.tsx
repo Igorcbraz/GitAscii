@@ -33,14 +33,15 @@ export const ErrorDetailsModal: React.FC<ErrorDetailsModalProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold text-white tracking-tight">{error.widgetName}</h3>
-              <p className="text-[11px] font-mono text-[#8a8a8a]">
+              <p className="text-eyebrow font-mono text-smoke">
                 /{error.profileSlug || 'default'} • ID: {error.id}
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#8a8a8a] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-smoke hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -49,13 +50,13 @@ export const ErrorDetailsModal: React.FC<ErrorDetailsModalProps> = ({
         <div className="p-5 overflow-y-auto space-y-4 font-mono text-xs">
           <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
             <div>
-              <span className="text-[10px] text-[#7a7a7a] uppercase block">
+              <span className="text-caption text-ash uppercase block">
                 {t('pro.errors.th_error_type', 'Error Type')}
               </span>
               <span className="text-rose-400 font-bold">{error.errorType}</span>
             </div>
             <div>
-              <span className="text-[10px] text-[#7a7a7a] uppercase block">
+              <span className="text-caption text-ash uppercase block">
                 {t('pro.errors.th_status', 'Status')}
               </span>
               <ProBadge variant={error.status === 'resolved' ? 'emerald' : 'rose'} size="sm">
@@ -63,21 +64,21 @@ export const ErrorDetailsModal: React.FC<ErrorDetailsModalProps> = ({
               </ProBadge>
             </div>
             <div>
-              <span className="text-[10px] text-[#7a7a7a] uppercase block">
+              <span className="text-caption text-ash uppercase block">
                 {t('pro.errors.th_occurrences', 'Occurrences')}
               </span>
               <span className="text-white font-bold">{error.occurrences || 1}</span>
             </div>
             <div>
-              <span className="text-[10px] text-[#7a7a7a] uppercase block">
+              <span className="text-caption text-ash uppercase block">
                 {t('pro.errors.th_first_seen', 'First Seen')}
               </span>
-              <span className="text-[#8a8a8a]">{new Date(error.firstSeenAt).toLocaleString()}</span>
+              <span className="text-smoke">{new Date(error.firstSeenAt).toLocaleString()}</span>
             </div>
           </div>
 
           <div>
-            <span className="text-[10px] text-[#7a7a7a] uppercase block mb-1">
+            <span className="text-caption text-ash uppercase block mb-1">
               {t('pro.errors.th_message', 'Message')}
             </span>
             <div className="p-3 rounded-xl bg-rose-500/5 border border-rose-500/20 text-rose-300">
@@ -87,10 +88,10 @@ export const ErrorDetailsModal: React.FC<ErrorDetailsModalProps> = ({
 
           {error.details && (
             <div>
-              <span className="text-[10px] text-[#7a7a7a] uppercase block mb-1">
+              <span className="text-caption text-ash uppercase block mb-1">
                 {t('pro.errors.technical_details', 'Technical Details')}
               </span>
-              <div className="p-3 rounded-xl bg-black/40 border border-white/[0.06] text-[#c5ff4a] overflow-x-auto whitespace-pre-wrap">
+              <div className="p-3 rounded-xl bg-black/40 border border-white/[0.06] text-signal-lime overflow-x-auto whitespace-pre-wrap">
                 {error.details}
               </div>
             </div>
@@ -99,6 +100,7 @@ export const ErrorDetailsModal: React.FC<ErrorDetailsModalProps> = ({
 
         <div className="p-4 border-t border-white/10 bg-[#141416] flex items-center justify-between">
           <button
+            type="button"
             onClick={() => onDelete(error)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-medium transition-colors cursor-pointer"
           >
@@ -109,6 +111,7 @@ export const ErrorDetailsModal: React.FC<ErrorDetailsModalProps> = ({
           <div className="flex items-center gap-2">
             {error.status !== 'resolved' && (
               <button
+                type="button"
                 onClick={() => onResolve(error.id)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-semibold transition-colors cursor-pointer"
               >
@@ -117,6 +120,7 @@ export const ErrorDetailsModal: React.FC<ErrorDetailsModalProps> = ({
               </button>
             )}
             <button
+              type="button"
               onClick={onClose}
               className="px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-medium transition-colors cursor-pointer"
             >

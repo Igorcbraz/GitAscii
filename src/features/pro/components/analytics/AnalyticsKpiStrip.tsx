@@ -35,7 +35,7 @@ export const AnalyticsKpiStrip: React.FC<AnalyticsKpiStripProps> = ({
       <ProStatCard
         title={t('pro.analytics.kpi_total_views', 'Badge Fetches')}
         value={formatNumber(totalViews)}
-        icon={<Activity className="w-4 h-4 text-[#c5ff4a]" />}
+        icon={<Activity className="w-4 h-4 text-signal-lime" />}
         trend={summary?.growthRateViews}
         trendLabel={t('pro.analytics.vs_previous', 'vs previous period')}
         variant="lime"

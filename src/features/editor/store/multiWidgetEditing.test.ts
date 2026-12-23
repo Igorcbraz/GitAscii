@@ -1,6 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { NormalizedGitHubData, SavedConfiguration } from '@/engine/types'
+import { analytics } from '@/lib/analytics/google-analytics'
 
 import { useEditorStore } from './editorStore'
 
@@ -92,6 +93,44 @@ const createInitialConfig = (): SavedConfiguration => ({
 describe('Multi-Widget Editing Store Suite', () => {
   beforeEach(() => {
     useEditorStore.getState().initEditor(createInitialConfig(), mockGitHubData)
+  })
+
+  it('tracks successful gallery-driven template and widget changes without profile details', () => {
+    const track = vi.spyOn(analytics, 'track')
+    try {
+      const editor = useEditorStore.getState()
+      editor.initEditor(createInitialConfig(), mockGitHubData, { trackFunnel: true })
+      editor.applyTemplate('not-in-the-registry', 'templates_gallery')
+      editor.applyTemplate('blank', 'templates_gallery')
+      editor.addWidget('avatar', undefined, 'widgets_gallery')
+      expect(track).toHaveBeenCalledTimes(2)
+      expect(track).toHaveBeenNthCalledWith(1, 'template_selected', {
+        template: 'blank',
+        category: 'essential',
+        source: 'templates_gallery',
+      })
+      expect(track).toHaveBeenNthCalledWith(2, 'widget_added', {
+        widget_id: 'avatar',
+        category: expect.any(String),
+        source: 'widgets_gallery',
+        total_widgets_used: 1,
+      })
+    } finally {
+      track.mockRestore()
+    }
+  })
+
+  it('keeps changes made during publication dirty until those changes are published', () => {
+    const editor = useEditorStore.getState()
+    const submittedConfig = editor.config!
+    editor.addWidget('avatar')
+    editor.markClean(submittedConfig)
+    expect(useEditorStore.getState().hasPublishedProfile).toBe(true)
+    expect(useEditorStore.getState().isDirty).toBe(true)
+    editor.undo()
+    expect(useEditorStore.getState().isDirty).toBe(false)
+    editor.redo()
+    expect(useEditorStore.getState().isDirty).toBe(true)
   })
 
   it('updateWidgetsConfig updates multiple selected widgets simultaneously', () => {

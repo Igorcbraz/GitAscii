@@ -74,12 +74,15 @@ export async function generateMetadata({
 
 export default async function NamedProfileEditorPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ username: string; profile: string }>
+  searchParams: Promise<{ generate?: string; template?: string; widget?: string; source?: string }>
 }) {
   const { username, profile } = await params
   const cleanUsername = username.trim()
   const cleanProfile = profile.trim()
+  const { generate, template, widget, source } = await searchParams
 
   if (
     cleanUsername === 'index.html' ||
@@ -126,7 +129,15 @@ export default async function NamedProfileEditorPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
       />
-      <EditorLayout username={username} profileSlug={profile} />
+      <EditorLayout
+        key={`${username}/${profile}`}
+        username={username}
+        profileSlug={profile}
+        autoGenerate={generate === 'true'}
+        template={template}
+        widget={widget}
+        source={source}
+      />
     </>
   )
 }

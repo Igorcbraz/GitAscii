@@ -1,0 +1,76 @@
+{
+  "id": "mineral-survey",
+  "name": "Mineral Survey",
+  "description": "Language ores, minecart freight and a field journal.",
+  "category": "Gaming",
+  "widgetCategory": "minecraft",
+  "widgets": [
+    {
+      "instanceId": "mineral-survey-0",
+      "widgetId": "minecraft-inventory",
+      "name": "Materials Vault",
+      "position": {
+        "x": 16,
+        "y": 16
+      },
+      "size": {
+        "width": 768,
+        "height": 184
+      },
+      "config": {
+        "mcBiome": "cavern"
+      },
+      "visible": true,
+      "locked": false,
+      "zIndex": 1
+    },
+    {
+      "instanceId": "mineral-survey-1",
+      "widgetId": "minecraft-freight",
+      "name": "Freight Line",
+      "position": {
+        "x": 16,
+        "y": 212
+      },
+      "size": {
+        "width": 768,
+        "height": 142
+      },
+      "config": {
+        "mcBiome": "cavern"
+      },
+      "visible": true,
+      "locked": false,
+      "zIndex": 2
+    },
+    {
+      "instanceId": "mineral-survey-2",
+      "widgetId": "minecraft-chat",
+      "name": "Project Log",
+      "position": {
+        "x": 16,
+        "y": 366
+      },
+      "size": {
+        "width": 768,
+        "height": 186
+      },
+      "config": {
+        "mcBiome": "cavern"
+      },
+      "visible": true,
+      "locked": false,
+      "zIndex": 3
+    }
+  ],
+  "globalStyles": {
+    "backgroundColor": "#101c16",
+    "textColor": "#f7fbf3",
+    "accentColor": "#b5eb76",
+    "borderColor": "#31533a",
+    "fontFamily": "'Courier New', Courier, monospace",
+    "borderRadius": 0,
+    "templateStyle": "terminal"
+  },
+  "templateId": "mineral-survey"
+}

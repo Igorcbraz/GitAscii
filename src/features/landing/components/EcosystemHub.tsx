@@ -106,7 +106,7 @@ export function EcosystemHub({ metrics = DEFAULT_LANDING_METRICS }: EcosystemHub
 
       <div className="relative z-10 mx-auto w-full max-w-7xl space-y-16">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-[11px] uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-eyebrow uppercase tracking-[0.2em]">
             <Compass className="w-3.5 h-3.5" />
             <ShinyText speed={3}>
               {t('landing.ecosystem.badge', '[ THE GITASCII ECOSYSTEM ]')}
@@ -174,7 +174,7 @@ export function EcosystemHub({ metrics = DEFAULT_LANDING_METRICS }: EcosystemHub
         </motion.div>
 
         <div className="pt-2 text-center flex flex-col items-center gap-3">
-          <span className="font-jetbrains-mono text-[12px] text-ash">
+          <span className="font-jetbrains-mono text-note text-ash">
             {t(
               'landing.ecosystem.vs_question',
               'Want to see a direct technical breakdown against traditional README builders?'
@@ -182,7 +182,7 @@ export function EcosystemHub({ metrics = DEFAULT_LANDING_METRICS }: EcosystemHub
           </span>
           <Link
             href="/vs"
-            className="inline-flex items-center gap-2 font-jetbrains-mono text-[12px] uppercase tracking-wider text-signal-lime hover:text-chalk font-semibold transition-colors"
+            className="inline-flex items-center gap-2 font-jetbrains-mono text-note uppercase tracking-wider text-signal-lime hover:text-chalk font-semibold transition-colors"
           >
             <span>
               {t('landing.ecosystem.vs_link', 'Compare GitAscii vs Readme.so vs GPRM Matrix')}
@@ -193,7 +193,7 @@ export function EcosystemHub({ metrics = DEFAULT_LANDING_METRICS }: EcosystemHub
 
         <div className="p-8 sm:p-10 bg-void-black border border-graphite flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
-            <span className="font-jetbrains-mono text-[11px] text-signal-lime uppercase tracking-widest block">
+            <span className="font-jetbrains-mono text-eyebrow text-signal-lime uppercase tracking-widest block">
               {t('landing.ecosystem.guarantee_badge', '[ ZERO LOCK-IN GUARANTEE ]')}
             </span>
             <h3 className="font-pt-serif font-light text-2xl text-chalk">
@@ -202,7 +202,7 @@ export function EcosystemHub({ metrics = DEFAULT_LANDING_METRICS }: EcosystemHub
                 'Ready to create your dynamic profile in 60 seconds?'
               )}
             </h3>
-            <p className="font-inter-tight text-bone text-[14px]">
+            <p className="font-inter-tight text-bone text-body">
               {t(
                 'landing.ecosystem.guarantee_desc',
                 'No credit card, no database accounts, no complicated YAML configs.'
@@ -212,8 +212,9 @@ export function EcosystemHub({ metrics = DEFAULT_LANDING_METRICS }: EcosystemHub
 
           <Magnet distance={60} strength={0.25}>
             <button
+              type="button"
               onClick={handleScrollToHero}
-              className="px-6 py-3.5 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-[13px] uppercase tracking-wider flex items-center gap-2 shrink-0 transition-colors shadow-[0_0_20px_rgba(197,255,74,0.2)] cursor-pointer"
+              className="px-6 py-3.5 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-label uppercase tracking-wider flex items-center gap-2 shrink-0 transition-colors shadow-[0_0_20px_rgba(197,255,74,0.2)] cursor-pointer"
             >
               <span>{t('landing.ecosystem.guarantee_cta', 'Type Your GitHub Handle')}</span>
               <ArrowRight className="w-4 h-4" />

@@ -9,7 +9,7 @@ export interface AnalyticsProvider {
     event: E,
     params?: AnalyticsEvents[E]
   ): Promise<void>
-  trackPageView(url: string, title?: string): void
+  trackPageView(path: string): void
   trackError(
     type: 'api_error' | 'generate_failed' | 'widget_error' | 'markdown_error' | 'render_error',
     error: any,

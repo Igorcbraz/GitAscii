@@ -55,10 +55,10 @@ export const HealthSidebarNav: React.FC<HealthSidebarNavProps> = ({
 
   return (
     <>
-      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-[#080808] border-r border-white/[0.06] select-none p-3 space-y-4">
+      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-pitch border-r border-white/[0.06] select-none p-3 space-y-4">
         <div className="space-y-4">
           <div className="space-y-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#666] px-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-pewter px-1 block">
               {t('pro.analytics.scope', 'Profile Scope')}
             </span>
             <ProfileScopeSelect
@@ -69,7 +69,7 @@ export const HealthSidebarNav: React.FC<HealthSidebarNavProps> = ({
           </div>
 
           <div className="space-y-0.5 pt-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#666] px-1 pb-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-pewter px-1 pb-1 block">
               {t('pro.health.title', 'GitAscii Health')}
             </span>
             <nav className="space-y-0.5">
@@ -77,22 +77,23 @@ export const HealthSidebarNav: React.FC<HealthSidebarNavProps> = ({
                 const isActive = activeSection === sec.id
                 return (
                   <button
+                    type="button"
                     key={sec.id}
                     onClick={() => setActiveSection(sec.id)}
                     className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors cursor-pointer text-left ${
                       isActive
                         ? 'bg-white/[0.08] text-white font-medium shadow-xs'
-                        : 'text-[#777] hover:text-white hover:bg-white/[0.03]'
+                        : 'text-steel hover:text-white hover:bg-white/[0.03]'
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className={isActive ? 'text-[#c5ff4a]' : 'text-[#666]'}>
+                      <span className={isActive ? 'text-signal-lime' : 'text-pewter'}>
                         {sec.icon}
                       </span>
                       <span className="truncate">{sec.label}</span>
                     </div>
                     {sec.badge && (
-                      <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0">
+                      <span className="px-1.5 py-0.2 rounded-full text-micro font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0">
                         {sec.badge}
                       </span>
                     )}
@@ -103,7 +104,7 @@ export const HealthSidebarNav: React.FC<HealthSidebarNavProps> = ({
           </div>
         </div>
 
-        <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5 text-[10px] font-mono text-[#777] flex items-center justify-between">
+        <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5 text-caption font-mono text-steel flex items-center justify-between">
           <span>{t('common.status', 'Status')}</span>
           <span className="font-semibold text-emerald-400 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -117,12 +118,13 @@ export const HealthSidebarNav: React.FC<HealthSidebarNavProps> = ({
           const isActive = activeSection === sec.id
           return (
             <button
+              type="button"
               key={sec.id}
               onClick={() => setActiveSection(sec.id)}
               className={`px-3 py-1 rounded text-xs font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-[#c5ff4a] text-black font-bold'
-                  : 'text-[#777] hover:text-white bg-white/5'
+                  ? 'bg-signal-lime text-black font-bold'
+                  : 'text-steel hover:text-white bg-white/5'
               }`}
             >
               {sec.icon}

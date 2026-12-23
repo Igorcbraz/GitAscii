@@ -100,6 +100,23 @@ describe('MCP SDK tool contract', () => {
       await close()
     }
   })
+
+  it('records tool usage without caller arguments, output, or identity', async () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {})
+    const { client, close } = await connect(['profiles:read'])
+    try {
+      await client.callTool({ name: 'get_widget_options', arguments: { widgetId: 'header' } })
+      expect(info).toHaveBeenCalledWith('[MCP] Tool usage', {
+        tool: 'get_widget_options',
+        outcome: 'succeeded',
+        durationMs: expect.any(Number),
+        outputBytes: expect.any(Number),
+      })
+    } finally {
+      info.mockRestore()
+      await close()
+    }
+  })
   it('rejects writes from read-only grants before running business logic and requests the correct scopes', async () => {
     vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://gitascii.test')
     const { client, close } = await connect(['profiles:read'])

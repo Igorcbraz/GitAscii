@@ -31,14 +31,14 @@ export function Footer() {
                 )}
               </p>
               <div className="inline-flex items-center justify-center px-3 py-1 rounded-full border border-signal-lime bg-transparent">
-                <span className="font-inter-tight text-signal-lime text-eyebrow uppercase tracking-[0.22em]">
+                <span className="font-inter-tight text-signal-lime text-eyebrow uppercase tracking-stamp">
                   ● {t('common.open_source', 'OPEN SOURCE')}
                 </span>
               </div>
             </div>
 
             <div className="md:col-span-2 flex flex-col">
-              <span className="font-inter-tight text-eyebrow uppercase tracking-[0.22em] text-ash mb-6">
+              <span className="font-inter-tight text-eyebrow uppercase tracking-stamp text-ash mb-6">
                 {t('landing.footer.product', '[ PRODUCT ]')}
               </span>
               <ul className="flex flex-col gap-4 font-inter-tight text-body text-pearl">
@@ -81,7 +81,7 @@ export function Footer() {
             </div>
 
             <div className="md:col-span-2 flex flex-col">
-              <span className="font-inter-tight text-eyebrow uppercase tracking-[0.22em] text-ash mb-6">
+              <span className="font-inter-tight text-eyebrow uppercase tracking-stamp text-ash mb-6">
                 {t('landing.footer.resources', '[ RESOURCES ]')}
               </span>
               <ul className="flex flex-col gap-4 font-inter-tight text-body text-pearl">
@@ -126,7 +126,7 @@ export function Footer() {
             </div>
 
             <div className="md:col-span-2 flex flex-col">
-              <span className="font-inter-tight text-eyebrow uppercase tracking-[0.22em] text-ash mb-6">
+              <span className="font-inter-tight text-eyebrow uppercase tracking-stamp text-ash mb-6">
                 {t('landing.footer.community', '[ COMMUNITY ]')}
               </span>
               <ul className="flex flex-col gap-4 font-inter-tight text-body text-pearl">
@@ -164,7 +164,7 @@ export function Footer() {
             </div>
 
             <div className="md:col-span-2 flex flex-col">
-              <span className="font-inter-tight text-eyebrow uppercase tracking-[0.22em] text-ash mb-6">
+              <span className="font-inter-tight text-eyebrow uppercase tracking-stamp text-ash mb-6">
                 {t('landing.footer.legal', '[ LEGAL ]')}
               </span>
               <ul className="flex flex-col gap-4 font-inter-tight text-body text-pearl">

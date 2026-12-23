@@ -11,7 +11,7 @@ const meta: Meta<typeof ProHeader> = {
   },
   decorators: [
     (Story) => (
-      <div className="min-h-[120px] bg-[#080808] text-white">
+      <div className="min-h-[120px] bg-pitch text-white">
         <Story />
       </div>
     ),

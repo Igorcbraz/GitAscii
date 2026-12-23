@@ -17,7 +17,7 @@ const meta: Meta<typeof ProSidebar> = {
   },
   decorators: [
     (Story) => (
-      <div className="h-screen bg-[#080808] text-white flex">
+      <div className="h-screen bg-pitch text-white flex">
         <Story />
       </div>
     ),

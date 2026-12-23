@@ -7,7 +7,7 @@
 
   <p>
     <b>Where cryptic terminals meet editorial broadsheet design.</b><br />
-    Design a GitHub profile in your browser and publish ASCII and widget SVGs to your own repository.
+    Free GitHub README generator for developer profiles. Arrange projects, stats and ASCII art in a visual editor and publish to your own repository.
   </p>
 
   <p>
@@ -44,7 +44,9 @@
   <video src="https://github.com/Igorcbraz/GitAscii/raw/main/public/presentation.mp4" controls="controls" width="100%"></video>
 </div>
 
-> **No setup needed to start:** Design and preview your GitHub profile live in your browser at **[gitascii.com](https://gitascii.com/)**.
+> [Open the GitHub README generator](https://gitascii.com/) and enter your username to preview your profile before signing in.
+
+Start with a [README template](https://gitascii.com/templates) like F1 Pit Wall, GitHub Wrapped or Y2K. Pick [GitHub widgets](https://gitascii.com/widgets) for your languages, contributions and repositories, then drag them into place. Save a copy of your existing README before publishing.
 
 ---
 

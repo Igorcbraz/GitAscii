@@ -453,7 +453,7 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-3xl mx-auto space-y-4"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-[11px] uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 text-signal-lime font-jetbrains-mono text-eyebrow uppercase tracking-[0.2em]">
             <Layers className="w-3.5 h-3.5" />
             <ShinyText speed={3}>
               [ <AnimatedCounter value={count} suffix="+" />{' '}
@@ -493,8 +493,9 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
 
         <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
           <button
+            type="button"
             onClick={() => setActiveGroup('all')}
-            className={`px-4 py-2 text-[12px] font-jetbrains-mono uppercase tracking-wider transition-all cursor-pointer border ${
+            className={`px-4 py-2 text-note font-jetbrains-mono uppercase tracking-wider transition-all cursor-pointer border ${
               activeGroup === 'all'
                 ? 'border-signal-lime bg-signal-lime text-carbon font-semibold shadow-[0_0_15px_rgba(197,255,74,0.3)]'
                 : 'border-graphite bg-carbon text-ash hover:text-chalk hover:border-ash/60'
@@ -506,8 +507,9 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveGroup('featured')}
-            className={`px-4 py-2 text-[12px] font-jetbrains-mono uppercase tracking-wider transition-all cursor-pointer border flex items-center gap-1.5 ${
+            className={`px-4 py-2 text-note font-jetbrains-mono uppercase tracking-wider transition-all cursor-pointer border flex items-center gap-1.5 ${
               activeGroup === 'featured'
                 ? 'border-signal-lime bg-signal-lime text-carbon font-semibold shadow-[0_0_15px_rgba(197,255,74,0.3)]'
                 : 'border-graphite bg-carbon text-ash hover:text-chalk hover:border-ash/60'
@@ -521,8 +523,9 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveGroup('native')}
-            className={`px-4 py-2 text-[12px] font-jetbrains-mono uppercase tracking-wider transition-all cursor-pointer border flex items-center gap-1.5 ${
+            className={`px-4 py-2 text-note font-jetbrains-mono uppercase tracking-wider transition-all cursor-pointer border flex items-center gap-1.5 ${
               activeGroup === 'native'
                 ? 'border-signal-lime bg-signal-lime text-carbon font-semibold shadow-[0_0_15px_rgba(197,255,74,0.3)]'
                 : 'border-graphite bg-carbon text-ash hover:text-chalk hover:border-ash/60'
@@ -536,8 +539,9 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveGroup('categories')}
-            className={`px-4 py-2 text-[12px] font-jetbrains-mono uppercase tracking-wider transition-all cursor-pointer border flex items-center gap-1.5 ${
+            className={`px-4 py-2 text-note font-jetbrains-mono uppercase tracking-wider transition-all cursor-pointer border flex items-center gap-1.5 ${
               activeGroup === 'categories'
                 ? 'border-signal-lime bg-signal-lime text-carbon font-semibold shadow-[0_0_15px_rgba(197,255,74,0.3)]'
                 : 'border-graphite bg-carbon text-ash hover:text-chalk hover:border-ash/60'
@@ -551,8 +555,9 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveGroup('external')}
-            className={`px-4 py-2 text-[12px] font-jetbrains-mono uppercase tracking-wider transition-all cursor-pointer border flex items-center gap-1.5 ${
+            className={`px-4 py-2 text-note font-jetbrains-mono uppercase tracking-wider transition-all cursor-pointer border flex items-center gap-1.5 ${
               activeGroup === 'external'
                 ? 'border-signal-lime bg-signal-lime text-carbon font-semibold shadow-[0_0_15px_rgba(197,255,74,0.3)]'
                 : 'border-graphite bg-carbon text-ash hover:text-chalk hover:border-ash/60'
@@ -588,16 +593,16 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between border-b border-graphite/60 pb-2.5">
                       <div>
-                        <span className="font-jetbrains-mono text-[10px] text-ash uppercase tracking-wider block">
+                        <span className="font-jetbrains-mono text-caption text-ash uppercase tracking-wider block">
                           [ {widget.subCategory} ]
                         </span>
-                        <h3 className="font-inter-tight font-semibold text-[16px] sm:text-[17px] text-chalk mt-0.5">
+                        <h3 className="font-inter-tight font-semibold text-base sm:text-[17px] text-chalk mt-0.5">
                           {widget.name}
                         </h3>
                       </div>
 
                       <span
-                        className="px-2 py-0.5 bg-carbon border font-jetbrains-mono text-[9px] uppercase tracking-wider shrink-0"
+                        className="px-2 py-0.5 bg-carbon border font-jetbrains-mono text-micro uppercase tracking-wider shrink-0"
                         style={{
                           borderColor: widget.badgeColor ? `${widget.badgeColor}40` : '#252525',
                           color: widget.badgeColor || '#c5ff4a',
@@ -607,7 +612,7 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
                       </span>
                     </div>
 
-                    <p className="font-inter-tight text-[12px] text-bone leading-relaxed">
+                    <p className="font-inter-tight text-note text-bone leading-relaxed">
                       {widget.desc}
                     </p>
 
@@ -622,10 +627,10 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
                   </div>
 
                   <div className="pt-2.5 border-t border-graphite/40 flex items-center justify-between">
-                    <span className="font-jetbrains-mono text-[10px] text-ash">
+                    <span className="font-jetbrains-mono text-caption text-ash">
                       API: <code className="text-signal-lime">?widgets={widget.id}</code>
                     </span>
-                    <span className="font-jetbrains-mono text-[9px] uppercase text-signal-lime/70">
+                    <span className="font-jetbrains-mono text-micro uppercase text-signal-lime/70">
                       {t('landing.widgets.live_vector', 'Live Vector')}
                     </span>
                   </div>
@@ -640,7 +645,7 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="p-6 bg-carbon border border-graphite grid grid-cols-1 md:grid-cols-4 gap-4 font-jetbrains-mono text-[11px]"
+          className="p-6 bg-carbon border border-graphite grid grid-cols-1 md:grid-cols-4 gap-4 font-jetbrains-mono text-eyebrow"
         >
           <div className="space-y-1">
             <span className="text-signal-lime uppercase block font-semibold">
@@ -695,7 +700,7 @@ export function WidgetsShowcase({ count = 70 }: WidgetsShowcaseProps) {
           <Magnet distance={80} strength={0.2}>
             <Link
               href="/widgets"
-              className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-[14px] uppercase tracking-wider transition-colors shadow-[0_0_20px_rgba(197,255,74,0.2)]"
+              className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 bg-signal-lime hover:bg-signal-lime-hover text-carbon font-inter-tight font-semibold text-body uppercase tracking-wider transition-colors shadow-[0_0_20px_rgba(197,255,74,0.2)]"
             >
               <span>
                 {t('landing.widgets.explore_all', `Explore Complete Widget Library (${count}+)`, {

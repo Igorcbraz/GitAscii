@@ -9,7 +9,8 @@ test.describe('GitAscii Landing Page E2E Tests', () => {
     // Check main elements
     await expect(page.locator('nav')).toBeVisible()
     await expect(page.locator('h1')).toContainText('Create')
-    await expect(page.locator('#features')).toBeVisible()
+    await expect(page.locator('#templates-preview')).toBeVisible()
+    await expect(page.locator('#widgets-showcase')).toBeVisible()
     await expect(page.locator('#faq')).toBeVisible()
     await expect(page.locator('footer')).toBeVisible()
   })

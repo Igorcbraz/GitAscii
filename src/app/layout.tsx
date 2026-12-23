@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 
 import { ToastProvider } from '@/components/ui/toast'
-import { APP_URL, EXTERNAL_LINKS } from '@/constants'
+import { APP_URL } from '@/constants'
 import { StrobiRoot } from '@/features/mascot/components/StrobiRoot'
 import { I18nProvider } from '@/i18n'
 import { AutoAnalyticsTracker } from '@/lib/analytics'
@@ -118,51 +118,6 @@ export const metadata: Metadata = {
   manifest: '/manifest.webmanifest',
 }
 
-const softwareLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'GitAscii',
-  operatingSystem: 'Any',
-  applicationCategory: 'DeveloperApplication',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-  description:
-    'Create stunning GitHub Profile READMEs with premium SVGs, ASCII art, and a powerful visual editor.',
-  url: APP_URL,
-  author: {
-    '@type': 'Organization',
-    name: 'GitAscii',
-    url: APP_URL,
-  },
-  featureList: [
-    'Visual Drag-and-Drop Profile Editor',
-    'Real-time Live SVG Generation',
-    'Image-to-ASCII Art Converter Engine',
-    '13+ Handcrafted Theme Templates',
-    'Dark & Light Mode Automatic Theme Switching',
-    'Multiple Named Profiles per GitHub Account',
-  ],
-}
-
-const websiteLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'GitAscii',
-  url: APP_URL,
-}
-
-const orgLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'GitAscii',
-  url: APP_URL,
-  logo: `${APP_URL}/icon-512.png`,
-  sameAs: [EXTERNAL_LINKS.GITHUB_REPO],
-}
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -170,7 +125,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="pt-BR"
+      lang="en"
+      data-scroll-behavior="smooth"
       className={`${interTight.variable} ${jetBrainsMono.variable}`}
       suppressHydrationWarning
     >
@@ -196,7 +152,11 @@ export default function RootLayout({
             __html: JSON.stringify({
               prerender: [
                 {
-                  where: { href_matches: '/*' },
+                  where: {
+                    or: ['/templates', '/widgets', '/guides', '/vs'].map((href_matches) => ({
+                      href_matches,
+                    })),
+                  },
                   eagerness: 'moderate',
                 },
               ],
@@ -209,18 +169,6 @@ export default function RootLayout({
           <ToastProvider>
             <AutoAnalyticsTracker>
               <WebVitalsReporter />
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareLd) }}
-              />
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
-              />
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
-              />
               <StrobiRoot>{children}</StrobiRoot>
             </AutoAnalyticsTracker>
           </ToastProvider>

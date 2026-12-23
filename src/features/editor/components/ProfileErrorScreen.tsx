@@ -17,6 +17,8 @@ import React, { useState } from 'react'
 
 import KineticGrid from '@/components/ui/kinetic-grid'
 import { useI18n } from '@/i18n'
+import { analytics } from '@/lib/analytics'
+import { isValidGitHubUsername } from '@/utils/githubUsername'
 
 interface ProfileErrorScreenProps {
   username: string
@@ -39,20 +41,27 @@ export function ProfileErrorScreen({
   const router = useRouter()
   const [searchInput, setSearchInput] = useState('')
   const [isRetrying, setIsRetrying] = useState(false)
+  const searchUsername = searchInput.trim().replace(/^@+/, '')
+
+  const openProfile = (handle: string) => {
+    if (!isValidGitHubUsername(handle)) return
+    if (handle.toLowerCase() === username.toLowerCase() && onRetry) {
+      onRetry()
+      return
+    }
+    analytics.track('editor_recovery', { action: 'search' })
+    router.push(`/${encodeURIComponent(handle)}`)
+  }
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    const clean = searchInput.trim().replace(/^@+/, '')
-    if (clean) {
-      router.push(`/${clean}`)
-    }
+    openProfile(searchUsername)
   }
 
   const handleRetryClick = () => {
     if (onRetry && !isRetrying) {
       setIsRetrying(true)
       onRetry()
-      setTimeout(() => setIsRetrying(false), 1200)
     }
   }
 
@@ -66,7 +75,7 @@ export function ProfileErrorScreen({
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12 sm:px-6">
         <div className="w-full max-w-xl mx-auto flex flex-col items-center text-center">
           <div className="animate-in fade-in slide-in-from-bottom-3 duration-500 fill-mode-both mb-6">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-onyx/90 border border-graphite text-eyebrow font-medium uppercase tracking-[0.22em] text-ash shadow-inner">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-onyx/90 border border-graphite text-eyebrow font-medium uppercase tracking-stamp text-ash shadow-inner">
               {isNotFound ? (
                 <>
                   <UserX size={13} className="text-signal-lime shrink-0" />
@@ -126,13 +135,14 @@ export function ProfileErrorScreen({
                   'editor.error_screen.search_placeholder',
                   'Digitar outro usuário do GitHub...'
                 )}
+                aria-label={t('editor.error_screen.search_placeholder', 'Enter a GitHub username')}
                 autoComplete="off"
                 spellCheck="false"
                 className="flex-1 bg-transparent text-white placeholder:text-fog text-body font-inter-tight outline-none px-2 py-1.5"
               />
               <button
                 type="submit"
-                disabled={!searchInput.trim()}
+                disabled={!isValidGitHubUsername(searchUsername)}
                 className="px-4 py-2 bg-signal-lime text-black font-semibold text-eyebrow uppercase tracking-wider rounded-xs hover:brightness-110 active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer flex items-center gap-1.5 shrink-0"
               >
                 <span>{t('editor.error_screen.search_btn', 'Buscar')}</span>
@@ -148,7 +158,7 @@ export function ProfileErrorScreen({
                 <button
                   key={slug}
                   type="button"
-                  onClick={() => router.push(`/${slug}`)}
+                  onClick={() => openProfile(slug)}
                   className="px-2 py-0.5 rounded-xs bg-graphite/60 border border-slate/30 text-pearl hover:text-signal-lime hover:border-signal-lime/50 transition-colors cursor-pointer"
                 >
                   @{slug}
@@ -158,7 +168,7 @@ export function ProfileErrorScreen({
           </form>
 
           <div className="animate-in fade-in slide-in-from-bottom-7 duration-700 fill-mode-both delay-400 grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full text-left mb-6">
-            {isNotFound && onStartBlank ? (
+            {onStartBlank && (
               <button
                 type="button"
                 onClick={onStartBlank}
@@ -186,7 +196,8 @@ export function ProfileErrorScreen({
                   </p>
                 </div>
               </button>
-            ) : onRetry ? (
+            )}
+            {!isNotFound && onRetry && (
               <button
                 type="button"
                 onClick={handleRetryClick}
@@ -219,7 +230,7 @@ export function ProfileErrorScreen({
                   </p>
                 </div>
               </button>
-            ) : null}
+            )}
 
             <Link
               href="/explore"

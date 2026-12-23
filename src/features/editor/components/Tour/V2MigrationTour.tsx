@@ -275,6 +275,7 @@ export function V2MigrationTour({ embedded = false }: V2MigrationTourProps) {
         </svg>
       ) : (
         <div
+          aria-hidden="true"
           className={`fixed inset-0 z-[110] bg-black/82 backdrop-blur-xs transition-opacity duration-200 ${
             isClosing ? 'opacity-0' : 'opacity-100'
           }`}
@@ -292,7 +293,7 @@ export function V2MigrationTour({ embedded = false }: V2MigrationTourProps) {
           }}
           className="fixed z-[115] pointer-events-none rounded-md border-2 border-signal-lime shadow-[0_0_28px_rgba(197,255,74,0.7)] transition-all duration-300 animate-pulse"
         >
-          <div className="absolute -top-3 left-2 px-1.5 py-0.5 bg-signal-lime text-black font-jetbrains-mono font-bold text-[9px] uppercase tracking-wider rounded-xs shadow-md">
+          <div className="absolute -top-3 left-2 px-1.5 py-0.5 bg-signal-lime text-black font-jetbrains-mono font-bold text-micro uppercase tracking-wider rounded-xs shadow-md">
             [ FOCO DA MIGRAÇÃO V2 ]
           </div>
         </div>
@@ -311,6 +312,7 @@ export function V2MigrationTour({ embedded = false }: V2MigrationTourProps) {
               </span>
             </div>
             <button
+              type="button"
               onClick={handleClose}
               className="p-1 rounded text-ash hover:text-white hover:bg-graphite transition-colors cursor-pointer"
               title={t('common.close', 'Fechar')}
@@ -352,6 +354,7 @@ export function V2MigrationTour({ embedded = false }: V2MigrationTourProps) {
             <div className="flex items-center justify-center gap-1.5 pt-1">
               {steps.map((_, idx) => (
                 <button
+                  type="button"
                   key={idx}
                   onClick={() => setCurrentStep(idx)}
                   className={`h-1 rounded-full transition-all duration-200 cursor-pointer ${
@@ -367,6 +370,7 @@ export function V2MigrationTour({ embedded = false }: V2MigrationTourProps) {
             <div className="flex items-center gap-2">
               {currentStep > 0 ? (
                 <button
+                  type="button"
                   onClick={handlePrev}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm text-note font-inter-tight text-ash hover:text-white hover:bg-graphite transition-colors cursor-pointer"
                 >
@@ -375,6 +379,7 @@ export function V2MigrationTour({ embedded = false }: V2MigrationTourProps) {
                 </button>
               ) : (
                 <button
+                  type="button"
                   onClick={handleClose}
                   className="px-3 py-1.5 rounded-sm text-note font-inter-tight text-ash hover:text-white hover:bg-graphite transition-colors cursor-pointer"
                 >
@@ -388,6 +393,7 @@ export function V2MigrationTour({ embedded = false }: V2MigrationTourProps) {
             </div>
 
             <button
+              type="button"
               onClick={handleNext}
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-signal-lime text-black font-inter-tight font-semibold text-note hover:brightness-110 transition-all cursor-pointer"
             >

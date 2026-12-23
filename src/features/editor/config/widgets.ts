@@ -1,3 +1,4 @@
+import { Newspaper, Plane, Shirt } from 'lucide-react'
 import {
   Activity,
   AlertTriangle,
@@ -45,6 +46,7 @@ import {
 import React from 'react'
 
 import { WIDGET_CATEGORIES, WIDGET_IDS, WidgetCategory, WidgetId } from '@/constants'
+import { THEME_PACKS } from '@/features/widgets/themes'
 
 export type WidgetBadgeType =
   'popular' | 'essential' | 'highlight' | 'interactive' | 'trending' | 'new'
@@ -74,9 +76,12 @@ export interface WidgetFilterItem {
 }
 
 export const FEATURED_WIDGET_IDS = new Set<WidgetId>([
+  WIDGET_IDS.PRESS_NEWSPAPER,
   WIDGET_IDS.GITFEST_LINEUP,
+  WIDGET_IDS.AIRPORT_BOARDING_PASS,
   WIDGET_IDS.POKEMON_CARD,
   WIDGET_IDS.GITFUT_CARD,
+  WIDGET_IDS.NBA_JERSEY,
 ])
 
 export const NATIVE_WIDGET_CATEGORIES = new Set<WidgetCategory>([
@@ -784,52 +789,100 @@ export const WIDGET_CATALOG: WidgetCatalogItem[] = [
   },
   {
     id: WIDGET_IDS.MINECRAFT_HUD,
-    name: 'Boss Raid Survival HUD',
-    desc: 'Boss bar raid fight (Production Outage), active buff effects, equipment slots, hardcore hearts, XP level, and hotbar loadout',
+    name: 'Activity Terrain',
+    desc: 'Weekly contributions, active days and streaks',
     icon: Heart,
     category: WIDGET_CATEGORIES.MINECRAFT,
     defaultSize: { width: 500, height: 210 },
   },
   {
     id: WIDGET_IDS.MINECRAFT_INVENTORY,
-    name: 'Anvil Reforge & Vault',
-    desc: 'Anvil station forging raw feature branches into enchanted production artifacts with XP cost and repo chest storage',
+    name: 'Materials Vault',
+    desc: 'Language shares across the GitHub profile',
     icon: Grid3x3,
     category: WIDGET_CATEGORIES.MINECRAFT,
-    defaultSize: { width: 500, height: 310 },
+    defaultSize: { width: 500, height: 155 },
   },
   {
     id: WIDGET_IDS.MINECRAFT_CHAT,
-    name: 'Server Chat Log',
-    desc: 'GitHub activity displayed as Minecraft server chat messages with color codes and live /deploy terminal',
+    name: 'Project Log',
+    desc: 'Recently updated public projects',
     icon: MessageSquare,
     category: WIDGET_CATEGORIES.MINECRAFT,
-    defaultSize: { width: 480, height: 240 },
+    defaultSize: { width: 480, height: 155 },
   },
   {
     id: WIDGET_IDS.MINECRAFT_ACHIEVEMENT,
-    name: 'Advancement Toast',
-    desc: 'GitHub milestones displayed as authentic Minecraft advancement toasts with custom pixel icons',
+    name: 'Milestone Marker',
+    desc: 'Stars earned or public repositories',
     icon: Trophy,
     category: WIDGET_CATEGORIES.MINECRAFT,
     defaultSize: { width: 480, height: 96 },
   },
   {
     id: WIDGET_IDS.MINECRAFT_SERVER,
-    name: 'Server Status Board',
-    desc: 'GitHub profile as a Minecraft multiplayer server status card with MOTD, ping latency, and player count',
+    name: 'World Directory',
+    desc: 'Public repositories, followers and stars',
     icon: Server,
     category: WIDGET_CATEGORIES.MINECRAFT,
     defaultSize: { width: 480, height: 110 },
   },
   {
     id: WIDGET_IDS.MINECRAFT_DEATH_SCREEN,
-    name: 'You Died! Bug Post-Mortem',
-    desc: 'Iconic crimson death screen with stack trace cause of death, dev stats score, and git reset / exit buttons',
+    name: 'Peak Expedition',
+    desc: 'Busiest day in the GitHub contribution calendar',
     icon: Skull,
     category: WIDGET_CATEGORIES.MINECRAFT,
-    defaultSize: { width: 500, height: 260 },
+    defaultSize: { width: 500, height: 110 },
   },
+  {
+    id: WIDGET_IDS.MINECRAFT_FREIGHT,
+    name: 'Freight Line',
+    desc: 'Minecarts carrying your three most-starred repositories',
+    icon: Grid3x3,
+    category: WIDGET_CATEGORIES.MINECRAFT,
+    defaultSize: { width: 640, height: 118 },
+  },
+  {
+    id: WIDGET_IDS.MINECRAFT_BEACON,
+    name: 'Beacon Watch',
+    desc: 'A beacon for your current or longest contribution streak',
+    icon: Trophy,
+    category: WIDGET_CATEGORIES.MINECRAFT,
+    defaultSize: { width: 640, height: 110 },
+  },
+  {
+    id: WIDGET_IDS.PRESS_NEWSPAPER,
+    name: 'The GitHub Times',
+    desc: 'The GitHub Times · Daily edition',
+    icon: Newspaper,
+    defaultSize: { width: 640, height: 510 },
+  },
+  {
+    id: WIDGET_IDS.AIRPORT_BOARDING_PASS,
+    name: 'Boarding Pass',
+    desc: 'Open Source Airways',
+    icon: Plane,
+    defaultSize: { width: 768, height: 212 },
+  },
+  {
+    id: WIDGET_IDS.NBA_JERSEY,
+    name: 'Locker Room',
+    desc: 'NBA · 30 teams',
+    icon: Shirt,
+    defaultSize: { width: 250, height: 310 },
+  },
+  ...THEME_PACKS.flatMap((pack) =>
+    pack.entries.map((entry) => ({
+      id: entry.id,
+      name: entry.name,
+      desc: entry.desc,
+      icon: entry.icon,
+      category: pack.category,
+      badge: entry.badge,
+      defaultSize: entry.defaultSize,
+    }))
+  ),
 ]
 
 export const WIDGET_FILTERS: WidgetFilterItem[] = [
@@ -921,4 +974,11 @@ export const WIDGET_FILTERS: WidgetFilterItem[] = [
     icon: Blocks,
     match: (item) => item.category === WIDGET_CATEGORIES.MINECRAFT,
   },
+  ...THEME_PACKS.map((pack) => ({
+    id: pack.id,
+    labelKey: `editor.sidebar.filter.${pack.id}`,
+    defaultLabel: pack.label,
+    icon: pack.icon,
+    match: (item: WidgetCatalogItem) => item.category === pack.category,
+  })),
 ]

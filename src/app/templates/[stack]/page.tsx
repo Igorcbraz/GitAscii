@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { APP_URL } from '@/constants'
+import { APP_URL, EXTERNAL_LINKS } from '@/constants'
 import { TemplateDetailClient } from '@/features/templates/TemplateDetailClient'
 
 export const dynamicParams = false
 
 interface StackData {
   slug: string
+  preset: string
   name: string
   title: string
   description: string
@@ -15,7 +16,6 @@ interface StackData {
   accent: string
   bg: string
   badges: string[]
-  codeSnippet: string
   bestPractices: string[]
   commonMistakes: string[]
   faqs: { question: string; answer: string }[]
@@ -24,6 +24,7 @@ interface StackData {
 const stacks: Record<string, StackData> = {
   react: {
     slug: 'react',
+    preset: 'bento_grid',
     name: 'React.js',
     title: 'React Developer GitHub Profile README Template',
     description:
@@ -32,12 +33,6 @@ const stacks: Record<string, StackData> = {
     accent: '#61dafb',
     bg: '#0d1117',
     badges: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Redux', 'Zustand'],
-    codeSnippet: `<!-- React Developer Profile Card -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="${APP_URL}/api/YOUR_USERNAME?theme=tokyo-night">
-  <source media="(prefers-color-scheme: light)" srcset="${APP_URL}/api/YOUR_USERNAME?theme=minimal">
-  <img alt="React Developer Stats" src="${APP_URL}/api/YOUR_USERNAME">
-</picture>`,
     bestPractices: [
       'Highlight key React component libraries and open-source packages you maintain.',
       'Embed dynamic contribution streaks to demonstrate active React open-source involvement.',
@@ -51,27 +46,26 @@ const stacks: Record<string, StackData> = {
       {
         question: 'How do I use this React GitHub Profile template?',
         answer:
-          'Enter your GitHub username into GitAscii, select the React template preset, customize your stack badges, and copy the generated Markdown snippet directly into your profile README.md.',
+          'Enter your GitHub username into GitAscii, open the Bento Grid layout, customize your stack badges, and copy the generated Markdown snippet directly into your profile README.md.',
       },
       {
         question: 'Does it support Next.js and Server Components?',
         answer:
-          'Yes! The template includes pre-configured badges and widgets tailored for fullstack React, Next.js App Router, and TypeScript developers.',
+          'Add the Tech Stack widget in the editor and select React, Next.js and TypeScript before publishing.',
       },
     ],
   },
   nextjs: {
     slug: 'nextjs',
+    preset: 'minimal_luxe',
     name: 'Next.js',
-    title: 'Next.js Fullstack Developer GitHub Profile Template',
+    title: 'Next.js Developer GitHub Profile README Template',
     description:
       'Tailored GitHub Profile README template for Next.js fullstack engineers. Highlight Server Components, Vercel deployments, SSR/SSG expertise, and live stats.',
     vibe: 'Fullstack Vercel & React Server Components',
     accent: '#ffffff',
     bg: '#000000',
     badges: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'Vercel'],
-    codeSnippet: `<!-- Next.js Fullstack Profile Card -->
-![Next.js Profile](${APP_URL}/api/YOUR_USERNAME?theme=terminal)`,
     bestPractices: [
       'Highlight serverless API routes, ISR/SSG projects, and deployed web apps.',
       'Include live SVG widgets showing total pull requests merged and star counts.',
@@ -86,16 +80,15 @@ const stacks: Record<string, StackData> = {
   },
   python: {
     slug: 'python',
+    preset: 'native_advanced',
     name: 'Python & AI',
-    title: 'Python & AI/ML Engineer GitHub Profile README Template',
+    title: 'Python & AI GitHub Profile README Template',
     description:
       'GitHub Profile README template for Python developers, Data Scientists, and Machine Learning engineers. Showcase PyTorch, TensorFlow, FastAPI, and data projects.',
     vibe: 'Data Science, Machine Learning & Automation',
     accent: '#3776ab',
     bg: '#0e1726',
     badges: ['Python', 'PyTorch', 'TensorFlow', 'FastAPI', 'Pandas', 'Docker'],
-    codeSnippet: `<!-- Python & AI Developer Profile Card -->
-![Python Profile](${APP_URL}/api/YOUR_USERNAME?theme=nord)`,
     bestPractices: [
       'Feature Jupyter notebooks, ML models, and automated Python pipelines.',
       'Use ASCII art headers to represent neural networks or Python code blocks.',
@@ -111,6 +104,7 @@ const stacks: Record<string, StackData> = {
   },
   node: {
     slug: 'node',
+    preset: 'hacker',
     name: 'Node.js',
     title: 'Node.js Backend Engineer GitHub Profile Template',
     description:
@@ -119,8 +113,6 @@ const stacks: Record<string, StackData> = {
     accent: '#339933',
     bg: '#111b11',
     badges: ['Node.js', 'Express', 'NestJS', 'TypeScript', 'PostgreSQL', 'Redis'],
-    codeSnippet: `<!-- Node.js Backend Profile Card -->
-![Node.js Profile](${APP_URL}/api/YOUR_USERNAME?theme=matrix)`,
     bestPractices: [
       'Highlight REST & GraphQL API performance, database optimizations, and npm packages.',
     ],
@@ -134,16 +126,15 @@ const stacks: Record<string, StackData> = {
   },
   go: {
     slug: 'go',
+    preset: 'mainframe',
     name: 'Go (Golang)',
-    title: 'Go Systems & Cloud Engineer GitHub Profile Template',
+    title: 'Go Developer GitHub Profile README Template',
     description:
       'Sleek GitHub Profile README template for Golang developers, DevOps engineers, and cloud infrastructure maintainers.',
     vibe: 'Concurrent Systems & Cloud Native Infrastructure',
     accent: '#00add8',
     bg: '#0b1620',
     badges: ['Go', 'Kubernetes', 'Docker', 'gRPC', 'PostgreSQL', 'AWS'],
-    codeSnippet: `<!-- Go Developer Profile Card -->
-![Go Profile](${APP_URL}/api/YOUR_USERNAME?theme=dracula)`,
     bestPractices: ['Highlight CLI utilities, gRPC services, and Kubernetes operators.'],
     commonMistakes: ['Using generic templates that don’t highlight Golang CLI projects.'],
     faqs: [
@@ -155,16 +146,15 @@ const stacks: Record<string, StackData> = {
   },
   rust: {
     slug: 'rust',
+    preset: 'native_simple',
     name: 'Rust',
-    title: 'Rust High-Performance Developer GitHub Profile Template',
+    title: 'Rust Developer GitHub Profile README Template',
     description:
       'GitHub Profile README template for Rust developers, WebAssembly engineers, and systems programmers.',
     vibe: 'Memory Safe & High Performance',
     accent: '#dea584',
     bg: '#1a120c',
     badges: ['Rust', 'WebAssembly', 'Tokio', 'Cargo', 'Linux', 'C++'],
-    codeSnippet: `<!-- Rust Developer Profile Card -->
-![Rust Profile](${APP_URL}/api/YOUR_USERNAME?theme=gruvbox)`,
     bestPractices: ['Showcase crates.io published packages and memory safety benchmarks.'],
     commonMistakes: ['Forgetting to list CLI tools created with Rust.'],
     faqs: [
@@ -193,7 +183,7 @@ export async function generateMetadata({
   const url = `${APP_URL}/templates/${stack}`
 
   return {
-    title: `${data.title} | GitAscii`,
+    title: { absolute: `${data.title} | GitAscii` },
     description: data.description,
     keywords: [
       `${data.name} GitHub profile template`,
@@ -210,11 +200,21 @@ export async function generateMetadata({
       url,
       siteName: 'GitAscii',
       type: 'website',
+      images: [
+        {
+          url: EXTERNAL_LINKS.DEFAULT_APP_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: `${data.title} | GitAscii`,
+          type: 'image/png',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${data.title} | GitAscii`,
       description: data.description,
+      images: [EXTERNAL_LINKS.DEFAULT_APP_OG_IMAGE],
     },
   }
 }

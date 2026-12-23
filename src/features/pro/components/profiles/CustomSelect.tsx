@@ -47,23 +47,23 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 transition-colors text-left cursor-pointer focus:outline-none focus:border-[#c5ff4a]/50 text-xs"
+        className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 transition-colors text-left cursor-pointer focus:outline-none focus:border-signal-lime/50 text-xs"
       >
         <div className="flex items-center gap-2 min-w-0">
-          {selected?.icon && <span className="text-[#888] shrink-0">{selected.icon}</span>}
+          {selected?.icon && <span className="text-stone shrink-0">{selected.icon}</span>}
           <div className="min-w-0">
             <span className="text-white/90 truncate block text-xs font-medium">
               {selected ? selected.label : placeholder || 'Select...'}
             </span>
             {selected?.sublabel && (
-              <span className="text-[10px] text-[#7a7a7a] font-mono block truncate">
+              <span className="text-caption text-ash font-mono block truncate">
                 {selected.sublabel}
               </span>
             )}
           </div>
         </div>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-[#666] transition-transform duration-150 shrink-0 ${
+          className={`w-3.5 h-3.5 text-pewter transition-transform duration-150 shrink-0 ${
             open ? 'rotate-180 text-white' : ''
           }`}
         />
@@ -83,7 +83,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
                 }}
                 className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#c5ff4a]/10 text-[#c5ff4a] font-medium'
+                    ? 'bg-signal-lime/10 text-signal-lime font-medium'
                     : 'text-[#aaa] hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -92,7 +92,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
                   <div className="min-w-0">
                     <span className="truncate block font-medium">{opt.label}</span>
                     {opt.sublabel && (
-                      <span className="text-[10px] text-[#777] font-mono block truncate">
+                      <span className="text-caption text-steel font-mono block truncate">
                         {opt.sublabel}
                       </span>
                     )}

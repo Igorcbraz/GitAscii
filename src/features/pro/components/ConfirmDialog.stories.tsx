@@ -11,7 +11,7 @@ const meta: Meta<typeof ConfirmDialog> = {
   },
   decorators: [
     (Story) => (
-      <div className="relative w-[500px] h-[350px] bg-[#0a0a0a]">
+      <div className="relative w-[500px] h-[350px] bg-ink">
         <Story />
       </div>
     ),

@@ -37,20 +37,20 @@ export const OverviewDashboardSkeleton: React.FC = () => {
         )}
         actions={
           <div className="flex items-center gap-2.5">
-            <div className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] text-[11px] font-mono text-[#8a8a8a]">
+            <div className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] text-eyebrow font-mono text-smoke">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-white/80">
                 {t('pro.overview.live_telemetry', 'Edge Telemetry Live')}
               </span>
             </div>
 
-            <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-[#8a8a8a]">
-              <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#c5ff4a]" />
+            <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-smoke">
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-signal-lime" />
             </div>
 
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-white/90">
               <span>{t('pro.nav.analytics', 'Analytics')}</span>
-              <ArrowRight className="w-3 h-3 text-[#c5ff4a]" />
+              <ArrowRight className="w-3 h-3 text-signal-lime" />
             </div>
           </div>
         }
@@ -58,84 +58,84 @@ export const OverviewDashboardSkeleton: React.FC = () => {
 
       <div className="p-5 xl:p-7 space-y-6 w-full min-w-0 max-w-full">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-white/[0.05] rounded overflow-hidden border border-white/[0.05]">
-          <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1 font-mono">
+          <div className="bg-obsidian px-4 py-3.5 space-y-1 font-mono">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] uppercase tracking-widest text-[#555]">
+              <span className="text-micro uppercase tracking-widest text-flint">
                 {t('pro.kpi.total_requests', 'Total Image Requests')}
               </span>
-              <Eye className="w-3.5 h-3.5 text-[#c5ff4a]" />
+              <Eye className="w-3.5 h-3.5 text-signal-lime" />
             </div>
-            <ProSkeleton className="h-6 w-20 bg-[#c5ff4a]/10" />
-            <div className="flex items-center gap-1.5 text-[10px]">
+            <ProSkeleton className="h-6 w-20 bg-signal-lime/10" />
+            <div className="flex items-center gap-1.5 text-caption">
               <ProSkeleton className="h-3 w-10 bg-emerald-500/10" />
-              <span className="text-[#555]">{t('pro.kpi.vs_past_period', 'vs past period')}</span>
+              <span className="text-flint">{t('pro.kpi.vs_past_period', 'vs past period')}</span>
             </div>
           </div>
 
-          <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1 font-mono">
+          <div className="bg-obsidian px-4 py-3.5 space-y-1 font-mono">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] uppercase tracking-widest text-[#555]">
+              <span className="text-micro uppercase tracking-widest text-flint">
                 {t('pro.kpi.unique_sources', 'Est. Unique Sources')}
               </span>
-              <Users className="w-3.5 h-3.5 text-[#8a8a8a]" />
+              <Users className="w-3.5 h-3.5 text-smoke" />
             </div>
             <ProSkeleton className="h-6 w-16" />
-            <span className="text-[10px] text-[#555] block">
+            <span className="text-caption text-flint block">
               {t('pro.kpi.privacy_hashed', 'privacy-hashed')}
             </span>
           </div>
 
-          <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1 font-mono">
+          <div className="bg-obsidian px-4 py-3.5 space-y-1 font-mono">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] uppercase tracking-widest text-[#555]">
+              <span className="text-micro uppercase tracking-widest text-flint">
                 {t('pro.kpi.cache_validation', 'Cache Validation (304)')}
               </span>
-              <Cpu className="w-3.5 h-3.5 text-[#8a8a8a]" />
+              <Cpu className="w-3.5 h-3.5 text-smoke" />
             </div>
             <ProSkeleton className="h-6 w-14" />
-            <span className="text-[10px] text-[#555] block">
+            <span className="text-caption text-flint block">
               {t('pro.kpi.fast_edge_cache', 'Fast Edge Cache')}
             </span>
           </div>
 
-          <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1 font-mono">
+          <div className="bg-obsidian px-4 py-3.5 space-y-1 font-mono">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] uppercase tracking-widest text-[#555]">
+              <span className="text-micro uppercase tracking-widest text-flint">
                 {t('pro.kpi.avg_render', 'Avg Server Latency')}
               </span>
-              <Zap className="w-3.5 h-3.5 text-[#8a8a8a]" />
+              <Zap className="w-3.5 h-3.5 text-smoke" />
             </div>
             <ProSkeleton className="h-6 w-14" />
-            <span className="text-[10px] text-[#555] block">
+            <span className="text-caption text-flint block">
               {t('pro.kpi.execution_time', 'Execution Time')}
             </span>
           </div>
 
-          <div className="bg-[#0c0c0c] px-4 py-3.5 space-y-1 font-mono">
+          <div className="bg-obsidian px-4 py-3.5 space-y-1 font-mono">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] uppercase tracking-widest text-[#555]">
+              <span className="text-micro uppercase tracking-widest text-flint">
                 {t('pro.kpi.widget_health', 'Widget Health')}
               </span>
               <AlertTriangle className="w-3.5 h-3.5 text-emerald-400" />
             </div>
             <ProSkeleton className="h-6 w-10" />
-            <span className="text-[10px] text-[#555] block">
+            <span className="text-caption text-flint block">
               {t('pro.kpi.all_healthy', 'All systems healthy')}
             </span>
           </div>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.04] rounded overflow-hidden border border-white/[0.05]">
-          <div className="bg-[#0c0c0c] px-4 py-2.5 flex items-center justify-between text-xs font-mono">
-            <span className="text-[#666] text-[11px]">{t('pro.kpi.peak_day', 'Peak Day:')}</span>
+          <div className="bg-obsidian px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+            <span className="text-pewter text-eyebrow">{t('pro.kpi.peak_day', 'Peak Day:')}</span>
             <ProSkeleton className="h-3.5 w-16" />
           </div>
-          <div className="bg-[#0c0c0c] px-4 py-2.5 flex items-center justify-between text-xs font-mono">
-            <span className="text-[#666] text-[11px]">{t('pro.kpi.peak_hour', 'Peak Hour:')}</span>
+          <div className="bg-obsidian px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+            <span className="text-pewter text-eyebrow">{t('pro.kpi.peak_hour', 'Peak Hour:')}</span>
             <ProSkeleton className="h-3.5 w-20" />
           </div>
-          <div className="bg-[#0c0c0c] px-4 py-2.5 flex items-center justify-between text-xs font-mono">
-            <span className="text-[#666] text-[11px]">
+          <div className="bg-obsidian px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+            <span className="text-pewter text-eyebrow">
               {t('pro.kpi.top_country', 'Top Country:')}
             </span>
             <div className="flex items-center gap-1.5">
@@ -143,19 +143,19 @@ export const OverviewDashboardSkeleton: React.FC = () => {
               <ProSkeleton className="h-3.5 w-24" />
             </div>
           </div>
-          <div className="bg-[#0c0c0c] px-4 py-2.5 flex items-center justify-between text-xs font-mono">
-            <span className="text-[#666] text-[11px]">
+          <div className="bg-obsidian px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+            <span className="text-pewter text-eyebrow">
               {t('pro.kpi.top_referrer', 'Top Referrer:')}
             </span>
             <ProSkeleton className="h-3.5 w-20" />
           </div>
         </div>
 
-        <section className="rounded border border-white/[0.06] bg-[#0c0c0c] p-4 sm:p-5 space-y-3">
+        <section className="rounded border border-white/[0.06] bg-obsidian p-4 sm:p-5 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-white/[0.06] pb-3">
             <div>
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                <TrendingUp className="w-3.5 h-3.5 text-signal-lime" />
                 <h2 className="text-xs font-semibold text-white tracking-tight">
                   {t('pro.trends.title', 'Traffic & Engagement Trends')}
                 </h2>
@@ -163,7 +163,7 @@ export const OverviewDashboardSkeleton: React.FC = () => {
                   {t('pro.trends.badge', '30 Days')}
                 </ProBadge>
               </div>
-              <p className="text-[11px] text-[#666] mt-0.5">
+              <p className="text-eyebrow text-pewter mt-0.5">
                 {t(
                   'pro.trends.subtitle',
                   'Aggregated daily profile badge impressions, unique visitors, and cache volume.'
@@ -173,7 +173,7 @@ export const OverviewDashboardSkeleton: React.FC = () => {
 
             <div className="flex items-center gap-2.5">
               <ProSkeleton className="h-5 w-28" />
-              <div className="inline-flex items-center gap-1 text-[11px] font-medium text-[#c5ff4a]">
+              <div className="inline-flex items-center gap-1 text-eyebrow font-medium text-signal-lime">
                 <span>{t('pro.trends.deep_dive', 'Deep Dive')}</span>
                 <ArrowRight className="w-3 h-3" />
               </div>
@@ -211,7 +211,7 @@ export const OverviewDashboardSkeleton: React.FC = () => {
               </svg>
             </div>
 
-            <div className="flex justify-between text-[9px] font-mono text-[#555] pt-1 mt-auto border-t border-white/5 z-10">
+            <div className="flex justify-between text-micro font-mono text-flint pt-1 mt-auto border-t border-white/5 z-10">
               {[...Array(6)].map((_, i) => (
                 <ProSkeleton key={i} className="h-2.5 w-12" />
               ))}
@@ -220,16 +220,16 @@ export const OverviewDashboardSkeleton: React.FC = () => {
         </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <section className="p-4 rounded border border-white/[0.06] bg-[#0c0c0c] space-y-3 flex flex-col justify-between">
+          <section className="p-4 rounded border border-white/[0.06] bg-obsidian space-y-3 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <Activity className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                  <Activity className="w-3.5 h-3.5 text-signal-lime" />
                   <h3 className="text-xs font-semibold text-white">
                     {t('pro.activity.title', 'Recent Activity')}
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono text-[#666]">
+                <span className="text-caption font-mono text-pewter">
                   {t('pro.activity.live_stream', 'Live Stream')}
                 </span>
               </div>
@@ -237,9 +237,9 @@ export const OverviewDashboardSkeleton: React.FC = () => {
               <div className="space-y-1">
                 {[
                   {
-                    icon: <Layers className="w-3.5 h-3.5 text-[#c5ff4a]" />,
-                    border: 'border-[#c5ff4a]/20',
-                    bg: 'bg-[#c5ff4a]/10',
+                    icon: <Layers className="w-3.5 h-3.5 text-signal-lime" />,
+                    border: 'border-signal-lime/20',
+                    bg: 'bg-signal-lime/10',
                   },
                   {
                     icon: <Mail className="w-3.5 h-3.5 text-cyan-400" />,
@@ -252,7 +252,7 @@ export const OverviewDashboardSkeleton: React.FC = () => {
                     bg: 'bg-amber-500/10',
                   },
                   {
-                    icon: <Clock className="w-3.5 h-3.5 text-[#8a8a8a]" />,
+                    icon: <Clock className="w-3.5 h-3.5 text-smoke" />,
                     border: 'border-white/10',
                     bg: 'bg-white/5',
                   },
@@ -277,16 +277,16 @@ export const OverviewDashboardSkeleton: React.FC = () => {
             </div>
           </section>
 
-          <section className="p-4 rounded border border-white/[0.06] bg-[#0c0c0c] space-y-3 flex flex-col justify-between">
+          <section className="p-4 rounded border border-white/[0.06] bg-obsidian space-y-3 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                  <Layers className="w-3.5 h-3.5 text-signal-lime" />
                   <h3 className="text-xs font-semibold text-white">
                     {t('pro.profiles.title', 'Active Profiles')}
                   </h3>
                 </div>
-                <div className="inline-flex items-center gap-1 text-[11px] font-medium text-[#c5ff4a]">
+                <div className="inline-flex items-center gap-1 text-eyebrow font-medium text-signal-lime">
                   <span>{t('pro.profiles.manage_all', 'Manage All')}</span>
                   <ArrowRight className="w-3 h-3" />
                 </div>
@@ -320,18 +320,18 @@ export const OverviewDashboardSkeleton: React.FC = () => {
 
             <div className="pt-2">
               <div className="w-full flex items-center justify-center gap-1.5 p-2 rounded bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-white/90">
-                <Plus className="w-3 h-3 text-[#c5ff4a]" />
+                <Plus className="w-3 h-3 text-signal-lime" />
                 <span>{t('pro.profiles.create_new', 'Create New Profile')}</span>
               </div>
             </div>
           </section>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-[11px] text-[#666] pt-1 pb-2">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-eyebrow text-pewter pt-1 pb-2">
           <div className="flex items-center gap-2 min-w-0">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span className="truncate">
-              <strong className="text-[#888]">
+              <strong className="text-stone">
                 {t('pro.compliance.title', 'LGPD & GDPR Compliant:')}{' '}
               </strong>
               {t(
@@ -341,7 +341,7 @@ export const OverviewDashboardSkeleton: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 text-[10px] font-mono shrink-0 text-[#666]">
+          <div className="flex items-center gap-2.5 text-caption font-mono shrink-0 text-pewter">
             <span>{t('pro.nav.analytics', 'Analytics')}</span>
             <span>•</span>
             <span>{t('pro.nav.profiles', 'Profiles')}</span>

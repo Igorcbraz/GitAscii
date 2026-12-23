@@ -1,0 +1,4 @@
+interface:
+  display_name: 'GitAscii · Widgets e templates'
+  short_description: 'Crie e audite packs temáticos do editor GitAscii'
+  default_prompt: 'Use $gitascii-theme-packs para pesquisar, criar e auditar uma categoria de widgets e seu template no GitAscii.'

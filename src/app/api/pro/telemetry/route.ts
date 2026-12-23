@@ -47,8 +47,7 @@ export async function POST(request: Request) {
     const claims = verification.claims
     const body: ProTelemetryBody = await request.json().catch(() => ({}) as ProTelemetryBody)
 
-    const rawOwner = claims.repository_owner || body.repository?.split('/')[0] || ''
-    const username = rawOwner.toLowerCase().trim()
+    const username = (claims.repository_owner || '').toLowerCase().trim()
 
     if (!username) {
       return NextResponse.json(
@@ -77,7 +76,7 @@ export async function POST(request: Request) {
 
     const durationMs = Math.max(1, Math.round(body.durationMs || 100))
     const isSuccess = body.status === 'published' || body.status === 'svg_unchanged'
-    const statusCode = isSuccess && !body.hasErrors ? 200 : 500
+    const statusCode = isSuccess ? 200 : 500
 
     const profileList =
       Array.isArray(body.profiles) && body.profiles.length > 0
@@ -93,8 +92,8 @@ export async function POST(request: Request) {
 
     for (const prof of profileList) {
       const slug = (prof.slug || 'default').toLowerCase().trim()
-      const profHasErrors = Boolean(prof.hasErrors || body.hasErrors)
-      const profFailedUrls = prof.failedUrls || body.failedUrls || []
+      const profFailedUrls = prof.failedUrls || []
+      const profHasErrors = Boolean(prof.hasErrors || profFailedUrls.length > 0)
 
       const widgetErrors =
         profFailedUrls.length > 0
@@ -123,6 +122,7 @@ export async function POST(request: Request) {
         hasErrors: profHasErrors,
         renderedWidgets: [],
         widgetErrors,
+        notify: true,
       })
     }
 

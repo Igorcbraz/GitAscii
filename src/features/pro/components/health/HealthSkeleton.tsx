@@ -47,26 +47,26 @@ export const HealthSkeleton: React.FC = () => {
   ]
 
   return (
-    <div className="flex-1 flex h-screen overflow-hidden bg-[#0a0a0a] max-w-full">
-      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-[#080808] border-r border-white/[0.06] select-none p-3 space-y-4">
+    <div className="flex-1 flex h-screen overflow-hidden bg-ink max-w-full">
+      <aside className="w-52 lg:w-56 flex-shrink-0 hidden md:flex flex-col justify-between h-screen bg-pitch border-r border-white/[0.06] select-none p-3 space-y-4">
         <div className="space-y-4">
           <div className="space-y-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#666] px-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-pewter px-1 block">
               {t('pro.analytics.scope', 'Profile Scope')}
             </span>
             <div className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] text-xs">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#c5ff4a]/60 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-signal-lime/60 animate-pulse" />
                 <span className="text-[#ccc] font-medium text-xs">
                   {t('pro.analytics.all_profiles_combined', 'All Profiles Combined')}
                 </span>
               </div>
-              <ChevronDown className="w-3.5 h-3.5 text-[#666]" />
+              <ChevronDown className="w-3.5 h-3.5 text-pewter" />
             </div>
           </div>
 
           <div className="space-y-0.5 pt-1">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-[#666] px-1 pb-1 block">
+            <span className="text-micro font-mono uppercase tracking-wider text-pewter px-1 pb-1 block">
               {t('pro.health.title', 'GitAscii Health')}
             </span>
             <nav className="space-y-0.5">
@@ -76,11 +76,13 @@ export const HealthSkeleton: React.FC = () => {
                   <div
                     key={sec.id}
                     className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors ${
-                      isFirst ? 'bg-white/[0.08] text-white font-medium shadow-xs' : 'text-[#777]'
+                      isFirst ? 'bg-white/[0.08] text-white font-medium shadow-xs' : 'text-steel'
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span className={isFirst ? 'text-[#c5ff4a]' : 'text-[#666]'}>{sec.icon}</span>
+                      <span className={isFirst ? 'text-signal-lime' : 'text-pewter'}>
+                        {sec.icon}
+                      </span>
                       <span>{sec.label}</span>
                     </div>
                   </div>
@@ -90,7 +92,7 @@ export const HealthSkeleton: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5 text-[10px] font-mono text-[#777] flex items-center justify-between">
+        <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5 text-caption font-mono text-steel flex items-center justify-between">
           <span>{t('common.status', 'Status')}</span>
           <span className="font-semibold text-emerald-400 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -99,7 +101,7 @@ export const HealthSkeleton: React.FC = () => {
         </div>
       </aside>
 
-      <div className="flex-1 overflow-y-auto overflow-x-hidden h-screen flex flex-col min-w-0 max-w-full bg-[#0a0a0a]">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden h-screen flex flex-col min-w-0 max-w-full bg-ink">
         <ProHeader
           title={t('pro.health.title', 'GitAscii Health')}
           subtitle={t(
@@ -112,8 +114,8 @@ export const HealthSkeleton: React.FC = () => {
                 <Play className="w-3.5 h-3.5 text-amber-400/50" />
                 <span>{t('pro.health.simulate_incident', 'Simulate Incident')}</span>
               </div>
-              <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-[#666]">
-                <RefreshCw className="w-4 h-4 animate-spin text-[#c5ff4a]" />
+              <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-pewter">
+                <RefreshCw className="w-4 h-4 animate-spin text-signal-lime" />
               </div>
             </div>
           }
@@ -124,7 +126,7 @@ export const HealthSkeleton: React.FC = () => {
             <div
               key={sec.id}
               className={`px-3 py-1 rounded text-xs font-medium whitespace-nowrap flex items-center gap-1.5 ${
-                idx === 0 ? 'bg-[#c5ff4a] text-black font-bold' : 'text-[#777]'
+                idx === 0 ? 'bg-signal-lime text-black font-bold' : 'text-steel'
               }`}
             >
               {sec.label}
@@ -134,9 +136,9 @@ export const HealthSkeleton: React.FC = () => {
 
         <div className="p-5 xl:p-7 space-y-8 w-full min-w-0 max-w-full">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.05] rounded overflow-hidden border border-white/[0.05]">
-            <div className="bg-[#0c0c0c] px-5 py-4 space-y-1 font-mono">
+            <div className="bg-obsidian px-5 py-4 space-y-1 font-mono">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] uppercase tracking-widest text-[#555]">
+                <span className="text-micro uppercase tracking-widest text-flint">
                   {t('pro.health.kpi_system_status', 'System Status')}
                 </span>
                 <span className="relative flex h-2 w-2">
@@ -145,60 +147,60 @@ export const HealthSkeleton: React.FC = () => {
                 </span>
               </div>
               <ProSkeleton className="w-28 h-6 rounded bg-emerald-500/10" />
-              <span className="text-[10px] text-[#555] block">
+              <span className="text-caption text-flint block">
                 0 {t('pro.health.active_incidents', 'active incidents')}
               </span>
             </div>
 
-            <div className="bg-[#0c0c0c] px-5 py-4 space-y-1 font-mono">
+            <div className="bg-obsidian px-5 py-4 space-y-1 font-mono">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] uppercase tracking-widest text-[#555]">
+                <span className="text-micro uppercase tracking-widest text-flint">
                   {t('pro.health.th_success_rate', 'Success Rate')}
                 </span>
-                <Activity className="w-3 h-3 text-[#c5ff4a]" />
+                <Activity className="w-3 h-3 text-signal-lime" />
               </div>
-              <ProSkeleton className="w-20 h-6 rounded bg-[#c5ff4a]/10" />
-              <span className="text-[10px] text-[#555] block">
+              <ProSkeleton className="w-20 h-6 rounded bg-signal-lime/10" />
+              <span className="text-caption text-flint block">
                 {t('pro.health.telemetry_24h', '24h telemetry')}
               </span>
             </div>
 
-            <div className="bg-[#0c0c0c] px-5 py-4 space-y-1 font-mono">
+            <div className="bg-obsidian px-5 py-4 space-y-1 font-mono">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] uppercase tracking-widest text-[#555]">
+                <span className="text-micro uppercase tracking-widest text-flint">
                   {t('pro.health.kpi_avg_render', 'Avg Render Time')}
                 </span>
-                <Clock className="w-3 h-3 text-[#555]" />
+                <Clock className="w-3 h-3 text-flint" />
               </div>
               <ProSkeleton className="w-20 h-6 rounded" />
-              <span className="text-[10px] text-[#555] block truncate">
+              <span className="text-caption text-flint block truncate">
                 {t('pro.health.last_render_now', 'Last: Just now')}
               </span>
             </div>
 
-            <div className="bg-[#0c0c0c] px-5 py-4 space-y-1 font-mono">
+            <div className="bg-obsidian px-5 py-4 space-y-1 font-mono">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] uppercase tracking-widest text-[#555]">
+                <span className="text-micro uppercase tracking-widest text-flint">
                   {t('pro.health.th_errors_24h', 'Errors (24h)')}
                 </span>
                 <AlertTriangle className="w-3 h-3 text-rose-400" />
               </div>
               <ProSkeleton className="w-16 h-6 rounded bg-rose-500/10" />
-              <span className="text-[10px] text-[#555] block">
+              <span className="text-caption text-flint block">
                 0 {t('pro.health.total_logged', 'total logged')}
               </span>
             </div>
           </div>
 
-          <div className="w-full rounded border border-white/[0.06] bg-[#0c0c0c] p-4 space-y-3">
+          <div className="w-full rounded border border-white/[0.06] bg-obsidian p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#c5ff4a]" />
+                <ShieldCheck className="w-4 h-4 text-signal-lime" />
                 <h3 className="text-xs font-bold text-white">
                   {t('pro.health.uptime_title', '30-Day Uptime & Health History')}
                 </h3>
               </div>
-              <span className="text-[10px] font-mono text-emerald-400 font-semibold">
+              <span className="text-caption font-mono text-emerald-400 font-semibold">
                 {t('pro.health.uptime_stat', '100% 30d average uptime')}
               </span>
             </div>
@@ -209,7 +211,7 @@ export const HealthSkeleton: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#7a7a7a] pt-1">
+            <div className="flex items-center justify-between text-caption font-mono text-ash pt-1">
               <span>{t('pro.health.30_days_ago', '30 days ago')}</span>
               <span>{t('pro.health.15_days_ago', '15 days ago')}</span>
               <span>{t('pro.health.today', 'Today')}</span>
@@ -219,8 +221,8 @@ export const HealthSkeleton: React.FC = () => {
           <section id="overview" className="w-full space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
               <div className="flex items-center gap-2">
-                <Layers className="w-3.5 h-3.5 text-[#c5ff4a]" />
-                <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+                <Layers className="w-3.5 h-3.5 text-signal-lime" />
+                <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
                   {t('pro.health.tab_overview', 'Profiles Health Matrix')}
                 </h3>
               </div>
@@ -233,14 +235,14 @@ export const HealthSkeleton: React.FC = () => {
               {[1, 2].map((idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded bg-[#0c0c0c] border border-white/[0.06] flex flex-col justify-between space-y-4 flex-shrink-0 w-[min(100%,520px)] h-[480px]"
+                  className="p-4 rounded bg-obsidian border border-white/[0.06] flex flex-col justify-between space-y-4 flex-shrink-0 w-[min(100%,520px)] h-[480px]"
                 >
                   <div className="flex items-center justify-between border-b border-white/5 pb-3">
                     <div className="flex items-center gap-2.5">
                       <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                       <ProSkeleton className="w-24 h-4 rounded" />
                       {idx === 1 && (
-                        <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-white/10 text-white font-semibold">
+                        <span className="px-1.5 py-0.2 rounded text-micro font-mono bg-white/10 text-white font-semibold">
                           DEFAULT
                         </span>
                       )}
@@ -251,26 +253,26 @@ export const HealthSkeleton: React.FC = () => {
                   </div>
 
                   <div className="grid grid-cols-4 gap-px bg-white/[0.04] rounded overflow-hidden text-center font-mono text-xs">
-                    <div className="bg-[#0c0c0c] py-2">
-                      <span className="text-[10px] text-[#7a7a7a] block uppercase">
+                    <div className="bg-obsidian py-2">
+                      <span className="text-caption text-ash block uppercase">
                         {t('pro.health.th_health', 'Health')}
                       </span>
                       <span className="font-bold text-emerald-400">100%</span>
                     </div>
-                    <div className="bg-[#0c0c0c] py-2">
-                      <span className="text-[10px] text-[#7a7a7a] block uppercase">
+                    <div className="bg-obsidian py-2">
+                      <span className="text-caption text-ash block uppercase">
                         {t('pro.health.th_renders', 'Renders')}
                       </span>
                       <span className="font-bold text-white">1.2k</span>
                     </div>
-                    <div className="bg-[#0c0c0c] py-2">
-                      <span className="text-[10px] text-[#7a7a7a] block uppercase">
+                    <div className="bg-obsidian py-2">
+                      <span className="text-caption text-ash block uppercase">
                         {t('pro.health.th_latency', 'Latency')}
                       </span>
                       <span className="font-bold text-white">24ms</span>
                     </div>
-                    <div className="bg-[#0c0c0c] py-2">
-                      <span className="text-[10px] text-[#7a7a7a] block uppercase">
+                    <div className="bg-obsidian py-2">
+                      <span className="text-caption text-ash block uppercase">
                         {t('common.status', 'Status')}
                       </span>
                       <span className="font-bold text-emerald-400">
@@ -279,7 +281,7 @@ export const HealthSkeleton: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex-1 rounded bg-[#080808] border border-white/[0.08] p-4 flex flex-col justify-center space-y-3">
+                  <div className="flex-1 rounded bg-pitch border border-white/[0.08] p-4 flex flex-col justify-center space-y-3">
                     <div className="flex items-center gap-3">
                       <ProSkeleton className="w-10 h-10 rounded bg-white/10" />
                       <div className="space-y-1.5 flex-1">
@@ -297,11 +299,11 @@ export const HealthSkeleton: React.FC = () => {
                   <div className="p-2 rounded bg-emerald-500/5 border border-emerald-500/20 text-xs font-mono text-emerald-400 flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span className="text-[11px]">
+                      <span className="text-eyebrow">
                         {t('pro.health.all_healthy_pass', 'All widgets operational & healthy')}
                       </span>
                     </div>
-                    <span className="text-[10px] text-white/60">
+                    <span className="text-caption text-white/60">
                       {t('pro.health.telemetry_pass_100', '100% pass')}
                     </span>
                   </div>
@@ -311,11 +313,11 @@ export const HealthSkeleton: React.FC = () => {
           </section>
 
           <section id="widgets" className="w-full space-y-4">
-            <section className="rounded border border-white/[0.06] bg-[#0c0c0c]">
+            <section className="rounded border border-white/[0.06] bg-obsidian">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 border-b border-white/[0.06]">
                 <div className="flex items-center gap-2">
-                  <Server className="w-3.5 h-3.5 text-[#c5ff4a]" />
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+                  <Server className="w-3.5 h-3.5 text-signal-lime" />
+                  <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
                     {t('pro.health.widgets_table_title', 'Widget Health & Performance Telemetry')}
                   </h3>
                 </div>
@@ -327,10 +329,8 @@ export const HealthSkeleton: React.FC = () => {
               <div className="overflow-x-auto w-full">
                 <table className="w-full text-left text-xs font-mono table-fixed">
                   <thead>
-                    <tr className="border-b border-white/10 text-[#7a7a7a] uppercase text-[10px]">
-                      <th className="pb-3 pl-4 w-[240px]">
-                        {t('pro.health.th_widget', 'Widget Name')}
-                      </th>
+                    <tr className="border-b border-white/10 text-ash uppercase text-caption">
+                      <th className="pb-3 pl-4 w-60">{t('pro.health.th_widget', 'Widget Name')}</th>
                       <th className="pb-3 w-[110px]">{t('pro.health.th_profile', 'Profile')}</th>
                       <th className="pb-3 w-[110px]">{t('pro.health.th_status', 'Status')}</th>
                       <th className="pb-3 w-[85px]">{t('pro.health.th_latency', 'Latency')}</th>
@@ -340,9 +340,7 @@ export const HealthSkeleton: React.FC = () => {
                       <th className="pb-3 w-[90px]">
                         {t('pro.health.th_errors_24h', 'Errors (24h)')}
                       </th>
-                      <th className="pb-3 w-[100px]">
-                        {t('pro.health.th_last_render', 'Last Render')}
-                      </th>
+                      <th className="pb-3 w-25">{t('pro.health.th_last_render', 'Last Render')}</th>
                       <th className="pb-3 pr-4 w-[140px]">
                         {t('pro.health.th_health_score', 'Health Score')}
                       </th>
@@ -364,11 +362,11 @@ export const HealthSkeleton: React.FC = () => {
                         <td className="py-3 pl-4">
                           <div className="space-y-1">
                             <span className="text-white font-medium block">{row.name}</span>
-                            <span className="text-[#7a7a7a] text-[10px] block">ID: {row.id}</span>
+                            <span className="text-ash text-caption block">ID: {row.id}</span>
                           </div>
                         </td>
                         <td className="py-3">
-                          <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-cyan-300 font-mono">
+                          <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-caption text-cyan-300 font-mono">
                             /default
                           </span>
                         </td>
@@ -381,17 +379,17 @@ export const HealthSkeleton: React.FC = () => {
                         <td className="py-3">
                           <div className="flex items-center gap-2">
                             <div className="w-14 h-1.5 rounded-full bg-emerald-400/80" />
-                            <span className="text-[11px] font-bold text-white">100%</span>
+                            <span className="text-eyebrow font-bold text-white">100%</span>
                           </div>
                         </td>
-                        <td className="py-3 font-mono text-[#7a7a7a]">0</td>
-                        <td className="py-3 text-[#7a7a7a] text-[10px]">
+                        <td className="py-3 font-mono text-ash">0</td>
+                        <td className="py-3 text-ash text-caption">
                           {t('pro.health.last_render_now', 'Just now')}
                         </td>
                         <td className="py-3 pr-4">
                           <div className="flex items-center gap-1.5">
                             <div className="w-14 h-1.5 rounded-full bg-emerald-400/80" />
-                            <span className="text-[10px] font-bold font-mono text-emerald-400">
+                            <span className="text-caption font-bold font-mono text-emerald-400">
                               ● 100%
                             </span>
                           </div>
@@ -410,7 +408,7 @@ export const HealthSkeleton: React.FC = () => {
               <h3 className="text-xs font-bold text-white">
                 {t('pro.health.no_incidents_title', 'All Widgets & Profiles Healthy')}
               </h3>
-              <p className="text-[11px] text-[#5a5a5a] max-w-sm mx-auto">
+              <p className="text-eyebrow text-[#5a5a5a] max-w-sm mx-auto">
                 {t(
                   'pro.health.no_incidents_desc',
                   'Zero widget rendering failures or timeouts detected in this scope.'
@@ -420,12 +418,12 @@ export const HealthSkeleton: React.FC = () => {
           </section>
 
           <section id="badge" className="w-full space-y-4">
-            <section className="rounded border border-white/[0.06] bg-[#0c0c0c] p-4 sm:p-5 space-y-4">
+            <section className="rounded border border-white/[0.06] bg-obsidian p-4 sm:p-5 space-y-4">
               <div className="flex items-center justify-between border-b border-white/5 pb-3">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-signal-lime" />
                   <div>
-                    <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+                    <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
                       {t('pro.health.badge_title', 'Real-Time Health Status Badge')}
                     </h3>
                   </div>
@@ -434,7 +432,7 @@ export const HealthSkeleton: React.FC = () => {
 
               <div className="w-full space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-mono text-[#7a7a7a] tracking-wider">
+                  <span className="text-caption uppercase font-mono text-ash tracking-wider">
                     {t('pro.health.badge_preview_label', 'Live Uptime & Health Badge')}
                   </span>
                   <ProBadge variant="lime" size="sm">

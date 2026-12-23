@@ -26,15 +26,15 @@ export const ReportsBreakdownSection: React.FC<ReportsBreakdownSectionProps> = (
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <section className="rounded border border-white/[0.06] bg-[#0c0c0c] p-4 space-y-3">
+      <section className="rounded border border-white/[0.06] bg-obsidian p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Network className="w-3.5 h-3.5 text-[#c5ff4a]" />
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+            <Network className="w-3.5 h-3.5 text-signal-lime" />
+            <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
               {t('pro.reports.delivery_channel', 'Delivery Channel & Routing')}
             </h3>
           </div>
-          <span className="text-[10px] font-mono text-[#555]">
+          <span className="text-caption font-mono text-flint">
             {t('pro.reports.delivery_sub', 'GitHub Camo vs Direct Embeds')}
           </span>
         </div>
@@ -53,15 +53,15 @@ export const ReportsBreakdownSection: React.FC<ReportsBreakdownSectionProps> = (
         />
       </section>
 
-      <section className="rounded border border-white/[0.06] bg-[#0c0c0c] p-4 space-y-3">
+      <section className="rounded border border-white/[0.06] bg-obsidian p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Activity className="w-3.5 h-3.5 text-[#c5ff4a]" />
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+            <Activity className="w-3.5 h-3.5 text-signal-lime" />
+            <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
               {t('pro.reports.status_codes', 'HTTP Status Code Breakdown')}
             </h3>
           </div>
-          <span className="text-[10px] font-mono text-[#555]">
+          <span className="text-caption font-mono text-flint">
             {t('pro.reports.status_codes_sub', 'Edge Response Health')}
           </span>
         </div>
@@ -72,15 +72,15 @@ export const ReportsBreakdownSection: React.FC<ReportsBreakdownSectionProps> = (
         />
       </section>
 
-      <section className="rounded border border-white/[0.06] bg-[#0c0c0c] p-4 space-y-3">
+      <section className="rounded border border-white/[0.06] bg-obsidian p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5 text-[#c5ff4a]" />
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+            <Compass className="w-3.5 h-3.5 text-signal-lime" />
+            <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
               {t('pro.reports.traffic_source_analysis', 'Origin & Traffic Breakdown')}
             </h3>
           </div>
-          <span className="text-[10px] font-mono text-[#555]">
+          <span className="text-caption font-mono text-flint">
             {t('pro.reports.traffic_source_sub', 'Referrer Domains & Embed Context')}
           </span>
         </div>
@@ -91,32 +91,32 @@ export const ReportsBreakdownSection: React.FC<ReportsBreakdownSectionProps> = (
         />
       </section>
 
-      <section className="rounded border border-white/[0.06] bg-[#0c0c0c] p-4 space-y-3">
+      <section className="rounded border border-white/[0.06] bg-obsidian p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-[#c5ff4a]" />
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+            <Clock className="w-3.5 h-3.5 text-signal-lime" />
+            <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
               {t('pro.reports.peak_activity', 'Peak Engagement Windows')}
             </h3>
           </div>
-          <span className="text-[10px] font-mono text-[#555]">
+          <span className="text-caption font-mono text-flint">
             {t('pro.reports.peak_activity_sub', 'Optimal GitHub Traffic Times')}
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-3 font-mono">
           <div className="space-y-1">
-            <span className="text-[9px] text-[#555] uppercase tracking-widest block">
+            <span className="text-micro text-flint uppercase tracking-widest block">
               {t('pro.reports.peak_day', 'Peak Traffic Day')}
             </span>
             <p className="text-lg font-bold text-white">{report.metrics.peakDay?.day || '—'}</p>
-            <span className="text-[10px] text-[#c5ff4a] block">
+            <span className="text-caption text-signal-lime block">
               {report.metrics.peakDay?.views.toLocaleString() || 0} {t('pro.common.views', 'views')}
             </span>
           </div>
 
           <div className="space-y-1">
-            <span className="text-[9px] text-[#555] uppercase tracking-widest block">
+            <span className="text-micro text-flint uppercase tracking-widest block">
               {t('pro.reports.peak_hour', 'Peak Hour Window')}
             </span>
             <p className="text-lg font-bold text-purple-400">
@@ -124,14 +124,14 @@ export const ReportsBreakdownSection: React.FC<ReportsBreakdownSectionProps> = (
                 ? `${String(report.metrics.peakHour.hour).padStart(2, '0')}:00 UTC`
                 : '—'}
             </p>
-            <span className="text-[10px] text-[#7a7a7a] block">
+            <span className="text-caption text-ash block">
               {report.metrics.peakHour?.views.toLocaleString() || 0}{' '}
               {t('pro.common.views', 'views')}
             </span>
           </div>
         </div>
 
-        <p className="text-[10px] text-[#5a5a5a] leading-relaxed border-t border-white/[0.04] pt-2.5">
+        <p className="text-caption text-[#5a5a5a] leading-relaxed border-t border-white/[0.04] pt-2.5">
           <span className="text-purple-400/70 font-semibold">
             {t('pro.reports.camo_explanation_title', 'GitHub Camo Telemetry Note:')}{' '}
           </span>

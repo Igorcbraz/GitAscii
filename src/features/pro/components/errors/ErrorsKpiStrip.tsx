@@ -22,9 +22,9 @@ export const ErrorsKpiStrip: React.FC<ErrorsKpiStripProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-[#111111] border border-white/[0.08] font-mono text-xs">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-charcoal border border-white/[0.08] font-mono text-xs">
         <div className="space-y-0.5">
-          <span className="text-[9px] uppercase tracking-wider text-[#7a7a7a]">
+          <span className="text-micro uppercase tracking-wider text-ash">
             {t('pro.errors.active_incidents', 'Active Incidents')}
           </span>
           <p
@@ -34,7 +34,7 @@ export const ErrorsKpiStrip: React.FC<ErrorsKpiStripProps> = ({
           >
             {activeErrors.length}
           </p>
-          <span className="text-[10px] text-[#7a7a7a] block">
+          <span className="text-caption text-ash block">
             {activeErrors.length === 0
               ? t('pro.errors.optimal', 'Optimal')
               : t('pro.errors.requires_attention', 'Requires Attention')}
@@ -42,33 +42,33 @@ export const ErrorsKpiStrip: React.FC<ErrorsKpiStripProps> = ({
         </div>
 
         <div className="space-y-0.5">
-          <span className="text-[9px] uppercase tracking-wider text-[#7a7a7a]">
+          <span className="text-micro uppercase tracking-wider text-ash">
             {t('pro.errors.total_logged', 'Total Logged')}
           </span>
           <p className="text-lg font-bold text-white">{errors.length}</p>
-          <span className="text-[10px] text-[#7a7a7a] block">
+          <span className="text-caption text-ash block">
             {t('pro.errors.retention_90d', '90-Day Retention')}
           </span>
         </div>
 
         <div className="space-y-0.5">
-          <span className="text-[9px] uppercase tracking-wider text-[#7a7a7a]">
+          <span className="text-micro uppercase tracking-wider text-ash">
             {t('pro.errors.total_occurrences', 'Total Occurrences')}
           </span>
-          <p className="text-lg font-bold text-[#c5ff4a]">{totalOccurrences}</p>
-          <span className="text-[10px] text-[#7a7a7a] block">
+          <p className="text-lg font-bold text-signal-lime">{totalOccurrences}</p>
+          <span className="text-caption text-ash block">
             {t('pro.errors.deduplicated', 'Deduplicated')}
           </span>
         </div>
 
         <div className="space-y-0.5">
-          <span className="text-[9px] uppercase tracking-wider text-[#7a7a7a]">
+          <span className="text-micro uppercase tracking-wider text-ash">
             {t('pro.errors.health_status', 'Health Status')}
           </span>
           <p className="text-lg font-bold text-white">
             {activeErrors.length === 0 ? '100%' : `${Math.max(0, 100 - activeErrors.length * 10)}%`}
           </p>
-          <span className="text-[10px] text-[#7a7a7a] block">
+          <span className="text-caption text-ash block">
             {t('pro.errors.automated_alerts', 'Automated Alerts')}
           </span>
         </div>
@@ -100,7 +100,7 @@ export const ErrorsKpiStrip: React.FC<ErrorsKpiStripProps> = ({
                     { count: String(activeErrors.length) }
                   )}
             </p>
-            <p className="text-[11px] text-white/70 truncate">
+            <p className="text-eyebrow text-white/70 truncate">
               {t(
                 'pro.errors.cooldown_desc',
                 'Automated email alerts are active with 1-hour cooldown deduplication.'
@@ -109,7 +109,7 @@ export const ErrorsKpiStrip: React.FC<ErrorsKpiStripProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-[10px] shrink-0">
+        <div className="flex items-center gap-2 font-mono text-caption shrink-0">
           <span>
             {t('pro.errors.total_label', 'Total:')} {errors.length}
           </span>

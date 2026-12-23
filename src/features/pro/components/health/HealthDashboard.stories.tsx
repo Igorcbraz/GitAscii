@@ -18,7 +18,7 @@ const meta: Meta<typeof HealthDashboard> = {
   },
   decorators: [
     (Story) => (
-      <div className="bg-[#080808] min-h-screen text-white">
+      <div className="bg-pitch min-h-screen text-white">
         <Story />
       </div>
     ),

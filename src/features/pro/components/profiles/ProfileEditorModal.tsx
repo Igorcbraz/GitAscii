@@ -50,7 +50,7 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
   if (editingProfile) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in">
-        <div className="w-full max-w-md p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-5 shadow-2xl relative">
+        <div className="w-full max-w-md p-6 rounded-2xl bg-charcoal border border-white/10 space-y-5 shadow-2xl relative">
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <h3 className="text-base font-bold text-white">
               {t('pro.profiles.edit_modal_title', 'Edit Profile: /{slug}', {
@@ -58,8 +58,9 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
               })}
             </h3>
             <button
+              type="button"
               onClick={onClose}
-              className="p-1 rounded-lg text-[#8a8a8a] hover:text-white cursor-pointer"
+              className="p-1 rounded-lg text-smoke hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -67,20 +68,20 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
 
           <form onSubmit={onUpdate} className="space-y-4 text-xs">
             <div className="space-y-1.5">
-              <label className="text-[#8a8a8a] font-medium">
+              <label className="text-smoke font-medium">
                 {t('pro.profiles.field_name', 'Profile Name')}
               </label>
               <input
                 type="text"
                 value={editingProfile.name}
                 onChange={(e) => setEditingProfile({ ...editingProfile, name: e.target.value })}
-                className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-[#c5ff4a] focus:outline-none"
+                className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-signal-lime focus:outline-none"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[#8a8a8a] font-medium">
+              <label className="text-smoke font-medium">
                 {t('pro.profiles.field_description', 'Description')}
               </label>
               <textarea
@@ -88,12 +89,12 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
                 onChange={(e) =>
                   setEditingProfile({ ...editingProfile, description: e.target.value })
                 }
-                className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-[#c5ff4a] focus:outline-none h-20 resize-none"
+                className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-signal-lime focus:outline-none h-20 resize-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[#8a8a8a] font-medium">
+              <label className="text-smoke font-medium">
                 {t('pro.profiles.field_status', 'Status')}
               </label>
               <CustomSelect
@@ -123,7 +124,7 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 text-xs font-semibold text-black bg-[#c5ff4a] hover:bg-[#b0f533] rounded-lg transition-all cursor-pointer shadow-[0_0_12px_rgba(197,255,74,0.2)]"
+                className="px-4 py-2 text-xs font-semibold text-black bg-signal-lime hover:bg-signal-lime-hover rounded-lg transition-all cursor-pointer shadow-[0_0_12px_rgba(197,255,74,0.2)]"
               >
                 {submitting
                   ? t('pro.dialog.saving', 'Saving...')
@@ -138,17 +139,18 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in">
-      <div className="w-full max-w-md p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-5 shadow-2xl relative">
+      <div className="w-full max-w-md p-6 rounded-2xl bg-charcoal border border-white/10 space-y-5 shadow-2xl relative">
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[#c5ff4a]" />
+            <Layers className="w-4 h-4 text-signal-lime" />
             <h3 className="text-base font-bold text-white">
               {t('pro.profiles.create_modal_title', 'Create New Profile')}
             </h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-[#8a8a8a] hover:text-white cursor-pointer"
+            className="p-1 rounded-lg text-smoke hover:text-white cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -162,7 +164,7 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
 
         <form onSubmit={onCreate} className="space-y-4 text-xs">
           <div className="space-y-1.5">
-            <label className="text-[#8a8a8a] font-medium">
+            <label className="text-smoke font-medium">
               {t('pro.profiles.field_name', 'Profile Name')}
             </label>
             <input
@@ -175,13 +177,13 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
                   setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '-'))
                 }
               }}
-              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-[#c5ff4a] focus:outline-none"
+              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-signal-lime focus:outline-none"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[#8a8a8a] font-medium">
+            <label className="text-smoke font-medium">
               {t('pro.profiles.field_slug', 'Slug / URL Identifier')}
             </label>
             <input
@@ -189,16 +191,16 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
               placeholder={t('pro.profiles.field_slug_placeholder', 'e.g. minimalist')}
               value={slug}
               onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''))}
-              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white font-mono focus:border-[#c5ff4a] focus:outline-none"
+              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white font-mono focus:border-signal-lime focus:outline-none"
               required
             />
-            <span className="text-[11px] text-[#7a7a7a] font-mono block">
+            <span className="text-eyebrow text-ash font-mono block">
               {t('pro.profiles.path_prefix', 'Path:')} /api/{effectiveUsername}/{slug || '[slug]'}
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[#8a8a8a] font-medium">
+            <label className="text-smoke font-medium">
               {t('pro.profiles.field_description', 'Description (Optional)')}
             </label>
             <textarea
@@ -208,7 +210,7 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
               )}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-[#c5ff4a] focus:outline-none h-20 resize-none"
+              className="w-full p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white focus:border-signal-lime focus:outline-none h-20 resize-none"
             />
           </div>
 
@@ -223,7 +225,7 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 text-xs font-semibold text-black bg-[#c5ff4a] hover:bg-[#b0f533] rounded-lg transition-all cursor-pointer shadow-[0_0_12px_rgba(197,255,74,0.2)]"
+              className="px-4 py-2 text-xs font-semibold text-black bg-signal-lime hover:bg-signal-lime-hover rounded-lg transition-all cursor-pointer shadow-[0_0_12px_rgba(197,255,74,0.2)]"
             >
               {submitting
                 ? t('pro.dialog.processing', 'Processing...')

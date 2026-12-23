@@ -44,7 +44,7 @@ const meta: Meta<typeof ShareReportModal> = {
   },
   decorators: [
     (Story) => (
-      <div className="relative w-screen h-screen bg-[#0a0a0a]">
+      <div className="relative w-screen h-screen bg-ink">
         <Story />
       </div>
     ),

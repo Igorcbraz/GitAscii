@@ -330,7 +330,7 @@ export const DynamicProfilesSection: React.FC<DynamicProfilesSectionProps> = ({
       value: p.slug,
       label: p.name,
       sublabel: `/${p.slug}${p.isDefault ? ' · Default' : ''}`,
-      icon: <Layers className="w-3.5 h-3.5 text-[#c5ff4a]" />,
+      icon: <Layers className="w-3.5 h-3.5 text-signal-lime" />,
     }))
   }, [profiles])
 
@@ -338,16 +338,16 @@ export const DynamicProfilesSection: React.FC<DynamicProfilesSectionProps> = ({
     return COMMON_TIMEZONES.map((tz) => ({
       value: tz,
       label: tz,
-      icon: <Globe className="w-3.5 h-3.5 text-[#8a8a8a]" />,
+      icon: <Globe className="w-3.5 h-3.5 text-smoke" />,
     }))
   }, [])
 
   return (
     <div className="space-y-5 w-full">
-      <div className="p-4 sm:p-5 rounded-2xl bg-[#111111] border border-white/[0.08] space-y-4">
+      <div className="p-4 sm:p-5 rounded-2xl bg-charcoal border border-white/[0.08] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-white/5 text-[#c5ff4a] border border-white/10">
+            <div className="p-2 rounded-xl bg-white/5 text-signal-lime border border-white/10">
               <Zap className="w-4 h-4" />
             </div>
             <div>
@@ -361,7 +361,7 @@ export const DynamicProfilesSection: React.FC<DynamicProfilesSectionProps> = ({
                     : t('pro.dynamic.inactive_badge', 'DISABLED')}
                 </ProBadge>
               </div>
-              <p className="text-[11px] text-[#8a8a8a] mt-0.5">
+              <p className="text-eyebrow text-smoke mt-0.5">
                 {t(
                   'pro.dynamic.subtitle',
                   'Automatically switch displayed profiles by work hours, weekends, vacations, holidays, and custom events.'
@@ -383,11 +383,11 @@ export const DynamicProfilesSection: React.FC<DynamicProfilesSectionProps> = ({
         <div className="p-3 rounded-xl bg-[#09090b] border border-white/[0.08] space-y-2">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-1.5 text-xs text-white/90">
-              <Sparkles className="w-3.5 h-3.5 text-[#c5ff4a]" />
+              <Sparkles className="w-3.5 h-3.5 text-signal-lime" />
               <span className="font-semibold text-xs">
                 {t('pro.dynamic.universal_url_title', 'Universal Dynamic README URL')}
               </span>
-              <span className="text-[10px] text-[#7a7a7a] font-mono">
+              <span className="text-caption text-ash font-mono">
                 (
                 {t(
                   'pro.dynamic.universal_url_desc',
@@ -398,6 +398,7 @@ export const DynamicProfilesSection: React.FC<DynamicProfilesSectionProps> = ({
             </div>
 
             <button
+              type="button"
               onClick={() => {
                 navigator.clipboard.writeText(
                   `[![GitAscii Card](${dynamicApiUrl})](https://github.com/${username})`
@@ -420,7 +421,7 @@ export const DynamicProfilesSection: React.FC<DynamicProfilesSectionProps> = ({
             </button>
           </div>
 
-          <div className="font-mono text-[11px] text-[#c5ff4a] break-all select-all">
+          <div className="font-mono text-eyebrow text-signal-lime break-all select-all">
             {dynamicApiUrl}
           </div>
         </div>
@@ -437,14 +438,14 @@ export const DynamicProfilesSection: React.FC<DynamicProfilesSectionProps> = ({
             onDeleteRule={(id) => setDeleteRuleId(id)}
           />
 
-          <div className="p-4 rounded-xl bg-[#111111] border border-white/[0.08] space-y-3">
+          <div className="p-4 rounded-xl bg-charcoal border border-white/[0.08] space-y-3">
             <h4 className="text-xs font-bold text-white">
               {t('pro.dynamic.engine_settings', 'Engine Fallback & Defaults')}
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="space-y-1.5">
-                <label className="text-[#8a8a8a] text-[11px] font-medium block">
+                <label className="text-smoke text-eyebrow font-medium block">
                   {t('pro.dynamic.fallback_profile', 'Fallback Profile (When no rules match)')}
                 </label>
                 <CustomSelect
@@ -455,7 +456,7 @@ export const DynamicProfilesSection: React.FC<DynamicProfilesSectionProps> = ({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[#8a8a8a] text-[11px] font-medium block">
+                <label className="text-smoke text-eyebrow font-medium block">
                   {t('pro.dynamic.default_timezone', 'Default Timezone')}
                 </label>
                 <CustomSelect

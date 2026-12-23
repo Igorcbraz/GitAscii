@@ -124,6 +124,7 @@ export function StarPromptModal({
     <>
       <span hidden data-strobi-blocking />
       <div
+        aria-hidden="true"
         className={`fixed inset-0 z-110 bg-black/80 backdrop-blur-xs transition-opacity duration-200 ${
           isClosing ? 'opacity-0' : 'opacity-100'
         }`}
@@ -142,6 +143,7 @@ export function StarPromptModal({
               </span>
             </div>
             <button
+              type="button"
               onClick={handleDismiss}
               className="p-1 rounded text-ash hover:text-white hover:bg-graphite transition-colors cursor-pointer"
               title={t('common.close', 'Fechar')}
@@ -204,6 +206,7 @@ export function StarPromptModal({
             ) : (
               <>
                 <button
+                  type="button"
                   onClick={handleDismiss}
                   className="px-3.5 py-1.5 rounded-sm text-note font-inter-tight text-ash hover:text-white hover:bg-graphite transition-colors cursor-pointer"
                 >
@@ -211,6 +214,7 @@ export function StarPromptModal({
                 </button>
 
                 <button
+                  type="button"
                   onClick={handleStar}
                   disabled={isStarring}
                   className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-signal-lime text-black font-inter-tight font-semibold text-note hover:brightness-110 transition-all cursor-pointer disabled:opacity-60"

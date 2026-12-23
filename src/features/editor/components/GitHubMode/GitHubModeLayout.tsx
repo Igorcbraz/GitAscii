@@ -28,7 +28,7 @@ export function GitHubModeLayout() {
     <div className="flex-1 flex flex-col overflow-hidden min-h-0">
       <div className="shrink-0 flex items-center justify-between px-4 py-1.5 bg-[#0d1117] border-b border-[#30363d]/60 text-caption font-inter-tight select-none">
         <div className="flex items-center gap-2 text-[#9198a1]">
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#238636]/20 text-[#3fb950] text-[10px] font-semibold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#238636]/20 text-[#3fb950] text-caption font-semibold uppercase tracking-wider">
             <span>●</span>
             {t('github_mode.banner.badge', 'Preview')}
           </span>
@@ -40,6 +40,7 @@ export function GitHubModeLayout() {
           </span>
         </div>
         <button
+          type="button"
           onClick={() => setViewMode('gitascii')}
           className="inline-flex items-center gap-1.5 text-[#9198a1] hover:text-[#e6edf3] transition-colors cursor-pointer"
         >

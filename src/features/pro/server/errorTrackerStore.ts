@@ -9,12 +9,13 @@ import {
 
 import type { IngestErrorPayload, WidgetErrorRecord } from '../types/errors'
 import { REDIS_KEYS } from './analyticsStore'
-import { getProEmailLogs, logSentEmail } from './emailLogStore'
+import { dispatchWidgetErrorAlert } from './emailDispatch'
 import { getProRedisClient } from './redisClient'
 
-const ERROR_ALERT_COOLDOWN_SECONDS = 60 * 60
-
-export async function recordWidgetError(payload: IngestErrorPayload): Promise<void> {
+export async function recordWidgetError(
+  payload: IngestErrorPayload,
+  { notify = false }: { notify?: boolean } = {}
+): Promise<void> {
   try {
     const redis = getProRedisClient()
     const databaseConfigured = hasDbConfig()
@@ -65,76 +66,17 @@ export async function recordWidgetError(payload: IngestErrorPayload): Promise<vo
         .catch((error) => console.warn('[ErrorTrackerStore cache operation] Failed:', error))
     }
 
-    const cooldownKey = REDIS_KEYS.errorAlertCooldown(username, widgetId)
-    const isInCooldown = databaseConfigured
-      ? (await getProEmailLogs(username)).some(
-          (log) =>
-            log.templateName === 'WidgetErrorAlertEmail' &&
-            log.relatedWidget === widgetName &&
-            Date.now() - new Date(log.sentAt).getTime() < ERROR_ALERT_COOLDOWN_SECONDS * 1000
-        )
-      : Boolean(await redis.get(cooldownKey).catch(() => null))
-
-    if (!isInCooldown) {
-      if (!databaseConfigured) {
-        await redis
-          .set(cooldownKey, '1', { ex: ERROR_ALERT_COOLDOWN_SECONDS })
-          .catch((error) => console.warn('[ErrorTrackerStore cache operation] Failed:', error))
-      }
-
-      void sendWidgetErrorAlertEmail(username, slug, widgetName, payload.message)
+    if (notify) {
+      await dispatchWidgetErrorAlert(username, slug, widgetId, widgetName).catch(
+        (error: unknown) => {
+          console.warn('[ErrorTrackerStore] Widget alert failed', {
+            errorName: error instanceof Error ? error.name : 'UnknownError',
+          })
+        }
+      )
     }
   } catch (err) {
     console.warn('[ErrorTrackerStore] Error recording widget error:', err)
-  }
-}
-
-async function sendWidgetErrorAlertEmail(
-  username: string,
-  profileSlug: string,
-  widgetName: string,
-  errorMessage: string
-): Promise<void> {
-  try {
-    const { getProEntitlements, getUserSettings } = await import('./entitlements')
-
-    const entitlements = await getProEntitlements(username).catch(() => null)
-    if (!entitlements || entitlements.tier === 'free' || !entitlements.widgetErrorAlertsEnabled) {
-      return
-    }
-
-    const userSettings = await getUserSettings(username).catch(() => null)
-    if (userSettings && !userSettings.emailAlertsEnabled) {
-      return
-    }
-
-    const { getSession } = await import('@/lib/auth')
-
-    let sessionEmail: string | undefined
-    try {
-      const session = await getSession()
-      if (session && session.username.toLowerCase() === username.toLowerCase()) {
-        sessionEmail = session.email
-      }
-    } catch (error) {
-      console.warn('[ErrorTrackerStore] Session lookup failed while resolving alert email:', error)
-    }
-
-    const recipientEmail =
-      userSettings?.alertEmailAddress || sessionEmail || `${username}@users.noreply.github.com`
-
-    await logSentEmail({
-      username,
-      recipientEmail,
-      templateName: 'WidgetErrorAlertEmail',
-      subject: `🚨 [Alert] Widget "${widgetName}" failed in your profile README`,
-      reason: `Widget failure: ${errorMessage}`,
-      relatedWidget: widgetName,
-      relatedProfile: profileSlug,
-      status: 'sent',
-    })
-  } catch (err) {
-    console.warn('[ErrorTrackerStore] Failed to send widget error email:', err)
   }
 }
 

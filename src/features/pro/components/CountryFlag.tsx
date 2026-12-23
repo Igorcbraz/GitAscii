@@ -263,9 +263,9 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
   const normalizedCode = code ? code.toUpperCase().trim() : ''
 
   const sizeClasses = {
-    sm: 'w-4 h-3 rounded-[2px]',
+    sm: 'w-4 h-3 rounded-xs',
     md: 'w-5 h-3.5 rounded-[3px]',
-    lg: 'w-6 h-4.5 rounded-[4px]',
+    lg: 'w-6 h-4.5 rounded-sm',
   }
 
   const iconSizes = {
@@ -277,7 +277,7 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
   if (!normalizedCode || normalizedCode === 'XX' || normalizedCode === 'ZZ') {
     return (
       <div
-        className={`inline-flex items-center justify-center text-[#8a8a8a] ${className}`}
+        className={`inline-flex items-center justify-center text-smoke ${className}`}
         title={name || t('pro.geo.unknown_location', 'Unknown Location')}
       >
         <Globe className={iconSizes[size]} />
@@ -300,7 +300,7 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
 
   return (
     <div
-      className={`inline-flex items-center justify-center font-mono font-bold text-[9px] uppercase bg-white/5 text-white/80 border border-white/10 px-1 py-0.5 rounded ${className}`}
+      className={`inline-flex items-center justify-center font-mono font-bold text-micro uppercase bg-white/5 text-white/80 border border-white/10 px-1 py-0.5 rounded ${className}`}
       title={name || normalizedCode}
     >
       {normalizedCode}

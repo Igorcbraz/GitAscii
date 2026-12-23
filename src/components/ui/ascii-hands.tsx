@@ -15,7 +15,7 @@ export default function AsciiHands({ className = '' }: AsciiHandsProps) {
         alt=""
         fill
         sizes="100vw"
-        loading="lazy"
+        loading="eager"
         decoding="async"
         unoptimized
         className="object-fill opacity-90"

@@ -166,15 +166,16 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
           {continents.map((c) => (
             <button
+              type="button"
               key={c.id}
               onClick={() => {
                 setActiveContinent(c.id)
                 setZoomLevel(1)
               }}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap ${
+              className={`px-2.5 py-1 rounded-md text-eyebrow font-medium transition-all cursor-pointer whitespace-nowrap ${
                 activeContinent === c.id
-                  ? 'bg-[#c5ff4a] text-black font-semibold shadow-sm'
-                  : 'bg-white/5 text-[#8a8a8a] hover:text-white hover:bg-white/10'
+                  ? 'bg-signal-lime text-black font-semibold shadow-sm'
+                  : 'bg-white/5 text-smoke hover:text-white hover:bg-white/10'
               }`}
             >
               {c.label}
@@ -184,18 +185,19 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
         <div className="flex items-center gap-1.5 ml-auto text-xs">
           <div className="relative flex items-center">
-            <Search className="w-3 h-3 absolute left-2 text-[#777] pointer-events-none" />
+            <Search className="w-3 h-3 absolute left-2 text-steel pointer-events-none" />
             <input
               type="text"
               placeholder={t('pro.charts.search_country', 'Search country / ISO code...')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-white/5 border border-white/10 rounded-md pl-6 pr-2 py-0.5 text-[11px] text-white placeholder-[#666] focus:outline-none focus:border-[#c5ff4a] w-28 focus:w-36 transition-all"
+              className="bg-white/5 border border-white/10 rounded-md pl-6 pr-2 py-0.5 text-eyebrow text-white placeholder-pewter focus:outline-none focus:border-signal-lime w-28 focus:w-36 transition-all"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-1.5 text-[10px] text-[#888] hover:text-white cursor-pointer"
+                className="absolute right-1.5 text-caption text-stone hover:text-white cursor-pointer"
               >
                 ✕
               </button>
@@ -203,35 +205,38 @@ export const WorldMap: React.FC<WorldMapProps> = ({
           </div>
 
           <button
+            type="button"
             onClick={() => setShowGraticules(!showGraticules)}
             title={
               showGraticules
                 ? t('pro.charts.hide_grid', 'Hide Grid')
                 : t('pro.charts.show_grid', 'Show Grid')
             }
-            className={`p-1 rounded-md border text-[11px] transition-colors cursor-pointer ${
+            className={`p-1 rounded-md border text-eyebrow transition-colors cursor-pointer ${
               showGraticules
-                ? 'bg-white/10 border-white/20 text-[#c5ff4a]'
-                : 'bg-white/5 border-white/10 text-[#666] hover:text-white'
+                ? 'bg-white/10 border-white/20 text-signal-lime'
+                : 'bg-white/5 border-white/10 text-pewter hover:text-white'
             }`}
           >
             <Maximize2 className="w-3.5 h-3.5" />
           </button>
 
           <button
+            type="button"
             onClick={handleZoomIn}
             title={t('pro.charts.zoom_in', 'Zoom in')}
             disabled={zoomLevel >= 3.5}
-            className="p-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-[#8a8a8a] hover:text-white transition-colors disabled:opacity-30 cursor-pointer"
+            className="p-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-smoke hover:text-white transition-colors disabled:opacity-30 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
           </button>
 
           <button
+            type="button"
             onClick={handleZoomOut}
             title={t('pro.charts.zoom_out', 'Zoom out')}
             disabled={zoomLevel <= 1 && activeContinent === 'ALL'}
-            className="p-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-[#8a8a8a] hover:text-white transition-colors disabled:opacity-30 cursor-pointer"
+            className="p-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-smoke hover:text-white transition-colors disabled:opacity-30 cursor-pointer"
           >
             <Minus className="w-3.5 h-3.5" />
           </button>
@@ -240,14 +245,15 @@ export const WorldMap: React.FC<WorldMapProps> = ({
             const isZoomedOrFiltered = zoomLevel !== 1 || activeContinent !== 'ALL'
             return (
               <button
+                type="button"
                 onClick={handleResetZoom}
                 title={t('pro.charts.reset_view', 'Reset View')}
                 disabled={!isZoomedOrFiltered}
                 aria-disabled={!isZoomedOrFiltered}
                 className={`p-1 rounded-md border transition-colors ${
                   isZoomedOrFiltered
-                    ? 'bg-white/10 border-white/20 text-[#c5ff4a] hover:bg-white/15 cursor-pointer shadow-xs'
-                    : 'bg-white/5 border-white/10 text-[#8a8a8a] opacity-30 cursor-not-allowed pointer-events-none'
+                    ? 'bg-white/10 border-white/20 text-signal-lime hover:bg-white/15 cursor-pointer shadow-xs'
+                    : 'bg-white/5 border-white/10 text-smoke opacity-30 cursor-not-allowed pointer-events-none'
                 }`}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -257,8 +263,9 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
           {selectedCountry && onSelectCountry && (
             <button
+              type="button"
               onClick={() => onSelectCountry(null)}
-              className="text-[11px] text-[#c5ff4a] hover:underline cursor-pointer ml-1"
+              className="text-eyebrow text-signal-lime hover:underline cursor-pointer ml-1"
             >
               {t('pro.charts.clear_selection', 'Clear ({code})', { code: selectedCountry })}
             </button>
@@ -266,7 +273,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         </div>
       </div>
 
-      <div className="relative w-full rounded-xl bg-[#0a0a0a] border border-white/[0.08] p-3 overflow-hidden shadow-inner">
+      <div className="relative w-full rounded-xl bg-ink border border-white/[0.08] p-3 overflow-hidden shadow-inner">
         {hoveredRegion && (
           <div className="absolute top-4 left-4 z-30 pointer-events-none bg-[#141414]/95 border border-white/20 px-3.5 py-2.5 rounded-xl shadow-2xl backdrop-blur-md text-xs space-y-1 animate-in fade-in-0 zoom-in-95">
             <div className="flex items-center gap-2 font-semibold text-white">
@@ -278,13 +285,13 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               <span>
                 {formatLocalizedCountry(hoveredRegion.id, hoveredRegion.name, language, t)}
               </span>
-              <span className="font-mono text-[#8a8a8a] text-[11px]">({hoveredRegion.id})</span>
+              <span className="font-mono text-smoke text-eyebrow">({hoveredRegion.id})</span>
             </div>
-            <div className="flex items-center gap-3 text-[11px] font-mono pt-1">
-              <span className="text-[#c5ff4a] font-bold">
+            <div className="flex items-center gap-3 text-eyebrow font-mono pt-1">
+              <span className="text-signal-lime font-bold">
                 {(hoveredCountry?.count || 0).toLocaleString()} {t('pro.common.views', 'views')}
               </span>
-              <span className="text-[#8a8a8a]">
+              <span className="text-smoke">
                 (
                 {hoveredCountry
                   ? `${hoveredCountry.percentage}%`
@@ -294,7 +301,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 )
               </span>
             </div>
-            <div className="text-[10px] text-[#777]">
+            <div className="text-caption text-steel">
               {t('pro.charts.continent_label', 'Continent:')} {hoveredRegion.continent}
             </div>
           </div>
@@ -390,13 +397,13 @@ export const WorldMap: React.FC<WorldMapProps> = ({
           </g>
         </svg>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#8a8a8a] mt-2 pt-2.5 border-t border-white/5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-eyebrow font-mono text-smoke mt-2 pt-2.5 border-t border-white/5">
           <div className="flex items-center gap-2">
-            <Globe className="w-3.5 h-3.5 text-[#c5ff4a]" />
+            <Globe className="w-3.5 h-3.5 text-signal-lime" />
             <span className="text-white font-medium">
               {t('pro.charts.map_projection', 'Natural Earth 1 Geographic Projection')}
             </span>
-            <span className="text-[#666]">
+            <span className="text-pewter">
               {t('pro.charts.active_regions', '({active} active of {total} sovereign regions)', {
                 active: String(countries.length),
                 total: String(WORLD_MAP_REGIONS.length),
@@ -405,30 +412,30 @@ export const WorldMap: React.FC<WorldMapProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[10px] text-[#777]">{t('pro.charts.zero_hits', '0 Hits')}</span>
+            <span className="text-caption text-steel">{t('pro.charts.zero_hits', '0 Hits')}</span>
             <div className="flex items-center gap-1">
               <span
                 className="w-3 h-2.5 rounded-xs bg-white/5 border border-white/10"
                 title={t('pro.charts.no_traffic', 'No traffic')}
               />
               <span
-                className="w-3 h-2.5 rounded-xs bg-[#c5ff4a]/22 border border-[#c5ff4a]/30"
+                className="w-3 h-2.5 rounded-xs bg-signal-lime/22 border border-signal-lime/30"
                 title={t('pro.charts.low_traffic', 'Low traffic')}
               />
               <span
-                className="w-3 h-2.5 rounded-xs bg-[#c5ff4a]/45 border border-[#c5ff4a]/50"
+                className="w-3 h-2.5 rounded-xs bg-signal-lime/45 border border-signal-lime/50"
                 title={t('pro.charts.moderate_traffic', 'Moderate traffic')}
               />
               <span
-                className="w-3 h-2.5 rounded-xs bg-[#c5ff4a]/75 border border-[#c5ff4a]/80"
+                className="w-3 h-2.5 rounded-xs bg-signal-lime/75 border border-signal-lime/80"
                 title={t('pro.charts.high_traffic', 'High traffic')}
               />
               <span
-                className="w-3 h-2.5 rounded-xs bg-[#c5ff4a] border border-white shadow-xs"
+                className="w-3 h-2.5 rounded-xs bg-signal-lime border border-white shadow-xs"
                 title={t('pro.charts.peak_traffic', 'Peak traffic')}
               />
             </div>
-            <span className="text-[10px] text-[#c5ff4a] font-bold">
+            <span className="text-caption text-signal-lime font-bold">
               {t('pro.charts.peak_hits', 'Peak Hits')}
             </span>
           </div>

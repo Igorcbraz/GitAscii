@@ -126,7 +126,7 @@ export function CloudDraftControls({ username, slug }: { username: string; slug:
       }}
     >
       <summary
-        className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-sm border border-graphite bg-void-black px-3 text-xs text-chalk focus-visible:outline-2 focus-visible:outline-signal-lime sm:h-[30px] sm:px-2"
+        className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-sm border border-graphite bg-void-black px-3 text-xs text-chalk focus-visible:outline-2 focus-visible:outline-signal-lime sm:h-7.5 sm:px-2"
         title={t('automation.draft.title', 'Shared draft')}
       >
         <Cloud size={14} aria-hidden="true" />
@@ -146,16 +146,23 @@ export function CloudDraftControls({ username, slug }: { username: string; slug:
         )}
         <div className="flex flex-wrap gap-2">
           <button
+            type="button"
             disabled={busy || !draft}
             className={buttonClass}
             onClick={() => void run('save')}
           >
             {t('automation.draft.save', 'Save browser draft')}
           </button>
-          <button disabled={busy} className={buttonClass} onClick={() => setReplace(true)}>
+          <button
+            type="button"
+            disabled={busy}
+            className={buttonClass}
+            onClick={() => setReplace(true)}
+          >
             {t('automation.draft.load', 'Load shared draft')}
           </button>
           <button
+            type="button"
             disabled={busy || !draft?.canUndo}
             className={buttonClass}
             onClick={() => void run('undo')}
@@ -163,6 +170,7 @@ export function CloudDraftControls({ username, slug }: { username: string; slug:
             {t('automation.draft.undo', 'Undo shared change')}
           </button>
           <button
+            type="button"
             disabled={busy || !draft?.canRedo}
             className={buttonClass}
             onClick={() => void run('redo')}
@@ -178,7 +186,12 @@ export function CloudDraftControls({ username, slug }: { username: string; slug:
                 'Load the shared layout into this editor? You can undo this local replacement with the editor’s Undo command.'
               )}
             </p>
-            <button className={buttonClass} disabled={busy} onClick={() => void run('load')}>
+            <button
+              type="button"
+              className={buttonClass}
+              disabled={busy}
+              onClick={() => void run('load')}
+            >
               {t('automation.draft.confirm_load', 'Load into editor')}
             </button>
           </div>
@@ -187,7 +200,12 @@ export function CloudDraftControls({ username, slug }: { username: string; slug:
           {busy ? t('automation.loading', 'Loading…') : message}
         </p>
         {failed && !draft && (
-          <button className={buttonClass} disabled={busy} onClick={() => void run('inspect')}>
+          <button
+            type="button"
+            className={buttonClass}
+            disabled={busy}
+            onClick={() => void run('inspect')}
+          >
             {t('automation.retry', 'Try again')}
           </button>
         )}

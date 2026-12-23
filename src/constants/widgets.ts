@@ -181,6 +181,34 @@ export interface WidgetDocData {
   faqs: WidgetDocFaq[]
 }
 
+function widgetEmbed(name: string, widget: string) {
+  return {
+    codeSnippet: `![${name}](${APP_URL}/api/YOUR_USERNAME?preset=1&template=blank&widgets=${widget})`,
+    githubSourceUrl: `${EXTERNAL_LINKS.GITHUB_REPO}/blob/main/src/services/profileSvgService.ts`,
+    params: [
+      {
+        name: 'preset',
+        type: 'string',
+        default: '0',
+        description: 'Use 1 to render the selected template independently of your saved profile.',
+      },
+      {
+        name: 'template',
+        type: 'string',
+        default: '—',
+        description: 'Use blank to start without other widgets.',
+      },
+      {
+        name: 'widgets',
+        type: 'string',
+        default: '—',
+        description: `Use ${widget} for this widget. Replace YOUR_USERNAME with your GitHub handle.`,
+      },
+      { name: 'theme', type: 'string', default: 'dark', description: 'Choose light or dark.' },
+    ],
+  }
+}
+
 export const WIDGET_DOCS_MAP: Record<string, WidgetDocData> = {
   stats: {
     id: 'stats',
@@ -189,38 +217,16 @@ export const WIDGET_DOCS_MAP: Record<string, WidgetDocData> = {
     description:
       'Render dynamic SVG stats cards for your GitHub profile README. Automatically displays total commits, stars earned, pull requests merged, issues closed, and total contributions.',
     type: 'Dynamic SVG Card',
-    codeSnippet: `<!-- GitHub Live Stats Card -->
-![GitHub Stats](${APP_URL}/api/YOUR_USERNAME?theme=terminal)`,
-    githubSourceUrl: `${EXTERNAL_LINKS.GITHUB_REPO}/blob/main/src/app/api/svg/route.ts`,
-    params: [
-      {
-        name: 'theme',
-        type: 'string',
-        default: 'terminal',
-        description: 'Preset theme style (terminal, minimal, dracula, nord, etc.)',
-      },
-      {
-        name: 'show_icons',
-        type: 'boolean',
-        default: 'true',
-        description: 'Display vector icons next to stat labels',
-      },
-      {
-        name: 'hide_border',
-        type: 'boolean',
-        default: 'false',
-        description: 'Remove outer SVG boundary lines',
-      },
-    ],
+    ...widgetEmbed('GitHub Stats', WIDGET_IDS.STATS),
     bestPractices: [
-      'Use theme presets matching your GitHub profile aesthetic.',
+      'Append &theme=light to the image URL for a light background.',
       'Combine with HTML <picture> tags for automatic light/dark mode switching.',
     ],
     faqs: [
       {
         question: 'How frequently does the stats card refresh?',
         answer:
-          'The SVG endpoint computes real-time statistics whenever your GitHub profile page is loaded by a user.',
+          'The SVG uses public GitHub data. GitAscii and GitHub cache images, so recent activity may take time to appear.',
       },
     ],
   },
@@ -231,18 +237,7 @@ export const WIDGET_DOCS_MAP: Record<string, WidgetDocData> = {
     description:
       'Display your active daily GitHub contribution streak, total contributions over the past year, and your all-time longest streak.',
     type: 'Streak Counter Widget',
-    codeSnippet: `<!-- GitHub Streak Counter -->
-![GitHub Streak](${APP_URL}/api/YOUR_USERNAME?widget=streak)`,
-    githubSourceUrl: `${EXTERNAL_LINKS.GITHUB_REPO}/blob/main/src/engine/renderers/streakRenderer.ts`,
-    params: [
-      { name: 'theme', type: 'string', default: 'terminal', description: 'Visual color theme' },
-      {
-        name: 'hide_days',
-        type: 'boolean',
-        default: 'false',
-        description: 'Hide specific day markers',
-      },
-    ],
+    ...widgetEmbed('GitHub Streak', WIDGET_IDS.STREAK_STATS),
     bestPractices: ['Keep your daily contribution streak active by committing code regularly.'],
     faqs: [
       {
@@ -259,18 +254,7 @@ export const WIDGET_DOCS_MAP: Record<string, WidgetDocData> = {
     description:
       'Generate a visual breakdown of your most used programming languages across public repositories with precise percentage bars.',
     type: 'Language Graph Widget',
-    codeSnippet: `<!-- Top Languages Graph -->
-![Top Languages](${APP_URL}/api/YOUR_USERNAME?widget=languages)`,
-    githubSourceUrl: `${EXTERNAL_LINKS.GITHUB_REPO}/blob/main/src/engine/renderers/languagesRenderer.ts`,
-    params: [
-      {
-        name: 'langs_count',
-        type: 'number',
-        default: '6',
-        description: 'Maximum number of languages to display',
-      },
-      { name: 'layout', type: 'string', default: 'compact', description: 'Display layout style' },
-    ],
+    ...widgetEmbed('Top Languages', WIDGET_IDS.LANGUAGES),
     bestPractices: [
       'Exclude auto-generated or vendored language files via .gitattributes if necessary.',
     ],
@@ -289,23 +273,7 @@ export const WIDGET_DOCS_MAP: Record<string, WidgetDocData> = {
     description:
       'Convert user avatars, logos, or custom artwork into character-based text art banners with configurable density and color accents.',
     type: 'ASCII Art Converter',
-    codeSnippet: `<!-- ASCII Banner -->
-![ASCII Banner](${APP_URL}/api/YOUR_USERNAME?widget=ascii)`,
-    githubSourceUrl: `${EXTERNAL_LINKS.GITHUB_REPO}/blob/main/src/engine/asciiEngine.ts`,
-    params: [
-      {
-        name: 'charset',
-        type: 'string',
-        default: 'standard',
-        description: 'ASCII character mapping set',
-      },
-      {
-        name: 'density',
-        type: 'number',
-        default: '80',
-        description: 'Character density resolution grid',
-      },
-    ],
+    ...widgetEmbed('ASCII Banner', WIDGET_IDS.ASCII_ART),
     bestPractices: ['Use high-contrast square avatars for best ASCII conversion results.'],
     faqs: [
       {
@@ -322,17 +290,7 @@ export const WIDGET_DOCS_MAP: Record<string, WidgetDocData> = {
     description:
       'Create tech stack badges with official brand logos, custom background fills, and clean SVG rendering.',
     type: 'Tech Badges Generator',
-    codeSnippet: `<!-- Tech Stack Badges -->
-![Tech Badges](${APP_URL}/api/YOUR_USERNAME?widget=stack)`,
-    githubSourceUrl: `${EXTERNAL_LINKS.GITHUB_REPO}/blob/main/src/engine/renderers/stackRenderer.ts`,
-    params: [
-      {
-        name: 'style',
-        type: 'string',
-        default: 'for-the-badge',
-        description: 'Badge style preset',
-      },
-    ],
+    ...widgetEmbed('Tech Badges', WIDGET_IDS.TECH_STACK),
     bestPractices: ['Group badges logically by Category (Frontend, Backend, DevOps, Databases).'],
     faqs: [
       {

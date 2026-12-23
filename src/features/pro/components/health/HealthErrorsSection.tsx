@@ -45,7 +45,7 @@ export const HealthErrorsSection: React.FC<HealthErrorsSectionProps> = ({
           <h3 className="text-xs font-bold text-white">
             {t('pro.health.no_incidents_title', 'All Widgets & Profiles Healthy')}
           </h3>
-          <p className="text-[11px] text-[#5a5a5a] max-w-sm mx-auto">
+          <p className="text-eyebrow text-[#5a5a5a] max-w-sm mx-auto">
             {t(
               'pro.health.no_incidents_desc',
               'No GitHub publication or external asset failures detected in this scope.'
@@ -61,11 +61,11 @@ export const HealthErrorsSection: React.FC<HealthErrorsSectionProps> = ({
 
   return (
     <section id="errors" className="w-full space-y-4 scroll-mt-6">
-      <section className="rounded border border-white/[0.06] bg-[#0c0c0c]">
+      <section className="rounded border border-white/[0.06] bg-obsidian">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 border-b border-white/[0.06]">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-3.5 h-3.5 text-rose-400" />
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+            <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
               {t('pro.health.tab_incidents', 'Logged Incidents & Errors')}
             </h3>
             <ProBadge variant="rose" size="sm">
@@ -74,8 +74,9 @@ export const HealthErrorsSection: React.FC<HealthErrorsSectionProps> = ({
           </div>
 
           <button
+            type="button"
             onClick={onSelectAll}
-            className="px-2.5 py-1 text-xs rounded bg-white/[0.04] hover:bg-white/[0.08] text-[#7a7a7a] hover:text-white transition-colors cursor-pointer"
+            className="px-2.5 py-1 text-xs rounded bg-white/[0.04] hover:bg-white/[0.08] text-ash hover:text-white transition-colors cursor-pointer"
           >
             {selectedIds.size === filteredErrors.length
               ? t('pro.common.deselect_all', 'Deselect All')
@@ -86,13 +87,13 @@ export const HealthErrorsSection: React.FC<HealthErrorsSectionProps> = ({
         <div className="overflow-x-auto w-full">
           <table className="w-full text-left text-xs font-mono">
             <thead>
-              <tr className="border-b border-white/10 text-[#7a7a7a] uppercase text-[10px]">
+              <tr className="border-b border-white/10 text-ash uppercase text-caption">
                 <th className="pb-3 pl-4 w-8">
-                  <button onClick={onSelectAll} className="cursor-pointer">
+                  <button type="button" onClick={onSelectAll} className="cursor-pointer">
                     {selectedIds.size > 0 && selectedIds.size === filteredErrors.length ? (
-                      <CheckSquare className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                      <CheckSquare className="w-3.5 h-3.5 text-signal-lime" />
                     ) : (
-                      <Square className="w-3.5 h-3.5 text-[#7a7a7a]" />
+                      <Square className="w-3.5 h-3.5 text-ash" />
                     )}
                   </button>
                 </th>
@@ -117,11 +118,15 @@ export const HealthErrorsSection: React.FC<HealthErrorsSectionProps> = ({
                     }`}
                   >
                     <td className="py-3 pl-4">
-                      <button onClick={() => onToggleSelect(err.id)} className="cursor-pointer">
+                      <button
+                        type="button"
+                        onClick={() => onToggleSelect(err.id)}
+                        className="cursor-pointer"
+                      >
                         {isSelected ? (
-                          <CheckSquare className="w-3.5 h-3.5 text-[#c5ff4a]" />
+                          <CheckSquare className="w-3.5 h-3.5 text-signal-lime" />
                         ) : (
-                          <Square className="w-3.5 h-3.5 text-[#7a7a7a]" />
+                          <Square className="w-3.5 h-3.5 text-ash" />
                         )}
                       </button>
                     </td>
@@ -129,7 +134,7 @@ export const HealthErrorsSection: React.FC<HealthErrorsSectionProps> = ({
                       {err.widgetName || err.widgetId}
                     </td>
                     <td className="py-3">
-                      <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] text-cyan-300">
+                      <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-caption text-cyan-300">
                         /{err.profileSlug || 'default'}
                       </span>
                     </td>
@@ -151,6 +156,7 @@ export const HealthErrorsSection: React.FC<HealthErrorsSectionProps> = ({
                       <div className="flex items-center justify-end gap-1.5">
                         {err.status !== 'resolved' && (
                           <button
+                            type="button"
                             onClick={() => onResolveError(err.id)}
                             className="p-1 text-emerald-400 hover:text-emerald-300 cursor-pointer"
                             title={t('pro.errors.resolve', 'Mark as Resolved')}
@@ -159,15 +165,17 @@ export const HealthErrorsSection: React.FC<HealthErrorsSectionProps> = ({
                           </button>
                         )}
                         <button
+                          type="button"
                           onClick={() => onSelectError(err)}
-                          className="p-1 text-[#8a8a8a] hover:text-white cursor-pointer"
+                          className="p-1 text-smoke hover:text-white cursor-pointer"
                           title={t('pro.errors.inspect', 'Inspect Details')}
                         >
                           <Eye className="w-3 h-3" />
                         </button>
                         <button
+                          type="button"
                           onClick={() => onDeleteSingle(err)}
-                          className="p-1 text-[#8a8a8a] hover:text-rose-400 cursor-pointer"
+                          className="p-1 text-smoke hover:text-rose-400 cursor-pointer"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -182,36 +190,39 @@ export const HealthErrorsSection: React.FC<HealthErrorsSectionProps> = ({
 
         {filteredErrors.length > pageSize && (
           <div className="flex items-center justify-between p-3 border-t border-white/5">
-            <span className="text-[10px] font-mono text-[#7a7a7a]">
+            <span className="text-caption font-mono text-ash">
               Showing {(errorsPage - 1) * pageSize + 1}–
               {Math.min(errorsPage * pageSize, filteredErrors.length)} of {filteredErrors.length}{' '}
               incidents
             </span>
             <div className="flex items-center gap-1">
               <button
+                type="button"
                 onClick={() => setErrorsPage((p) => Math.max(1, p - 1))}
                 disabled={errorsPage === 1}
-                className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-white/5 hover:bg-white/10 text-[#8a8a8a] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="px-2.5 py-1 text-eyebrow font-mono rounded-md bg-white/5 hover:bg-white/10 text-smoke hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 ← Prev
               </button>
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                 <button
+                  type="button"
                   key={page}
                   onClick={() => setErrorsPage(page)}
-                  className={`w-6 h-6 text-[11px] font-mono rounded-md transition-colors cursor-pointer ${
+                  className={`w-6 h-6 text-eyebrow font-mono rounded-md transition-colors cursor-pointer ${
                     page === errorsPage
-                      ? 'bg-[#c5ff4a] text-black font-bold'
-                      : 'bg-white/5 hover:bg-white/10 text-[#8a8a8a] hover:text-white'
+                      ? 'bg-signal-lime text-black font-bold'
+                      : 'bg-white/5 hover:bg-white/10 text-smoke hover:text-white'
                   }`}
                 >
                   {page}
                 </button>
               ))}
               <button
+                type="button"
                 onClick={() => setErrorsPage((p) => Math.min(totalPages, p + 1))}
                 disabled={errorsPage === totalPages}
-                className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-white/5 hover:bg-white/10 text-[#8a8a8a] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="px-2.5 py-1 text-eyebrow font-mono rounded-md bg-white/5 hover:bg-white/10 text-smoke hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 Next →
               </button>

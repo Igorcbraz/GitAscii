@@ -51,7 +51,7 @@ export function ViewModeToggle() {
       <div
         role="group"
         aria-label={t('editor.view_mode.group_aria', 'View mode')}
-        className={`relative inline-flex items-center rounded-sm border h-[32px] overflow-hidden transition-all duration-300 ${
+        className={`relative inline-flex items-center rounded-sm border h-8 overflow-hidden transition-all duration-300 ${
           showPreviewNudge && isEditor
             ? 'border-signal-lime/60 shadow-[0_0_18px_rgba(197,255,74,0.3)]'
             : 'border-graphite/70'
@@ -73,6 +73,7 @@ export function ViewModeToggle() {
         />
 
         <button
+          type="button"
           id={`${id}-editor`}
           onClick={() => setViewMode('gitascii')}
           aria-pressed={isEditor}
@@ -95,6 +96,7 @@ export function ViewModeToggle() {
         <span className="relative z-10 h-4 w-px bg-graphite/60 shrink-0" />
 
         <button
+          type="button"
           ref={previewBtnRef}
           id={`${id}-preview`}
           onClick={handlePreviewClick}

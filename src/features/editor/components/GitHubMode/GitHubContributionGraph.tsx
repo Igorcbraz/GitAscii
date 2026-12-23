@@ -78,17 +78,17 @@ export function GitHubContributionGraph() {
       <div className="border border-[#30363d] rounded-md p-4 bg-[#0d1117] w-full overflow-hidden">
         <div className="overflow-x-auto w-full">
           <div className="min-w-[680px] w-full">
-            <div className="flex text-[10px] text-[#9198a1] mb-1.5 pl-6 justify-between pr-2 select-none">
+            <div className="flex text-caption text-[#9198a1] mb-1.5 pl-6 justify-between pr-2 select-none">
               {MONTH_NAMES.map((month) => (
                 <span key={month}>{t(`common.month.${month.toLowerCase()}`, month)}</span>
               ))}
             </div>
 
             <div className="flex gap-2">
-              <div className="flex flex-col justify-between text-[9px] text-[#9198a1] py-0.5 select-none shrink-0 w-4">
-                <span className="leading-[10px]">{t('github_mode.contributions.mon', 'Mon')}</span>
-                <span className="leading-[10px]">{t('github_mode.contributions.wed', 'Wed')}</span>
-                <span className="leading-[10px]">{t('github_mode.contributions.fri', 'Fri')}</span>
+              <div className="flex flex-col justify-between text-micro text-[#9198a1] py-0.5 select-none shrink-0 w-4">
+                <span className="leading-2.5">{t('github_mode.contributions.mon', 'Mon')}</span>
+                <span className="leading-2.5">{t('github_mode.contributions.wed', 'Wed')}</span>
+                <span className="leading-2.5">{t('github_mode.contributions.fri', 'Fri')}</span>
               </div>
 
               <div className="flex-1 grid grid-flow-col auto-cols-fr gap-[3px]">
@@ -97,7 +97,7 @@ export function GitHubContributionGraph() {
                     {week.days.map((day, dayIdx) => (
                       <div
                         key={dayIdx}
-                        className="aspect-square w-full rounded-[2px] border border-[rgba(255,255,255,0.03)] transition-transform hover:scale-125"
+                        className="aspect-square w-full rounded-xs border border-chalk/3 transition-transform hover:scale-125"
                         style={{ backgroundColor: day.color }}
                         title={
                           day.date
@@ -129,29 +129,29 @@ export function GitHubContributionGraph() {
             </div>
 
             <div className="flex items-center justify-between mt-3 text-xs text-[#9198a1] pt-2 select-none">
-              <span className="text-[11px] text-[#4493f8] hover:underline cursor-default">
+              <span className="text-eyebrow text-[#4493f8] hover:underline cursor-default">
                 {t('github_mode.contributions.learn_how', 'Learn how we count contributions')}
               </span>
-              <div className="flex items-center gap-1.5 text-[11px]">
+              <div className="flex items-center gap-1.5 text-eyebrow">
                 <span>{t('github_mode.contributions.less', 'Less')}</span>
                 <div
-                  className="w-[10px] h-[10px] rounded-[2px] border border-[rgba(255,255,255,0.05)]"
+                  className="w-2.5 h-2.5 rounded-xs border border-chalk/5"
                   style={{ backgroundColor: GITHUB_CONTRIBUTION_COLORS.LEVEL_0 }}
                 />
                 <div
-                  className="w-[10px] h-[10px] rounded-[2px]"
+                  className="w-2.5 h-2.5 rounded-xs"
                   style={{ backgroundColor: GITHUB_CONTRIBUTION_COLORS.LEVEL_1 }}
                 />
                 <div
-                  className="w-[10px] h-[10px] rounded-[2px]"
+                  className="w-2.5 h-2.5 rounded-xs"
                   style={{ backgroundColor: GITHUB_CONTRIBUTION_COLORS.LEVEL_2 }}
                 />
                 <div
-                  className="w-[10px] h-[10px] rounded-[2px]"
+                  className="w-2.5 h-2.5 rounded-xs"
                   style={{ backgroundColor: GITHUB_CONTRIBUTION_COLORS.LEVEL_3 }}
                 />
                 <div
-                  className="w-[10px] h-[10px] rounded-[2px]"
+                  className="w-2.5 h-2.5 rounded-xs"
                   style={{ backgroundColor: GITHUB_CONTRIBUTION_COLORS.LEVEL_4 }}
                 />
                 <span>{t('github_mode.contributions.more', 'More')}</span>

@@ -47,6 +47,7 @@ export function AnimationControls({ instanceId, config, widgetId }: AnimationCon
         </div>
         {animationType !== 'none' && (
           <button
+            type="button"
             onClick={handlePreview}
             title="Preview da animação"
             className="flex items-center gap-1 text-caption font-jetbrains-mono text-ash hover:text-signal-lime transition-colors cursor-pointer"
@@ -79,13 +80,13 @@ export function AnimationControls({ instanceId, config, widgetId }: AnimationCon
                   animationPreviewKey: previewKey + 1,
                 })
               }
-              className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-[10px] font-inter-tight leading-tight ${
+              className={`flex flex-col items-center gap-0.5 py-2 px-1 rounded-xs text-center cursor-pointer transition-all border text-caption font-inter-tight leading-tight ${
                 animationType === preset.id
                   ? 'bg-signal-lime text-black border-signal-lime font-semibold'
                   : 'bg-graphite text-ash border-graphite hover:border-ash hover:text-chalk'
               }`}
             >
-              <Icon className="w-[18px] h-[18px] mb-1" />
+              <Icon className="w-4.5 h-4.5 mb-1" />
               <span className="leading-tight">{preset.label}</span>
             </button>
           )
@@ -128,7 +129,7 @@ export function AnimationControls({ instanceId, config, widgetId }: AnimationCon
                   key={dp.value}
                   type="button"
                   onClick={() => updateWidgetConfig(instanceId, { animationDuration: dp.value })}
-                  className={`flex-1 py-1 rounded-xs text-[10px] font-jetbrains-mono cursor-pointer transition-all border ${
+                  className={`flex-1 py-1 rounded-xs text-caption font-jetbrains-mono cursor-pointer transition-all border ${
                     animationDuration === dp.value
                       ? 'bg-signal-lime text-black border-signal-lime font-bold'
                       : 'bg-graphite text-ash border-graphite hover:border-ash hover:text-chalk'
@@ -206,7 +207,7 @@ export function AnimationControls({ instanceId, config, widgetId }: AnimationCon
                   key={opt.id}
                   type="button"
                   onClick={() => updateWidgetConfig(instanceId, { animationEasing: opt.id })}
-                  className={`py-1 rounded-xs text-[10px] font-jetbrains-mono cursor-pointer transition-all border ${
+                  className={`py-1 rounded-xs text-caption font-jetbrains-mono cursor-pointer transition-all border ${
                     animationEasing === opt.id
                       ? 'bg-signal-lime text-black border-signal-lime font-bold'
                       : 'bg-graphite text-ash border-graphite hover:border-ash hover:text-chalk'

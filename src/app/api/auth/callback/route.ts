@@ -1,6 +1,6 @@
 import crypto from 'crypto'
 import { cookies } from 'next/headers'
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
 
 import { GITHUB_OAUTH, OAUTH_ERROR, OAUTH_STAGE, type OAuthStage } from '@/constants/auth'
 import { setSession } from '@/lib/auth'
@@ -122,16 +122,19 @@ export async function GET(request: Request) {
     }
 
     if (userEmail) {
-      const { emailService } = await import('@/lib/email/service')
-      void emailService
-        .sendWelcomeEmail({
-          username: userData.login,
-          email: userEmail,
-          name: userData.name || userData.login,
-        })
-        .catch((err) => {
-          logGithubOAuthWarning('Non-blocking welcome email failed', err)
-        })
+      after(async () => {
+        try {
+          const { emailService } = await import('@/lib/email/service')
+          await emailService.sendWelcomeEmail({
+            username: userData.login,
+            githubId: userData.id,
+            email: userEmail,
+            name: userData.name || userData.login,
+          })
+        } catch (error) {
+          logGithubOAuthWarning('Non-blocking welcome email failed', error)
+        }
+      })
     }
 
     const origin = new URL(request.url).origin

@@ -396,7 +396,7 @@ export function StrobiHost() {
               handleMuteToggle()
             }}
             title="Strobi está silenciado. Clique para reativar dicas."
-            className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-graphite border border-white/20 flex items-center justify-center text-[10px] text-ash hover:text-signal-lime hover:border-signal-lime transition-all cursor-pointer shadow-md"
+            className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-graphite border border-white/20 flex items-center justify-center text-caption text-ash hover:text-signal-lime hover:border-signal-lime transition-all cursor-pointer shadow-md"
             aria-label="Reativar dicas do Strobi"
           >
             <svg

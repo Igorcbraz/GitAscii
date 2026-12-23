@@ -1,142 +1,120 @@
 'use client'
 
 import { ArrowRight, Check, Copy, Filter, Search } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
-import React, { useEffect, useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 import { TechIcon } from '@/components/ui/TechIcon'
 import { useToast } from '@/components/ui/toast'
 import { APP_URL } from '@/constants'
-import { languageStacks, templateList } from '@/data/templatesData'
-import { renderSvg } from '@/engine/core/SVGEngine'
-import { createConfiguration, TEMPLATE_PRESETS } from '@/engine/core/TemplateRenderer'
-import { getMockGitHubData } from '@/features/github/api/mockProfile'
+import { languageStacks, type TemplateItem, templateList } from '@/data/templatesData'
+import {
+  GalleryPreview,
+  gallerySvgPath,
+  GalleryUsernameForm,
+  useGalleryUsername,
+} from '@/features/gallery/GalleryPreview'
 import { useI18n } from '@/i18n'
-import { API_ENDPOINTS } from '@/services/endpoints'
+import { analytics } from '@/lib/analytics'
 import { copyToClipboard } from '@/utils/clipboard'
+
+function TemplateLayout({ template, eager = false }: { template: TemplateItem; eager?: boolean }) {
+  return (
+    <div className="relative mb-2 h-52 overflow-hidden border border-graphite bg-void-black">
+      <Image
+        src={`/template-previews/${template.slug}.webp`}
+        alt={template.name}
+        width={640}
+        height={360}
+        loading={eager ? 'eager' : 'lazy'}
+        unoptimized
+        className="h-full w-full object-contain"
+      />
+    </div>
+  )
+}
 
 export function TemplateGallery() {
   const { t } = useI18n()
-  const demoData = useMemo(() => getMockGitHubData('Igorcbraz'), [])
+  const router = useRouter()
+  const account = useGalleryUsername()
   const [searchQuery, setSearchQuery] = useState('')
-  const [activeCategory, setActiveCategory] = useState<string>('all')
+  const [activeCategory, setActiveCategory] = useState('all')
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null)
-  const [sessionUsername, setSessionUsername] = useState<string>('Igorcbraz')
+  const [preview, setPreview] = useState<{ username: string; slug: string } | null>(null)
   const { success } = useToast()
 
-  useEffect(() => {
-    fetch(API_ENDPOINTS.AUTH.SESSION)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d?.session?.username) {
-          setSessionUsername(d.session.username)
-        }
-      })
-      .catch(() => {})
-  }, [])
-
-  const renderedSvgMap = useMemo(() => {
-    const map: Record<string, string> = {}
-    templateList.forEach((tpl) => {
-      const targetPresetId = TEMPLATE_PRESETS[tpl.slug] ? tpl.slug : 'native'
-      const config = createConfiguration(
-        0,
-        'Igorcbraz',
-        targetPresetId,
-        'default',
-        'Default',
-        demoData
+  const search = searchQuery.trim().toLowerCase()
+  const filteredTemplates = templateList.filter(
+    (tpl) =>
+      (activeCategory === 'all' || tpl.category === activeCategory) &&
+      [tpl.name, tpl.slug, tpl.description, ...tpl.tags].some((value) =>
+        value.toLowerCase().includes(search)
       )
+  )
 
-      config.globalStyles.backgroundColor = tpl.bg
-      config.globalStyles.accentColor = tpl.accent
-      config.globalStyles.templateStyle = tpl.slug
-
-      const rawSvg = renderSvg(config, demoData, { width: 800 })
-      map[tpl.slug] = rawSvg.replace(/<\?xml[\s\S]*?\?>/i, '').trim()
+  const showPreview = (template: TemplateItem) => {
+    const username = account.selectUsername()
+    if (!username) return
+    analytics.track('preview_template', {
+      template: template.slug,
+      category: template.category,
+      source: 'templates_gallery',
     })
-    return map
-  }, [demoData])
+    setPreview({ username, slug: template.slug })
+  }
 
-  const filteredTemplates = templateList.filter((tpl) => {
-    const matchesCategory = activeCategory === 'all' || tpl.category === activeCategory
-    const matchesSearch =
-      tpl.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tpl.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tpl.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()))
+  const editTemplate = (slug: string) => {
+    const username = account.selectUsername()
+    if (!username) return
+    analytics.track('cta_clicked', { location: 'templates_gallery', destination: '/editor' })
+    router.push(
+      `/${encodeURIComponent(username)}?template=${encodeURIComponent(slug)}&source=templates_gallery`
+    )
+  }
 
-    return matchesCategory && matchesSearch
-  })
-
-  const handleCopyMarkdown = async (slug: string, e: React.MouseEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
-    const markdown = `<!-- GitAscii ${slug} template -->\n![GitHub Profile Card](${APP_URL}/api/YOUR_USERNAME?theme=${slug})`
-    const copied = await copyToClipboard(markdown)
-    if (copied) {
-      setCopiedSlug(slug)
-      success(`Copied ${slug} template SVG snippet to clipboard.`)
-      setTimeout(() => setCopiedSlug(null), 2000)
+  const handleCopyMarkdown = async (template: TemplateItem) => {
+    const username = account.input.trim() ? account.selectUsername() : 'YOUR_USERNAME'
+    if (!username) return
+    const markdown = `![${template.name}](${APP_URL}${gallerySvgPath(username, { template: template.slug })})`
+    if (await copyToClipboard(markdown)) {
+      analytics.track('copy_markdown', { template: template.slug, format: 'markdown' })
+      setCopiedSlug(template.slug)
+      success(t('template_gallery.copied_markdown', 'Copied Markdown'))
+      setTimeout(
+        () => setCopiedSlug((current) => (current === template.slug ? null : current)),
+        2000
+      )
     }
   }
 
   return (
-    <div className="w-full space-y-12">
-      <div className="bg-onyx border border-graphite p-6 rounded-none">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4 pb-4 border-b border-graphite/60">
-          <div>
-            <span className="font-jetbrains-mono text-caption text-signal-lime uppercase tracking-widest block">
-              {t('template_gallery.stack_directory', '[ STACK DIRECTORY ]')}
-            </span>
-            <h3 className="font-pt-serif font-light text-subheading text-chalk">
-              {t('template_gallery.title', 'Language & Framework Specific Templates')}
-            </h3>
-          </div>
-          <span className="text-caption text-ash font-inter-tight">
-            {t(
-              'template_gallery.subtitle',
-              'Tailored badges, SVG widgets, and presets for your ecosystem'
-            )}
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {languageStacks.map((stack) => (
-            <Link
-              key={stack.slug}
-              href={`/templates/${stack.slug}`}
-              className="flex items-center gap-2.5 bg-carbon border border-graphite p-3 text-chalk hover:border-signal-lime hover:text-signal-lime transition-all group"
-            >
-              <TechIcon name={stack.slug} className="size-4.5 text-signal-lime shrink-0" />
-              <div className="flex flex-col min-w-0">
-                <span className="font-inter-tight text-label font-medium truncate">
-                  {stack.name}
-                </span>
-                <span className="font-jetbrains-mono text-caption text-ash group-hover:text-signal-lime/80 uppercase">
-                  {t('template_gallery.view_template', 'View Template ↗')}
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
+    <div className="w-full space-y-8">
+      <GalleryUsernameForm
+        account={account}
+        title={t('gallery.template_preview_title', 'Preview templates with your GitHub profile')}
+      />
 
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-onyx border border-graphite p-4">
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
-          <Filter className="size-4 text-ash shrink-0 hidden sm:block ml-2" />
+        <div className="flex flex-wrap items-center gap-2">
+          <Filter className="size-4 text-ash shrink-0 hidden sm:block ml-2" aria-hidden="true" />
           {[
             { id: 'all', label: t('template_gallery.categories.all', 'All Templates') },
+            { id: 'themes', label: t('gallery.themed_templates', 'Themed packs') },
             { id: 'cli', label: t('template_gallery.categories.cli', 'CLI & Hacker') },
             { id: 'minimal', label: t('template_gallery.categories.minimal', 'Minimal') },
-            { id: 'themes', label: t('template_gallery.categories.themes', 'Color Themes') },
             { id: 'pro', label: t('template_gallery.categories.pro', 'Pro & Community') },
           ].map((cat) => (
             <button
               key={cat.id}
+              type="button"
+              aria-pressed={activeCategory === cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 text-label font-medium uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
+              className={`px-3 py-2 text-label font-medium transition-colors ${
                 activeCategory === cat.id
-                  ? 'bg-signal-lime text-black shadow-[0_0_8px_rgba(197,255,74,0.3)]'
+                  ? 'bg-signal-lime text-black'
                   : 'bg-carbon text-ash hover:text-white border border-graphite'
               }`}
             >
@@ -145,94 +123,82 @@ export function TemplateGallery() {
           ))}
         </div>
 
-        <div className="relative min-w-60">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-ash" />
+        <div className="relative md:min-w-56">
+          <Search
+            className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-ash"
+            aria-hidden="true"
+          />
           <input
-            type="text"
+            type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t('template_gallery.search_placeholder', 'Search templates or tags...')}
-            className="w-full bg-carbon border border-graphite pl-9 pr-4 py-2 font-inter-tight text-note text-chalk placeholder-ash/60 focus:border-signal-lime focus:outline-none transition-colors"
+            aria-label={t('template_gallery.search_placeholder', 'Search templates or tags')}
+            placeholder={t('template_gallery.search_placeholder', 'Search templates or tags')}
+            className="w-full bg-carbon border border-graphite pl-9 pr-4 py-2 text-note text-chalk placeholder-ash focus:border-signal-lime focus:outline-none"
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredTemplates.map((tpl) => (
-          <article
-            key={tpl.slug}
-            className="bg-onyx border border-graphite rounded-none flex flex-col justify-between p-6 hover:border-signal-lime/50 transition-all duration-300 group hover:shadow-[0_0_16px_rgba(0,0,0,0.6)]"
-          >
-            <div>
-              <div className="h-48 w-full rounded-none mb-6 p-2 flex items-center justify-center border border-graphite relative overflow-hidden bg-void-black shadow-inner">
-                <div
-                  suppressHydrationWarning
-                  className="w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full [&>svg]:max-h-44 [&>svg]:object-contain"
-                  dangerouslySetInnerHTML={{ __html: renderedSvgMap[tpl.slug] || '' }}
-                />
-                {tpl.popular && (
-                  <div className="absolute top-2 right-2 z-10">
-                    <span className="bg-signal-lime text-black font-inter-tight text-caption font-bold px-2 py-0.5 uppercase tracking-wider shadow-xs">
-                      {t('template_gallery.badge.popular', 'Popular')}
-                    </span>
-                  </div>
+      <div className="grid grid-cols-1 items-start md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {filteredTemplates.map((template, index) => {
+          const url =
+            preview?.slug === template.slug && preview.username === account.username
+              ? gallerySvgPath(preview.username, { template: template.slug })
+              : undefined
+          return (
+            <article
+              id={`template-${template.slug}`}
+              key={template.slug}
+              className="bg-onyx border border-graphite flex flex-col gap-4 p-5 hover:border-signal-lime/50 transition-colors"
+            >
+              <div>
+                {template.recent && (
+                  <p className="mb-1 text-caption font-medium text-signal-lime">
+                    {t('gallery.recent_pack', 'Recent themed pack')}
+                  </p>
                 )}
-                {tpl.featured && !tpl.popular && (
-                  <div className="absolute top-2 right-2 z-10">
-                    <span className="bg-white/10 text-white border border-white/20 backdrop-blur-xs font-inter-tight text-caption font-medium px-2 py-0.5 uppercase tracking-wider">
-                      {t('template_gallery.badge.featured', 'Featured')}
-                    </span>
-                  </div>
+                <h2 className="text-subheading font-medium text-chalk">{template.name}</h2>
+                <p className="mt-1 text-note leading-relaxed text-bone">{template.description}</p>
+                {template.author && (
+                  <p className="mt-1 text-caption text-ash">
+                    {t('gallery.template_author', 'By {name}', { name: template.author })}
+                  </p>
                 )}
               </div>
-
-              <div className="flex items-center gap-1.5 mb-3 flex-wrap">
-                {tpl.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 border border-graphite bg-carbon font-jetbrains-mono text-caption text-ash uppercase tracking-wider"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              <GalleryPreview
+                name={template.name}
+                url={url}
+                onOpen={() => showPreview(template)}
+                onClose={() => setPreview(null)}
+                placeholder={<TemplateLayout template={template} eager={index < 3} />}
+              />
+              <div className="space-y-2 border-t border-graphite pt-4">
+                <button
+                  type="button"
+                  onClick={() => editTemplate(template.slug)}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-signal-lime text-black font-medium text-label py-2.5 transition-colors hover:brightness-110"
+                >
+                  {t('template_gallery.use_in_editor', 'Use in Visual Editor')}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyMarkdown(template)}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-carbon border border-graphite hover:border-signal-lime text-bone hover:text-white font-medium text-label py-2"
+                >
+                  {copiedSlug === template.slug ? (
+                    <Check size={14} aria-hidden="true" />
+                  ) : (
+                    <Copy size={14} aria-hidden="true" />
+                  )}
+                  {copiedSlug === template.slug
+                    ? t('template_gallery.copied_markdown', 'Copied Markdown')
+                    : t('template_gallery.copy_snippet', 'Copy SVG Snippet')}
+                </button>
               </div>
-
-              <h2 className="text-subheading font-medium text-chalk mb-2 group-hover:text-signal-lime transition-colors">
-                {tpl.name}
-              </h2>
-              <p className="text-body text-bone leading-relaxed mb-6">{tpl.description}</p>
-            </div>
-
-            <div className="space-y-2 pt-4 border-t border-graphite/60">
-              <Link
-                href={`/${sessionUsername}?template=${tpl.slug}`}
-                className="w-full inline-flex items-center justify-center gap-2 bg-signal-lime text-black font-medium text-label py-3 transition-all uppercase tracking-wider hover:brightness-110 shadow-[0_0_8px_rgba(197,255,74,0.25)]"
-              >
-                <span>{t('template_gallery.use_in_editor', 'Use in Visual Editor')}</span>
-                <ArrowRight size={14} />
-              </Link>
-
-              <button
-                onClick={(e) => handleCopyMarkdown(tpl.slug, e)}
-                className="w-full inline-flex items-center justify-center gap-2 bg-carbon border border-graphite hover:border-signal-lime text-ash hover:text-white font-medium text-caption py-2 transition-all uppercase tracking-wider cursor-pointer"
-              >
-                {copiedSlug === tpl.slug ? (
-                  <>
-                    <Check size={12} className="text-signal-lime" />
-                    <span className="text-signal-lime">
-                      {t('template_gallery.copied_markdown', 'Copied Markdown')}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Copy size={12} />
-                    <span>{t('template_gallery.copy_snippet', 'Copy SVG Snippet')}</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </article>
-        ))}
+            </article>
+          )
+        })}
       </div>
 
       {filteredTemplates.length === 0 && (
@@ -241,16 +207,35 @@ export function TemplateGallery() {
             {t('template_gallery.no_results', 'No templates matched your search filter.')}
           </p>
           <button
+            type="button"
             onClick={() => {
               setSearchQuery('')
               setActiveCategory('all')
             }}
-            className="px-6 py-2 bg-signal-lime text-black font-medium uppercase text-label cursor-pointer"
+            className="px-6 py-2 bg-signal-lime text-black font-medium text-label"
           >
             {t('template_gallery.reset_filters', 'Reset Filters')}
           </button>
         </div>
       )}
+
+      <section className="bg-onyx border border-graphite p-6">
+        <h2 className="font-pt-serif font-light text-subheading text-chalk">
+          {t('template_gallery.title', 'Language & Framework Specific Templates')}
+        </h2>
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {languageStacks.map((stack) => (
+            <Link
+              key={stack.slug}
+              href={`/templates/${stack.slug}`}
+              className="flex items-center gap-2.5 bg-carbon border border-graphite p-3 text-chalk hover:border-signal-lime hover:text-signal-lime transition-colors"
+            >
+              <TechIcon name={stack.slug} className="size-4 text-signal-lime shrink-0" />
+              <span className="text-label font-medium">{stack.name}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }

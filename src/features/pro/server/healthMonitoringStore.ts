@@ -35,6 +35,7 @@ export async function recordRenderTelemetry(payload: {
   hasErrors: boolean
   renderedWidgets?: string[]
   widgetErrors?: IngestErrorPayload[]
+  notify?: boolean
 }): Promise<void> {
   try {
     const databaseConfigured = hasDbConfig()
@@ -70,7 +71,7 @@ export async function recordRenderTelemetry(payload: {
 
     if (payload.widgetErrors && payload.widgetErrors.length > 0) {
       for (const errPayload of payload.widgetErrors) {
-        await recordWidgetError(errPayload)
+        await recordWidgetError(errPayload, { notify: payload.notify })
 
         if (!databaseConfigured) {
           const widgetId = errPayload.widgetId.toLowerCase().trim()
@@ -96,7 +97,7 @@ export async function recordRenderTelemetry(payload: {
         errorType: WIDGET_ERROR_TYPE.FETCH_TIMEOUT,
         message: 'External asset or upstream API timed out during render',
       }
-      await recordWidgetError(fallbackErr)
+      await recordWidgetError(fallbackErr, { notify: payload.notify })
     }
   } catch (err) {
     console.warn('[HealthMonitoringStore] Error recording telemetry:', err)

@@ -5,7 +5,7 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { safeStorage } from '@/utils/storage'
 
 import type { AppLocale } from './locales'
-import { pt } from './locales/pt'
+import { en } from './locales/en'
 
 export type Language = AppLocale
 
@@ -17,9 +17,9 @@ interface I18nContextType {
 
 const I18nContext = createContext<I18nContextType | undefined>(undefined)
 
-const initialTranslations: Partial<Record<Language, Record<string, string>>> = { pt }
+const initialTranslations: Partial<Record<Language, Record<string, string>>> = { en }
 const localeLoaders = {
-  en: () => import('./locales/en').then((module) => module.en),
+  pt: () => import('./locales/pt').then((module) => module.pt),
   es: () => import('./locales/es').then((module) => module.es),
   zh: () => import('./locales/zh').then((module) => module.zh),
   ja: () => import('./locales/ja').then((module) => module.ja),
@@ -29,7 +29,7 @@ const localeLoaders = {
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('pt')
+  const [language, setLanguageState] = useState<Language>('en')
   const [translations, setTranslations] = useState(initialTranslations)
   const selectionRef = useRef(0)
   const initializedRef = useRef(false)
@@ -47,20 +47,11 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
         document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang
       }
 
-      if (translations[lang]) {
+      if (lang === 'en' || translations[lang]) {
         apply()
       } else {
-        void localeLoaders[lang as keyof typeof localeLoaders]()
+        void localeLoaders[lang]()
           .then(apply)
-          .catch(() => {})
-      }
-
-      if (lang !== 'en' && lang !== 'pt' && !translations.en) {
-        void localeLoaders
-          .en()
-          .then((enDictionary) => {
-            setTranslations((current) => (current.en ? current : { ...current, en: enDictionary }))
-          })
           .catch(() => {})
       }
     },

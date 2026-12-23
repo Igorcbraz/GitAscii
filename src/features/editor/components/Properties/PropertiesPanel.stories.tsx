@@ -13,7 +13,7 @@ const meta: Meta<typeof PropertiesPanel> = {
       // Synchronously initialize the store for this story
       useEditorStore.getState().initEditor(mockConfig, mockGithubData)
       return (
-        <div className="h-[600px] w-[320px] border border-graphite bg-onyx flex overflow-y-auto">
+        <div className="h-[600px] w-80 border border-graphite bg-onyx flex overflow-y-auto">
           <Story />
         </div>
       )

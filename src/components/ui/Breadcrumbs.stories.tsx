@@ -11,7 +11,7 @@ const meta: Meta<typeof Breadcrumbs> = {
   },
   decorators: [
     (Story) => (
-      <div className="p-6 bg-carbon border border-graphite min-h-[100px] flex items-center">
+      <div className="p-6 bg-carbon border border-graphite min-h-25 flex items-center">
         <Story />
       </div>
     ),

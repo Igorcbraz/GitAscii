@@ -1,0 +1,80 @@
+{
+  "id": "mixtape-2004",
+  "templateId": "mixtape-2004",
+  "name": "Mixtape 2004",
+  "description": "A translucent desktop with a language player, instant messenger and CD wallet.",
+  "category": "Retro",
+  "widgetCategory": "y2k",
+  "widgets": [
+    {
+      "instanceId": "mixtape-2004-0",
+      "widgetId": "y2k-ipod",
+      "name": "Click-Wheel iPod",
+      "position": {
+        "x": 16,
+        "y": 16
+      },
+      "size": {
+        "width": 256,
+        "height": 390
+      },
+      "config": {
+        "ipodScreen": "languages",
+        "y2kTransparent": true
+      },
+      "visible": true,
+      "locked": false,
+      "zIndex": 1
+    },
+    {
+      "instanceId": "mixtape-2004-1",
+      "widgetId": "y2k-messenger",
+      "name": "Instant Messenger",
+      "position": {
+        "x": 288,
+        "y": 16
+      },
+      "size": {
+        "width": 496,
+        "height": 390
+      },
+      "config": {
+        "y2kTransparent": true
+      },
+      "visible": true,
+      "locked": false,
+      "zIndex": 2
+    },
+    {
+      "instanceId": "mixtape-2004-2",
+      "widgetId": "y2k-stickers",
+      "name": "CD-R Collection",
+      "position": {
+        "x": 16,
+        "y": 422
+      },
+      "size": {
+        "width": 768,
+        "height": 185
+      },
+      "config": {
+        "cdLabels": "both",
+        "y2kTransparent": true
+      },
+      "visible": true,
+      "locked": false,
+      "zIndex": 3
+    }
+  ],
+  "globalStyles": {
+    "backgroundColor": "#161224",
+    "textColor": "#F8FAFC",
+    "accentColor": "#6AD1FF",
+    "borderColor": "#3B2F63",
+    "fontFamily": "'Trebuchet MS', 'Verdana', 'Segoe UI', sans-serif",
+    "borderRadius": 16,
+    "padding": 16,
+    "themeMode": "dark",
+    "templateStyle": "y2k"
+  }
+}

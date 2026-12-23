@@ -68,6 +68,7 @@ export function ConsentBanner({ onConsent }: ConsentBannerProps) {
             </span>
           </div>
           <button
+            type="button"
             onClick={() => handleChoice('denied')}
             className="p-1 rounded text-ash hover:text-white hover:bg-graphite transition-colors cursor-pointer"
             title={t('consent.decline', 'Fechar')}
@@ -116,6 +117,7 @@ export function ConsentBanner({ onConsent }: ConsentBannerProps) {
 
         <div className="px-5 py-3.5 border-t border-graphite bg-onyx/40 flex items-center justify-between gap-3">
           <button
+            type="button"
             onClick={() => handleChoice('denied')}
             className="px-3.5 py-1.5 rounded-sm text-note font-inter-tight text-ash hover:text-white hover:bg-graphite transition-colors cursor-pointer"
             aria-label={t('consent.decline_aria', 'Decline analytics tracking')}
@@ -123,9 +125,10 @@ export function ConsentBanner({ onConsent }: ConsentBannerProps) {
             {t('consent.decline', 'Decline')}
           </button>
           <button
+            type="button"
             ref={acceptRef}
             onClick={() => handleChoice('granted')}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-signal-lime text-black font-inter-tight font-semibold text-note hover:brightness-110 transition-all cursor-pointer shadow-[0_0_8px_rgba(197,255,74,0.45)]"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-signal-lime text-black font-inter-tight font-semibold text-note hover:brightness-110 transition-all cursor-pointer shadow-sm"
             aria-label={t('consent.accept_aria', 'Accept analytics tracking')}
           >
             <Check size={14} className="stroke-[2.5]" />
@@ -147,6 +150,7 @@ export function PrivacySettingsButton() {
 
   return (
     <button
+      type="button"
       onClick={handleClick}
       className="font-inter-tight text-body text-ash transition-colors hover:text-signal-lime focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal-lime rounded-sm cursor-pointer"
     >

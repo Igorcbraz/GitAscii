@@ -27,15 +27,15 @@ export const ReportsProfilesSummary: React.FC<ReportsProfilesSummaryProps> = ({
   const { t } = useI18n()
 
   return (
-    <section className="rounded border border-white/[0.06] bg-[#0c0c0c]">
+    <section className="rounded border border-white/[0.06] bg-obsidian">
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06]">
         <div className="flex items-center gap-1.5">
-          <Layers className="w-3.5 h-3.5 text-[#c5ff4a]" />
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-white">
+          <Layers className="w-3.5 h-3.5 text-signal-lime" />
+          <h3 className="text-eyebrow font-semibold uppercase tracking-wider text-white">
             {t('pro.reports.active_profile_breakdown', 'Active Profile Breakdown')}
           </h3>
         </div>
-        <span className="text-[10px] font-mono text-[#555]">
+        <span className="text-caption font-mono text-flint">
           {t('pro.reports.profiles_monitored', '{count} Profiles Monitored', {
             count: String(profilesSummary.length || 0),
           })}
@@ -45,7 +45,7 @@ export const ReportsProfilesSummary: React.FC<ReportsProfilesSummaryProps> = ({
       <div className="overflow-x-auto">
         <table className="w-full table-fixed text-xs text-left">
           <thead>
-            <tr className="border-b border-white/[0.05] text-[#555] font-mono text-[10px] uppercase tracking-wider">
+            <tr className="border-b border-white/[0.05] text-flint font-mono text-caption uppercase tracking-wider">
               <th className="py-2.5 px-4 w-[28%]">
                 {t('pro.reports.th_profile_name', 'Profile Name')}
               </th>
@@ -55,14 +55,14 @@ export const ReportsProfilesSummary: React.FC<ReportsProfilesSummaryProps> = ({
               <th className="py-2.5 px-4 w-[16%] hidden md:table-cell">
                 {t('pro.common.widgets', 'Widgets')}
               </th>
-              <th className="py-2.5 px-4 w-[20%]">
+              <th className="py-2.5 px-4 w-1/5">
                 {t('pro.reports.th_traffic_share', 'Traffic Share')}
               </th>
-              <th className="py-2.5 px-4 w-[10%]">{t('pro.errors.th_status', 'Status')}</th>
+              <th className="py-2.5 px-4 w-1/10">{t('pro.errors.th_status', 'Status')}</th>
               <th className="py-2.5 px-4 w-[12%] text-right">{t('pro.common.views', 'Views')}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.04] font-mono text-[11px]">
+          <tbody className="divide-y divide-white/[0.04] font-mono text-eyebrow">
             {profilesSummary.map((p) => {
               const sharePct = Math.round((p.views / totalProfileViews) * 100)
               return (
@@ -78,13 +78,13 @@ export const ReportsProfilesSummary: React.FC<ReportsProfilesSummaryProps> = ({
                   </td>
                   <td className="py-2.5 px-4">
                     <div className="flex items-center gap-2">
-                      <div className="flex-1 max-w-[72px] h-px bg-white/10 rounded-full overflow-hidden">
+                      <div className="flex-1 max-w-18 h-px bg-white/10 rounded-full overflow-hidden">
                         <div
                           style={{ width: `${Math.max(4, sharePct)}%` }}
-                          className="h-full bg-[#c5ff4a]"
+                          className="h-full bg-signal-lime"
                         />
                       </div>
-                      <span className="text-[10px] text-[#6a6a6a] tabular-nums">{sharePct}%</span>
+                      <span className="text-caption text-[#6a6a6a] tabular-nums">{sharePct}%</span>
                     </div>
                   </td>
                   <td className="py-2.5 px-4">

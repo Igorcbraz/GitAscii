@@ -69,6 +69,14 @@ export function WinXPCardItem({ item, onAdd, onHover, onLeave }: WinXPCardItemPr
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault()
+          e.currentTarget.click()
+        }
+      }}
       key={item.id}
       draggable
       onDragStart={(e) => handleWidgetDragStart(e, item)}
@@ -124,7 +132,7 @@ export function WinXPCardItem({ item, onAdd, onHover, onLeave }: WinXPCardItemPr
 
           <div className="min-w-0">
             <h4
-              className="font-bold text-[11px] leading-tight truncate"
+              className="font-bold text-eyebrow leading-tight truncate"
               style={{
                 fontFamily: 'Tahoma, Arial, sans-serif',
                 color: '#0A0A0A',
@@ -134,7 +142,7 @@ export function WinXPCardItem({ item, onAdd, onHover, onLeave }: WinXPCardItemPr
               {item.name}
             </h4>
             <p
-              className="text-[9px] line-clamp-1 mt-0.5"
+              className="text-micro line-clamp-1 mt-0.5"
               style={{
                 fontFamily: 'Tahoma, Arial, sans-serif',
                 color: '#555555',
@@ -147,6 +155,7 @@ export function WinXPCardItem({ item, onAdd, onHover, onLeave }: WinXPCardItemPr
         </div>
 
         <button
+          type="button"
           className="shrink-0 flex items-center justify-center w-6 h-6"
           style={{
             background: pressed
@@ -166,7 +175,7 @@ export function WinXPCardItem({ item, onAdd, onHover, onLeave }: WinXPCardItemPr
       </div>
 
       <div
-        className="absolute bottom-0 left-0 right-0 h-[1px] pointer-events-none"
+        className="absolute bottom-0 left-0 right-0 h-px pointer-events-none"
         style={{ background: 'rgba(255,255,255,0.8)' }}
       />
     </div>

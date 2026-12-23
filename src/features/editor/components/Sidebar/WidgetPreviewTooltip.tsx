@@ -81,11 +81,14 @@ const DEFAULT_SIZE_MAP: Record<string, { width: number; height: number }> = {
   [WIDGET_IDS.WINXP_TASKBAR]: { width: 780, height: 48 },
   [WIDGET_IDS.WINXP_ERROR_DIALOG]: { width: 520, height: 210 },
   [WIDGET_IDS.WINXP_SYSTEM_PROPERTIES]: { width: 780, height: 400 },
+  [WIDGET_IDS.MINECRAFT_BEACON]: { width: 640, height: 110 },
+  [WIDGET_IDS.MINECRAFT_FREIGHT]: { width: 640, height: 118 },
   [WIDGET_IDS.MINECRAFT_HUD]: { width: 480, height: 180 },
-  [WIDGET_IDS.MINECRAFT_INVENTORY]: { width: 480, height: 260 },
-  [WIDGET_IDS.MINECRAFT_CHAT]: { width: 480, height: 240 },
-  [WIDGET_IDS.MINECRAFT_ACHIEVEMENT]: { width: 480, height: 220 },
-  [WIDGET_IDS.MINECRAFT_SERVER]: { width: 480, height: 200 },
+  [WIDGET_IDS.MINECRAFT_INVENTORY]: { width: 480, height: 155 },
+  [WIDGET_IDS.MINECRAFT_CHAT]: { width: 480, height: 155 },
+  [WIDGET_IDS.MINECRAFT_ACHIEVEMENT]: { width: 480, height: 96 },
+  [WIDGET_IDS.MINECRAFT_SERVER]: { width: 480, height: 110 },
+  [WIDGET_IDS.MINECRAFT_DEATH_SCREEN]: { width: 480, height: 110 },
 }
 
 function extractExternalUrls(html: string): string[] {
@@ -121,7 +124,7 @@ export function WidgetPreviewTooltip({
 
   const size = useMemo(() => {
     return widgetItem
-      ? DEFAULT_SIZE_MAP[widgetItem.id] || { width: 800, height: 120 }
+      ? DEFAULT_SIZE_MAP[widgetItem.id] || widgetItem.defaultSize || { width: 800, height: 120 }
       : { width: 800, height: 120 }
   }, [widgetItem])
   const data = githubData || getMockGitHubData('Igorcbraz')
@@ -337,11 +340,11 @@ export function WidgetPreviewTooltip({
       <div className="flex items-center justify-between pb-2 mb-2 border-b border-graphite gap-2">
         <div className="flex items-center gap-1.5 overflow-hidden">
           <span className="w-1.5 h-1.5 rounded-full bg-signal-lime animate-pulse shrink-0" />
-          <span className="font-inter-tight text-caption font-medium uppercase tracking-[0.16em] text-signal-lime truncate">
+          <span className="font-inter-tight text-caption font-medium uppercase tracking-eyebrow text-signal-lime truncate">
             [ {t('editor.sidebar.preview', 'PREVIEW')}: {translatedName} ]
           </span>
           {widgetItem.badge && (
-            <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded border bg-emerald-500/10 text-emerald-400 border-emerald-500/30 uppercase tracking-wider shrink-0">
+            <span className="text-micro font-semibold px-1.5 py-0.5 rounded border bg-emerald-500/10 text-emerald-400 border-emerald-500/30 uppercase tracking-wider shrink-0">
               {translatedBadgeText}
             </span>
           )}
@@ -355,7 +358,7 @@ export function WidgetPreviewTooltip({
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-6 gap-2 animate-fade-in text-center">
             <div className="w-6 h-6 border-2 border-signal-lime/20 border-t-signal-lime rounded-full animate-spin" />
-            <span className="font-jetbrains-mono text-[10px] text-signal-lime tracking-widest uppercase animate-pulse">
+            <span className="font-jetbrains-mono text-caption text-signal-lime tracking-widest uppercase animate-pulse">
               [ {t('editor.sidebar.loading_preview', 'Carregando recurso externo...')} ]
             </span>
           </div>

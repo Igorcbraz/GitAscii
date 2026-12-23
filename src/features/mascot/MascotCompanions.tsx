@@ -27,7 +27,7 @@ export function MascotDialog({ tip, size = 52, className }: MascotDialogProps) {
       <div className="flex-1 min-w-0">
         <p className="font-inter-tight text-sm text-chalk leading-relaxed">{tip.message}</p>
         {tip.shortcut && (
-          <span className="mt-1 inline-flex items-center px-1.5 py-0.5 rounded bg-signal-lime/15 border border-signal-lime/30 font-jetbrains-mono text-[10px] text-signal-lime tracking-wide">
+          <span className="mt-1 inline-flex items-center px-1.5 py-0.5 rounded bg-signal-lime/15 border border-signal-lime/30 font-jetbrains-mono text-caption text-signal-lime tracking-wide">
             {tip.shortcut}
           </span>
         )}

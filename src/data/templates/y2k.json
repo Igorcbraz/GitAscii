@@ -1,0 +1,66 @@
+{
+  "id": "y2k",
+  "templateId": "y2k",
+  "name": "Y2K & iPod",
+  "description": "A click wheel, instant messenger and a CD collection for your programming languages.",
+  "category": "Retro",
+  "widgetCategory": "y2k",
+  "widgets": [
+    {
+      "instanceId": "widget_y2k_glossy_card_1",
+      "widgetId": "y2k-glossy-card",
+      "name": "Cyber Space",
+      "position": { "x": 16, "y": 0 },
+      "size": { "width": 768, "height": 175 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 1
+    },
+    {
+      "instanceId": "widget_y2k_ipod_2",
+      "widgetId": "y2k-ipod",
+      "name": "Click-Wheel iPod",
+      "position": { "x": 16, "y": 191 },
+      "size": { "width": 256, "height": 390 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 2
+    },
+    {
+      "instanceId": "widget_y2k_messenger_3",
+      "widgetId": "y2k-messenger",
+      "name": "Instant Messenger",
+      "position": { "x": 288, "y": 191 },
+      "size": { "width": 496, "height": 390 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 3
+    },
+
+    {
+      "instanceId": "widget_y2k_stickers_5",
+      "widgetId": "y2k-stickers",
+      "name": "CD-R Collection",
+      "position": { "x": 16, "y": 597 },
+      "size": { "width": 768, "height": 185 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 4
+    }
+  ],
+  "globalStyles": {
+    "backgroundColor": "#161224",
+    "textColor": "#F8FAFC",
+    "accentColor": "#6AD1FF",
+    "borderColor": "#3B2F63",
+    "fontFamily": "'Trebuchet MS', 'Verdana', 'Segoe UI', sans-serif",
+    "borderRadius": 16,
+    "padding": 16,
+    "themeMode": "dark",
+    "templateStyle": "y2k"
+  }
+}

@@ -77,7 +77,7 @@ export default function GuidesPage() {
       </div>
 
       <section className="py-16 px-6 max-w-5xl mx-auto text-center">
-        <span className="font-jetbrains-mono text-caption uppercase tracking-[0.22em] text-ash mb-4 block">
+        <span className="font-jetbrains-mono text-caption uppercase tracking-stamp text-ash mb-4 block">
           {t('guides.curated_knowledge', '[ CURATED KNOWLEDGE BASE & RESOURCES ]')}
         </span>
         <h1 className="font-pt-serif font-light text-4xl md:text-heading-lg leading-tight mb-6">
@@ -93,30 +93,38 @@ export default function GuidesPage() {
           )}
         </p>
 
+        <nav className="flex flex-wrap justify-center gap-5 mb-8 text-signal-lime underline underline-offset-4">
+          <Link href="/" data-analytics-cta="guides_generator">
+            GitHub README Generator
+          </Link>
+          <Link href="/templates">{t('landing.navbar.item.templates', 'Templates Catalog')}</Link>
+          <Link href="/widgets">{t('landing.navbar.item.widgets', 'Dynamic Widgets')}</Link>
+        </nav>
         <div className="bg-onyx border border-graphite p-6 rounded-none text-left max-w-3xl mx-auto mb-6">
           <h2 className="text-label font-medium uppercase tracking-widest text-signal-lime mb-2 flex items-center gap-2">
-            <BookOpen size={16} /> {t('guides.featured_topics', 'Featured Resource Topics')}
+            <BookOpen size={16} />{' '}
+            {t('guides.featured_topics', 'How to create a GitHub profile README')}
           </h2>
-          <ul className="text-note text-bone space-y-2">
+          <ol className="list-decimal pl-5 text-note text-bone space-y-2">
             <li>
               {t(
                 'guides.topic_1',
-                '• How to create a repository with the exact same name as your GitHub username.'
+                'Create a public repository named after your GitHub username. For example, octocat uses octocat/octocat. Save a copy of any existing README.md.'
               )}
             </li>
             <li>
               {t(
                 'guides.topic_2',
-                '• Embedding SVG widgets with live statistics and auto-updating contribution graphs.'
+                'Enter your username in the generator. Pick a template, feature a project and preview the result in both light and dark mode.'
               )}
             </li>
             <li>
               {t(
                 'guides.topic_3',
-                '• Crafting custom ASCII art banners using character density mapping.'
+                'Publish with GitAscii or paste the Markdown into README.md at the repository root. Commit the file and check your public profile while signed out.'
               )}
             </li>
-          </ul>
+          </ol>
         </div>
       </section>
 
@@ -131,7 +139,7 @@ export default function GuidesPage() {
                 <span className="font-jetbrains-mono text-caption text-signal-lime uppercase tracking-widest bg-carbon px-2.5 py-1 border border-graphite">
                   [ {guide.publisherBadge} ]
                 </span>
-                <span className="font-jetbrains-mono text-[11px] text-ash uppercase tracking-wider">
+                <span className="font-jetbrains-mono text-eyebrow text-ash uppercase tracking-wider">
                   {guide.readTime}
                 </span>
               </div>

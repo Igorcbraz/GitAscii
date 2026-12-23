@@ -1,17 +1,22 @@
 'use client'
 
-import { ArrowRight, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import Link from 'next/link'
-import React from 'react'
 
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
+import { APP_URL } from '@/constants'
+import {
+  gallerySvgPath,
+  GalleryUsernameForm,
+  useGalleryUsername,
+} from '@/features/gallery/GalleryPreview'
 import { Footer } from '@/features/landing/components/Footer'
 import Navbar from '@/features/landing/components/Navbar'
 import { useI18n } from '@/i18n'
-import { API_ENDPOINTS } from '@/services/endpoints'
 
 export interface StackData {
   slug: string
+  preset: string
   name: string
   title: string
   description: string
@@ -19,7 +24,6 @@ export interface StackData {
   accent: string
   bg: string
   badges: string[]
-  codeSnippet: string
   bestPractices: string[]
   commonMistakes: string[]
   faqs: { question: string; answer: string }[]
@@ -33,18 +37,7 @@ interface TemplateDetailClientProps {
 
 export function TemplateDetailClient({ data, allStackKeys, stacks }: TemplateDetailClientProps) {
   const { t } = useI18n()
-  const [sessionUsername, setSessionUsername] = React.useState<string>('Igorcbraz')
-
-  React.useEffect(() => {
-    fetch(API_ENDPOINTS.AUTH.SESSION)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d?.session?.username) {
-          setSessionUsername(d.session.username)
-        }
-      })
-      .catch(() => {})
-  }, [])
+  const account = useGalleryUsername()
 
   return (
     <main className="min-h-screen bg-carbon text-chalk font-inter-tight">
@@ -105,17 +98,11 @@ export function TemplateDetailClient({ data, allStackKeys, stacks }: TemplateDet
         </p>
 
         <div className="pt-2">
-          <Link
-            href={`/${sessionUsername}?template=${data.slug}`}
-            className="inline-flex items-center gap-2 bg-signal-lime text-black font-medium text-body px-8 py-4 uppercase tracking-wider hover:brightness-110 shadow-[0_0_12px_rgba(197,255,74,0.4)] transition-all"
-          >
-            <span>
-              {t('template_detail.use_in_editor', `Use ${data.name} Template in Editor`, {
-                name: data.name,
-              })}
-            </span>
-            <ArrowRight size={16} />
-          </Link>
+          <GalleryUsernameForm
+            account={account}
+            title={data.name + ' · ' + data.preset.replaceAll('_', ' ')}
+            editor={{ template: data.preset }}
+          />
         </div>
       </section>
 
@@ -139,7 +126,7 @@ export function TemplateDetailClient({ data, allStackKeys, stacks }: TemplateDet
             {t('template_detail.embed_snippet', 'Markdown Embed Snippet:')}
           </h3>
           <div className="bg-carbon border border-graphite p-4 font-jetbrains-mono text-caption text-signal-lime overflow-x-auto">
-            <pre>{data.codeSnippet}</pre>
+            <pre>{`![${data.name} GitHub profile](${APP_URL}${gallerySvgPath(account.handle || 'YOUR_USERNAME', { template: data.preset })})`}</pre>
           </div>
         </div>
 

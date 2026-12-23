@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronDown, Layers, LogOut, Smile, User, Zap } from 'lucide-react'
+import { ChevronDown, Layers, LogOut, Plug, Smile, User, Zap } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -157,14 +157,14 @@ export function UserMenuDropdown({
               <p className="text-xs font-medium text-white truncate leading-tight group-hover:text-signal-lime transition-colors">
                 {username ? `@${username}` : 'GitAscii User'}
               </p>
-              <p className="text-[10px] text-[#7a7a7a] font-mono truncate">
+              <p className="text-caption text-ash font-mono truncate">
                 {t('landing.nav.pro_plan', 'Pro Plan')}
               </p>
             </div>
           </div>
 
           <ChevronDown
-            className={`w-3.5 h-3.5 text-[#7a7a7a] transition-transform duration-200 flex-shrink-0 group-hover:text-white ${
+            className={`w-3.5 h-3.5 text-ash transition-transform duration-200 flex-shrink-0 group-hover:text-white ${
               isOpen
                 ? direction === 'up'
                   ? ''
@@ -181,7 +181,7 @@ export function UserMenuDropdown({
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           aria-haspopup="true"
-          className={`inline-flex items-center gap-1.5 px-2.5 h-[32px] rounded-sm border bg-onyx transition-all duration-200 cursor-pointer group ${
+          className={`inline-flex items-center gap-1.5 px-2.5 h-8 rounded-sm border bg-onyx transition-all duration-200 cursor-pointer group ${
             isOpen
               ? 'border-signal-lime/60 bg-carbon text-white shadow-[0_0_12px_rgba(197,255,74,0.15)]'
               : 'border-graphite/70 text-white hover:border-graphite hover:bg-carbon'
@@ -203,7 +203,7 @@ export function UserMenuDropdown({
               <User className="size-2.5 text-signal-lime" />
             )}
           </div>
-          <span className="font-inter-tight text-[12px] font-medium text-white group-hover:text-signal-lime transition-colors max-w-[90px] truncate">
+          <span className="font-inter-tight text-note font-medium text-white group-hover:text-signal-lime transition-colors max-w-[90px] truncate">
             @{username}
           </span>
           <ChevronDown
@@ -247,7 +247,7 @@ export function UserMenuDropdown({
                   )}
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <span className="text-[10px] uppercase font-mono tracking-wider text-ash">
+                  <span className="text-caption uppercase font-mono tracking-wider text-ash">
                     {t('landing.nav.connected_as', 'Connected as')}
                   </span>
                   <span className="text-xs font-semibold text-white truncate">@{username}</span>
@@ -262,8 +262,8 @@ export function UserMenuDropdown({
             onClick={() => setIsOpen(false)}
             className="flex items-center gap-2.5 rounded-sm px-2.5 py-2 text-xs font-medium text-chalk hover:bg-onyx hover:text-signal-lime"
           >
-            <Layers className="size-3 shrink-0" aria-hidden="true" />
-            {t('automation.connections.title', 'Connected apps')}
+            <Plug className="size-3 shrink-0" aria-hidden="true" />
+            {t('automation.connections.menu', 'Connected apps & MCP')}
           </Link>
 
           {!isEditor && (
@@ -279,7 +279,7 @@ export function UserMenuDropdown({
                 <span className="leading-tight">
                   {t('landing.nav.go_to_editor', 'Go to Editor')}
                 </span>
-                <span className="text-[10px] text-ash group-hover:text-ash/90">
+                <span className="text-caption text-ash group-hover:text-ash/90">
                   {t('landing.nav.edit_profile', 'Edit README profile')}
                 </span>
               </div>
@@ -301,7 +301,7 @@ export function UserMenuDropdown({
                 <span className="leading-tight text-white font-semibold">
                   {t('landing.nav.go_to_pro', 'Go to Pro')}
                 </span>
-                <span className="text-[10px] text-ash group-hover:text-ash/90">
+                <span className="text-caption text-ash group-hover:text-ash/90">
                   {t('landing.nav.pro_desc', 'Analytics, reports & errors')}
                 </span>
               </div>
@@ -316,10 +316,10 @@ export function UserMenuDropdown({
                 <Smile className="size-3.5 text-signal-lime" />
               </div>
               <div className="flex flex-col min-w-0 pr-2">
-                <span className="text-[11px] font-medium text-white leading-tight">
+                <span className="text-eyebrow font-medium text-white leading-tight">
                   {t('landing.nav.mascot_toggle', 'Strobi Mascot')}
                 </span>
-                <span className="text-[9px] text-ash">
+                <span className="text-micro text-ash">
                   {strobiState.visible ? 'Visible' : 'Hidden'}
                 </span>
               </div>
@@ -350,11 +350,11 @@ export function UserMenuDropdown({
           {process.env.NODE_ENV !== 'production' && (
             <div className="px-2.5 py-1.5 rounded-sm bg-onyx/40 border border-amber-500/20 mb-1 flex items-center justify-between">
               <div className="flex flex-col min-w-0 pr-2">
-                <span className="text-[10px] font-mono text-amber-300 font-semibold flex items-center gap-1">
+                <span className="text-caption font-mono text-amber-300 font-semibold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
                   Dev: Pro Mode
                 </span>
-                <span className="text-[9px] text-ash">
+                <span className="text-micro text-ash">
                   {isProUser ? 'Active (Pro Plan)' : 'Inactive (Free Plan)'}
                 </span>
               </div>
@@ -392,7 +392,7 @@ export function UserMenuDropdown({
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-sm text-[11px] font-medium text-ash/80 hover:text-red-400 hover:bg-red-500/10 transition-colors group cursor-pointer text-left"
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-sm text-eyebrow font-medium text-ash/80 hover:text-red-400 hover:bg-red-500/10 transition-colors group cursor-pointer text-left"
           >
             <LogOut className="size-3 text-ash/70 group-hover:text-red-400 transition-colors shrink-0" />
             <span>{t('landing.nav.logout', 'Log out')}</span>

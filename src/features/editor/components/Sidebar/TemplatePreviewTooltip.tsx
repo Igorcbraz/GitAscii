@@ -1,7 +1,8 @@
 'use client'
 
 import { ExternalLink, Sparkles } from 'lucide-react'
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 import { renderSvg } from '@/engine/core/SVGEngine'
 import { createConfiguration, type TemplatePreset } from '@/engine/core/TemplateRenderer'
@@ -9,6 +10,29 @@ import type { NormalizedGitHubData } from '@/engine/types'
 import { getMockGitHubData } from '@/features/github/api/mockProfile'
 import { useI18n } from '@/i18n'
 import { handleSvgImageError } from '@/utils/svgImageFallback'
+
+// SVG styles (including universal font rules) must never enter the editor document.
+function TemplateArtwork({ markup }: { markup: string }) {
+  const [root, setRoot] = useState<ShadowRoot | null>(null)
+  const attach = React.useCallback((host: HTMLDivElement | null) => {
+    if (host) setRoot(host.shadowRoot ?? host.attachShadow({ mode: 'open' }))
+  }, [])
+  return (
+    <div ref={attach} data-testid="template-artwork">
+      {root &&
+        createPortal(
+          <>
+            <style>{'div > svg {display:block;width:100%;height:auto}'}</style>
+            <div
+              dangerouslySetInnerHTML={{ __html: markup }}
+              onErrorCapture={handleSvgImageError}
+            />
+          </>,
+          root
+        )}
+    </div>
+  )
+}
 
 interface TemplatePreviewTooltipProps {
   template: TemplatePreset | null
@@ -83,7 +107,7 @@ export function TemplatePreviewTooltip({
       <div className="flex items-center justify-between pb-2 mb-2 border-b border-graphite gap-2">
         <div className="flex items-center gap-1.5 overflow-hidden">
           <span className="w-1.5 h-1.5 rounded-full bg-signal-lime animate-pulse shrink-0" />
-          <span className="font-inter-tight text-caption font-medium uppercase tracking-[0.16em] text-signal-lime truncate">
+          <span className="font-inter-tight text-caption font-medium uppercase tracking-eyebrow text-signal-lime truncate">
             [ {t('editor.sidebar.preview', 'PREVIEW')}: {template.name} ]
           </span>
           {template.categoryUrl ? (
@@ -91,14 +115,16 @@ export function TemplatePreviewTooltip({
               href={template.categoryUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Abrir perfil de ${categoryLabel}`}
-              className="inline-flex items-center gap-1 text-[9px] font-jetbrains-mono font-semibold px-1.5 py-0.5 rounded-xs border bg-carbon text-ash border-graphite uppercase tracking-wider shrink-0 hover:border-signal-lime hover:text-signal-lime"
+              aria-label={t('editor.sidebar.open_author_profile', 'Open {author} profile', {
+                author: categoryLabel,
+              })}
+              className="inline-flex items-center gap-1 text-micro font-jetbrains-mono font-semibold px-1.5 py-0.5 rounded-xs border bg-carbon text-ash border-graphite uppercase tracking-wider shrink-0 hover:border-signal-lime hover:text-signal-lime"
             >
               {categoryLabel}
               <ExternalLink size={9} />
             </a>
           ) : (
-            <span className="text-[9px] font-jetbrains-mono font-semibold px-1.5 py-0.5 rounded-xs border bg-carbon text-ash border-graphite uppercase tracking-wider shrink-0">
+            <span className="text-micro font-jetbrains-mono font-semibold px-1.5 py-0.5 rounded-xs border bg-carbon text-ash border-graphite uppercase tracking-wider shrink-0">
               {categoryLabel}
             </span>
           )}
@@ -110,11 +136,7 @@ export function TemplatePreviewTooltip({
 
       <div className="bg-carbon border border-graphite/80 rounded-xs p-0 overflow-hidden flex min-h-32 shadow-inner relative">
         <div className="w-full max-h-96 overflow-y-auto custom-scrollbar p-2">
-          <div
-            className="w-full flex flex-col items-center justify-start [&>svg]:w-full [&>svg]:h-auto"
-            dangerouslySetInnerHTML={{ __html: svgMarkup }}
-            onErrorCapture={handleSvgImageError}
-          />
+          <TemplateArtwork markup={svgMarkup} />
         </div>
       </div>
 

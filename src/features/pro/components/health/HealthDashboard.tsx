@@ -335,7 +335,7 @@ export const HealthDashboard: React.FC = () => {
   }
 
   return (
-    <div className="flex-1 flex h-screen overflow-hidden bg-[#0a0a0a] max-w-full">
+    <div className="flex-1 flex h-screen overflow-hidden bg-ink max-w-full">
       <HealthSidebarNav
         activeSection={activeSection}
         setActiveSection={setActiveSection}
@@ -345,7 +345,7 @@ export const HealthDashboard: React.FC = () => {
         errorsCount={errors.length}
       />
 
-      <div className="flex-1 overflow-y-auto overflow-x-hidden h-screen flex flex-col min-w-0 max-w-full bg-[#0a0a0a]">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden h-screen flex flex-col min-w-0 max-w-full bg-ink">
         <ProHeader
           title={t('pro.health.title', 'GitAscii Health')}
           subtitle={t(
@@ -355,6 +355,7 @@ export const HealthDashboard: React.FC = () => {
           actions={
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={() => setIsSimulateModalOpen(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 rounded-lg transition-all cursor-pointer"
               >
@@ -362,13 +363,14 @@ export const HealthDashboard: React.FC = () => {
                 <span>{t('pro.health.simulate_incident', 'Simulate Incident')}</span>
               </button>
               <button
+                type="button"
                 onClick={fetchData}
                 disabled={refreshing}
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[#8a8a8a] hover:text-white transition-all cursor-pointer"
+                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-smoke hover:text-white transition-all cursor-pointer"
                 title={t('pro.health.refresh_data', 'Refresh publication health')}
               >
                 <RefreshCw
-                  className={`w-4 h-4 ${refreshing ? 'animate-spin text-[#c5ff4a]' : ''}`}
+                  className={`w-4 h-4 ${refreshing ? 'animate-spin text-signal-lime' : ''}`}
                 />
               </button>
             </div>

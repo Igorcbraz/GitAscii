@@ -3,7 +3,7 @@
 import { ArrowRight, ChevronDown, Github, Sparkles, User, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useSyncExternalStore } from 'react'
 
 import AsciiHands from '@/components/ui/ascii-hands'
 import Magnet from '@/components/ui/Magnet'
@@ -16,6 +16,7 @@ import { useI18n } from '@/i18n'
 import { analytics } from '@/lib/analytics'
 import { navigateToGithubLogin } from '@/services/authNavigation'
 import { API_ENDPOINTS } from '@/services/endpoints'
+import { isValidGitHubUsername } from '@/utils/githubUsername'
 
 export interface UserSession {
   username: string
@@ -24,7 +25,15 @@ export interface UserSession {
   tier?: (typeof PRO_PLAN_TIERS)[keyof typeof PRO_PLAN_TIERS]
 }
 
+const subscribe = () => () => {}
+
 export default function Hero() {
+  // Avoid a native GET to "/?" before the router and submit handler are ready.
+  const hydrated = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  )
   const [username, setUsername] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [isGithubLoading, setIsGithubLoading] = useState(false)
@@ -65,24 +74,12 @@ export default function Hero() {
       })
   }, [router])
 
-  const validateUsername = (val: string) => {
-    const clean = val.trim()
-    if (
-      clean.includes('/') ||
-      clean.includes('.') ||
-      clean.includes('http') ||
-      clean.includes('www')
-    ) {
-      return false
-    }
-    const githubUsernameRegex = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i
-    return githubUsernameRegex.test(clean)
-  }
+  const normalizeUsername = (value: string) => value.trim().replace(/^@/, '')
 
   const handleOpenEditor = (e: React.FormEvent) => {
     e.preventDefault()
-    const handle = username.trim() || 'Igorcbraz'
-    if (username.trim() && !validateUsername(handle)) {
+    const handle = normalizeUsername(username) || 'Igorcbraz'
+    if (username.trim() && !isValidGitHubUsername(normalizeUsername(username))) {
       error(
         t(
           'errors.invalid_github_username',
@@ -94,7 +91,7 @@ export default function Hero() {
 
     setIsLoading(true)
     analytics.track('open_editor', { entryPoint: 'hero' })
-    router.push(`/${handle}`)
+    router.push(`/${handle}?source=hero`)
   }
 
   return (
@@ -113,6 +110,13 @@ export default function Hero() {
         }}
       />
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <link
+          rel="preload"
+          as="image"
+          href="/ascii-hands-hero.webp"
+          media="(min-width: 48rem)"
+          fetchPriority="high"
+        />
         <AsciiHands className="hidden opacity-60 md:block" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,6,6,0.85)_0%,rgba(6,6,6,0.3)_45%,transparent_70%)]" />
       </div>
@@ -122,10 +126,10 @@ export default function Hero() {
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both delay-100 mb-6 flex flex-col items-center"></div>
 
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both delay-150 mb-8">
-            <div className="inline-flex max-w-full items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 font-jetbrains-mono text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.22em] text-signal-lime shadow-[0_0_15px_rgba(197,255,74,0.15)]">
+            <div className="inline-flex max-w-full items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 font-jetbrains-mono text-micro sm:text-eyebrow uppercase tracking-[0.12em] sm:tracking-stamp text-signal-lime shadow-[0_0_15px_rgba(197,255,74,0.15)]">
               <Sparkles className="w-3.5 h-3.5" />
               <ShinyText speed={3.5}>
-                {t('landing.hero.eyebrow', '[ THE FUTURE OF GITHUB PROFILES ]')}
+                {t('landing.hero.eyebrow', '[ FREE GITHUB README GENERATOR ]')}
               </ShinyText>
             </div>
           </div>
@@ -141,11 +145,11 @@ export default function Hero() {
           <p className="font-inter-tight font-normal text-bone text-body leading-body max-w-130 mb-12">
             {t(
               'landing.hero.subtitle',
-              'Premium SVGs. ASCII art. Visual editor. One platform for developers who care about their profile.'
+              'Start with your GitHub username. Arrange stats, projects and ASCII art, then publish a README that updates automatically.'
             )}
           </p>
 
-          <div className="animate-in fade-in slide-in-from-bottom-8 duration-700 fill-mode-both delay-700 flex flex-col items-center gap-4 w-full max-w-md mx-auto relative min-h-[240px]">
+          <div className="animate-in fade-in slide-in-from-bottom-8 duration-700 fill-mode-both delay-700 flex flex-col items-center gap-4 w-full max-w-md mx-auto relative min-h-60">
             <div className="absolute -top-16 -right-4 sm:-right-8 pointer-events-none z-20">
               <StrobiAnchor
                 id="hero-cta"
@@ -163,7 +167,7 @@ export default function Hero() {
                   <Link
                     href={`/${session.username}`}
                     data-analytics-cta="hero_editor"
-                    className="w-full inline-flex items-center justify-center gap-2.5 rounded-sm bg-signal-lime px-6 py-3.5 font-inter-tight text-body font-bold text-black transition-all duration-300 shadow-[0_0_12px_rgba(197,255,74,0.4)] hover:shadow-[0_0_20px_rgba(197,255,74,0.65)] hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] cursor-pointer min-h-[48px]"
+                    className="w-full inline-flex items-center justify-center gap-2.5 rounded-sm bg-signal-lime px-6 py-3.5 font-inter-tight text-body font-bold text-black transition-all duration-300 shadow-[0_0_12px_rgba(197,255,74,0.4)] hover:shadow-[0_0_20px_rgba(197,255,74,0.65)] hover:brightness-110 hover:scale-102 active:scale-98 cursor-pointer min-h-12"
                   >
                     <User size={18} />
                     <span>
@@ -188,7 +192,7 @@ export default function Hero() {
                         <span className="font-inter-tight text-body font-semibold text-white group-hover:text-signal-lime transition-colors">
                           {t('landing.hero.access_pro', 'Access GitAscii Pro')}
                         </span>
-                        <span className="font-inter-tight text-[11px] text-bone/70 group-hover:text-bone transition-colors truncate">
+                        <span className="font-inter-tight text-eyebrow text-bone/70 group-hover:text-bone transition-colors truncate">
                           {t(
                             'landing.hero.pro_workspace_desc',
                             'Real-time analytics, error monitor & multi-profile management'
@@ -219,17 +223,17 @@ export default function Hero() {
                             {PRO_PRICING_CONFIG.discountPercentage}% OFF
                           </span>
                         </div>
-                        <span className="font-inter-tight text-[11px] text-bone/70 group-hover:text-bone transition-colors truncate">
+                        <span className="font-inter-tight text-eyebrow text-bone/70 group-hover:text-bone transition-colors truncate">
                           {t('landing.hero.pro_cta_dense', 'Get Lifetime Access')}
                         </span>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0 z-10">
                       <div className="flex flex-col items-end">
-                        <span className="text-[10px] font-jetbrains-mono text-ash/60 line-through leading-none">
+                        <span className="text-caption font-jetbrains-mono text-ash/60 line-through leading-none">
                           {pricing.originalPriceFormatted}
                         </span>
-                        <span className="text-[14px] font-jetbrains-mono font-bold text-signal-lime leading-tight">
+                        <span className="text-body font-jetbrains-mono font-bold text-signal-lime leading-tight">
                           {pricing.priceFormatted}
                         </span>
                       </div>
@@ -248,7 +252,7 @@ export default function Hero() {
                     onNavigate={navigateToGithubLogin}
                     rel="nofollow"
                     onClick={() => setIsGithubLoading(true)}
-                    className="w-full inline-flex items-center justify-center gap-2.5 rounded-sm bg-signal-lime px-6 py-3.5 font-inter-tight text-body font-bold text-black transition-all duration-300 shadow-[0_0_12px_rgba(197,255,74,0.4)] hover:shadow-[0_0_20px_rgba(197,255,74,0.65)] hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] cursor-pointer min-h-[48px]"
+                    className="w-full inline-flex items-center justify-center gap-2.5 rounded-sm bg-signal-lime px-6 py-3.5 font-inter-tight text-body font-bold text-black transition-all duration-300 shadow-[0_0_12px_rgba(197,255,74,0.4)] hover:shadow-[0_0_20px_rgba(197,255,74,0.65)] hover:brightness-110 hover:scale-102 active:scale-98 cursor-pointer min-h-12"
                   >
                     {isGithubLoading ? (
                       <span className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin" />
@@ -279,14 +283,14 @@ export default function Hero() {
                       aria-label={t('landing.hero.placeholder', 'Enter your GitHub username')}
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      disabled={isLoading}
+                      disabled={!hydrated || isLoading}
                       placeholder={t('landing.hero.placeholder', 'Enter your GitHub username')}
                       className="w-full bg-onyx border border-graphite text-white font-inter-tight text-body py-3.5 pl-11 pr-5 rounded-l-sm focus:outline-none focus:border-signal-lime/60 focus:ring-1 focus:ring-signal-lime/60 transition-all disabled:opacity-50 [&:-webkit-autofill]:[WebkitTextFillColor:#ffffff] [&:-webkit-autofill]:[WebkitBoxShadow:0_0_0_1000px_#060606_inset] [&:-webkit-autofill]:[transition:background-color_5000s_ease-in-out_0s]"
                     />
                   </div>
                   <button
                     type="submit"
-                    disabled={isLoading}
+                    disabled={!hydrated || isLoading}
                     aria-label={t('landing.hero.open_editor', 'Open Editor')}
                     className="shrink-0 bg-onyx border border-graphite border-l-0 text-white font-inter-tight font-medium text-body py-3.5 px-5 rounded-r-sm transition-all duration-300 hover:border-signal-lime/50 hover:text-signal-lime flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
                   >
@@ -310,7 +314,7 @@ export default function Hero() {
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <Zap className="size-3 text-signal-lime/80 shrink-0 group-hover:text-signal-lime group-hover:scale-110 transition-transform" />
-                    <span className="font-inter-tight text-[12px] text-bone/75 group-hover:text-white transition-colors truncate">
+                    <span className="font-inter-tight text-note text-bone/75 group-hover:text-white transition-colors truncate">
                       <span className="font-semibold text-signal-lime tracking-wide">
                         GitAscii Pro
                       </span>
@@ -319,10 +323,10 @@ export default function Hero() {
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[10px] font-jetbrains-mono text-ash/50 line-through">
+                    <span className="text-caption font-jetbrains-mono text-ash/50 line-through">
                       {pricing.originalPriceFormatted}
                     </span>
-                    <span className="text-[12px] font-jetbrains-mono font-bold text-signal-lime">
+                    <span className="text-note font-jetbrains-mono font-bold text-signal-lime">
                       {pricing.priceFormatted}
                     </span>
                     <ArrowRight className="size-3 text-ash/60 group-hover:text-signal-lime group-hover:translate-x-0.5 transition-all shrink-0" />
@@ -334,7 +338,7 @@ export default function Hero() {
         </div>
       </div>
       <div className="relative z-10 -mt-12 flex flex-col items-center gap-1.5 pointer-events-none animate-in fade-in duration-1000 fill-mode-both delay-1000 md:-mt-14">
-        <span className="font-jetbrains-mono text-[10px] uppercase tracking-[0.22em] text-ash/60">
+        <span className="font-jetbrains-mono text-caption uppercase tracking-stamp text-ash/60">
           {t('landing.hero.scroll_cue', 'scroll to explore')}
         </span>
         <ChevronDown className="w-4 h-4 text-signal-lime/60 animate-bounce" />

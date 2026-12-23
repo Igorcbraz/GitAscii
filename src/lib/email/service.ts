@@ -1,6 +1,14 @@
 import * as Sentry from '@sentry/nextjs'
 import React from 'react'
 
+import { hasDbConfig } from '@/lib/db/client'
+import {
+  claimEmailDispatch,
+  finishEmailDispatch,
+  hasEmailSuppression,
+  persistEmailSuppression,
+} from '@/lib/db/repositories/emailDispatchRepository'
+
 import { getEmailReplyTo, getEmailSender, getResendClient, isEmailConfigured } from './client'
 import { getEmailTranslator } from './i18n'
 import {
@@ -42,6 +50,10 @@ function safeLog(_val: unknown): string {
   return '[redacted]'
 }
 
+function providerRejected(status: number | null): boolean {
+  return status !== null && status >= 400 && status < 500 && status !== 408 && status !== 409
+}
+
 export class EmailService {
   private buildHeaders(email: string, username: string) {
     const unsubUrl = getUnsubscribeUrl(email, username)
@@ -52,18 +64,14 @@ export class EmailService {
   }
 
   async sendWelcomeEmail(payload: WelcomeEmailPayload): Promise<SendEmailResult> {
-    const { email, username, locale = 'en' } = payload
+    const { email, username, githubId, locale = 'en' } = payload
     const t = getEmailTranslator(locale)
 
     if (!email || !username) {
       return { success: false, skipped: true, reason: 'Missing email or username' }
     }
 
-    if (isSuppressed(email)) {
-      return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
-    }
-
-    if (hasEventBeenSent(username, 'welcome')) {
+    if (!hasDbConfig() && hasEventBeenSent(username, 'welcome')) {
       return { success: false, skipped: true, reason: 'Welcome email already sent to user' }
     }
 
@@ -76,8 +84,6 @@ export class EmailService {
         console.log(`  To: ${safeLog(email)}`)
         console.log(`  User: @${safeLog(username)}`)
         console.log(`  Subject: ${safeLog(subject)}`)
-        recordEventSent(username, 'welcome')
-        return { success: true, messageId: `dev-simulated-welcome-${Date.now()}` }
       }
       if (process.env.NODE_ENV !== 'test') {
         console.warn(
@@ -88,8 +94,20 @@ export class EmailService {
     }
 
     try {
-      const idempotencyKey = `welcome-email/${username.toLowerCase().trim()}-${Date.now()}`
+      if (await this.isDeliverySuppressed(email)) {
+        return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
+      }
+      if (process.env.NODE_ENV === 'production' && (!hasDbConfig() || !githubId)) {
+        throw new Error('Welcome email requires a persisted GitHub account')
+      }
       const headers = this.buildHeaders(email, username)
+      const attemptId = hasDbConfig()
+        ? await claimEmailDispatch(username, 'welcome', null, githubId)
+        : null
+      if (hasDbConfig() && !attemptId) {
+        return { success: false, skipped: true, reason: 'Welcome email already reserved or sent' }
+      }
+      const idempotencyKey = `welcome-email/${githubId ?? username.toLowerCase().trim()}`
 
       const { data, error } = await resend.emails.send(
         {
@@ -104,6 +122,9 @@ export class EmailService {
       )
 
       if (error) {
+        if (attemptId && providerRejected(error.statusCode)) {
+          await finishEmailDispatch(attemptId, { release: true })
+        }
         console.error(
           `[EmailService] Failed to send welcome email to @${safeLog(username)}:`,
           safeLog(error.message)
@@ -112,8 +133,10 @@ export class EmailService {
         return { success: false, error: error.message }
       }
 
+      if (!data?.id) throw new Error('Resend did not return a welcome email ID')
+      if (attemptId) await finishEmailDispatch(attemptId, { messageId: data.id })
       recordEventSent(username, 'welcome')
-      return { success: true, messageId: data?.id }
+      return { success: true, messageId: data.id }
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Unknown error sending welcome email'
       console.error(
@@ -133,7 +156,7 @@ export class EmailService {
       return { success: false, skipped: true, reason: 'Missing email or username' }
     }
 
-    if (isSuppressed(email)) {
+    if (await this.isDeliverySuppressed(email)) {
       return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
     }
 
@@ -362,7 +385,7 @@ export class EmailService {
       return { success: false, skipped: true, reason: 'Missing email or username' }
     }
 
-    if (isSuppressed(email)) {
+    if (await this.isDeliverySuppressed(email)) {
       return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
     }
 
@@ -443,7 +466,7 @@ export class EmailService {
       return { success: false, skipped: true, reason: 'Missing email or username' }
     }
 
-    if (isSuppressed(email)) {
+    if (await this.isDeliverySuppressed(email)) {
       return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
     }
 
@@ -522,7 +545,7 @@ export class EmailService {
 
     if (!email || !username)
       return { success: false, skipped: true, reason: 'Missing email or username' }
-    if (isSuppressed(email))
+    if (await this.isDeliverySuppressed(email))
       return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
 
     if (hasEventBeenSent(username, 'pro_welcome')) {
@@ -638,85 +661,83 @@ export class EmailService {
     }
   }
 
-  async sendWidgetErrorAlertEmail(payload: WidgetErrorAlertEmailPayload): Promise<SendEmailResult> {
+  async sendWidgetErrorAlertEmail(
+    payload: WidgetErrorAlertEmailPayload,
+    attemptId: string
+  ): Promise<SendEmailResult> {
     const { email, username, widgetName, locale = 'en' } = payload
     const t = getEmailTranslator(locale)
-
-    if (!email || !username) return { success: false, skipped: true }
-    if (isSuppressed(email)) return { success: false, skipped: true }
-
-    const lastSent = getLastEventTimestamp(username, 'widget_error_alert')
-    if (lastSent && Date.now() - lastSent < 60 * 60 * 1000) {
-      return { success: false, skipped: true, reason: 'Error alert in 1-hour cooldown' }
-    }
-
     const subject = t('email.widget_error.subject', 'Alert: Widget {widgetName} failed to render', {
       widgetName,
     })
-    const resend = getResendClient()
-    if (!resend || !isEmailConfigured()) {
-      recordEventSent(username, 'widget_error_alert')
-      return { success: true }
-    }
-
-    try {
-      const idempotencyKey = `widget-error/${username.toLowerCase().trim()}/${Date.now()}`
-      const { data, error } = await resend.emails.send(
-        {
-          from: getEmailSender(),
-          replyTo: getEmailReplyTo(),
-          to: [email],
-          subject,
-          react: React.createElement(WidgetErrorAlertEmail, payload),
-          headers: this.buildHeaders(email, username),
-        },
-        { idempotencyKey }
-      )
-      if (error) throw new Error(error.message)
-      recordEventSent(username, 'widget_error_alert')
-      return { success: true, messageId: data?.id }
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Unknown error'
-      Sentry.captureException(err)
-      return { success: false, error: message }
-    }
+    return this.sendProEmail(
+      email,
+      username,
+      subject,
+      React.createElement(WidgetErrorAlertEmail, payload),
+      `widget-error/${attemptId}`
+    )
   }
 
-  async sendDailyDigestEmail(payload: DailyDigestEmailPayload): Promise<SendEmailResult> {
+  async sendDailyDigestEmail(
+    payload: DailyDigestEmailPayload,
+    attemptId: string
+  ): Promise<SendEmailResult> {
     const { email, username, locale = 'en' } = payload
     const t = getEmailTranslator(locale)
+    const subject = payload.test
+      ? t('email.test_digest.subject', 'Test GitAscii profile digest')
+      : t('email.daily_digest.subject', 'Your GitAscii Daily Profile Digest')
+    return this.sendProEmail(
+      email,
+      username,
+      subject,
+      React.createElement(DailyDigestEmail, payload),
+      `digest/${attemptId}`
+    )
+  }
 
-    if (!email || !username) return { success: false, skipped: true }
-    if (isSuppressed(email)) return { success: false, skipped: true }
-
-    const subject = t('email.daily_digest.subject', 'Your GitAscii Daily Profile Digest')
+  private async sendProEmail(
+    email: string,
+    username: string,
+    subject: string,
+    react: React.ReactElement,
+    idempotencyKey: string
+  ): Promise<SendEmailResult> {
+    if (!email || !username || (await this.isDeliverySuppressed(email))) {
+      return { success: false, skipped: true, reason: 'No eligible recipient', subject }
+    }
     const resend = getResendClient()
     if (!resend || !isEmailConfigured()) {
-      recordEventSent(username, 'daily_digest')
-      return { success: true }
+      return { success: false, skipped: true, reason: 'Email provider is unavailable', subject }
     }
 
     try {
-      const today = new Date().toISOString().slice(0, 10)
-      const idempotencyKey = `daily-digest/${username.toLowerCase().trim()}/${today}`
       const { data, error } = await resend.emails.send(
         {
           from: getEmailSender(),
           replyTo: getEmailReplyTo(),
           to: [email],
           subject,
-          react: React.createElement(DailyDigestEmail, payload),
+          react,
           headers: this.buildHeaders(email, username),
         },
         { idempotencyKey }
       )
-      if (error) throw new Error(error.message)
-      recordEventSent(username, 'daily_digest')
-      return { success: true, messageId: data?.id }
+      if (error || !data?.id) {
+        const status = error?.statusCode ?? null
+        Sentry.captureMessage(`Pro email provider response: ${status ?? 'unknown'}`, 'warning')
+        return {
+          success: false,
+          rejected: providerRejected(status),
+          error: 'Email provider did not confirm sending',
+          subject,
+        }
+      }
+      return { success: true, messageId: data.id, subject }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Unknown error'
       Sentry.captureException(err)
-      return { success: false, error: message }
+      return { success: false, error: 'Email provider response could not be confirmed', subject }
     }
   }
 
@@ -726,6 +747,15 @@ export class EmailService {
 
   isUnsubscribed(email: string): boolean {
     return isSuppressed(email)
+  }
+
+  async isDeliverySuppressed(email: string): Promise<boolean> {
+    return isSuppressed(email) || (await hasEmailSuppression(email))
+  }
+
+  async unsubscribeFromDelivery(email: string, username: string): Promise<void> {
+    await persistEmailSuppression(email)
+    this.unsubscribe(email, username)
   }
 }
 

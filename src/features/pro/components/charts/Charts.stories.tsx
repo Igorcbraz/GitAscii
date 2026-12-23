@@ -107,7 +107,7 @@ const meta: Meta = {
   },
   decorators: [
     (Story) => (
-      <div className="p-8 bg-[#0a0a0a] min-h-screen text-white max-w-5xl mx-auto space-y-8">
+      <div className="p-8 bg-ink min-h-screen text-white max-w-5xl mx-auto space-y-8">
         <Story />
       </div>
     ),
@@ -118,7 +118,7 @@ export default meta
 
 export const TimeSeriesAreaChart: StoryObj = {
   render: () => (
-    <div className="p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
+    <div className="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4">
       <h3 className="text-sm font-semibold text-white">Daily Traffic & Unique Visitors</h3>
       <AreaChart data={mockDailyData} height={220} showPreviousPeriod={true} />
     </div>
@@ -127,7 +127,7 @@ export const TimeSeriesAreaChart: StoryObj = {
 
 export const HourlyDistributionBarChart: StoryObj = {
   render: () => (
-    <div className="p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
+    <div className="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4">
       <h3 className="text-sm font-semibold text-white">Hourly Distribution (24h UTC)</h3>
       <HourlyBarChart data={mockHourlyData} height={200} />
     </div>
@@ -136,7 +136,7 @@ export const HourlyDistributionBarChart: StoryObj = {
 
 export const DonutBreakdown: StoryObj = {
   render: () => (
-    <div className="p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-4 max-w-md">
+    <div className="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4 max-w-md">
       <h3 className="text-sm font-semibold text-white">Traffic Sources</h3>
       <DonutChart data={mockDimensionData} size={180} />
     </div>
@@ -146,7 +146,7 @@ export const DonutBreakdown: StoryObj = {
 export const DimensionsRankings: StoryObj = {
   render: () => (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div className="p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
+      <div className="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4">
         <h3 className="text-sm font-semibold text-white">Top Countries</h3>
         <DimensionRanking
           items={mockCountryData}
@@ -155,7 +155,7 @@ export const DimensionsRankings: StoryObj = {
           showSearch={true}
         />
       </div>
-      <div className="p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
+      <div className="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4">
         <h3 className="text-sm font-semibold text-white">Traffic Ratios</h3>
         <StackedRatioBar
           labelLeft="Direct Views"
@@ -170,7 +170,7 @@ export const DimensionsRankings: StoryObj = {
 
 export const WeekdayHourHeatmap: StoryObj = {
   render: () => (
-    <div className="p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
+    <div className="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4">
       <h3 className="text-sm font-semibold text-white">Global Activity Heatmap</h3>
       <HeatmapChart data={mockWeekdayData} peakInsight={{ day: 'Wednesday', views: 820 }} />
     </div>
@@ -179,7 +179,7 @@ export const WeekdayHourHeatmap: StoryObj = {
 
 export const InteractiveWorldMap: StoryObj = {
   render: () => (
-    <div className="p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
+    <div className="p-6 rounded-2xl bg-charcoal border border-white/10 space-y-4">
       <h3 className="text-sm font-semibold text-white">Geographic Distribution</h3>
       <WorldMap countries={mockCountryData} />
     </div>

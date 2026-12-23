@@ -69,6 +69,7 @@ export function CanvasStatusBar({ showInfo = true }: CanvasStatusBarProps) {
     >
       <div className="flex items-center gap-1">
         <button
+          type="button"
           onClick={undo}
           disabled={!canUndo}
           title={`${t('editor.statusbar.undo')} (Ctrl+Z)`}
@@ -79,6 +80,7 @@ export function CanvasStatusBar({ showInfo = true }: CanvasStatusBarProps) {
         </button>
 
         <button
+          type="button"
           onClick={redo}
           disabled={!canRedo}
           title={`${t('editor.statusbar.redo')} (Ctrl+Y)`}
@@ -108,6 +110,7 @@ export function CanvasStatusBar({ showInfo = true }: CanvasStatusBarProps) {
         <div className="relative" ref={gridMenuRef}>
           <div className="flex items-center">
             <button
+              type="button"
               onClick={toggleGrid}
               title={
                 showGrid
@@ -124,6 +127,7 @@ export function CanvasStatusBar({ showInfo = true }: CanvasStatusBarProps) {
               <Grid size={13} />
             </button>
             <button
+              type="button"
               onClick={() => setIsGridMenuOpen(!isGridMenuOpen)}
               title={t('editor.statusbar.grid_options', 'Opções de Alinhamento e Grade')}
               data-testid="statusbar-grid-menu-btn"
@@ -145,7 +149,7 @@ export function CanvasStatusBar({ showInfo = true }: CanvasStatusBarProps) {
               <div className="text-caption font-semibold uppercase tracking-wider text-ash px-2 py-1 border-b border-graphite/50 mb-1 flex items-center justify-between">
                 <span>{t('editor.grid.options_title', 'Modo de Alinhamento')}</span>
                 {showGrid && (
-                  <span className="text-[10px] text-signal-lime font-mono">
+                  <span className="text-caption text-signal-lime font-mono">
                     {t('editor.grid.status_active', 'ATIVO')}
                   </span>
                 )}
@@ -175,7 +179,7 @@ export function CanvasStatusBar({ showInfo = true }: CanvasStatusBarProps) {
                           <div className="text-eyebrow font-medium leading-tight text-chalk">
                             {t(opt.labelKey, opt.defaultLabel)}
                           </div>
-                          <div className="text-[10px] text-ash/80 leading-tight mt-0.5">
+                          <div className="text-caption text-ash/80 leading-tight mt-0.5">
                             {t(opt.descKey, opt.defaultDesc)}
                           </div>
                         </div>
@@ -208,6 +212,7 @@ export function CanvasStatusBar({ showInfo = true }: CanvasStatusBarProps) {
         </div>
 
         <button
+          type="button"
           onClick={fitZoom}
           title={t('editor.statusbar.zoom_fit', 'Ajustar à tela')}
           data-testid="statusbar-zoom-fit"
@@ -217,6 +222,7 @@ export function CanvasStatusBar({ showInfo = true }: CanvasStatusBarProps) {
         </button>
 
         <button
+          type="button"
           onClick={stepDown}
           title={t('editor.statusbar.zoom_out')}
           data-testid="statusbar-zoom-out"
@@ -233,6 +239,7 @@ export function CanvasStatusBar({ showInfo = true }: CanvasStatusBarProps) {
         </span>
 
         <button
+          type="button"
           onClick={stepUp}
           title={t('editor.statusbar.zoom_in')}
           data-testid="statusbar-zoom-in"
@@ -242,6 +249,7 @@ export function CanvasStatusBar({ showInfo = true }: CanvasStatusBarProps) {
         </button>
 
         <button
+          type="button"
           onClick={resetZoom}
           title={t('editor.statusbar.zoom_reset')}
           data-testid="statusbar-zoom-reset"

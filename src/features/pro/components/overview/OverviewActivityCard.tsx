@@ -73,13 +73,13 @@ function getActivityIcon(type: ActivityEvent['type']) {
     case 'profile_created':
     case 'profile_updated':
       return (
-        <div className="p-1.5 rounded-lg bg-[#c5ff4a]/10 text-[#c5ff4a] border border-[#c5ff4a]/20">
+        <div className="p-1.5 rounded-lg bg-signal-lime/10 text-signal-lime border border-signal-lime/20">
           <Layers className="w-3.5 h-3.5" />
         </div>
       )
     default:
       return (
-        <div className="p-1.5 rounded-lg bg-white/5 text-[#8a8a8a] border border-white/10">
+        <div className="p-1.5 rounded-lg bg-white/5 text-smoke border border-white/10">
           <Clock className="w-3.5 h-3.5" />
         </div>
       )
@@ -91,16 +91,16 @@ export const OverviewActivityCard: React.FC<OverviewActivityCardProps> = ({ data
   const activeErrors = data?.activeErrorsCount ?? 0
 
   return (
-    <section className="p-4 rounded border border-white/[0.06] bg-[#0c0c0c] space-y-3 flex flex-col justify-between">
+    <section className="p-4 rounded border border-white/[0.06] bg-obsidian space-y-3 flex flex-col justify-between">
       <div className="space-y-3">
         <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
           <div className="flex items-center gap-2">
-            <Activity className="w-3.5 h-3.5 text-[#c5ff4a]" />
+            <Activity className="w-3.5 h-3.5 text-signal-lime" />
             <h3 className="text-xs font-semibold text-white">
               {t('pro.overview.recent_activity', 'Recent Activity')}
             </h3>
           </div>
-          <span className="text-[10px] font-mono text-[#666]">
+          <span className="text-caption font-mono text-pewter">
             {t('pro.overview.live_stream', 'Live Stream')}
           </span>
         </div>
@@ -116,16 +116,16 @@ export const OverviewActivityCard: React.FC<OverviewActivityCardProps> = ({ data
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs font-medium text-white truncate">{act.title}</p>
-                    <span className="text-[10px] font-mono text-[#666] shrink-0">
+                    <span className="text-caption font-mono text-pewter shrink-0">
                       {formatRelativeTime(act.timestamp, t)}
                     </span>
                   </div>
-                  <p className="text-[10px] text-[#8a8a8a] truncate">{act.description}</p>
+                  <p className="text-caption text-smoke truncate">{act.description}</p>
                 </div>
               </div>
             ))
           ) : (
-            <div className="text-xs text-[#8a8a8a] py-6 text-center bg-white/[0.01] rounded border border-dashed border-white/5">
+            <div className="text-xs text-smoke py-6 text-center bg-white/[0.01] rounded border border-dashed border-white/5">
               {t('pro.overview.no_activity', 'No activity events recorded yet.')}
             </div>
           )}

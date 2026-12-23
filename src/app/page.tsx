@@ -5,7 +5,7 @@ import KineticGrid from '@/components/ui/kinetic-grid'
 import { APP_URL, EXTERNAL_LINKS, fetchLandingMetrics, LANDING_FAQS } from '@/constants'
 import { DEFAULT_LANDING_METRICS, type LandingMetrics } from '@/constants/metrics'
 import type { CommunityProfileItem } from '@/features/explore/getCommunityProfiles'
-import { getStoredProfiles } from '@/features/explore/getCommunityProfiles'
+import { getLandingProfiles } from '@/features/explore/getCommunityProfiles'
 import {
   DeferredCommunityProfiles,
   DeferredComparisonTable,
@@ -22,18 +22,23 @@ import Hero from '@/features/landing/components/Hero'
 import { LandingBackgroundDecorations } from '@/features/landing/components/LandingBackgroundDecorations'
 import { LandingMascotClient } from '@/features/landing/components/LandingMascotClient'
 import Navbar from '@/features/landing/components/Navbar'
+import { getRepoStars } from '@/services/repoStars'
+
+const title = 'Free GitHub README Generator for Profiles | GitAscii'
+const description =
+  'Enter your GitHub username to build a profile README with ASCII art, stats, and pinned repos. Edit a template visually and publish via GitHub Actions.'
 
 export const metadata: Metadata = {
-  title: 'GitAscii — Turn Your GitHub Profile into ASCII Art & READMEs',
-  description:
-    'See your GitHub profile as ASCII art. Build a custom profile README with live SVG widgets, templates, and a visual editor. Free and open source.',
+  title: { absolute: title },
+  description,
   alternates: {
     canonical: APP_URL,
   },
   openGraph: {
-    title: 'GitAscii — Turn Your GitHub Profile into ASCII Art & READMEs',
-    description:
-      'Turn your GitHub profile into ASCII art. Build a custom profile README with live SVG widgets and a visual editor.',
+    title,
+    description,
+    siteName: 'GitAscii',
+    type: 'website',
     url: APP_URL,
     images: [
       {
@@ -46,11 +51,56 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    title: 'GitAscii — Turn Your GitHub Profile into ASCII Art & READMEs',
-    description:
-      'Turn your GitHub profile into ASCII art. Build a custom profile README with live SVG widgets and a visual editor.',
+    card: 'summary_large_image',
+    title,
+    description,
     images: [EXTERNAL_LINKS.DEFAULT_APP_OG_IMAGE],
   },
+}
+
+const softwareLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'GitAscii',
+  operatingSystem: 'Any',
+  applicationCategory: 'DeveloperApplication',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description:
+    'GitHub README generator for profiles with a visual editor, ASCII art and SVG widgets refreshed by GitHub Actions.',
+  url: APP_URL,
+  author: {
+    '@type': 'Organization',
+    name: 'GitAscii',
+    url: APP_URL,
+  },
+  featureList: [
+    'Visual Drag-and-Drop Profile Editor',
+    'Scheduled SVG updates with GitHub Actions',
+    'Image-to-ASCII Art Converter Engine',
+    'Customizable profile templates',
+    'Dark & Light Mode Automatic Theme Switching',
+    'Multiple Named Profiles per GitHub Account',
+  ],
+}
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'GitAscii',
+  url: APP_URL,
+}
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'GitAscii',
+  url: APP_URL,
+  logo: `${APP_URL}/icon-512.png`,
+  sameAs: [EXTERNAL_LINKS.GITHUB_REPO],
 }
 
 export const revalidate = 3600
@@ -92,13 +142,21 @@ async function LandingMetricsSections({
   )
 }
 
-export default function LandingPage() {
+export default async function LandingPage() {
   const metricsPromise = fetchLandingMetrics()
-  const profilesPromise = getStoredProfiles()
+  const profilesPromise = getLandingProfiles().catch(() => [])
+  const initialStars = await getRepoStars()
 
   return (
     <main className="min-h-screen relative bg-carbon">
-      <Navbar />
+      {[softwareLd, websiteLd, orgLd].map((entity) => (
+        <script
+          key={entity['@type']}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(entity).replace(/</g, '\\u003c') }}
+        />
+      ))}
+      <Navbar initialStars={initialStars} />
       <KineticGrid className="min-h-screen">
         <Hero />
       </KineticGrid>

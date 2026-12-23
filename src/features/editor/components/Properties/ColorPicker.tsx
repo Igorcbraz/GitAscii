@@ -227,6 +227,7 @@ export function ColorPicker({
               {t('editor.properties.color_picker.github_themes', 'GitHub Profile Themes')}
             </span>
             <button
+              type="button"
               onClick={handleCopy}
               className="text-ash hover:text-signal-lime transition-colors flex items-center gap-1 cursor-pointer"
               title={t('editor.properties.color_picker.copy_hex', 'Copy Hex')}
@@ -267,7 +268,7 @@ export function ColorPicker({
                     {t('editor.properties.color_picker.github_auto', 'Auto (Viewer Theme)')}
                   </span>
                 </div>
-                <div className="font-jetbrains-mono text-[10px] text-ash mt-0.5 leading-tight">
+                <div className="font-jetbrains-mono text-caption text-ash mt-0.5 leading-tight">
                   #0D1117 / #FFFFFF
                 </div>
               </div>
@@ -297,10 +298,10 @@ export function ColorPicker({
                     title={t(th.labelKey, th.fallback)}
                   >
                     <div
-                      className="w-4 h-4 rounded-[2px] border border-white/20 shrink-0"
+                      className="w-4 h-4 rounded-xs border border-white/20 shrink-0"
                       style={{ backgroundColor: th.hex }}
                     />
-                    <span className="font-jetbrains-mono text-[9px] uppercase text-chalk leading-none truncate w-full text-center">
+                    <span className="font-jetbrains-mono text-micro uppercase text-chalk leading-none truncate w-full text-center">
                       {th.hex}
                     </span>
                   </button>

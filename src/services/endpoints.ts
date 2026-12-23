@@ -65,6 +65,7 @@ export const API_ENDPOINTS = {
       `https://github.com/${encodeURIComponent(username)}/${encodeURIComponent(username)}/edit/main/README.md`,
     GITASCII_REPO: 'https://api.github.com/repos/Igorcbraz/GitAscii',
     GITASCII_STAR_STATUS: 'https://api.github.com/user/starred/Igorcbraz/GitAscii',
+    REPO_STARS: '/api/github/repo-stars',
     STAR: '/api/github/star',
     REPO_BRANCHES: (owner: string, repo: string, branch: string) =>
       `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/branches/${encodeURIComponent(branch)}`,

@@ -2,7 +2,7 @@ import * as Sentry from '@sentry/nextjs'
 import { after, NextResponse } from 'next/server'
 
 import { renderSvg } from '@/engine/core/SVGEngine'
-import { createConfiguration } from '@/engine/core/TemplateRenderer'
+import { createConfiguration, TEMPLATE_PRESETS } from '@/engine/core/TemplateRenderer'
 import { processExternalAssets as embedExternalImages } from '@/engine/inliner/externalAssetInliner'
 import { WIDGET_CATALOG } from '@/features/editor/config/widgets'
 import { fetchGitHubProfile, GitHubUserNotFoundError } from '@/features/github/api/fetchProfile'
@@ -65,7 +65,7 @@ function getEdgeCacheRequest(request: Request, username: string): Request | null
 
   const normalized = new URL(url.origin)
   normalized.pathname = url.pathname.toLowerCase()
-  for (const key of ['theme', 'template', 'widgets', 'widget']) {
+  for (const key of ['theme', 'template', 'widgets', 'widget', 'preset']) {
     const value = url.searchParams.get(key)
     if (value) normalized.searchParams.set(key, value.toLowerCase())
   }
@@ -84,16 +84,19 @@ async function getCachedSvgPayload(
   profileSlug: string,
   theme: 'dark' | 'light',
   templateParam: string | null,
-  widgetsParam: string[] | undefined
+  widgetsParam: string[] | undefined,
+  usePreset: boolean
 ) {
   return getCachedProfileSvg(
     username,
-    [profileSlug, theme, templateParam, widgetsParam],
+    [profileSlug, theme, templateParam, widgetsParam, ...(usePreset ? ['preset'] : [])],
     async () => {
       const data = await fetchGitHubProfile(username, { publicOnly: true })
-      let config = await loadProfileConfig(username, profileSlug, {
-        bypassMemory: false,
-      })
+      let config = usePreset
+        ? null
+        : await loadProfileConfig(username, profileSlug, {
+            bypassMemory: false,
+          })
 
       // Query widgets must not mutate the saved configuration held by another cache.
       if (config) config = structuredClone(config)
@@ -241,6 +244,10 @@ export async function generateProfileSvgResponse(
 
     const rawTemplate = searchParams.get('template') || options.template || ''
     const templateParam = rawTemplate ? rawTemplate.toLowerCase().replace(/[^a-z0-9_-]/g, '') : null
+    const usePreset = searchParams.get('preset') === '1'
+    if (usePreset && (!templateParam || !Object.hasOwn(TEMPLATE_PRESETS, templateParam))) {
+      return new NextResponse('Unknown template preset', { status: 400 })
+    }
 
     const rawWidgets = searchParams.get('widgets') || searchParams.get('widget')
     const widgetsParam = rawWidgets
@@ -298,7 +305,8 @@ export async function generateProfileSvgResponse(
       profileSlug,
       theme,
       templateParam,
-      normalizedWidgets
+      normalizedWidgets,
+      usePreset
     )
 
     const { svgContent, etag, hasErrors } = payload

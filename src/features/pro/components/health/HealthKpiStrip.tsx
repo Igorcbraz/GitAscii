@@ -24,9 +24,9 @@ export const HealthKpiStrip: React.FC<HealthKpiStripProps> = ({ metrics, errors 
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.05] rounded overflow-hidden border border-white/[0.05]">
-        <div className="bg-[#0c0c0c] px-5 py-4 space-y-1 font-mono">
+        <div className="bg-obsidian px-5 py-4 space-y-1 font-mono">
           <div className="flex items-center justify-between">
-            <span className="text-[9px] uppercase tracking-widest text-[#555]">
+            <span className="text-micro uppercase tracking-widest text-flint">
               {t('pro.health.kpi_system_status', 'System Status')}
             </span>
             <span className="relative flex h-2 w-2">
@@ -61,40 +61,40 @@ export const HealthKpiStrip: React.FC<HealthKpiStripProps> = ({ metrics, errors 
           >
             {hasRuns ? systemStatus : t('pro.health.awaiting_run', 'Awaiting run')}
           </p>
-          <span className="text-[10px] text-[#555] block">
+          <span className="text-caption text-flint block">
             {activeErrorsCount} {t('pro.health.active_incidents', 'active incidents')}
           </span>
         </div>
 
-        <div className="bg-[#0c0c0c] px-5 py-4 space-y-1 font-mono">
+        <div className="bg-obsidian px-5 py-4 space-y-1 font-mono">
           <div className="flex items-center justify-between">
-            <span className="text-[9px] uppercase tracking-widest text-[#555]">
+            <span className="text-micro uppercase tracking-widest text-flint">
               {t('pro.health.th_success_rate', 'Publish Success Rate')}
             </span>
-            <Activity className="w-3 h-3 text-[#c5ff4a]" />
+            <Activity className="w-3 h-3 text-signal-lime" />
           </div>
           <p className="text-xl font-bold text-white">{hasRuns ? `${successRate}%` : '—'}</p>
-          <span className="text-[10px] text-[#555] block">
+          <span className="text-caption text-flint block">
             {t('pro.health.telemetry_24h', '24h workflow runs')}
           </span>
         </div>
 
-        <div className="bg-[#0c0c0c] px-5 py-4 space-y-1 font-mono">
+        <div className="bg-obsidian px-5 py-4 space-y-1 font-mono">
           <div className="flex items-center justify-between">
-            <span className="text-[9px] uppercase tracking-widest text-[#555]">
+            <span className="text-micro uppercase tracking-widest text-flint">
               {t('pro.health.kpi_avg_render', 'Avg Publish Time')}
             </span>
-            <Clock className="w-3 h-3 text-[#555]" />
+            <Clock className="w-3 h-3 text-flint" />
           </div>
           <p className="text-xl font-bold text-white">{hasRuns ? `${avgLatency}ms` : '—'}</p>
-          <span className="text-[10px] text-[#555] block truncate">
+          <span className="text-caption text-flint block truncate">
             {t('pro.health.last_render_now', 'Last run: Just now')}
           </span>
         </div>
 
-        <div className="bg-[#0c0c0c] px-5 py-4 space-y-1 font-mono">
+        <div className="bg-obsidian px-5 py-4 space-y-1 font-mono">
           <div className="flex items-center justify-between">
-            <span className="text-[9px] uppercase tracking-widest text-[#555]">
+            <span className="text-micro uppercase tracking-widest text-flint">
               {t('pro.health.th_errors_24h', 'Errors (24h)')}
             </span>
             <AlertTriangle className="w-3 h-3 text-rose-400" />
@@ -102,21 +102,21 @@ export const HealthKpiStrip: React.FC<HealthKpiStripProps> = ({ metrics, errors 
           <p className={`text-xl font-bold ${errors.length > 0 ? 'text-rose-400' : 'text-white'}`}>
             {errors.length}
           </p>
-          <span className="text-[10px] text-[#555] block">
+          <span className="text-caption text-flint block">
             {errors.length} {t('pro.health.total_logged', 'total logged')}
           </span>
         </div>
       </div>
 
-      <div className="w-full rounded border border-white/[0.06] bg-[#0c0c0c] p-4 space-y-3">
+      <div className="w-full rounded border border-white/[0.06] bg-obsidian p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#c5ff4a]" />
+            <ShieldCheck className="w-4 h-4 text-signal-lime" />
             <h3 className="text-xs font-bold text-white">
               {t('pro.health.uptime_title', '30-Day Uptime & Health History')}
             </h3>
           </div>
-          <span className="text-[10px] font-mono text-emerald-400 font-semibold">
+          <span className="text-caption font-mono text-emerald-400 font-semibold">
             {t('pro.health.uptime_stat', '100% 30d average uptime')}
           </span>
         </div>
@@ -131,7 +131,7 @@ export const HealthKpiStrip: React.FC<HealthKpiStripProps> = ({ metrics, errors 
           ))}
         </div>
 
-        <div className="flex items-center justify-between text-[10px] font-mono text-[#7a7a7a] pt-1">
+        <div className="flex items-center justify-between text-caption font-mono text-ash pt-1">
           <span>{t('pro.health.30_days_ago', '30 days ago')}</span>
           <span>{t('pro.health.15_days_ago', '15 days ago')}</span>
           <span>{t('pro.health.today', 'Today')}</span>

@@ -22,16 +22,16 @@ export function GitHubProfileSidebar() {
         <img
           src={user.avatar_url}
           alt={displayName}
-          className="w-full max-w-[296px] aspect-square rounded-full border-[1px] border-[#30363d] shadow-md"
+          className="w-full max-w-[296px] aspect-square rounded-full border border-[#30363d] shadow-md"
         />
-        <div className="absolute bottom-2 right-2 w-10 h-10 bg-[#0d1117] border-[1px] border-[#30363d] rounded-full flex items-center justify-center cursor-default">
+        <div className="absolute bottom-2 right-2 w-10 h-10 bg-[#0d1117] border border-[#30363d] rounded-full flex items-center justify-center cursor-default">
           <span className="text-lg">😊</span>
         </div>
       </div>
 
       <div className="space-y-0">
         <h1 className="text-[26px] font-semibold text-[#f0f6fc] leading-tight">{displayName}</h1>
-        <p className="text-[20px] font-light text-[#9198a1] leading-tight">
+        <p className="text-subheading font-light text-[#9198a1] leading-tight">
           {user.login}
           {' · '}
           <span className="text-[#9198a1]">he/him</span>
@@ -41,10 +41,16 @@ export function GitHubProfileSidebar() {
       {user.bio && <p className="text-sm text-[#f0f6fc] leading-relaxed">{user.bio}</p>}
 
       <div className="space-y-2">
-        <button className="w-full py-[5px] px-4 text-sm font-medium text-[#f0f6fc] bg-[#21262d] border border-[#30363d] rounded-md hover:bg-[#30363d] hover:border-[#8b949e] transition-colors cursor-default">
+        <button
+          type="button"
+          className="w-full py-[5px] px-4 text-sm font-medium text-[#f0f6fc] bg-[#21262d] border border-[#30363d] rounded-md hover:bg-[#30363d] hover:border-[#8b949e] transition-colors cursor-default"
+        >
           {t('github_mode.sidebar.edit_profile', 'Edit profile')}
         </button>
-        <button className="w-full py-[5px] px-4 text-sm font-medium text-[#f0f6fc] bg-[#21262d] border border-[#30363d] rounded-md hover:bg-[#30363d] hover:border-[#8b949e] transition-colors cursor-default">
+        <button
+          type="button"
+          className="w-full py-[5px] px-4 text-sm font-medium text-[#f0f6fc] bg-[#21262d] border border-[#30363d] rounded-md hover:bg-[#30363d] hover:border-[#8b949e] transition-colors cursor-default"
+        >
           {t('github_mode.sidebar.sponsors_dashboard', 'Sponsors dashboard')}
         </button>
       </div>

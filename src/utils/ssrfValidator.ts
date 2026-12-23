@@ -1,6 +1,5 @@
 import dns from 'dns'
 import net from 'net'
-import { Agent } from 'undici'
 
 export function isPrivateIPv4(ip: string): boolean {
   const parts = ip.split('.').map(Number)
@@ -257,11 +256,14 @@ export async function validateSafeExternalUrl(
   }
 }
 
-let ssrfSafeAgent: Agent | null = null
+let ssrfSafeAgent: unknown | null = null
+let ssrfSafeAgentResolved = false
 
-function getSsrfSafeDispatcher(): Agent | undefined {
-  if (ssrfSafeAgent) return ssrfSafeAgent
+async function getSsrfSafeDispatcher(): Promise<unknown | undefined> {
+  if (ssrfSafeAgentResolved) return ssrfSafeAgent || undefined
+  ssrfSafeAgentResolved = true
   try {
+    const { Agent } = await import('undici')
     ssrfSafeAgent = new Agent({
       connect: {
         lookup: (
@@ -337,7 +339,7 @@ export async function safeFetch(
       throw new Error(`SSRF blocked request to ${currentUrl}: ${check.error}`)
     }
 
-    const dispatcher = getSsrfSafeDispatcher()
+    const dispatcher = await getSsrfSafeDispatcher()
     const fetchOptions: RequestInit & { dispatcher?: unknown } = {
       ...options,
       redirect: 'manual',

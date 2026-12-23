@@ -75,12 +75,52 @@ export const WIDGET_IDS = {
   WINXP_ERROR_DIALOG: 'winxp-error-dialog',
   WINXP_SYSTEM_PROPERTIES: 'winxp-system-properties',
   WINXP_BLISS: 'winxp-bliss',
+  MINECRAFT_FREIGHT: 'minecraft-freight',
+  MINECRAFT_BEACON: 'minecraft-beacon',
   MINECRAFT_HUD: 'minecraft-hud',
   MINECRAFT_INVENTORY: 'minecraft-inventory',
   MINECRAFT_CHAT: 'minecraft-chat',
   MINECRAFT_ACHIEVEMENT: 'minecraft-achievement',
   MINECRAFT_SERVER: 'minecraft-server',
   MINECRAFT_DEATH_SCREEN: 'minecraft-death-screen',
+
+  // Themed packs
+
+  WRAPPED_INTRO: 'wrapped-intro',
+  WRAPPED_TOP_LANGUAGES: 'wrapped-top-languages',
+  WRAPPED_TOTAL_COMMITS: 'wrapped-total-commits',
+  WRAPPED_PERSONA: 'wrapped-persona',
+  WRAPPED_TOP_REPO: 'wrapped-top-repo',
+  WRAPPED_RECEIPT: 'wrapped-receipt',
+  WRAPPED_ERAS: 'wrapped-eras',
+  WRAPPED_SUMMARY: 'wrapped-summary',
+
+  SHREK_STORYBOOK: 'shrek-storybook',
+  SHREK_SWAMP_SIGN: 'shrek-swamp-sign',
+  SHREK_WANTED: 'shrek-wanted',
+  SHREK_EYES: 'shrek-eyes',
+  SHREK_LAYERS: 'shrek-layers',
+  SHREK_QUEST_MAP: 'shrek-quest-map',
+  SHREK_POTIONS: 'shrek-potions',
+
+  F1_TIMING_TOWER: 'f1-timing-tower',
+  F1_DRIVER_CARD: 'f1-driver-card',
+  F1_TELEMETRY: 'f1-telemetry',
+  F1_TYRE_STRATEGY: 'f1-tyre-strategy',
+  F1_START_LIGHTS: 'f1-start-lights',
+  F1_TEAM_RADIO: 'f1-team-radio',
+  F1_STANDINGS: 'f1-standings',
+
+  PRESS_NEWSPAPER: 'press-newspaper',
+
+  AIRPORT_BOARDING_PASS: 'airport-boarding-pass',
+
+  NBA_JERSEY: 'nba-jersey',
+
+  Y2K_IPOD: 'y2k-ipod',
+  Y2K_MESSENGER: 'y2k-messenger',
+  Y2K_GLOSSY_CARD: 'y2k-glossy-card',
+  Y2K_STICKERS: 'y2k-stickers',
 } as const
 
 export type WidgetId = (typeof WIDGET_IDS)[keyof typeof WIDGET_IDS]
@@ -99,6 +139,10 @@ export const WIDGET_CATEGORIES = {
   PREMIUM_ASCII: 'premium-ascii',
   WINDOWS_XP: 'windows-xp',
   MINECRAFT: 'minecraft',
+  WRAPPED: 'wrapped',
+  SHREK: 'shrek',
+  F1: 'f1',
+  Y2K: 'y2k',
 } as const
 
 export type WidgetCategory = (typeof WIDGET_CATEGORIES)[keyof typeof WIDGET_CATEGORIES]

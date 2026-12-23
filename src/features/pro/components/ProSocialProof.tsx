@@ -147,7 +147,7 @@ export function ProSocialProof({ count, usernames, variant = 'inline' }: ProSoci
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.4 }}
           className={`font-inter-tight leading-snug ${
-            isHero ? 'text-[13px] text-bone/80' : 'text-[11px] sm:text-[12px] text-ash'
+            isHero ? 'text-label text-bone/80' : 'text-eyebrow sm:text-note text-ash'
           }`}
         >
           {label}
@@ -157,7 +157,7 @@ export function ProSocialProof({ count, usernames, variant = 'inline' }: ProSoci
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="flex items-center gap-1 font-jetbrains-mono text-[9px] uppercase tracking-widest text-signal-lime/70 shrink-0"
+            className="flex items-center gap-1 font-jetbrains-mono text-micro uppercase tracking-widest text-signal-lime/70 shrink-0"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-signal-lime animate-pulse shadow-[0_0_6px_rgba(197,255,74,0.8)]" />
             live

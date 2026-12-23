@@ -213,6 +213,7 @@ export function AsciiArtControls({ instanceId, config }: AsciiArtControlsProps) 
           <span>{t('editor.ascii.title', 'Editor de Foto em ASCII')}</span>
         </div>
         <button
+          type="button"
           onClick={() => processImageToAscii()}
           disabled={isProcessing}
           className="flex items-center gap-1 text-caption text-ash hover:text-signal-lime transition-colors disabled:opacity-50"
@@ -335,7 +336,7 @@ export function AsciiArtControls({ instanceId, config }: AsciiArtControlsProps) 
               <div className="text-eyebrow text-chalk font-semibold leading-tight">
                 {selectedCharsetObj.name}
               </div>
-              <div className="text-[9px] text-ash">{selectedCharsetObj.info}</div>
+              <div className="text-micro text-ash">{selectedCharsetObj.info}</div>
             </div>
           </div>
           <ChevronDown
@@ -368,7 +369,7 @@ export function AsciiArtControls({ instanceId, config }: AsciiArtControlsProps) 
                     </span>
                     <span className="text-eyebrow font-medium truncate">{item.name}</span>
                   </div>
-                  <span className="text-[9px] text-ash shrink-0">{item.info}</span>
+                  <span className="text-micro text-ash shrink-0">{item.info}</span>
                 </button>
               )
             })}

@@ -95,7 +95,7 @@ export const ProSidebar: React.FC<ProSidebarProps> = ({
       )}
 
       <aside
-        className={`fixed md:sticky top-0 left-0 z-50 md:z-40 w-64 h-screen bg-[#080808] border-r border-white/[0.07] flex flex-col justify-between flex-shrink-0 select-none transition-transform duration-300 ease-in-out md:translate-x-0 ${
+        className={`fixed md:sticky top-0 left-0 z-50 md:z-40 w-64 h-screen bg-pitch border-r border-white/[0.07] flex flex-col justify-between flex-shrink-0 select-none transition-transform duration-300 ease-in-out md:translate-x-0 ${
           mobileNavOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full md:translate-x-0'
         }`}
       >
@@ -107,7 +107,7 @@ export const ProSidebar: React.FC<ProSidebarProps> = ({
               className="flex items-center gap-2 group"
             >
               <span className="text-sm font-bold tracking-tight text-white font-mono flex items-center gap-1.5">
-                <span className="text-[#c5ff4a] font-mono">&gt;</span> GitAscii
+                <span className="text-signal-lime font-mono">&gt;</span> GitAscii
               </span>
               <ProBadge variant="lime">{t('pro.common.badge', 'PRO')}</ProBadge>
             </Link>
@@ -115,7 +115,7 @@ export const ProSidebar: React.FC<ProSidebarProps> = ({
             <button
               type="button"
               onClick={() => setMobileNavOpen(false)}
-              className="md:hidden p-1.5 rounded-lg text-[#7a7a7a] hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+              className="md:hidden p-1.5 rounded-lg text-ash hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
               aria-label="Close menu"
             >
               <X className="w-4 h-4" />
@@ -123,7 +123,7 @@ export const ProSidebar: React.FC<ProSidebarProps> = ({
           </div>
 
           <nav className="space-y-1">
-            <div className="px-3 pb-2 text-[10px] font-mono font-semibold uppercase tracking-wider text-[#7a7a7a]">
+            <div className="px-3 pb-2 text-caption font-mono font-semibold uppercase tracking-wider text-ash">
               {t('pro.sidebar.workspace', 'Workspace')}
             </div>
             {navItems.map((item) => {
@@ -138,16 +138,16 @@ export const ProSidebar: React.FC<ProSidebarProps> = ({
                   className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                     active
                       ? 'bg-white/[0.08] text-white font-medium'
-                      : 'text-[#8a8a8a] hover:text-white hover:bg-white/[0.04]'
+                      : 'text-smoke hover:text-white hover:bg-white/[0.04]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <Icon className={`w-4 h-4 ${active ? 'text-[#c5ff4a]' : 'text-[#7a7a7a]'}`} />
+                    <Icon className={`w-4 h-4 ${active ? 'text-signal-lime' : 'text-ash'}`} />
                     <span>{item.label}</span>
                   </div>
 
                   {item.badge !== undefined && (
-                    <span className="px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                    <span className="px-1.5 py-0.2 text-caption font-mono font-bold rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30">
                       {item.badge}
                     </span>
                   )}
@@ -162,17 +162,17 @@ export const ProSidebar: React.FC<ProSidebarProps> = ({
             href={`${EXTERNAL_LINKS.DOCS}/pro/overview`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-1.5 p-0 text-xs font-medium text-[#7a7a7a] cursor-pointer group select-none"
+            className="w-full flex items-center justify-center gap-1.5 p-0 text-xs font-medium text-ash cursor-pointer group select-none"
           >
-            <BookOpen className="w-3.5 h-3.5 text-[#7a7a7a] group-hover:text-[#c5ff4a] transition-colors" />
+            <BookOpen className="w-3.5 h-3.5 text-ash group-hover:text-signal-lime transition-colors" />
             <span>{t('pro.sidebar.nav.docs', 'Docs')}</span>
-            <ExternalLink className="w-3 h-3 text-[#7a7a7a] opacity-70" />
+            <ExternalLink className="w-3 h-3 text-ash opacity-70" />
           </a>
 
-          <div className="p-3.5 rounded-xl bg-gradient-to-b from-[#141414] to-[#0c0c0c] border border-white/10 space-y-2.5">
+          <div className="p-3.5 rounded-xl bg-gradient-to-b from-[#141414] to-obsidian border border-white/10 space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
-                <Zap className={`w-3.5 h-3.5 ${isPro ? 'text-[#c5ff4a]' : 'text-[#7a7a7a]'}`} />
+                <Zap className={`w-3.5 h-3.5 ${isPro ? 'text-signal-lime' : 'text-ash'}`} />
                 <span>
                   {isPro
                     ? t('pro.sidebar.member', 'Pro Member')
@@ -182,12 +182,12 @@ export const ProSidebar: React.FC<ProSidebarProps> = ({
                 </span>
               </div>
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+                className={`text-caption font-mono px-1.5 py-0.5 rounded border ${
                   isPro
                     ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
                     : username
                       ? 'text-amber-400 bg-amber-500/10 border-amber-500/20'
-                      : 'text-[#8a8a8a] bg-white/5 border-white/10'
+                      : 'text-smoke bg-white/5 border-white/10'
                 }`}
               >
                 {isPro
@@ -197,7 +197,7 @@ export const ProSidebar: React.FC<ProSidebarProps> = ({
                     : t('pro.sidebar.guest', 'Guest')}
               </span>
             </div>
-            <p className="text-[11px] text-[#8a8a8a] leading-relaxed">
+            <p className="text-eyebrow text-smoke leading-relaxed">
               {isPro
                 ? t(
                     'pro.sidebar.member_desc',
@@ -217,7 +217,7 @@ export const ProSidebar: React.FC<ProSidebarProps> = ({
               <div
                 className={`h-full rounded-full transition-all ${
                   isPro
-                    ? 'bg-[#c5ff4a] w-full'
+                    ? 'bg-signal-lime w-full'
                     : username
                       ? 'bg-amber-400 w-1/3'
                       : 'bg-white/20 w-1/4'
@@ -239,9 +239,9 @@ export const ProSidebar: React.FC<ProSidebarProps> = ({
                 href={API_ENDPOINTS.AUTH.LOGIN(pathname || '/pro')}
                 prefetch={false}
                 onNavigate={(event) => navigateToGithubLogin(event, pathname || '/pro')}
-                className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-[#c5ff4a]/10 hover:border-[#c5ff4a]/30 text-xs font-medium text-white hover:text-[#c5ff4a] transition-all cursor-pointer group"
+                className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-signal-lime/10 hover:border-signal-lime/30 text-xs font-medium text-white hover:text-signal-lime transition-all cursor-pointer group"
               >
-                <Github className="w-3.5 h-3.5 text-[#7a7a7a] group-hover:text-[#c5ff4a] transition-colors" />
+                <Github className="w-3.5 h-3.5 text-ash group-hover:text-signal-lime transition-colors" />
                 <span>{t('pro.sidebar.connect_github', 'Connect with GitHub')}</span>
               </Link>
             )}

@@ -152,12 +152,12 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         type="button"
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 transition-colors text-left cursor-pointer focus:outline-none focus:border-[#c5ff4a]/50 text-xs font-mono text-white/90 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 transition-colors text-left cursor-pointer focus:outline-none focus:border-signal-lime/50 text-xs font-mono text-white/90 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <div className="flex items-center gap-2 min-w-0">
-          <CalendarIcon className="w-3.5 h-3.5 text-[#888] shrink-0" />
+          <CalendarIcon className="w-3.5 h-3.5 text-stone shrink-0" />
           <span
-            className={`truncate text-xs ${formatDisplayValue() ? 'text-white' : 'text-[#666]'}`}
+            className={`truncate text-xs ${formatDisplayValue() ? 'text-white' : 'text-pewter'}`}
           >
             {formatDisplayValue() ||
               placeholder ||
@@ -177,7 +177,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                 type="button"
                 onClick={handlePrevMonth}
                 aria-label={t('pro.datepicker.prev_month', 'Previous month')}
-                className="p-1 rounded hover:bg-white/10 text-[#888] hover:text-white transition-colors cursor-pointer"
+                className="p-1 rounded hover:bg-white/10 text-stone hover:text-white transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -185,7 +185,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                 type="button"
                 onClick={handleNextMonth}
                 aria-label={t('pro.datepicker.next_month', 'Next month')}
-                className="p-1 rounded hover:bg-white/10 text-[#888] hover:text-white transition-colors cursor-pointer"
+                className="p-1 rounded hover:bg-white/10 text-stone hover:text-white transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -195,7 +195,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
           <div className="space-y-1">
             <div className="grid grid-cols-7 gap-1 text-center">
               {daysShort.map((d, dIdx) => (
-                <span key={`${d}-${dIdx}`} className="text-[10px] font-mono text-[#666]">
+                <span key={`${d}-${dIdx}`} className="text-caption font-mono text-pewter">
                   {d}
                 </span>
               ))}
@@ -207,7 +207,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                 return (
                   <div
                     key={`prev-${i}`}
-                    className="h-6 flex items-center justify-center text-[10px] font-mono text-[#444] select-none"
+                    className="h-6 flex items-center justify-center text-caption font-mono text-[#444] select-none"
                   >
                     {dayNum}
                   </div>
@@ -232,11 +232,11 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                     key={`day-${dayNum}`}
                     type="button"
                     onClick={() => handleSelectDay(dayNum)}
-                    className={`h-6 flex items-center justify-center rounded text-[11px] font-mono transition-colors cursor-pointer ${
+                    className={`h-6 flex items-center justify-center rounded text-eyebrow font-mono transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#c5ff4a] text-black font-bold'
+                        ? 'bg-signal-lime text-black font-bold'
                         : isToday
-                          ? 'border border-[#c5ff4a]/50 text-[#c5ff4a] hover:bg-white/10'
+                          ? 'border border-signal-lime/50 text-signal-lime hover:bg-white/10'
                           : 'text-white/80 hover:bg-white/10 hover:text-white'
                     }`}
                   >
@@ -249,9 +249,9 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
 
           {includeTime && (
             <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-1.5 text-[#888]">
+              <div className="flex items-center gap-1.5 text-stone">
                 <Clock className="w-3.5 h-3.5" />
-                <span className="text-[10px] font-mono uppercase">
+                <span className="text-caption font-mono uppercase">
                   {t('pro.datepicker.time', 'Time:')}
                 </span>
               </div>
@@ -265,7 +265,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                     const val = e.target.value.slice(-2)
                     handleTimeChange(val, minutes)
                   }}
-                  className="w-8 px-1 py-0.5 rounded bg-white/5 border border-white/10 text-center text-xs text-white focus:border-[#c5ff4a] focus:outline-none"
+                  className="w-8 px-1 py-0.5 rounded bg-white/5 border border-white/10 text-center text-xs text-white focus:border-signal-lime focus:outline-none"
                 />
                 <span className="text-white/60">:</span>
                 <input
@@ -277,13 +277,13 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                     const val = e.target.value.slice(-2)
                     handleTimeChange(hours, val)
                   }}
-                  className="w-8 px-1 py-0.5 rounded bg-white/5 border border-white/10 text-center text-xs text-white focus:border-[#c5ff4a] focus:outline-none"
+                  className="w-8 px-1 py-0.5 rounded bg-white/5 border border-white/10 text-center text-xs text-white focus:border-signal-lime focus:outline-none"
                 />
               </div>
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-1 border-t border-white/10 text-[10px] font-mono">
+          <div className="flex items-center justify-between pt-1 border-t border-white/10 text-caption font-mono">
             <button
               type="button"
               onClick={() => {
@@ -299,7 +299,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                 onChange(includeTime ? `${yyyy}-${mm}-${dd}T${hh}:${min}` : `${yyyy}-${mm}-${dd}`)
                 setIsOpen(false)
               }}
-              className="text-[#c5ff4a] hover:underline cursor-pointer"
+              className="text-signal-lime hover:underline cursor-pointer"
             >
               {t('pro.datepicker.now', 'Now')}
             </button>

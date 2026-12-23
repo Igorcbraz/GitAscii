@@ -136,7 +136,7 @@ export function GithubStatsControls({ instanceId, config }: GithubStatsControlsP
                 }`}
               >
                 <pre
-                  className={`font-jetbrains-mono text-[9px] leading-tight whitespace-pre text-center ${
+                  className={`font-jetbrains-mono text-micro leading-tight whitespace-pre text-center ${
                     isActive ? 'text-black' : 'text-chalk'
                   }`}
                 >

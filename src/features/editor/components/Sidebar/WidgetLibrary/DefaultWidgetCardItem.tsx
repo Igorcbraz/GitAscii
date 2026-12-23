@@ -10,7 +10,7 @@ function renderWidgetBadge(badge?: { text: string; type: WidgetBadgeType }) {
   if (!badge) return null
 
   return (
-    <span className="text-[9px] font-inter-tight font-medium text-signal-lime/90 bg-signal-lime/10 border border-signal-lime/20 px-1.5 py-0.5 rounded-xs shrink-0 whitespace-nowrap">
+    <span className="text-micro font-inter-tight font-medium text-signal-lime/90 bg-signal-lime/10 border border-signal-lime/20 px-1.5 py-0.5 rounded-xs shrink-0 whitespace-nowrap">
       {badge.text}
     </span>
   )
@@ -33,6 +33,14 @@ export function DefaultWidgetCardItem({
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault()
+          e.currentTarget.click()
+        }
+      }}
       draggable
       onDragStart={(e) => handleWidgetDragStart(e, item)}
       onDragEnd={handleWidgetDragEnd}
@@ -40,7 +48,7 @@ export function DefaultWidgetCardItem({
       data-testid={`add-widget-${item.id}`}
       onMouseEnter={(e) => onHover(item, e.currentTarget.getBoundingClientRect())}
       onMouseLeave={onLeave}
-      className={`group relative p-3 border transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] rounded-xs cursor-pointer flex items-center justify-between shadow-xs hover:-translate-y-0.5 overflow-hidden ${
+      className={`group relative p-3 border transition-all duration-300 ease-out-expo rounded-xs cursor-pointer flex items-center justify-between shadow-xs hover:-translate-y-0.5 overflow-hidden ${
         item.isExternal
           ? 'border-graphite hover:border-violet-500 bg-void-black/60 hover:bg-[#1a1423] hover:shadow-[0_4px_12px_rgba(139,92,246,0.2)]'
           : 'border-graphite hover:border-signal-lime bg-void-black/60 hover:bg-onyx hover:shadow-[0_4px_12px_rgba(197,255,74,0.15)]'
@@ -76,6 +84,7 @@ export function DefaultWidgetCardItem({
       </div>
       <div className="flex items-center gap-1 shrink-0 relative z-10">
         <button
+          type="button"
           className={`transition-colors duration-300 p-1 ${
             item.isExternal
               ? 'text-ash group-hover:text-violet-400'

@@ -36,7 +36,11 @@ it('uses the active lookup price instead of a stale environment price ID', async
 
 it('does not charge the stale price when the lookup is missing', async () => {
   mocks.list.mockResolvedValue({ data: [] })
-  expect((await POST(request())).status).toBe(500)
+  const response = await POST(request())
+  expect(response.status).toBe(502)
+  expect(await response.json()).toEqual({
+    error: 'Unable to create checkout session. Please try again.',
+  })
   expect(mocks.create).not.toHaveBeenCalled()
 })
 

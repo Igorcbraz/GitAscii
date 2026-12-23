@@ -23,6 +23,17 @@ export interface LogEmailParams {
   messageId?: string | null
 }
 
+function classifyLegacyEmail(log: ProEmailLogRecord): ProEmailLogRecord {
+  if (
+    log.status === 'sent' &&
+    (log.messageId?.startsWith('test-msg-') ||
+      (log.templateName === 'WidgetErrorAlertEmail' && !log.messageId))
+  ) {
+    return { ...log, status: 'simulated' }
+  }
+  return log
+}
+
 export async function logSentEmail(params: LogEmailParams): Promise<void> {
   const username = params.username.toLowerCase().trim()
   const emailId = `eml_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
@@ -67,7 +78,7 @@ export async function getProEmailLogs(username: string): Promise<ProEmailLogReco
   const listKey = REDIS_KEYS.emailList(u)
 
   if (hasDbConfig()) {
-    return getProEmailLogsFromDb(u, 50)
+    return (await getProEmailLogsFromDb(u, 50)).map(classifyLegacyEmail)
   }
 
   const emailIds = await redis.zrevrange<string[]>(listKey, 0, 50).catch(() => [])
@@ -83,7 +94,7 @@ export async function getProEmailLogs(username: string): Promise<ProEmailLogReco
         await p
           .exec()
           .catch((error) => console.warn('[EmailLogStore cache operation] Failed:', error))
-        return dbLogs
+        return dbLogs.map(classifyLegacyEmail)
       }
     } catch (dbErr) {
       console.warn('[EmailLogStore] PostgreSQL fallback error:', dbErr)
@@ -116,7 +127,7 @@ export async function getProEmailLogs(username: string): Promise<ProEmailLogReco
     }
   }
 
-  return logs
+  return logs.map(classifyLegacyEmail)
 }
 
 export const MAX_TEST_DIGESTS = 3
