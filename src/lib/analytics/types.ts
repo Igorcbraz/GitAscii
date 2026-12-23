@@ -37,17 +37,20 @@ export interface GenerateReadmeParams {
 export interface PreviewTemplateParams {
   template: string
   category?: string
+  source?: 'templates_gallery' | 'editor'
 }
 
 export interface TemplateSelectedParams {
   template: string
   category?: string
+  source: 'templates_gallery' | 'editor' | 'onboarding'
 }
 
 export interface WidgetParams {
   widget_id: string
   category?: string
   total_widgets_used?: number
+  source?: 'editor' | 'widgets_gallery'
 }
 
 export interface CopyParams {
@@ -63,14 +66,13 @@ export interface DownloadParams {
 }
 
 export interface PublishProfileParams {
-  username: string
-  theme: string
-  widgetsCount: number
+  widgets_count: number
+  profile_type: 'default' | 'named'
+  first_publication: boolean
 }
 
 export interface ShareProfileParams {
   platform: 'twitter' | 'linkedin' | 'whatsapp' | 'copy_link'
-  username: string
 }
 
 export interface OpenEditorParams {
@@ -78,7 +80,6 @@ export interface OpenEditorParams {
 }
 
 export interface UsernameCheckedParams {
-  username: string
   exists: boolean
   responseTimeMs: number
 }
@@ -129,6 +130,7 @@ export interface AnalyticsEvents {
   checkout_error: { stage: 'create_session' | 'redirect'; status_code?: number }
   generate_readme: GenerateReadmeParams
   preview_template: PreviewTemplateParams
+  preview_widget: { widget_id: string; source: 'widgets_gallery' }
   template_selected: TemplateSelectedParams
   widget_added: WidgetParams
   widget_removed: WidgetParams
@@ -137,8 +139,15 @@ export interface AnalyticsEvents {
   download_svg: DownloadParams
   download_png: DownloadParams
   publish_profile: PublishProfileParams
+  publish_started: { profile_type: 'default' | 'named'; first_publication: boolean }
+  publish_failed: {
+    reason: 'sign_in_required' | 'github_app_required' | 'profile_limit' | 'request_failed'
+  }
   share_profile: ShareProfileParams
   open_editor: OpenEditorParams
+  editor_opened: { source: 'hero' | 'templates_gallery' | 'widgets_gallery' | 'direct' }
+  editor_load_failed: { reason: 'profile_not_found' | 'request_failed' }
+  editor_recovery: { action: 'retry' | 'blank' | 'search' }
   username_checked: UsernameCheckedParams
   api_request: ApiRequestParams
   api_success: ApiSuccessParams
@@ -151,14 +160,13 @@ export interface AnalyticsEvents {
   markdown_error: ErrorPayload
   render_error: ErrorPayload
 
-  first_visit: undefined
   first_interaction: { action: string }
-  session_start: undefined
-  editor_time: { durationSeconds: number }
-  preview_time: { durationSeconds: number }
+  editor_time: { duration_seconds: number }
   abandoned_generation: { stepReached: string; reason?: string }
 
   web_vitals: {
+    route_group?: string
+    viewport_group?: 'small' | 'medium' | 'large'
     id: string
     name: 'CLS' | 'FCP' | 'FID' | 'LCP' | 'TTFB' | 'INP'
     value: number

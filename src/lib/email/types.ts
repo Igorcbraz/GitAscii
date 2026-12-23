@@ -22,6 +22,7 @@ export interface BaseEmailRecipient {
 
 export interface WelcomeEmailPayload extends BaseEmailRecipient {
   editorUrl?: string
+  githubId?: number
 }
 
 export interface FirstExportEmailPayload extends BaseEmailRecipient {
@@ -79,6 +80,7 @@ export interface DailyDigestEmailPayload extends BaseEmailRecipient {
   uniqueVisitors: number
   topWidget?: string
   dashboardUrl?: string
+  test?: boolean
 }
 
 export interface SendEmailResult {
@@ -87,6 +89,8 @@ export interface SendEmailResult {
   error?: string
   skipped?: boolean
   reason?: string
+  rejected?: boolean
+  subject?: string
 }
 
 export interface UnsubscribeTokenPayload {

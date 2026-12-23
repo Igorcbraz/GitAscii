@@ -14,6 +14,7 @@ export function DailyDigestEmail({
   uniqueVisitors,
   topWidget,
   dashboardUrl,
+  test = false,
   locale = 'en',
 }: DailyDigestEmailPayload) {
   const t = getEmailTranslator(locale)
@@ -22,9 +23,7 @@ export function DailyDigestEmail({
 
   return (
     <EmailLayout
-      previewText={t('email.daily_digest.preview', 'You had {totalViews} views yesterday.', {
-        totalViews: String(totalViews),
-      })}
+      previewText={t('email.digest.requests_summary', 'Your GitAscii profile badge requests.', {})}
       email={email}
       username={username}
       locale={locale}
@@ -40,7 +39,9 @@ export function DailyDigestEmail({
             textTransform: 'uppercase',
           }}
         >
-          {t('email.daily_digest.badge', '[ DAILY DIGEST ]')}
+          {test
+            ? t('email.test_digest.badge', 'Test digest')
+            : t('email.daily_digest.badge', 'Daily digest')}
         </span>
       </div>
 
@@ -67,8 +68,8 @@ export function DailyDigestEmail({
         }}
       >
         {t(
-          'email.daily_digest.intro',
-          'Here is a quick summary of how your GitAscii profile performed yesterday.'
+          'email.digest.intro_observations',
+          'Badge activity over the past 24 hours includes requests from GitHub, caches, and other intermediaries.'
         )}
       </Text>
 
@@ -86,7 +87,7 @@ export function DailyDigestEmail({
         >
           <div>
             <Text style={{ margin: '0 0 4px 0', fontSize: '12px', color: '#a1a1aa' }}>
-              {t('email.daily_digest.views', 'Total Views')}
+              {t('email.digest.badge_requests', 'Badge requests')}
             </Text>
             <Text style={{ margin: '0', fontSize: '24px', fontWeight: '700', color: '#ffffff' }}>
               {totalViews.toLocaleString()}
@@ -94,7 +95,7 @@ export function DailyDigestEmail({
           </div>
           <div style={{ marginLeft: '16px' }}>
             <Text style={{ margin: '0 0 4px 0', fontSize: '12px', color: '#a1a1aa' }}>
-              {t('email.daily_digest.uniques', 'Unique Visitors')}
+              {t('email.digest.observed_sources', 'Observed unique sources')}
             </Text>
             <Text style={{ margin: '0', fontSize: '24px', fontWeight: '700', color: '#ffffff' }}>
               {uniqueVisitors.toLocaleString()}

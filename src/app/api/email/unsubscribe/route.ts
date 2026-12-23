@@ -18,7 +18,7 @@ export async function GET(request: Request) {
     return NextResponse.redirect(`${baseUrl}/unsubscribe?status=invalid`)
   }
 
-  emailService.unsubscribe(payload.email, payload.username)
+  await emailService.unsubscribeFromDelivery(payload.email, payload.username)
 
   return NextResponse.redirect(
     `${baseUrl}/unsubscribe?status=success&email=${encodeURIComponent(payload.email)}&username=${encodeURIComponent(payload.username)}`
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid or expired token' }, { status: 400 })
   }
 
-  emailService.unsubscribe(payload.email, payload.username)
+  await emailService.unsubscribeFromDelivery(payload.email, payload.username)
 
   return NextResponse.json({
     success: true,

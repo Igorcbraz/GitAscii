@@ -1,6 +1,7 @@
 import { automationMigration } from '@/features/automation/migration'
 
 import { sql } from './client'
+import { emailDispatchMigration } from './repositories/emailDispatchRepository'
 import { telemetryBatchMigration } from './repositories/telemetryBatchRepository'
 
 export interface Migration {
@@ -391,6 +392,7 @@ export const MIGRATIONS: Migration[] = [
 
 MIGRATIONS.push(automationMigration)
 MIGRATIONS.push(telemetryBatchMigration)
+MIGRATIONS.push(emailDispatchMigration)
 
 export async function runMigrations(): Promise<{ applied: string[]; alreadyApplied: string[] }> {
   await sql`

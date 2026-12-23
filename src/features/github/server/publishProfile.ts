@@ -30,7 +30,7 @@ export async function publishProfileRequest(request: Request, session: UserSessi
         await assertProfileWriteAllowed(username, profileSlug)
       } catch (error) {
         if (error instanceof ProfileLimitError) {
-          return NextResponse.json({ error: error.message }, { status: 403 })
+          return NextResponse.json({ error: error.message, code: 'profile_limit' }, { status: 403 })
         }
         throw error
       }

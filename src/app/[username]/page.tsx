@@ -81,7 +81,13 @@ export default async function DefaultEditorPage({
   searchParams,
 }: {
   params: Promise<{ username: string }>
-  searchParams: Promise<{ generate?: string; profile?: string; template?: string }>
+  searchParams: Promise<{
+    generate?: string
+    profile?: string
+    template?: string
+    widget?: string
+    source?: string
+  }>
 }) {
   const { username } = await params
   const cleanUsername = username.trim()
@@ -98,10 +104,13 @@ export default async function DefaultEditorPage({
     notFound()
   }
 
-  const { generate, profile, template } = await searchParams
-  if (profile && profile !== 'default') {
-    const query = template ? `?template=${encodeURIComponent(template)}` : ''
-    redirect(`/${cleanUsername}/${profile}${query}`)
+  const { generate, profile, template, widget, source } = await searchParams
+  if (typeof profile === 'string' && profile !== 'default' && /^[a-z\d_-]{1,50}$/i.test(profile)) {
+    const query = new URLSearchParams()
+    for (const [key, value] of Object.entries({ generate, template, widget, source })) {
+      if (typeof value === 'string') query.set(key, value)
+    }
+    redirect(`/${cleanUsername}/${profile}${query.size ? `?${query}` : ''}`)
   }
 
   const autoGenerate = generate === 'true'
@@ -156,7 +165,15 @@ export default async function DefaultEditorPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(profileLd) }}
       />
-      <EditorLayout username={username} profileSlug="default" autoGenerate={autoGenerate} />
+      <EditorLayout
+        key={username}
+        username={username}
+        profileSlug="default"
+        autoGenerate={autoGenerate}
+        template={template}
+        widget={widget}
+        source={source}
+      />
     </>
   )
 }

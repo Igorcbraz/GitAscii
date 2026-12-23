@@ -80,7 +80,7 @@ export function ProPricingSection({
               <p className="font-inter-tight text-body text-bone/80 leading-relaxed max-w-lg mb-6">
                 {t(
                   'landing.pricing.subtitle',
-                  "You built a beautiful README. Now find out who's actually reading it — and never discover a broken widget from a recruiter. Create separate profiles for the AWS Summit, an open source launch, GitHub Sponsors pitch decks. Pay once, own it forever."
+                  'Keep up to ten layouts for work, events or open source. Check publication results and requests to your analytics badge.'
                 )}
               </p>
 
@@ -162,7 +162,9 @@ export function ProPricingSection({
               </span>
               <span className="flex-1 h-px bg-graphite/30" />
               <span className="font-jetbrains-mono text-[9px] uppercase tracking-widest text-ash hidden sm:block">
-                {t('landing.pricing.table_count', '16 FEATURES COMPARED')}
+                {t('landing.pricing.table_count', 'Compare {count} features', {
+                  count: String(LANDING_COMPARISON.length),
+                })}
               </span>
             </div>
 
@@ -217,10 +219,7 @@ export function ProPricingSection({
                 <>
                   <Sparkles className="w-3.5 h-3.5 text-signal-lime" />
                   <span className="font-inter-tight text-[13px] text-bone/70">
-                    {t(
-                      'landing.pricing.bottom_text',
-                      'The only README platform with analytics. Pay $19 once — every new feature ships to you, free, forever.'
-                    )}
+                    {t('landing.pricing.bottom_text', 'One payment for lifetime Pro access.')}
                   </span>
                 </>
               )}

@@ -33,9 +33,6 @@ export const ProPaywallArchitecture: React.FC = () => {
           {t('pro.pricing.arch_badge', '[ RELIABILITY & PRIVACY ASSURANCE ]')}
         </span>
         <span className="flex-1 h-px bg-graphite/30" />
-        <span className="font-jetbrains-mono text-[9px] uppercase tracking-widest text-ash hidden md:block">
-          {t('pro.pricing.arch_latency', 'ZERO DATABASE LOCK-IN · 99.9% UPTIME')}
-        </span>
       </div>
 
       <div className="relative pt-12 pb-4">

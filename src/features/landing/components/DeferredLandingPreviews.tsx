@@ -1,6 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
 import type { LandingMetrics } from '@/constants/metrics'
@@ -153,7 +154,7 @@ export function DeferredFooter() {
   )
 }
 
-function useNearViewport(rootMargin = '2000px 0px', waitForIdle = true) {
+function useNearViewport(rootMargin = '800px 0px', waitForIdle = true) {
   const ref = useRef<HTMLDivElement>(null)
   const [ready, setReady] = useState(false)
 
@@ -214,9 +215,14 @@ export function DeferredTemplatesPreview({ count }: { count: number }) {
             <p className="font-inter-tight text-body text-bone leading-body max-w-xl mx-auto">
               {t(
                 'landing.templates.subtitle',
-                'What you see is exactly what the editor renders on your canvas. Pick any layout preset to instantly load its configured widgets, typography, and color tokens.'
+                'Preview a layout, then customize its widgets, fonts and colors in the visual editor.'
               )}
             </p>
+            <Link prefetch={false} className="text-signal-lime underline" href="/templates">
+              {t('landing.templates.explore_all', 'Browse README templates', {
+                count: String(count),
+              })}
+            </Link>
           </div>
         </section>
       )}
@@ -253,6 +259,9 @@ export function DeferredWidgetsShowcase({ count }: { count: number }) {
                 'Explore widgets in the exact order available in Studio: Featured, GitAscii Native, Thematic Categories, and Community Extensions.'
               )}
             </p>
+            <Link prefetch={false} className="text-signal-lime underline" href="/widgets">
+              {t('landing.navbar.item.widgets', 'GitHub profile widgets')}
+            </Link>
           </div>
         </section>
       )}

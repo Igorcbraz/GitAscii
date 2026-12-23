@@ -1,4 +1,5 @@
 import { AnalyticsProvider } from './interface'
+import { analyticsPagePath, analyticsReferrer } from './route-context'
 import { AnalyticsEvents, ConsentState, UserProperties } from './types'
 
 declare global {
@@ -20,6 +21,8 @@ function cleanPayload(obj: any): any {
 
 export class GoogleAnalyticsProvider implements AnalyticsProvider {
   private isProd: boolean
+  private initialized = false
+  private previousPage: string | undefined
 
   constructor() {
     this.isProd =
@@ -30,7 +33,8 @@ export class GoogleAnalyticsProvider implements AnalyticsProvider {
   }
 
   init() {
-    if (typeof window === 'undefined') return
+    if (typeof window === 'undefined' || this.initialized) return
+    this.initialized = true
 
     if (!window.gtag) {
       window.dataLayer = window.dataLayer || []
@@ -47,6 +51,13 @@ export class GoogleAnalyticsProvider implements AnalyticsProvider {
     })
     const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
     if (gaId && this.isProd) {
+      const url = new URL(window.location.href || '/', window.location.origin)
+      const path = analyticsPagePath(url.pathname, url.searchParams)
+      window.gtag('set', {
+        ...this.pageContext(path),
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      })
       window.gtag('js', new Date())
       window.gtag('config', gaId, { send_page_view: false })
     }
@@ -138,39 +149,43 @@ export class GoogleAnalyticsProvider implements AnalyticsProvider {
     })
   }
 
-  trackPageView(url: string, title?: string) {
+  private pageContext(path: string) {
+    const origin = window.location.origin
+    return {
+      page_path: path,
+      page_location: new URL(path, origin).href,
+      page_referrer:
+        this.previousPage ?? analyticsReferrer(window.document?.referrer ?? '', origin),
+      page_title: path.split('?')[0] === '/editor' ? 'GitAscii Editor' : 'GitAscii',
+    }
+  }
+
+  trackPageView(path: string) {
     if (typeof window === 'undefined') return
     if (!process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) return
 
     if (!this.isProd) {
-      console.log(`[Analytics Dev] PageView: ${url} (${title || 'No Title'})`)
+      console.log(`[Analytics Dev] PageView: ${path}`)
       return
     }
 
-    if (window.gtag) {
-      window.gtag('event', 'page_view', {
-        page_path: url,
-        page_location: new URL(url, window.location.origin).toString(),
-        page_title: title,
-      })
-    }
+    const page = this.pageContext(path)
+    window.gtag?.('set', page)
+    window.gtag?.('event', 'page_view', page)
+    this.previousPage = page.page_location.split('?')[0]
   }
 
   trackError(
     type: 'api_error' | 'generate_failed' | 'widget_error' | 'markdown_error' | 'render_error',
-    error: any,
+    _error: unknown,
     context?: Record<string, any>
   ) {
-    const message = error instanceof Error ? error.message : String(error)
-    const stack = error instanceof Error ? error.stack : undefined
-
-    const payload = {
-      message,
-      stack,
-      ...context,
-    }
-
-    this.track(type, payload as any)
+    const source = context?.context
+    this.track(type, {
+      ...(source === 'window_onerror' || source === 'window_onunhandledrejection'
+        ? { context: source }
+        : {}),
+    } as AnalyticsEvents[typeof type])
   }
 
   updateConsent(consent: ConsentState) {
@@ -190,3 +205,6 @@ export class GoogleAnalyticsProvider implements AnalyticsProvider {
     }
   }
 }
+
+export const analytics: AnalyticsProvider = new GoogleAnalyticsProvider()
+if (typeof window !== 'undefined') analytics.init()

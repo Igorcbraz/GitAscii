@@ -1,10 +1,10 @@
 import { unstable_cache } from 'next/cache'
 
 import { templateList } from '@/data/templatesData'
-import { getStoredProfiles } from '@/features/explore/getCommunityProfiles'
+import { getDirectoryCount } from '@/features/explore/getCommunityProfiles'
 import { getLoggedInUsersCount, getProSocialProof } from '@/features/pro/server/socialProofStore'
 import { getAppInstallations } from '@/lib/githubApp'
-import { API_ENDPOINTS } from '@/services/endpoints'
+import { DEFAULT_REPO_STARS, getRepoStars } from '@/services/repoStars'
 
 import { WIDGET_IDS } from './widgetIds'
 
@@ -24,7 +24,7 @@ export const TEMPLATES_COUNT = templateList?.length || 18
 export const WIDGETS_COUNT = Object.keys(WIDGET_IDS).length || 70
 
 export const DEFAULT_LANDING_METRICS: LandingMetrics = {
-  stars: 173,
+  stars: DEFAULT_REPO_STARS,
   users: 37,
   readmes: 37,
   templates: TEMPLATES_COUNT,
@@ -40,33 +40,26 @@ export const fetchLandingMetrics = unstable_cache(
     let stars = DEFAULT_LANDING_METRICS.stars
     let users = DEFAULT_LANDING_METRICS.users
     let profilesCount = DEFAULT_LANDING_METRICS.profiles
-    let readmes = DEFAULT_LANDING_METRICS.readmes
     let proCustomers = DEFAULT_LANDING_METRICS.proCustomers
     let proUsernames = DEFAULT_LANDING_METRICS.proUsernames
     let loggedInUsers = DEFAULT_LANDING_METRICS.loggedInUsers
 
     try {
-      const [starRes, installations, storedProfiles, socialProofRes, loggedInRes] =
+      const [starRes, installations, directoryCount, socialProofRes, loggedInRes] =
         await Promise.allSettled([
-          fetch(API_ENDPOINTS.GITHUB.GITASCII_REPO, {
-            headers: {
-              'User-Agent': 'GitAscii-App',
-              Accept: 'application/vnd.github.v3+json',
-            },
-            next: { revalidate: 300 },
-            signal: AbortSignal.timeout(3000),
-          }).then((res) => (res.ok ? res.json() : Promise.reject('Not OK'))),
+          getRepoStars(DEFAULT_LANDING_METRICS.stars),
           getAppInstallations(),
-          getStoredProfiles(),
+          getDirectoryCount(),
           getProSocialProof(),
           getLoggedInUsersCount(),
         ])
 
-      if (starRes.status === 'fulfilled' && starRes.value) {
-        const repoData = starRes.value
-        if (typeof repoData?.stargazers_count === 'number' && repoData.stargazers_count > 0) {
-          stars = Math.max(stars, repoData.stargazers_count)
-        }
+      if (
+        starRes.status === 'fulfilled' &&
+        typeof starRes.value === 'number' &&
+        starRes.value > 0
+      ) {
+        stars = Math.max(stars, starRes.value)
       }
 
       if (
@@ -77,12 +70,8 @@ export const fetchLandingMetrics = unstable_cache(
         users = Math.max(users, installations.value.length)
       }
 
-      if (storedProfiles.status === 'fulfilled' && Array.isArray(storedProfiles.value)) {
-        profilesCount = Math.max(profilesCount, storedProfiles.value.length)
-        readmes = Math.max(readmes, profilesCount)
-        if (users < profilesCount) {
-          users = profilesCount
-        }
+      if (directoryCount.status === 'fulfilled' && directoryCount.value !== null) {
+        profilesCount = directoryCount.value
       }
 
       if (socialProofRes.status === 'fulfilled') {
@@ -101,7 +90,7 @@ export const fetchLandingMetrics = unstable_cache(
     return {
       stars,
       users,
-      readmes,
+      readmes: profilesCount,
       templates: TEMPLATES_COUNT,
       widgets: WIDGETS_COUNT,
       profiles: profilesCount,

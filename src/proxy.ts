@@ -12,6 +12,18 @@ export function proxy(request: NextRequest) {
   }
 
   const pathname = request.nextUrl.pathname
+  // These are not profile routes. Skip dynamic metadata and editor rendering
+  // for common automated requests without intercepting valid usernames.
+  if (
+    /^\/(?:\.git(?:\/|$)|\.env(?:\.[\w.-]+)?$|(?:gcp-service-account|service-account|composer|package-lock)\.json$|(?:wp-login|xmlrpc|phpinfo)\.php$)/i.test(
+      pathname
+    )
+  ) {
+    return new NextResponse(null, {
+      status: 404,
+      headers: { 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex' },
+    })
+  }
   const lang = request.nextUrl.searchParams.get('lang')
 
   const requestHeaders = new Headers(request.headers)

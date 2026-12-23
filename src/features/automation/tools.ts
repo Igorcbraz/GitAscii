@@ -146,8 +146,15 @@ export function createAutomationServer(actor: Actor) {
           for (const required of requiredScopes) requireScope(actor, required)
           if (pro) await requirePro(actor)
           const result = await handler(args as z.infer<z.ZodObject<S>>)
+          const output = JSON.stringify(result)
+          console.info('[MCP] Tool usage', {
+            tool: name,
+            outcome: name === 'publish_draft' ? result.status : 'succeeded',
+            durationMs: Date.now() - startedAt,
+            outputBytes: Buffer.byteLength(output),
+          })
           return {
-            content: [{ type: 'text' as const, text: JSON.stringify(result) }],
+            content: [{ type: 'text' as const, text: output }],
             structuredContent: result,
           }
         } catch (error) {
@@ -155,9 +162,9 @@ export function createAutomationServer(actor: Actor) {
             error instanceof z.ZodError
               ? { code: 'INVALID_INPUT', message: error.issues.map((i) => i.message).join('; ') }
               : publicError(error)
-          console.warn('[MCP] Tool failed', {
+          console.warn('[MCP] Tool usage', {
             tool: name,
-            connectionId: actor.connectionId,
+            outcome: 'failed',
             code: result.code,
             durationMs: Date.now() - startedAt,
           })

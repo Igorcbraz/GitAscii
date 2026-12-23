@@ -2,28 +2,28 @@ import type { Metadata } from 'next'
 
 import { APP_URL } from '@/constants'
 
+const title = 'GitHub Profile README Widgets & Live SVGs'
+const description =
+  'Preview GitHub stats, streak counters, top languages and themed SVG widgets with your GitHub username. Copy Markdown or customize each widget in GitAscii.'
+
 export const metadata: Metadata = {
-  title: 'GitHub Profile Widgets & SVGs',
-  description:
-    'Dynamic SVG widgets for GitHub profile READMEs: live stats, streak counters, top languages, and ASCII art banners.',
-  keywords: [
-    'GitHub profile widgets',
-    'GitHub stats widget SVG',
-    'GitHub streak counter',
-    'GitHub top languages card',
-    'ASCII art generator for GitHub',
-    'Dynamic SVG badges README',
-  ],
+  title,
+  description,
   alternates: {
     canonical: `${APP_URL}/widgets`,
   },
   openGraph: {
-    title: 'Free GitHub Profile Widgets & Dynamic SVGs Showcase | GitAscii',
-    description:
-      'Live SVG stats, streak counters, language charts, and ASCII art widgets for GitHub READMEs. Open source & zero build step.',
+    title: `${title} | GitAscii`,
+    description,
     url: `${APP_URL}/widgets`,
     siteName: 'GitAscii',
     type: 'website',
+    images: [{ url: `${APP_URL}/opengraph-image`, width: 1200, height: 630, alt: title }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${title} | GitAscii`,
+    description,
   },
 }
 

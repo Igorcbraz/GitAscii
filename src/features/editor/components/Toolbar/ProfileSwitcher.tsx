@@ -156,7 +156,7 @@ export function ProfileSwitcher({
   if (!isProUser) {
     return (
       <Link
-        href="/pro"
+        href="/pro/profiles"
         className="group inline-flex items-center gap-1.5 px-2 h-[30px] rounded-xs bg-transparent hover:bg-white/5 border border-transparent hover:border-graphite/40 transition-all duration-150 cursor-pointer select-none"
         title={t(
           'editor.profile_switcher.pro_only_tooltip',

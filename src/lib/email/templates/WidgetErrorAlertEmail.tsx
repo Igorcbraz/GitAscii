@@ -18,7 +18,7 @@ export function WidgetErrorAlertEmail({
 }: WidgetErrorAlertEmailPayload) {
   const t = getEmailTranslator(locale)
   const baseUrl = getAppBaseUrl()
-  const targetUrl = dashboardUrl || `${baseUrl}/pro/errors`
+  const targetUrl = dashboardUrl || `${baseUrl}/pro/health`
 
   return (
     <EmailLayout

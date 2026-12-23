@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 
+import { EXTERNAL_LINKS } from '@/constants/links'
 import { useI18n } from '@/i18n'
 
 interface Connection {
@@ -90,7 +91,7 @@ export function ConnectionsPanel({
         </header>
         <section aria-labelledby="connect-heading" className="space-y-5">
           <h2 id="connect-heading" className="text-subheading font-semibold">
-            {t('automation.connections.connect', 'Connect an assistant')}
+            {t('automation.connections.connect_mcp', 'Connect an AI assistant via MCP')}
           </h2>
           {!enabled && (
             <p role="status" className="text-ash">
@@ -102,7 +103,7 @@ export function ConnectionsPanel({
           )}
           <label className="block space-y-2">
             <span className="text-sm text-ash">
-              {t('automation.connections.url', 'Server URL')}
+              {t('automation.connections.mcp_url', 'MCP server URL')}
             </span>
             <input
               readOnly
@@ -155,6 +156,12 @@ export function ConnectionsPanel({
               'In the editor, use Shared draft to save changes for your assistant or load its changes. Saving a draft does not publish to GitHub.'
             )}
           </p>
+          <Link
+            href={`${EXTERNAL_LINKS.GITHUB_REPO}/blob/dev/docs/mcp.md`}
+            className="inline-block text-sm text-signal-lime underline underline-offset-4"
+          >
+            {t('automation.connections.mcp_guide', 'MCP setup and supported operations')}
+          </Link>
         </section>
         <section aria-labelledby="apps-heading" className="border-t border-graphite pt-8">
           <h2 id="apps-heading" className="mb-5 text-subheading font-semibold">

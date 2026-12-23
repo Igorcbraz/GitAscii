@@ -1,18 +1,21 @@
 'use client'
 
 import { AlertCircle, ArrowRight, Grid, Monitor, Sliders, Sparkles, Terminal } from 'lucide-react'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 import KineticGrid from '@/components/ui/kinetic-grid'
-import { createConfiguration } from '@/engine/core/TemplateRenderer'
+import { createConfiguration, TEMPLATE_PRESETS } from '@/engine/core/TemplateRenderer'
 import { generateBestProfile } from '@/engine/generate/profileAnalyzer'
 import type { NormalizedGitHubData, SavedConfiguration } from '@/engine/types'
 import { getMockGitHubData } from '@/features/github/api/mockProfile'
 import { EditorMascot } from '@/features/mascot'
 import { useI18n } from '@/i18n'
+import { analytics } from '@/lib/analytics'
+import type { AnalyticsEvents } from '@/lib/analytics/types'
 import { API_ENDPOINTS } from '@/services/endpoints'
 import { safeStorage } from '@/utils/storage'
 
+import { WIDGET_CATALOG } from '../config/widgets'
 import { useEditorStore } from '../store/editorStore'
 import { useViewModeStore } from '../store/viewModeStore'
 import { calculateFitZoom, getCanvasContainerWidth } from '../utils/canvasZoom'
@@ -34,6 +37,9 @@ interface EditorLayoutProps {
   profileSlug?: string
   autoGenerate?: boolean
   embedded?: boolean
+  template?: string
+  widget?: string
+  source?: string
 }
 
 export function EditorLayout({
@@ -41,14 +47,19 @@ export function EditorLayout({
   profileSlug = 'default',
   autoGenerate = false,
   embedded = false,
+  template,
+  widget,
+  source,
 }: EditorLayoutProps) {
-  const { t } = useI18n()
+  const { t, language } = useI18n()
   const initEditor = useEditorStore((state) => state.initEditor)
   const hasConfig = useEditorStore((state) => Boolean(state.config))
+  const hasWidgets = useEditorStore((state) => Boolean(state.config?.widgets.length))
   const setSession = useEditorStore((state) => state.setSession)
   const session = useEditorStore((state) => state.session)
   const activeMobilePanel = useEditorStore((state) => state.activeMobilePanel)
   const setActiveMobilePanel = useEditorStore((state) => state.setActiveMobilePanel)
+  const setActiveTab = useEditorStore((state) => state.setActiveTab)
   const viewMode = useViewModeStore((state) => state.viewMode)
   const showPreviewNudge = useViewModeStore((state) => state.showPreviewNudge)
   const dismissPreviewNudge = useViewModeStore((state) => state.dismissPreviewNudge)
@@ -58,6 +69,23 @@ export function EditorLayout({
   const [reloadKey, setReloadKey] = useState(0)
   const [showOnboarding, setShowOnboarding] = useState(false)
   const [githubData, setGithubData] = useState<NormalizedGitHubData | null>(null)
+  const visited = useRef<string | undefined>(undefined)
+  const appliedIntent = useRef<string | undefined>(undefined)
+  const templateId =
+    typeof template === 'string' && Object.hasOwn(TEMPLATE_PRESETS, template) ? template : undefined
+  const widgetId = WIDGET_CATALOG.find((item) => item.id === widget)?.id
+
+  useEffect(() => {
+    if (embedded) return
+    const route = `${username}/${profileSlug}`
+    if (visited.current === route) return
+    visited.current = route
+    const entry: AnalyticsEvents['editor_opened']['source'] =
+      source === 'hero' || source === 'templates_gallery' || source === 'widgets_gallery'
+        ? source
+        : 'direct'
+    analytics.track('editor_opened', { source: entry })
+  }, [embedded, profileSlug, source, username])
 
   useEffect(() => {
     if (!showPreviewNudge) return
@@ -98,6 +126,8 @@ export function EditorLayout({
 
   useEffect(() => {
     let isMounted = true
+    const controller = new AbortController()
+    let failureReason: AnalyticsEvents['editor_load_failed']['reason'] = 'request_failed'
 
     async function loadData() {
       try {
@@ -130,7 +160,7 @@ export function EditorLayout({
 
         setStep('session', 'active')
         try {
-          const sessionRes = await fetch(API_ENDPOINTS.AUTH.SESSION)
+          const sessionRes = await fetch(API_ENDPOINTS.AUTH.SESSION, { signal: controller.signal })
           if (sessionRes.ok) {
             const sessionData = await sessionRes.json()
             if (isMounted) {
@@ -147,12 +177,16 @@ export function EditorLayout({
             setStep('session', 'done', t('editor.loading.unauthenticated', 'Unauthenticated'))
           }
         } catch (e) {
+          if (controller.signal.aborted) return
           console.warn('Failed to fetch session', e)
           setStep('session', 'done', t('editor.loading.unauthenticated', 'Unauthenticated'))
         }
 
         setStep('github', 'active', `api.github.com/users/${username}`)
-        const res = await fetch(API_ENDPOINTS.GITHUB.PROFILE(username))
+        if (!isMounted) return
+        const res = await fetch(API_ENDPOINTS.GITHUB.PROFILE(username), {
+          signal: controller.signal,
+        })
         let data: NormalizedGitHubData | null = null
         const resContentType = res.headers.get('content-type') || ''
 
@@ -189,6 +223,7 @@ export function EditorLayout({
               res.status === 404 ||
               errMsg.toLowerCase().includes('not found') ||
               errMsg.toLowerCase().includes('não encontrado')
+            if (notFoundStatus) failureReason = 'profile_not_found'
 
             if (isMounted) {
               setIsNotFound(notFoundStatus)
@@ -208,11 +243,15 @@ export function EditorLayout({
         let initialConfig: SavedConfiguration | null = null
 
         const storageKey = `gitascii_${data.user.id}_${profileSlug}`
-        const savedDraft = safeStorage.getItem(storageKey)
+        const savedDraft =
+          safeStorage.getItem(storageKey) ??
+          safeStorage.getItem(`gitascii_offline_${username.toLowerCase()}_${profileSlug}`)
 
         let serverConfig: SavedConfiguration | null = null
         try {
-          const configRes = await fetch(API_ENDPOINTS.CONFIG.GET(username, profileSlug))
+          const configRes = await fetch(API_ENDPOINTS.CONFIG.GET(username, profileSlug), {
+            signal: controller.signal,
+          })
           const contentType = configRes.headers.get('content-type') || ''
           if (configRes.ok && contentType.includes('application/json')) {
             serverConfig = await configRes.json()
@@ -266,12 +305,52 @@ export function EditorLayout({
         if (isMounted) {
           setStep('editor', 'done', t('editor.loading.ready', 'Ready'))
           await new Promise((r) => setTimeout(r, 180))
+          if (!isMounted) return
+
+          const intent = `${username}/${profileSlug}:${templateId ?? ''}:${widgetId ?? ''}`
+          const launch = !embedded && (templateId || widgetId) && appliedIntent.current !== intent
+          const replaceLayout =
+            launch &&
+            templateId &&
+            (!(savedDraft || serverConfig) ||
+              window.confirm(
+                t(
+                  'gallery.replace_layout',
+                  'Replace the current editor layout with this template? Your published README will stay unchanged.'
+                )
+              ))
+          if (launch && !initialConfig) {
+            initialConfig = createConfiguration(
+              data.user.id,
+              username,
+              'blank',
+              profileSlug,
+              undefined,
+              data
+            )
+          }
 
           if (initialConfig) {
-            initialConfig.username = username
-            initialConfig.githubId = data.user.id
-            initialConfig.profileSlug = profileSlug
-            initEditor(initialConfig, data)
+            initEditor({ ...initialConfig, username, githubId: data.user.id, profileSlug }, data, {
+              publishedConfig: serverConfig,
+              trackFunnel: !embedded,
+            })
+            if (launch) {
+              const editor = useEditorStore.getState()
+              if (templateId && replaceLayout)
+                editor.applyTemplate(templateId, source === 'templates_gallery' ? source : 'editor')
+              if (widgetId)
+                editor.addWidget(
+                  widgetId,
+                  undefined,
+                  source === 'widgets_gallery' ? source : 'editor'
+                )
+              appliedIntent.current = intent
+              const location = new URL(window.location.href)
+              for (const field of ['template', 'widget', 'source'])
+                location.searchParams.delete(field)
+              window.history.replaceState(null, '', location)
+            }
             setLoading(false)
           } else {
             setGithubData(data)
@@ -293,6 +372,7 @@ export function EditorLayout({
           return
         }
         if (isMounted) {
+          analytics.track('editor_load_failed', { reason: failureReason })
           setError(
             err instanceof Error
               ? err.message
@@ -307,8 +387,22 @@ export function EditorLayout({
 
     return () => {
       isMounted = false
+      controller.abort()
     }
-  }, [username, profileSlug, autoGenerate, embedded, reloadKey, initEditor, setSession, setStep, t])
+  }, [
+    username,
+    profileSlug,
+    autoGenerate,
+    embedded,
+    reloadKey,
+    initEditor,
+    setSession,
+    setStep,
+    source,
+    t,
+    templateId,
+    widgetId,
+  ])
 
   const handleStartBlank = useCallback(() => {
     const fallbackData: NormalizedGitHubData = {
@@ -344,11 +438,12 @@ export function EditorLayout({
       fallbackData
     )
 
-    initEditor(blankConfig, fallbackData)
+    initEditor(blankConfig, fallbackData, { trackFunnel: !embedded })
+    if (!embedded) analytics.track('editor_recovery', { action: 'blank' })
     setError(null)
     setIsNotFound(false)
     setShowOnboarding(false)
-  }, [username, profileSlug, initEditor])
+  }, [username, profileSlug, initEditor, embedded])
 
   useEffect(() => {
     if (embedded) return
@@ -429,7 +524,13 @@ export function EditorLayout({
                   const config = generateBestProfile(githubData)
                   config.username = username
                   config.profileSlug = profileSlug
-                  initEditor(config, githubData)
+                  initEditor(config, githubData, { trackFunnel: !embedded })
+                  if (!embedded) {
+                    analytics.track('template_selected', {
+                      template: config.templateId,
+                      source: 'onboarding',
+                    })
+                  }
                   setShowOnboarding(false)
                 }}
                 className="group relative w-full flex items-center gap-5 px-6 py-5 bg-signal-lime text-black rounded-sm shadow-[0_0_20px_rgba(197,255,74,0.3)] hover:shadow-[0_0_32px_rgba(197,255,74,0.55)] hover:brightness-105 hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 cursor-pointer text-left"
@@ -466,7 +567,7 @@ export function EditorLayout({
                   )
                   config.username = username
                   config.profileSlug = profileSlug
-                  initEditor(config, githubData)
+                  initEditor(config, githubData, { trackFunnel: !embedded })
                   setShowOnboarding(false)
                 }}
                 className="group relative w-full flex items-center gap-5 px-6 py-5 bg-onyx border border-graphite hover:border-signal-lime/40 hover:bg-iron rounded-sm transition-all duration-300 cursor-pointer text-left"
@@ -509,6 +610,8 @@ export function EditorLayout({
         errorMessage={error}
         isNotFound={isNotFound}
         onRetry={() => {
+          analytics.track('editor_recovery', { action: 'retry' })
+          setLoading(true)
           setError(null)
           setIsNotFound(false)
           setReloadKey((k) => k + 1)
@@ -560,7 +663,10 @@ export function EditorLayout({
             {!session && (
               <button
                 onClick={() => {
-                  window.location.href = API_ENDPOINTS.AUTH.LOGIN(`/${username}`)
+                  useEditorStore.getState().saveLocalDraft()
+                  const returnPath =
+                    profileSlug === 'default' ? `/${username}` : `/${username}/${profileSlug}`
+                  window.location.href = API_ENDPOINTS.AUTH.LOGIN(returnPath)
                 }}
                 className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-signal-lime text-black font-bold text-caption uppercase tracking-wider glow-lime hover:brightness-110 cursor-pointer transition-all"
               >
@@ -605,6 +711,24 @@ export function EditorLayout({
               className={`${activeMobilePanel === 'canvas' ? 'flex' : 'hidden'} lg:flex flex-col flex-1 h-full relative overflow-hidden`}
             >
               <SVGCanvas />
+              {!embedded && !hasWidgets && (
+                <div className="pointer-events-none absolute inset-x-0 top-24 flex justify-center px-4">
+                  <button
+                    type="button"
+                    className="pointer-events-auto inline-flex cursor-pointer items-center gap-2 rounded-xs border border-signal-lime/50 bg-onyx px-4 py-2 text-note font-medium text-signal-lime hover:bg-graphite"
+                    onClick={() => {
+                      setActiveTab('widgets')
+                      setActiveMobilePanel('widgets')
+                      window.requestAnimationFrame(() =>
+                        document.getElementById('editor-widget-search')?.focus()
+                      )
+                    }}
+                  >
+                    <Grid size={14} />
+                    {language === 'pt' ? 'Encontrar um widget' : 'Find a widget'}
+                  </button>
+                </div>
+              )}
               <CanvasStatusBar />
             </div>
             <div

@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronDown, Layers, LogOut, Smile, User, Zap } from 'lucide-react'
+import { ChevronDown, Layers, LogOut, Plug, Smile, User, Zap } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -262,8 +262,8 @@ export function UserMenuDropdown({
             onClick={() => setIsOpen(false)}
             className="flex items-center gap-2.5 rounded-sm px-2.5 py-2 text-xs font-medium text-chalk hover:bg-onyx hover:text-signal-lime"
           >
-            <Layers className="size-3 shrink-0" aria-hidden="true" />
-            {t('automation.connections.title', 'Connected apps')}
+            <Plug className="size-3 shrink-0" aria-hidden="true" />
+            {t('automation.connections.menu', 'Connected apps & MCP')}
           </Link>
 
           {!isEditor && (

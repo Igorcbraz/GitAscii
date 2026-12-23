@@ -13,9 +13,10 @@ interface EmailLogsTableProps {
   emails: ProEmailLogRecord[]
   canSendTest: boolean
   recipientEmail: string
-  isFallback: boolean
-  deliveryRate: number
-  sentDigestCount: number
+  emailProviderAvailable: boolean
+  recipientSuppressed: boolean
+  acceptedCount: number
+  testDigestCount: number
   onSendTest: () => void
   onSelectEmail: (email: ProEmailLogRecord) => void
 }
@@ -24,9 +25,10 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
   emails,
   canSendTest,
   recipientEmail,
-  isFallback,
-  deliveryRate,
-  sentDigestCount,
+  emailProviderAvailable,
+  recipientSuppressed,
+  acceptedCount,
+  testDigestCount,
   onSendTest,
   onSelectEmail,
 }) => {
@@ -44,31 +46,31 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.05] rounded overflow-hidden border border-white/[0.05]">
         {[
           {
-            label: t('pro.emails.total_dispatched', 'Total Dispatched'),
+            label: t('pro.emails.attempts', 'Log entries'),
             value: String(emails.length),
             sub: t('pro.emails.audit_log', 'Audit Log'),
             subColor: 'text-[#7a7a7a]',
           },
           {
-            label: t('pro.emails.delivery_sla', 'Delivery SLA'),
-            value: `${deliveryRate}%`,
+            label: t('pro.emails.accepted', 'Accepted'),
+            value: String(acceptedCount),
             sub: t('pro.emails.resend_provider', 'Resend Provider'),
             subColor: 'text-emerald-400',
             valueColor: 'text-emerald-400',
           },
           {
-            label: t('pro.emails.digest_quota', 'Digest Quota'),
-            value: `${sentDigestCount} / 3`,
-            sub: t('pro.emails.weekly_schedule', 'Weekly Schedule'),
+            label: t('pro.emails.test_digest_quota', 'Test digest quota'),
+            value: `${testDigestCount} / 3`,
+            sub: t('pro.emails.test_digest_window', '90-day limit'),
             subColor: 'text-[#7a7a7a]',
             valueColor: 'text-[#c5ff4a]',
           },
           {
-            label: t('pro.emails.destination_integrity', 'Destination Integrity'),
-            value: isFallback
-              ? t('pro.emails.fallback_label', 'Fallback')
-              : t('pro.emails.verified_label', 'Verified'),
-            sub: 'DKIM & SPF',
+            label: t('pro.emails.sending_label', 'Sending'),
+            value: emailProviderAvailable
+              ? t('pro.emails.configured', 'Configured')
+              : t('pro.emails.unavailable', 'Unavailable'),
+            sub: 'Resend',
             subColor: 'text-[#7a7a7a]',
           },
         ].map(({ label, value, sub, subColor, valueColor }) => (
@@ -89,31 +91,21 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
           <span className="font-mono text-xs text-[#c5ff4a] truncate max-w-xs">
             {recipientEmail || '—'}
           </span>
-          {isFallback ? (
+          {recipientSuppressed ? (
             <ProBadge variant="muted" size="sm">
-              {t('pro.emails.github_fallback', 'GitHub Fallback')}
+              {t('pro.emails.unsubscribed', 'Unsubscribed')}
             </ProBadge>
-          ) : (
-            <ProBadge variant="emerald" size="sm">
-              {t('pro.emails.verified_inbox', 'Verified Inbox')}
-            </ProBadge>
-          )}
-          {!canSendTest && (
+          ) : null}
+          {testDigestCount >= 3 && (
             <span className="text-[10px] font-mono text-emerald-400/90 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
               {t('pro.emails.quota_reached', 'Quota 3/3')}
             </span>
           )}
         </div>
         <p className="text-[11px] text-[#5a5a5a] shrink-0 hidden sm:block">
-          {isFallback
-            ? t(
-                'pro.emails.fallback_desc',
-                'No verified primary email found. Dispatching to GitHub proxy.'
-              )
-            : t(
-                'pro.emails.verified_desc',
-                'Weekly digests and failure alerts go to this address.'
-              )}
+          {recipientEmail
+            ? t('pro.emails.recipient_use', 'Failure alerts and test digests use this address.')
+            : t('pro.emails.recipient_required', 'Add a recipient in the email settings.')}
         </p>
       </div>
 
@@ -122,8 +114,8 @@ export const EmailLogsTable: React.FC<EmailLogsTableProps> = ({
           icon={<Mail className="w-6 h-6" />}
           title={t('pro.emails.empty_title', 'No Email Logs Recorded')}
           description={t(
-            'pro.emails.empty_desc',
-            'When transactional alerts, widget failure notices, or weekly digests are dispatched, they will be cataloged here with delivery timestamps.'
+            'pro.emails.empty_history',
+            'Widget alerts and test digest attempts appear here.'
           )}
           actionLabel={canSendTest ? t('pro.emails.send_test_btn', 'Send Test Digest') : undefined}
           onAction={canSendTest ? onSendTest : undefined}

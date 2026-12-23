@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { APP_URL, COMPETITORS_MAP } from '@/constants'
+import { APP_URL, COMPETITORS_MAP, EXTERNAL_LINKS } from '@/constants'
 import { CompetitorDetailClient } from '@/features/vs/CompetitorDetailClient'
 
 export const dynamicParams = false
@@ -22,7 +22,7 @@ export async function generateMetadata({
   const url = `${APP_URL}/vs/${competitor}`
 
   return {
-    title: `${data.title} | GitAscii`,
+    title: { absolute: data.title },
     description: data.description,
     keywords: [
       `GitAscii vs ${data.name}`,
@@ -33,11 +33,26 @@ export async function generateMetadata({
       canonical: url,
     },
     openGraph: {
-      title: `${data.title} | GitAscii`,
+      title: data.title,
       description: data.description,
       url,
       siteName: 'GitAscii',
       type: 'website',
+      images: [
+        {
+          url: EXTERNAL_LINKS.DEFAULT_APP_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: data.title,
+          type: 'image/png',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: data.title,
+      description: data.description,
+      images: [EXTERNAL_LINKS.DEFAULT_APP_OG_IMAGE],
     },
   }
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 import { useToast } from '@/components/ui/toast'
 import { PRO_PLAN_TIERS } from '@/constants'
@@ -11,6 +11,7 @@ import { analytics } from '@/lib/analytics'
 import { getGAIdentifiers, trackCheckoutIntent } from '@/lib/analytics/commerce'
 import { API_ENDPOINTS } from '@/services/endpoints'
 
+import { checkoutPath } from '../utils/checkoutPath'
 import { CheckoutFeedback } from './CheckoutFeedback'
 import { ProPaywall } from './ProPaywall'
 import { ProPaywallSkeleton } from './ProSkeleton'
@@ -34,47 +35,79 @@ interface SocialProofState {
   usernames: string[]
 }
 
+function hasProAccess(session: UserSessionState | null) {
+  return Boolean(
+    session?.username && (session.isPro || (session.tier && session.tier !== PRO_PLAN_TIERS.FREE))
+  )
+}
+
+async function loadSession(signal?: AbortSignal): Promise<UserSessionState | null> {
+  try {
+    const response = await fetch(API_ENDPOINTS.AUTH.SESSION, { cache: 'no-store', signal })
+    if (!response.ok) return null
+    const data = await response.json()
+    return data.session ?? null
+  } catch {
+    return null
+  }
+}
+
 export const ProAuthGuard: React.FC<ProAuthGuardProps> = ({ children, loadingFallback }) => {
-  const pathname = usePathname() || '/pro'
+  const pathname = checkoutPath(usePathname())
   const [loading, setLoading] = useState(true)
   const [session, setSession] = useState<UserSessionState | null>(null)
   const [isUpgrading, setIsUpgrading] = useState(false)
   const [showCheckoutFeedback, setShowCheckoutFeedback] = useState(false)
-  const { t } = useI18n()
+  const [confirmationPending, setConfirmationPending] = useState(false)
+  const [confirming, setConfirming] = useState(false)
+  const [confirmationAttempt, setConfirmationAttempt] = useState(0)
+  const checkoutInFlight = useRef(false)
+  const handledCancellation = useRef(false)
+  const { t, language } = useI18n()
+  const isPortuguese = language === 'pt'
   const { error: showError } = useToast()
-  const upgradeSuccess = false
   const [socialProof, setSocialProof] = useState<SocialProofState>({ count: 0, usernames: [] })
 
-  const checkAuth = async () => {
-    try {
-      const res = await fetch(API_ENDPOINTS.AUTH.SESSION, {
-        headers: { 'Cache-Control': 'no-cache' },
-      })
-      if (res.ok) {
-        const data = await res.json()
-        setSession(data.session || data)
-      } else {
-        setSession(null)
-      }
-    } catch {
-      setSession(null)
-    } finally {
+  useEffect(() => {
+    const controller = new AbortController()
+    let retry: number | undefined
+    const checkoutReturn = new URLSearchParams(window.location.search).get('checkout')
+    const confirmAccess = checkoutReturn === 'success'
+    setConfirmationPending(confirmAccess)
+    setConfirming(confirmAccess)
+
+    const check = async (attempt = 0) => {
+      const next = await loadSession(controller.signal)
+      if (controller.signal.aborted) return
+      setSession(next)
       setLoading(false)
-    }
-  }
-
-  useEffect(() => {
-    void checkAuth()
-  }, [])
-
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('checkout') === 'cancelled') {
-      try {
-        if (sessionStorage.getItem('gitascii:checkout:cancelled') === 'handled') return
-        sessionStorage.setItem('gitascii:checkout:cancelled', 'handled')
-      } catch {
-        // Tracking still works when storage is unavailable.
+      if (!confirmAccess) return
+      if (hasProAccess(next)) {
+        setConfirmationPending(false)
+        setConfirming(false)
+        const location = new URL(window.location.href)
+        location.searchParams.delete('checkout')
+        window.history.replaceState(null, '', location)
+        window.dispatchEvent(new Event('gitascii:pro-upgrade'))
+      } else if (attempt < 7 && next?.username) {
+        retry = window.setTimeout(() => void check(attempt + 1), 1500)
+      } else {
+        setConfirming(false)
       }
+    }
+    void check()
+    return () => {
+      controller.abort()
+      window.clearTimeout(retry)
+    }
+  }, [pathname, confirmationAttempt])
+
+  useEffect(() => {
+    const location = new URL(window.location.href)
+    if (location.searchParams.get('checkout') === 'cancelled' && !handledCancellation.current) {
+      handledCancellation.current = true
+      location.searchParams.delete('checkout')
+      window.history.replaceState(null, '', location)
       analytics.track('checkout_cancelled', { checkout_provider: 'stripe', entry_point: pathname })
       setShowCheckoutFeedback(true)
     }
@@ -88,43 +121,68 @@ export const ProAuthGuard: React.FC<ProAuthGuardProps> = ({ children, loadingFal
   }, [])
 
   const handleUpgradeToPro = async () => {
+    if (checkoutInFlight.current || confirmationPending) return
+    checkoutInFlight.current = true
+    setIsUpgrading(true)
     trackCheckoutIntent()
-    if (!session || !session.username) {
+    if (!session?.username) {
       window.location.href = API_ENDPOINTS.AUTH.LOGIN(pathname)
       return
     }
 
+    let redirecting = false
+    let stage: 'create_session' | 'redirect' = 'create_session'
     try {
-      setIsUpgrading(true)
       const identifiers = await getGAIdentifiers()
       const res = await fetch(API_ENDPOINTS.PRO.SUBSCRIBE, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(identifiers),
+        body: JSON.stringify({ ...identifiers, return_path: pathname }),
+        signal: AbortSignal.timeout(30000),
       })
-      const data = await res.json()
+      const data = await res.json().catch(() => null)
 
-      if (res.ok && data?.checkoutUrl) {
+      if (res.status === 401) {
+        window.location.href = API_ENDPOINTS.AUTH.LOGIN(pathname)
+        redirecting = true
+        return
+      }
+      if (res.status === 409 && data?.code === 'already_pro') {
+        const next = await loadSession()
+        if (hasProAccess(next)) {
+          setSession(next)
+          window.dispatchEvent(new Event('gitascii:pro-upgrade'))
+          return
+        }
+      }
+
+      if (res.ok && typeof data?.checkoutUrl === 'string') {
+        stage = 'redirect'
+        const checkoutUrl = new URL(data.checkoutUrl)
+        if (checkoutUrl.protocol !== 'https:' || checkoutUrl.username || checkoutUrl.password) {
+          throw new Error('Invalid checkout URL')
+        }
         const provider = data.checkoutProvider === 'stripe' ? 'stripe' : 'external'
         await analytics.trackBeforeNavigation('checkout_opened', {
           checkout_provider: provider,
           entry_point: pathname,
         })
-        try {
-          sessionStorage.removeItem('gitascii:checkout:cancelled')
-        } catch {}
-        window.location.href = data.checkoutUrl
+        window.location.href = checkoutUrl.href
+        redirecting = true
         return
       }
 
       analytics.track('checkout_error', { stage: 'create_session', status_code: res.status })
       showError(t('pro.checkout.error', 'Unable to open checkout. Please try again.'))
-      setIsUpgrading(false)
     } catch (err) {
       console.error('Upgrade error:', err)
-      analytics.track('checkout_error', { stage: 'create_session' })
+      analytics.track('checkout_error', { stage })
       showError(t('pro.checkout.error', 'Unable to open checkout. Please try again.'))
-      setIsUpgrading(false)
+    } finally {
+      if (!redirecting) {
+        checkoutInFlight.current = false
+        setIsUpgrading(false)
+      }
     }
   }
 
@@ -132,13 +190,48 @@ export const ProAuthGuard: React.FC<ProAuthGuardProps> = ({ children, loadingFal
     return <>{loadingFallback ?? <ProPaywallSkeleton />}</>
   }
 
-  if (!session?.username || (!session.isPro && session.tier === PRO_PLAN_TIERS.FREE)) {
+  if (!hasProAccess(session)) {
     return (
       <>
+        {confirmationPending && (
+          <div
+            role="status"
+            className="flex shrink-0 flex-wrap items-center gap-3 border-b border-graphite bg-onyx px-4 py-3 text-note text-pearl"
+          >
+            <span>
+              {confirming
+                ? isPortuguese
+                  ? 'Confirmando acesso ao Pro…'
+                  : 'Confirming Pro access…'
+                : isPortuguese
+                  ? 'O acesso ao Pro ainda está pendente.'
+                  : 'Pro access is still pending.'}
+            </span>
+            {!confirming && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (!session?.username) {
+                    window.location.href = API_ENDPOINTS.AUTH.LOGIN(`${pathname}?checkout=success`)
+                    return
+                  }
+                  setConfirmationAttempt((attempt) => attempt + 1)
+                }}
+                className="cursor-pointer text-signal-lime underline underline-offset-2"
+              >
+                {session?.username
+                  ? t('pro.overview.retry', 'Retry')
+                  : t('pro.guard.connect_github', 'Connect with GitHub')}
+              </button>
+            )}
+          </div>
+        )}
         <ProPaywall
           username={session?.username}
           isUpgrading={isUpgrading}
-          upgradeSuccess={upgradeSuccess}
+          upgradeSuccess={false}
+          checkoutPending={confirmationPending}
+          contextPath={pathname}
           onUpgrade={handleUpgradeToPro}
           proCustomers={socialProof.count}
           proUsernames={socialProof.usernames}

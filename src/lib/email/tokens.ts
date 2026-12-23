@@ -4,11 +4,11 @@ import { getAppBaseUrl } from './client'
 import type { UnsubscribeTokenPayload } from './types'
 
 function getSigningSecret(): string {
-  return (
-    process.env.SESSION_SECRET ||
-    process.env.EMAIL_TOKEN_SECRET ||
-    'gitascii-email-token-secret-fallback-key-min-32chars'
-  )
+  const configured = process.env.SESSION_SECRET?.trim() || process.env.EMAIL_TOKEN_SECRET?.trim()
+  if (configured) return configured
+  if (process.env.NODE_ENV === 'production')
+    throw new Error('Email token signing secret is required')
+  return 'gitascii-email-token-secret-fallback-key-min-32chars'
 }
 
 export function createUnsubscribeToken(email: string, username: string): string {

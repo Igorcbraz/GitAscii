@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
+import { renderSvg } from '@/engine/core/SVGEngine'
 import { createConfiguration, TEMPLATE_PRESETS } from '@/engine/core/TemplateRenderer'
+import { FEATURED_WIDGET_IDS } from '@/features/editor/config/widgets'
 import { createEditorStore } from '@/features/editor/store/editorStore'
 import { getMockGitHubData } from '@/features/github/api/mockProfile'
 
@@ -47,6 +49,22 @@ describe('shared browser and automation editor', () => {
       }
     })
     expect(invalid).toEqual([])
+  })
+
+  it('adds, imports, and renders newly featured widgets through the shared draft editor', () => {
+    const operations = [...FEATURED_WIDGET_IDS].map((widgetId) => ({
+      type: 'add' as const,
+      widgetId,
+    }))
+    const parsedOperations = operations.map((operation) => operationSchema.parse(operation))
+    const config = applyEditorOperations(base(), data, parsedOperations)
+    expect(config.widgets.map((widget) => widget.widgetId)).toEqual([...FEATURED_WIDGET_IDS])
+    const { widgets, globalStyles, templateId } = config
+    const restored = validateLayout(
+      JSON.parse(JSON.stringify({ widgets, globalStyles, templateId }))
+    )
+    expect(restored.widgets).toEqual(widgets)
+    expect(renderSvg({ ...config, ...restored }, data, { theme: 'dark' })).toContain('<svg')
   })
 
   it('fails atomic batches without changing the original configuration', () => {

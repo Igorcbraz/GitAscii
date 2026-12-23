@@ -80,7 +80,7 @@ const CommunityProfileCard = memo(function CommunityProfileCard({
 
           {!imageError ? (
             <Image
-              src={`/api/${encodeURIComponent(p.username)}?template=${encodeURIComponent(p.templateId)}`}
+              src={API_ENDPOINTS.SVG.CARD(p.username, p.profileSlug)}
               alt={`GitAscii Card for @${p.username}`}
               width={800}
               height={180}

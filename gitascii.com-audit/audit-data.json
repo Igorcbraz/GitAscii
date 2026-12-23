@@ -1,0 +1,855 @@
+{
+  "meta": {
+    "domain": "gitascii.com",
+    "url": "https://gitascii.com/",
+    "audit_date": "2026-12-23",
+    "pages_crawled": 25,
+    "html_pages": 25,
+    "sitemap_urls": 25,
+    "data_sources": [
+      "HTTP GET",
+      "HTML parsing",
+      "Search Console 2026-09-22 to 2026-12-21",
+      "WebSearch",
+      "Playwright local"
+    ],
+    "unavailable": ["CrUX", "DataForSEO", "backlink index"]
+  },
+  "summary": {
+    "health_score": "N/A",
+    "business_type": "Developer tool",
+    "top_findings": [
+      "O título da home começa pela marca e destaca ASCII. O H1 recebido estava em português, enquanto o título e a descrição estavam em inglês.",
+      "Seis páginas de tecnologias indicavam temas incompatíveis com os valores light e dark. Cinco páginas de widgets encaminhavam à home sem aplicar a escolha.",
+      "O aplicativo era descrito nas 25 páginas, inclusive em termos e privacidade.",
+      "A primeira leitura da home e de /explore excedeu 22 segundos. As duas responderam no segundo teste."
+    ],
+    "quick_wins": [
+      "Priorizar a intenção de gerar um README de perfil. Manter uma única URL principal e validar o idioma do HTML sem JavaScript.",
+      "Associar exemplos a layouts disponíveis e testar a abertura do editor a partir do resultado de busca.",
+      "Concentrar as entidades gerais na home. Identificar a documentação de widgets como TechArticle.",
+      "Verificar a resposta em cache frio depois da publicação e monitorar a conclusão do diretório."
+    ]
+  },
+  "categories": [
+    {
+      "name": "Aquisição",
+      "findings": [
+        {
+          "title": "Aquisição",
+          "severity": "High",
+          "description": "O título da home começa pela marca e destaca ASCII. O H1 recebido estava em português, enquanto o título e a descrição estavam em inglês.",
+          "recommendation": "Priorizar a intenção de gerar um README de perfil. Manter uma única URL principal e validar o idioma do HTML sem JavaScript.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Ver ACTION-PLAN.md"
+        }
+      ]
+    },
+    {
+      "name": "Experiência",
+      "findings": [
+        {
+          "title": "Experiência",
+          "severity": "High",
+          "description": "Seis páginas de tecnologias indicavam temas incompatíveis com os valores light e dark. Cinco páginas de widgets encaminhavam à home sem aplicar a escolha.",
+          "recommendation": "Associar exemplos a layouts disponíveis e testar a abertura do editor a partir do resultado de busca.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Ver ACTION-PLAN.md"
+        }
+      ]
+    },
+    {
+      "name": "Dados estruturados",
+      "findings": [
+        {
+          "title": "Dados estruturados",
+          "severity": "Medium",
+          "description": "O aplicativo era descrito nas 25 páginas, inclusive em termos e privacidade.",
+          "recommendation": "Concentrar as entidades gerais na home. Identificar a documentação de widgets como TechArticle.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Ver ACTION-PLAN.md"
+        }
+      ]
+    },
+    {
+      "name": "Desempenho",
+      "findings": [
+        {
+          "title": "Desempenho",
+          "severity": "High",
+          "description": "A primeira leitura da home e de /explore excedeu 22 segundos. As duas responderam no segundo teste.",
+          "recommendation": "Verificar a resposta em cache frio depois da publicação e monitorar a conclusão do diretório.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Ver ACTION-PLAN.md"
+        }
+      ]
+    }
+  ],
+  "keyword_opportunities": {
+    "data_source": "Search Console + WebSearch",
+    "note": "Posição média histórica apenas para readme generator. Volume e dificuldade não medidos.",
+    "items": [
+      {
+        "keyword": "github readme generator",
+        "target_url": "https://gitascii.com/",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "recommended_action": "Optimize existing URL"
+      },
+      {
+        "keyword": "github profile readme generator",
+        "target_url": "https://gitascii.com/",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "recommended_action": "Optimize existing URL"
+      },
+      {
+        "keyword": "readme generator",
+        "target_url": "https://gitascii.com/",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": 76.7,
+        "recommended_action": "Optimize existing URL"
+      },
+      {
+        "keyword": "github profile readme templates",
+        "target_url": "https://gitascii.com/templates",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "recommended_action": "Optimize existing URL"
+      },
+      {
+        "keyword": "github readme widgets",
+        "target_url": "https://gitascii.com/widgets",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "recommended_action": "Optimize existing URL"
+      },
+      {
+        "keyword": "how to create a github profile readme",
+        "target_url": "https://gitascii.com/guides",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "recommended_action": "Optimize existing URL"
+      },
+      {
+        "keyword": "github profile readme examples",
+        "target_url": "https://gitascii.com/explore",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "recommended_action": "Optimize existing URL"
+      },
+      {
+        "keyword": "gprm alternative",
+        "target_url": "https://gitascii.com/vs/gprm",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "recommended_action": "Optimize existing URL"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://gitascii.com",
+      "status": 200,
+      "final": "https://gitascii.com/",
+      "canonical": "https://gitascii.com",
+      "title": "GitAscii — Turn Your GitHub Profile into ASCII Art & READMEs",
+      "desc": "See your GitHub profile as ASCII art. Build a custom profile README with live SVG widgets, templates, and a visual editor. Free and open source.",
+      "robots": "index, follow",
+      "h1": ["Crie READMEs Incríveis para seu Perfil do GitHub."],
+      "schema": ["SoftwareApplication", "WebSite", "Organization"],
+      "missingAlt": 0,
+      "links": ["/"]
+    },
+    {
+      "url": "https://gitascii.com/templates",
+      "status": 200,
+      "final": "https://gitascii.com/templates",
+      "canonical": "https://gitascii.com/templates",
+      "title": "13+ Best GitHub README Templates | GitAscii",
+      "desc": "Explore 13+ responsive GitHub Profile README templates: Terminal, Cyberpunk, Minimalist, Dracula, and Nord. 100% Free.",
+      "robots": "index, follow",
+      "h1": ["13+ Templates Prontos para GitHub Profile README"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/templates/go",
+        "/templates/nextjs",
+        "/templates/node",
+        "/templates/python",
+        "/templates/react",
+        "/templates/rust",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/widgets",
+      "status": 200,
+      "final": "https://gitascii.com/widgets",
+      "canonical": "https://gitascii.com/widgets",
+      "title": "GitHub Profile Widgets & SVGs | GitAscii",
+      "desc": "Dynamic SVG widgets for GitHub profile READMEs: live stats, streak counters, top languages, and ASCII art banners.",
+      "robots": "index, follow",
+      "h1": ["Widgets SVG Dinâmicos para Perfis do GitHub"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets",
+        "/widgets/ascii",
+        "/widgets/languages",
+        "/widgets/stack",
+        "/widgets/stats",
+        "/widgets/streak"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/explore",
+      "status": 200,
+      "final": "https://gitascii.com/explore",
+      "canonical": "https://gitascii.com/explore",
+      "title": "Explore Community GitHub Profiles | GitAscii",
+      "desc": "Discover real developer profiles, custom GitHub README layouts, and live SVG portfolios created with GitAscii.",
+      "robots": "index, follow",
+      "h1": ["Explore Perfis Reais de Desenvolvedores"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/guides",
+      "status": 200,
+      "final": "https://gitascii.com/guides",
+      "canonical": "https://gitascii.com/guides",
+      "title": "GitHub Profile README Guides | GitAscii",
+      "desc": "Authoritative guides, documentation, and markdown tutorials on building professional GitHub Profile READMEs.",
+      "robots": "index, follow",
+      "h1": ["Guias & Artigos para GitHub Profile README"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/vs",
+      "status": 200,
+      "final": "https://gitascii.com/vs",
+      "canonical": "https://gitascii.com/vs",
+      "title": "GitAscii vs Competitors & Tools | GitAscii",
+      "desc": "Compare GitAscii with Readme.so, GPRM, and other README makers: live SVGs, ASCII art engine, and 13+ themes.",
+      "robots": "index, follow",
+      "h1": ["Como o GitAscii se Compara com Alternativas"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/vs/github-profile-readme-generator",
+        "/vs/gprm",
+        "/vs/readme-so",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/privacy",
+      "status": 200,
+      "final": "https://gitascii.com/privacy",
+      "canonical": "https://gitascii.com/privacy",
+      "title": "Privacy Policy | GitAscii",
+      "desc": "Learn how GitAscii collects, uses, and protects information when you use our GitHub Profile README generator.",
+      "robots": "index, follow",
+      "h1": ["Política de Privacidade"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization"],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/terms",
+      "status": 200,
+      "final": "https://gitascii.com/terms",
+      "canonical": "https://gitascii.com/terms",
+      "title": "Terms of Use | GitAscii",
+      "desc": "Read the Terms of Use for GitAscii — the free, open-source GitHub Profile README generator.",
+      "robots": "index, follow",
+      "h1": ["Termos de Uso"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization"],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/support",
+      "status": 200,
+      "final": "https://gitascii.com/support",
+      "canonical": "https://gitascii.com/support",
+      "title": "Support Center & Contact — GitAscii | GitAscii",
+      "desc": "Need help with GitAscii, GitAscii Pro billing, refunds or reporting issues? Get in touch with our team at support@gitascii.com.",
+      "robots": "index, follow",
+      "h1": ["Central de Suporte GitAscii"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization"],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/watch/gitascii-overview",
+      "status": 200,
+      "final": "https://gitascii.com/watch/gitascii-overview",
+      "canonical": "https://gitascii.com/watch/gitascii-overview",
+      "title": "GitAscii Overview: GitHub Profile README and ASCII Art Demo | GitAscii",
+      "desc": "Watch a 40-second walkthrough of GitAscii: turn a GitHub profile into ASCII art, choose README templates, and edit live SVG widgets.",
+      "robots": "index, follow",
+      "h1": ["GitAscii Overview: GitHub Profile README and ASCII Art Demo"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization", "VideoObject"],
+      "missingAlt": 0,
+      "links": ["/", "/watch/gitascii-overview-mobile"]
+    },
+    {
+      "url": "https://gitascii.com/watch/gitascii-overview-mobile",
+      "status": 200,
+      "final": "https://gitascii.com/watch/gitascii-overview-mobile",
+      "canonical": "https://gitascii.com/watch/gitascii-overview-mobile",
+      "title": "GitAscii Mobile Overview: GitHub Profile README and ASCII Art Demo | GitAscii",
+      "desc": "Watch the portrait-format GitAscii presentation for phones: explore ASCII art, GitHub profile README templates, and the interactive editor.",
+      "robots": "index, follow",
+      "h1": ["GitAscii Mobile Overview: GitHub Profile README and ASCII Art Demo"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization", "VideoObject"],
+      "missingAlt": 0,
+      "links": ["/", "/watch/gitascii-overview"]
+    },
+    {
+      "url": "https://gitascii.com/templates/react",
+      "status": 200,
+      "final": "https://gitascii.com/templates/react",
+      "canonical": "https://gitascii.com/templates/react",
+      "title": "React Developer GitHub Profile README Template | GitAscii",
+      "desc": "Handcrafted GitHub Profile README template for React developers. Showcase your React ecosystem skills, Next.js projects, Component libraries, and contribution stats with dynamic SVGs.",
+      "robots": "index, follow",
+      "h1": ["React.js GitHub Profile Template"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization", "BreadcrumbList"],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/templates/go",
+        "/templates/nextjs",
+        "/templates/node",
+        "/templates/python",
+        "/templates/react",
+        "/templates/rust",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/templates/nextjs",
+      "status": 200,
+      "final": "https://gitascii.com/templates/nextjs",
+      "canonical": "https://gitascii.com/templates/nextjs",
+      "title": "Next.js Fullstack Developer GitHub Profile Template | GitAscii",
+      "desc": "Tailored GitHub Profile README template for Next.js fullstack engineers. Highlight Server Components, Vercel deployments, SSR/SSG expertise, and live stats.",
+      "robots": "index, follow",
+      "h1": ["Next.js GitHub Profile Template"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization", "BreadcrumbList"],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/templates/go",
+        "/templates/nextjs",
+        "/templates/node",
+        "/templates/python",
+        "/templates/react",
+        "/templates/rust",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/templates/python",
+      "status": 200,
+      "final": "https://gitascii.com/templates/python",
+      "canonical": "https://gitascii.com/templates/python",
+      "title": "Python & AI/ML Engineer GitHub Profile README Template | GitAscii",
+      "desc": "GitHub Profile README template for Python developers, Data Scientists, and Machine Learning engineers. Showcase PyTorch, TensorFlow, FastAPI, and data projects.",
+      "robots": "index, follow",
+      "h1": ["Python & AI GitHub Profile Template"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization", "BreadcrumbList"],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/templates/go",
+        "/templates/nextjs",
+        "/templates/node",
+        "/templates/python",
+        "/templates/react",
+        "/templates/rust",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/templates/node",
+      "status": 200,
+      "final": "https://gitascii.com/templates/node",
+      "canonical": "https://gitascii.com/templates/node",
+      "title": "Node.js Backend Engineer GitHub Profile Template | GitAscii",
+      "desc": "Professional GitHub Profile README template for Node.js, Express, NestJS, and Microservices backend engineers.",
+      "robots": "index, follow",
+      "h1": ["Node.js GitHub Profile Template"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization", "BreadcrumbList"],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/templates/go",
+        "/templates/nextjs",
+        "/templates/node",
+        "/templates/python",
+        "/templates/react",
+        "/templates/rust",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/templates/go",
+      "status": 200,
+      "final": "https://gitascii.com/templates/go",
+      "canonical": "https://gitascii.com/templates/go",
+      "title": "Go Systems & Cloud Engineer GitHub Profile Template | GitAscii",
+      "desc": "Sleek GitHub Profile README template for Golang developers, DevOps engineers, and cloud infrastructure maintainers.",
+      "robots": "index, follow",
+      "h1": ["Go (Golang) GitHub Profile Template"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization", "BreadcrumbList"],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/templates/go",
+        "/templates/nextjs",
+        "/templates/node",
+        "/templates/python",
+        "/templates/react",
+        "/templates/rust",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/templates/rust",
+      "status": 200,
+      "final": "https://gitascii.com/templates/rust",
+      "canonical": "https://gitascii.com/templates/rust",
+      "title": "Rust High-Performance Developer GitHub Profile Template | GitAscii",
+      "desc": "GitHub Profile README template for Rust developers, WebAssembly engineers, and systems programmers.",
+      "robots": "index, follow",
+      "h1": ["Rust GitHub Profile Template"],
+      "schema": ["SoftwareApplication", "WebSite", "Organization", "BreadcrumbList"],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/templates/go",
+        "/templates/nextjs",
+        "/templates/node",
+        "/templates/python",
+        "/templates/react",
+        "/templates/rust",
+        "/terms",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/widgets/stats",
+      "status": 200,
+      "final": "https://gitascii.com/widgets/stats",
+      "canonical": "https://gitascii.com/widgets/stats",
+      "title": "GitHub Profile Live Stats Card SVG Generator | GitAscii",
+      "desc": "Render dynamic SVG stats cards for your GitHub profile README. Automatically displays total commits, stars earned, pull requests merged, issues closed, and total contributions.",
+      "robots": "index, follow",
+      "h1": ["GitHub Live Stats Card Documentação do Widget"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "SoftwareApplication",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets",
+        "/widgets/ascii",
+        "/widgets/languages",
+        "/widgets/stack",
+        "/widgets/stats",
+        "/widgets/streak"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/widgets/streak",
+      "status": 200,
+      "final": "https://gitascii.com/widgets/streak",
+      "canonical": "https://gitascii.com/widgets/streak",
+      "title": "GitHub Contribution Streak Counter SVG Widget | GitAscii",
+      "desc": "Display your active daily GitHub contribution streak, total contributions over the past year, and your all-time longest streak.",
+      "robots": "index, follow",
+      "h1": ["Contribution Streak Counter Documentação do Widget"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "SoftwareApplication",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets",
+        "/widgets/ascii",
+        "/widgets/languages",
+        "/widgets/stack",
+        "/widgets/stats",
+        "/widgets/streak"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/widgets/languages",
+      "status": 200,
+      "final": "https://gitascii.com/widgets/languages",
+      "canonical": "https://gitascii.com/widgets/languages",
+      "title": "GitHub Top Languages Breakdown SVG Graph | GitAscii",
+      "desc": "Generate a visual breakdown of your most used programming languages across public repositories with precise percentage bars.",
+      "robots": "index, follow",
+      "h1": ["Top Languages Breakdown Documentação do Widget"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "SoftwareApplication",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets",
+        "/widgets/ascii",
+        "/widgets/languages",
+        "/widgets/stack",
+        "/widgets/stats",
+        "/widgets/streak"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/widgets/ascii",
+      "status": 200,
+      "final": "https://gitascii.com/widgets/ascii",
+      "canonical": "https://gitascii.com/widgets/ascii",
+      "title": "GitHub Profile ASCII Art Banner Generator | GitAscii",
+      "desc": "Convert user avatars, logos, or custom artwork into character-based text art banners with configurable density and color accents.",
+      "robots": "index, follow",
+      "h1": ["Image-to-ASCII Art Banner Documentação do Widget"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "SoftwareApplication",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets",
+        "/widgets/ascii",
+        "/widgets/languages",
+        "/widgets/stack",
+        "/widgets/stats",
+        "/widgets/streak"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/widgets/stack",
+      "status": 200,
+      "final": "https://gitascii.com/widgets/stack",
+      "canonical": "https://gitascii.com/widgets/stack",
+      "title": "Custom Tech Stack Badges Generator for GitHub README | GitAscii",
+      "desc": "Create tech stack badges with official brand logos, custom background fills, and clean SVG rendering.",
+      "robots": "index, follow",
+      "h1": ["Tech Stack Badges Documentação do Widget"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "SoftwareApplication",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/widgets",
+        "/widgets/ascii",
+        "/widgets/languages",
+        "/widgets/stack",
+        "/widgets/stats",
+        "/widgets/streak"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/vs/readme-so",
+      "status": 200,
+      "final": "https://gitascii.com/vs/readme-so",
+      "canonical": "https://gitascii.com/vs/readme-so",
+      "title": "GitAscii vs Readme.so — Feature & Performance Comparison | GitAscii",
+      "desc": "In-depth comparison between GitAscii and Readme.so. Discover why GitAscii offers live SVG rendering, custom ASCII art engine, and dynamic profile stats.",
+      "robots": "index, follow",
+      "h1": ["GitAscii vs Readme.so"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/vs",
+        "/vs/github-profile-readme-generator",
+        "/vs/gprm",
+        "/vs/readme-so",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/vs/gprm",
+      "status": 200,
+      "final": "https://gitascii.com/vs/gprm",
+      "canonical": "https://gitascii.com/vs/gprm",
+      "title": "GitAscii vs GPRM — Detailed Comparison & Alternatives | GitAscii",
+      "desc": "Compare GitAscii with GPRM (GitHub Profile README Maker). Modern visual editor vs form inputs, 13+ handcrafted theme presets, and live SVG stats.",
+      "robots": "index, follow",
+      "h1": ["GitAscii vs GPRM (GitHub Profile README Maker)"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/vs",
+        "/vs/github-profile-readme-generator",
+        "/vs/gprm",
+        "/vs/readme-so",
+        "/widgets"
+      ]
+    },
+    {
+      "url": "https://gitascii.com/vs/github-profile-readme-generator",
+      "status": 200,
+      "final": "https://gitascii.com/vs/github-profile-readme-generator",
+      "canonical": "https://gitascii.com/vs/github-profile-readme-generator",
+      "title": "GitAscii vs Generic GitHub Profile Generators | GitAscii",
+      "desc": "Compare GitAscii against static, generic GitHub profile generators. Learn why dynamic SVGs and ASCII art create higher-converting developer profiles.",
+      "robots": "index, follow",
+      "h1": ["GitAscii vs Generic Profile Generators"],
+      "schema": [
+        "SoftwareApplication",
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "missingAlt": 0,
+      "links": [
+        "/",
+        "/explore",
+        "/guides",
+        "/privacy",
+        "/support",
+        "/templates",
+        "/terms",
+        "/vs",
+        "/vs/github-profile-readme-generator",
+        "/vs/gprm",
+        "/vs/readme-so",
+        "/widgets"
+      ]
+    }
+  ]
+}

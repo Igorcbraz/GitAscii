@@ -199,7 +199,11 @@ export function mockProDashboardApi(state: DashboardFixtureState = 'populated') 
           emails: empty ? [] : [emailRecord],
           canSendTest: true,
           recipientEmail: 'octocat@example.com',
-          isFallback: false,
+          providerAvailable: true,
+          suppressed: false,
+          testDigestCount: 0,
+          customAlertEmail: null,
+          emailAlertsEnabled: true,
         },
       }
     if (pathname === '/api/pro/reports')

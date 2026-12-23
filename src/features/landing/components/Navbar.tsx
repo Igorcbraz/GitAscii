@@ -51,11 +51,15 @@ const ITEM_ICONS: Record<string, React.ReactNode> = {
   design_tokens: <Palette className="size-4 text-signal-lime" />,
 }
 
-export default function Navbar() {
+const REPO_STARS_STORAGE_KEY = 'gitascii:repo-stars:v1'
+
+export default function Navbar({ initialStars }: { initialStars?: number } = {}) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
-  const [stars, setStars] = useState<number | null>(null)
+  const [stars, setStars] = useState<number | null>(
+    typeof initialStars === 'number' && initialStars > 0 ? initialStars : null
+  )
   const [session, setSession] = useState<UserSession | null>(null)
   const [isLoginLoading, setIsLoginLoading] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -80,11 +84,25 @@ export default function Navbar() {
   }
 
   useEffect(() => {
-    fetch(API_ENDPOINTS.GITHUB.GITASCII_REPO)
+    try {
+      const cachedStars = Number(window.localStorage.getItem(REPO_STARS_STORAGE_KEY))
+      if (Number.isSafeInteger(cachedStars) && cachedStars > 0) {
+        setStars((current) => current ?? cachedStars)
+      }
+    } catch {
+      // Ignore storage read errors in restricted environments
+    }
+
+    fetch(API_ENDPOINTS.GITHUB.REPO_STARS)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data && typeof data.stargazers_count === 'number') {
-          setStars(data.stargazers_count)
+        if (data && typeof data.stars === 'number' && data.stars > 0) {
+          setStars(data.stars)
+          try {
+            window.localStorage.setItem(REPO_STARS_STORAGE_KEY, String(data.stars))
+          } catch {
+            // Ignore storage write errors
+          }
         }
       })
       .catch(() => {})
@@ -371,9 +389,7 @@ export default function Navbar() {
               <span className="h-3 w-px bg-graphite/60 mx-0.5" />
               <div className="flex items-center gap-1 text-ash group-hover:text-signal-lime transition-colors">
                 <Star className="size-3 fill-current" />
-                <span className="font-jetbrains-mono text-[11px]">
-                  {stars !== null ? stars : '—'}
-                </span>
+                <span className="font-jetbrains-mono text-[11px]">{stars ?? ''}</span>
               </div>
             </a>
 
@@ -556,7 +572,7 @@ export default function Navbar() {
                 <span className="h-3 w-px bg-graphite" />
                 <div className="flex items-center gap-1 text-ash group-hover:text-signal-lime transition-colors duration-300 ease-in-out">
                   <Star className="size-3.5 fill-current" />
-                  <span>{stars !== null ? stars : '—'}</span>
+                  <span>{stars ?? ''}</span>
                 </div>
               </a>
             </div>

@@ -44,7 +44,10 @@ export function WidgetLibrary() {
   const applyTemplate = useEditorStore((state) => state.applyTemplate)
   const importLayout = useEditorStore((state) => state.importLayout)
 
-  const [sidebarTab, setSidebarTab] = useState<'widgets' | 'templates'>('widgets')
+  const sidebarTab = useEditorStore((state) =>
+    state.activeTab === 'templates' ? 'templates' : 'widgets'
+  )
+  const setSidebarTab = useEditorStore((state) => state.setActiveTab)
   const [hoveredWidget, setHoveredWidget] = useState<{
     item: WidgetCatalogItem
     rect: DOMRect
@@ -132,19 +135,17 @@ export function WidgetLibrary() {
   }, [t])
 
   const filteredWidgets = useMemo(() => {
+    const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    const query = normalize(searchQuery.trim())
     const matchingWidgets = translatedCatalog.filter((item) => {
       const filter = WIDGET_FILTERS.find((f) => f.id === categoryFilter)
       if (filter && !filter.match(item)) {
         return false
       }
 
-      if (!searchQuery.trim()) return true
-      const q = searchQuery.toLowerCase()
-      return (
-        item.name.toLowerCase().includes(q) ||
-        (item.desc && item.desc.toLowerCase().includes(q)) ||
-        item.badge?.text.toLowerCase().includes(q) ||
-        item.id.toLowerCase().includes(q)
+      if (!query) return true
+      return [item.name, item.desc, item.badge?.text, item.id].some(
+        (value) => value && normalize(value).includes(query)
       )
     })
     return matchingWidgets
@@ -252,10 +253,23 @@ export function WidgetLibrary() {
             )}
 
             {filteredWidgets.length === 0 ? (
-              <div className="py-8 text-center border border-dashed border-graphite rounded-xs text-ash text-note font-inter-tight">
+              <div
+                role="status"
+                className="py-8 text-center border border-dashed border-graphite rounded-xs text-ash text-note font-inter-tight"
+              >
                 {t('editor.sidebar.no_widgets', 'Nenhum widget encontrado para "{query}"', {
                   query: searchQuery,
                 })}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCategoryFilter('all')
+                    setSearchQuery('')
+                  }}
+                  className="mx-auto mt-3 block cursor-pointer text-signal-lime underline underline-offset-2"
+                >
+                  {language === 'pt' ? 'Limpar filtros' : 'Clear filters'}
+                </button>
               </div>
             ) : categoryFilter === 'all' && !searchQuery ? (
               <div className="flex flex-col gap-5 [&>div.border-t]:hidden">

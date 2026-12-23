@@ -3,7 +3,7 @@
 import { ArrowRight, ChevronDown, Github, Sparkles, User, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useSyncExternalStore } from 'react'
 
 import AsciiHands from '@/components/ui/ascii-hands'
 import Magnet from '@/components/ui/Magnet'
@@ -16,6 +16,7 @@ import { useI18n } from '@/i18n'
 import { analytics } from '@/lib/analytics'
 import { navigateToGithubLogin } from '@/services/authNavigation'
 import { API_ENDPOINTS } from '@/services/endpoints'
+import { isValidGitHubUsername } from '@/utils/githubUsername'
 
 export interface UserSession {
   username: string
@@ -24,7 +25,15 @@ export interface UserSession {
   tier?: (typeof PRO_PLAN_TIERS)[keyof typeof PRO_PLAN_TIERS]
 }
 
+const subscribe = () => () => {}
+
 export default function Hero() {
+  // Avoid a native GET to "/?" before the router and submit handler are ready.
+  const hydrated = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  )
   const [username, setUsername] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [isGithubLoading, setIsGithubLoading] = useState(false)
@@ -65,24 +74,12 @@ export default function Hero() {
       })
   }, [router])
 
-  const validateUsername = (val: string) => {
-    const clean = val.trim()
-    if (
-      clean.includes('/') ||
-      clean.includes('.') ||
-      clean.includes('http') ||
-      clean.includes('www')
-    ) {
-      return false
-    }
-    const githubUsernameRegex = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i
-    return githubUsernameRegex.test(clean)
-  }
+  const normalizeUsername = (value: string) => value.trim().replace(/^@/, '')
 
   const handleOpenEditor = (e: React.FormEvent) => {
     e.preventDefault()
-    const handle = username.trim() || 'Igorcbraz'
-    if (username.trim() && !validateUsername(handle)) {
+    const handle = normalizeUsername(username) || 'Igorcbraz'
+    if (username.trim() && !isValidGitHubUsername(normalizeUsername(username))) {
       error(
         t(
           'errors.invalid_github_username',
@@ -94,7 +91,7 @@ export default function Hero() {
 
     setIsLoading(true)
     analytics.track('open_editor', { entryPoint: 'hero' })
-    router.push(`/${handle}`)
+    router.push(`/${handle}?source=hero`)
   }
 
   return (
@@ -113,6 +110,13 @@ export default function Hero() {
         }}
       />
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <link
+          rel="preload"
+          as="image"
+          href="/ascii-hands-hero.webp"
+          media="(min-width: 48rem)"
+          fetchPriority="high"
+        />
         <AsciiHands className="hidden opacity-60 md:block" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,6,6,0.85)_0%,rgba(6,6,6,0.3)_45%,transparent_70%)]" />
       </div>
@@ -125,7 +129,7 @@ export default function Hero() {
             <div className="inline-flex max-w-full items-center gap-2 px-3 py-1 bg-signal-lime/5 border border-signal-lime/20 font-jetbrains-mono text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.22em] text-signal-lime shadow-[0_0_15px_rgba(197,255,74,0.15)]">
               <Sparkles className="w-3.5 h-3.5" />
               <ShinyText speed={3.5}>
-                {t('landing.hero.eyebrow', '[ THE FUTURE OF GITHUB PROFILES ]')}
+                {t('landing.hero.eyebrow', '[ FREE GITHUB README GENERATOR ]')}
               </ShinyText>
             </div>
           </div>
@@ -141,7 +145,7 @@ export default function Hero() {
           <p className="font-inter-tight font-normal text-bone text-body leading-body max-w-130 mb-12">
             {t(
               'landing.hero.subtitle',
-              'Premium SVGs. ASCII art. Visual editor. One platform for developers who care about their profile.'
+              'Start with your GitHub username. Arrange stats, projects and ASCII art, then publish a README that updates automatically.'
             )}
           </p>
 
@@ -279,14 +283,14 @@ export default function Hero() {
                       aria-label={t('landing.hero.placeholder', 'Enter your GitHub username')}
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      disabled={isLoading}
+                      disabled={!hydrated || isLoading}
                       placeholder={t('landing.hero.placeholder', 'Enter your GitHub username')}
                       className="w-full bg-onyx border border-graphite text-white font-inter-tight text-body py-3.5 pl-11 pr-5 rounded-l-sm focus:outline-none focus:border-signal-lime/60 focus:ring-1 focus:ring-signal-lime/60 transition-all disabled:opacity-50 [&:-webkit-autofill]:[WebkitTextFillColor:#ffffff] [&:-webkit-autofill]:[WebkitBoxShadow:0_0_0_1000px_#060606_inset] [&:-webkit-autofill]:[transition:background-color_5000s_ease-in-out_0s]"
                     />
                   </div>
                   <button
                     type="submit"
-                    disabled={isLoading}
+                    disabled={!hydrated || isLoading}
                     aria-label={t('landing.hero.open_editor', 'Open Editor')}
                     className="shrink-0 bg-onyx border border-graphite border-l-0 text-white font-inter-tight font-medium text-body py-3.5 px-5 rounded-r-sm transition-all duration-300 hover:border-signal-lime/50 hover:text-signal-lime flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
                   >

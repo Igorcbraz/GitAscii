@@ -1,50 +1,52 @@
 'use client'
 
-import {
-  ArrowRight,
-  Blocks,
-  Check,
-  Copy,
-  ExternalLink,
-  Github,
-  Monitor,
-  RefreshCw,
-  Zap,
-} from 'lucide-react'
-import Image from 'next/image'
+import { ArrowRight, Blocks, ExternalLink, Github, Monitor, Zap } from 'lucide-react'
 import Link from 'next/link'
-import React, { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import React, { useEffect, useState } from 'react'
 
-import { useToast } from '@/components/ui/toast'
-import { APP_URL, EXTERNAL_LINKS, WIDGET_CATEGORIES } from '@/constants'
+import { APP_URL, EXTERNAL_LINKS, WIDGET_CATEGORIES, WIDGET_DOCS_MAP } from '@/constants'
 import { attributions, WidgetItem, widgetsList } from '@/data/widgetsData'
+import { getClientSession } from '@/features/auth/clientSession'
 import { WIDGET_CATALOG } from '@/features/editor/config/widgets'
 import { useI18n } from '@/i18n'
-import { copyToClipboard } from '@/utils/clipboard'
+import { analytics } from '@/lib/analytics'
+
+import { recentWidgets, widgetIdForGallery } from './galleryCatalog'
+import { WidgetDefaultPreview } from './WidgetDefaultPreview'
+
+const DEFAULT_EDITOR_USERNAME = 'Igorcbraz'
 
 export function WidgetShowcase() {
   const { t } = useI18n()
-  const [usernameInput, setUsernameInput] = useState('Igorcbraz')
-  const [activeUsername, setActiveUsername] = useState('Igorcbraz')
-  const [copiedId, setCopiedId] = useState<string | null>(null)
-  const { success } = useToast()
+  const router = useRouter()
+  const [sessionUsername, setSessionUsername] = useState<string | null>(null)
 
-  const handleTestUsername = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (usernameInput.trim()) {
-      setActiveUsername(usernameInput.trim())
-    }
+  useEffect(() => {
+    getClientSession()
+      .then((session) => {
+        if (session?.username) {
+          setSessionUsername(session.username)
+        }
+      })
+      .catch(() => {})
+  }, [])
+
+  const editWidget = (id: string) => {
+    const username = sessionUsername || DEFAULT_EDITOR_USERNAME
+    analytics.track('cta_clicked', { location: 'widgets_gallery', destination: '/editor' })
+    router.push(
+      `/${encodeURIComponent(username)}?widget=${encodeURIComponent(widgetIdForGallery(id))}&source=widgets_gallery`
+    )
   }
 
-  const handleCopyMarkdown = async (widget: WidgetItem) => {
-    const snippet = widget.codeSnippet.replace('YOUR_USERNAME', activeUsername)
-    const copied = await copyToClipboard(snippet)
-    if (copied) {
-      setCopiedId(widget.id)
-      success(`Copied ${widget.name} markdown for @${activeUsername}.`)
-      setTimeout(() => setCopiedId(null), 2000)
-    }
-  }
+  const previewWidget = (widget: Pick<WidgetItem, 'id' | 'name'>, className?: string) => (
+    <WidgetDefaultPreview
+      widgetId={widgetIdForGallery(widget.id)}
+      name={widget.name}
+      className={className}
+    />
+  )
 
   const nativeWidgets = widgetsList
 
@@ -91,69 +93,49 @@ export function WidgetShowcase() {
     }))
   }, [])
 
-  const widgetParamMap: Record<string, string> = {
-    stats: 'stats',
-    streak: 'streak-stats',
-    languages: 'languages',
-    ascii: 'ascii-art',
-    stack: 'tech-stack',
-  }
-  const widgetThemeMap: Record<string, string> = {
-    stats: 'dracula',
-    streak: 'dracula',
-    languages: 'terminal',
-    ascii: 'terminal',
-    stack: 'minimal',
-  }
-
-  const getLiveUrl = (widget: WidgetItem) => {
-    const widgetParam = widgetParamMap[widget.id] || widget.id
-    const themeParam = widgetThemeMap[widget.id] || 'terminal'
-    return `/api/${activeUsername}?widgets=${widgetParam}&template=${themeParam}`
-  }
-
   return (
-    <div className="space-y-20">
-      <div className="bg-onyx border border-graphite p-8 rounded-none">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <span className="font-jetbrains-mono text-caption text-signal-lime uppercase tracking-widest block mb-1">
-              {t('widget_showcase.interactive_playground', '[ LIVE INTERACTIVE PLAYGROUND ]')}
-            </span>
-            <h3 className="font-pt-serif font-light text-2xl text-chalk">
-              {t('widget_showcase.title', 'Test Live SVG Widgets with Any GitHub Username')}
-            </h3>
-            <p className="text-note text-ash font-inter-tight mt-1">
-              {t(
-                'widget_showcase.description',
-                'Type a username to see how GitAscii live endpoints generate dynamic SVGs for your profile.'
-              )}
-            </p>
-          </div>
-
-          <form onSubmit={handleTestUsername} className="flex items-center gap-2 w-full md:w-auto">
-            <div className="relative flex-1 md:w-64">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 font-jetbrains-mono text-caption text-ash">
-                @
-              </span>
-              <input
-                type="text"
-                value={usernameInput}
-                onChange={(e) => setUsernameInput(e.target.value)}
-                placeholder={t('widget_showcase.username_placeholder', 'username')}
-                className="w-full bg-carbon border border-graphite pl-7 pr-3 py-2 font-jetbrains-mono text-note text-chalk placeholder-ash/50 focus:border-signal-lime focus:outline-none"
-              />
-            </div>
-            <button
-              type="submit"
-              className="bg-signal-lime text-black font-inter-tight font-medium text-label px-5 py-2 uppercase tracking-wider hover:brightness-110 cursor-pointer shrink-0 flex items-center gap-1.5"
-            >
-              <RefreshCw className="size-3.5" />
-              <span>{t('widget_showcase.preview_button', 'Preview')}</span>
-            </button>
-          </form>
+    <div className="space-y-16">
+      <section>
+        <h2 className="font-pt-serif font-light text-3xl text-chalk">
+          {t('gallery.recent_widgets', 'Widgets from recent themed packs')}
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {recentWidgets.map((widget) => {
+            const name = t(`widget.${widget.id}`, widget.name)
+            const item = { ...widget, name }
+            return (
+              <article
+                id={`widget-${widget.id}`}
+                key={widget.id}
+                className="flex flex-col gap-4 border border-graphite bg-onyx p-5 hover:border-signal-lime/50"
+              >
+                <div className="flex items-start gap-3">
+                  <widget.icon
+                    className="mt-0.5 size-5 shrink-0 text-signal-lime"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h3 className="text-subheading font-medium text-chalk">{name}</h3>
+                    <p className="mt-1 text-note text-bone">
+                      {t(`widget.${widget.id}.desc`, widget.description)}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-auto space-y-2">
+                  {previewWidget(item)}
+                  <button
+                    type="button"
+                    onClick={() => editWidget(widget.id)}
+                    className="w-full bg-signal-lime px-3 py-2 text-label font-medium text-black hover:brightness-110 cursor-pointer"
+                  >
+                    {t('widget_showcase.edit_builder', 'Edit in Visual Builder')}
+                  </button>
+                </div>
+              </article>
+            )
+          })}
         </div>
-      </div>
+      </section>
 
       <section>
         <div className="flex items-end justify-between mb-8 pb-4 border-b border-graphite">
@@ -181,11 +163,9 @@ export function WidgetShowcase() {
 
         <div className="space-y-4">
           {nativeWidgets.map((widget) => {
-            const liveUrl = getLiveUrl(widget)
-            const markdownSnippet = widget.codeSnippet.replace('YOUR_USERNAME', activeUsername)
-
             return (
               <article
+                id={`widget-${widget.id}`}
                 key={widget.id}
                 className="bg-onyx border border-graphite p-6 flex flex-col lg:flex-row justify-between items-start gap-6 hover:border-signal-lime/40 transition-all duration-200 group"
               >
@@ -220,21 +200,6 @@ export function WidgetShowcase() {
                       </span>
                     ))}
                   </div>
-
-                  <div className="bg-carbon border border-graphite p-3 font-jetbrains-mono text-caption text-signal-lime flex items-center justify-between gap-4">
-                    <code className="truncate">{markdownSnippet}</code>
-                    <button
-                      onClick={() => handleCopyMarkdown(widget)}
-                      className="shrink-0 text-ash hover:text-signal-lime p-1 cursor-pointer transition-colors"
-                      title={t('widget_showcase.copy_markdown', 'Copy Markdown')}
-                    >
-                      {copiedId === widget.id ? (
-                        <Check className="size-4 text-signal-lime" />
-                      ) : (
-                        <Copy className="size-4" />
-                      )}
-                    </button>
-                  </div>
                 </div>
 
                 <div className="w-full lg:w-72 shrink-0 bg-carbon border border-graphite p-4 flex flex-col justify-between gap-4 self-stretch lg:self-start">
@@ -243,39 +208,28 @@ export function WidgetShowcase() {
                       {t('widget_showcase.live_preview', '[ LIVE PREVIEW ]')}
                     </span>
                     <div className="bg-void-black border border-graphite p-2.5 rounded-none flex flex-col items-center justify-center text-center overflow-hidden min-h-22.5">
-                      <Image
-                        src={liveUrl}
-                        alt={widget.name}
-                        width={800}
-                        height={96}
-                        unoptimized
-                        className="max-w-full max-h-24 object-contain"
-                        onError={(e) => {
-                          const target = e.currentTarget
-                          target.style.display = 'none'
-                        }}
-                      />
+                      {previewWidget(widget, 'flex w-full items-center justify-center')}
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <Link
-                      href={`/widgets/${widget.id}`}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-graphite hover:bg-signal-lime hover:text-black text-chalk font-medium text-caption py-2 uppercase tracking-wider transition-all"
-                    >
-                      <span>{t('widget_showcase.view_docs', 'View Docs & API Params')}</span>
-                      <ArrowRight size={12} />
-                    </Link>
+                    {Object.hasOwn(WIDGET_DOCS_MAP, widget.id) && (
+                      <Link
+                        href={`/widgets/${widget.id}`}
+                        className="w-full inline-flex items-center justify-center gap-2 bg-graphite hover:bg-signal-lime hover:text-black text-chalk font-medium text-caption py-2 uppercase tracking-wider transition-all"
+                      >
+                        <span>{t('widget_showcase.view_docs', 'View Docs & API Params')}</span>
+                        <ArrowRight size={12} />
+                      </Link>
+                    )}
 
-                    <Link
-                      href={{
-                        pathname: '/',
-                        query: { username: activeUsername, widget: widget.id },
-                      }}
+                    <button
+                      type="button"
+                      onClick={() => editWidget(widget.id)}
                       className="w-full inline-flex items-center justify-center gap-2 bg-carbon border border-graphite hover:border-signal-lime text-ash hover:text-white font-medium text-caption py-1.5 uppercase tracking-wider transition-all"
                     >
                       <span>{t('widget_showcase.edit_builder', 'Edit in Visual Builder')}</span>
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </article>
@@ -316,10 +270,9 @@ export function WidgetShowcase() {
 
         <div className="space-y-4">
           {winXpWidgets.map((widget) => {
-            const markdownSnippet = widget.codeSnippet.replace('YOUR_USERNAME', activeUsername)
-
             return (
               <article
+                id={`widget-${widget.id}`}
                 key={widget.id}
                 className="flex flex-col lg:flex-row justify-between items-start gap-6 p-6 group"
                 style={{
@@ -343,7 +296,7 @@ export function WidgetShowcase() {
                       }}
                     >
                       <Github className="size-3.5" />
-                      <span>View Source Code ↗</span>
+                      <span>{t('widget_showcase.view_source', 'View Source Code ↗')}</span>
                     </a>
                   </div>
 
@@ -363,32 +316,6 @@ export function WidgetShowcase() {
                   >
                     {widget.description}
                   </p>
-
-                  <div
-                    className="p-3 flex items-center justify-between gap-4"
-                    style={{
-                      background: '#ffffff',
-                      border: '2px inset #ced7e3',
-                      boxShadow: 'inset 1px 1px 3px rgba(0,0,0,0.2)',
-                      fontFamily: 'Lucida Console, Courier New, monospace',
-                      fontSize: '11px',
-                      color: '#003087',
-                    }}
-                  >
-                    <code className="truncate">{markdownSnippet}</code>
-                    <button
-                      onClick={() => handleCopyMarkdown(widget)}
-                      className="shrink-0 p-1 cursor-pointer transition-colors"
-                      style={{ color: '#1461d3' }}
-                      title="Copy Markdown"
-                    >
-                      {copiedId === widget.id ? (
-                        <Check className="size-4" style={{ color: '#0a7c0a' }} />
-                      ) : (
-                        <Copy className="size-4" />
-                      )}
-                    </button>
-                  </div>
                 </div>
 
                 <div
@@ -416,7 +343,7 @@ export function WidgetShowcase() {
                         textShadow: '1px 1px 2px rgba(0,0,0,0.5)',
                       }}
                     >
-                      [ LIVE PREVIEW ]
+                      {t('widget_showcase.live_preview', 'Live Preview')}
                     </span>
                     <div className="ml-auto flex gap-1">
                       <span
@@ -456,44 +383,33 @@ export function WidgetShowcase() {
                         boxShadow: 'inset 1px 1px 3px rgba(0,0,0,0.15)',
                       }}
                     >
-                      <Image
-                        src={`/api/${activeUsername}?widgets=${widget.id}`}
-                        alt={widget.name}
-                        width={800}
-                        height={96}
-                        unoptimized
-                        className="max-w-full max-h-24 object-contain"
-                        onError={(e) => {
-                          const target = e.currentTarget
-                          target.style.display = 'none'
-                        }}
-                      />
+                      {previewWidget(widget, 'flex w-full items-center justify-center')}
                     </div>
                   </div>
 
                   <div className="px-3 pb-3 space-y-2">
-                    <Link
-                      href={`/widgets/${widget.id}`}
-                      className="w-full inline-flex items-center justify-center gap-2 font-bold text-[12px] uppercase py-1.5 px-4 cursor-pointer transition-all active:translate-y-px"
-                      style={{
-                        fontFamily: 'Tahoma, Arial, sans-serif',
-                        color: '#000000',
-                        background:
-                          'linear-gradient(180deg, #f5f5f5 0%, #e0e0e0 45%, #d0d0d0 50%, #e8e8e8 100%)',
-                        border: '2px solid',
-                        borderColor: '#ffffff #808080 #808080 #ffffff',
-                        boxShadow: '1px 1px 0 #000000, inset 0 1px 0 rgba(255,255,255,0.9)',
-                      }}
-                    >
-                      <span>View Docs &amp; API Params</span>
-                      <ArrowRight size={12} />
-                    </Link>
+                    {Object.hasOwn(WIDGET_DOCS_MAP, widget.id) && (
+                      <Link
+                        href={`/widgets/${widget.id}`}
+                        className="w-full inline-flex items-center justify-center gap-2 font-bold text-[12px] uppercase py-1.5 px-4 cursor-pointer transition-all active:translate-y-px"
+                        style={{
+                          fontFamily: 'Tahoma, Arial, sans-serif',
+                          color: '#000000',
+                          background:
+                            'linear-gradient(180deg, #f5f5f5 0%, #e0e0e0 45%, #d0d0d0 50%, #e8e8e8 100%)',
+                          border: '2px solid',
+                          borderColor: '#ffffff #808080 #808080 #ffffff',
+                          boxShadow: '1px 1px 0 #000000, inset 0 1px 0 rgba(255,255,255,0.9)',
+                        }}
+                      >
+                        <span>{t('widget_showcase.view_docs', 'View Docs & API Params')}</span>
+                        <ArrowRight size={12} />
+                      </Link>
+                    )}
 
-                    <Link
-                      href={{
-                        pathname: '/',
-                        query: { username: activeUsername, widget: widget.id },
-                      }}
+                    <button
+                      type="button"
+                      onClick={() => editWidget(widget.id)}
                       className="w-full inline-flex items-center justify-center gap-2 font-bold text-[12px] py-1.5 px-4 cursor-pointer transition-all active:translate-y-px"
                       style={{
                         fontFamily: 'Tahoma, Arial, sans-serif',
@@ -505,8 +421,8 @@ export function WidgetShowcase() {
                         boxShadow: '1px 1px 0 #003087, inset 0 1px 0 rgba(255,255,255,0.9)',
                       }}
                     >
-                      <span>Edit in Visual Builder</span>
-                    </Link>
+                      <span>{t('widget_showcase.edit_builder', 'Edit in Visual Builder')}</span>
+                    </button>
                   </div>
                 </div>
               </article>
@@ -558,10 +474,9 @@ export function WidgetShowcase() {
 
         <div className="space-y-4">
           {minecraftWidgets.map((widget) => {
-            const markdownSnippet = widget.codeSnippet.replace('YOUR_USERNAME', activeUsername)
-
             return (
               <article
+                id={`widget-${widget.id}`}
                 key={widget.id}
                 className="flex flex-col lg:flex-row justify-between items-start gap-6 p-6 group transition-transform"
                 style={{
@@ -580,7 +495,7 @@ export function WidgetShowcase() {
                       className="flex items-center gap-1 transition-colors text-[#55ffff] hover:text-white text-[11px]"
                     >
                       <Github className="size-3.5" />
-                      <span>View Source Code ↗</span>
+                      <span>{t('widget_showcase.view_source', 'View Source Code ↗')}</span>
                     </a>
                   </div>
 
@@ -603,30 +518,6 @@ export function WidgetShowcase() {
                   >
                     {widget.description}
                   </p>
-
-                  <div
-                    className="p-3 flex items-center justify-between gap-4"
-                    style={{
-                      backgroundColor: '#1e1e1e',
-                      boxShadow:
-                        'inset 2px 2px 0px #0a0a0a, inset -2px -2px 0px #373737, 0 0 0 1px #000000',
-                      fontSize: '11px',
-                      color: '#80ff20',
-                    }}
-                  >
-                    <code className="truncate">{markdownSnippet}</code>
-                    <button
-                      onClick={() => handleCopyMarkdown(widget)}
-                      className="shrink-0 p-1 cursor-pointer transition-colors text-[#aaaaaa] hover:text-[#80ff20]"
-                      title="Copy Markdown"
-                    >
-                      {copiedId === widget.id ? (
-                        <Check className="size-4 text-[#80ff20]" />
-                      ) : (
-                        <Copy className="size-4" />
-                      )}
-                    </button>
-                  </div>
                 </div>
 
                 <div
@@ -666,42 +557,31 @@ export function WidgetShowcase() {
                         padding: '10px',
                       }}
                     >
-                      <Image
-                        src={`/api/${activeUsername}?widgets=${widget.id}`}
-                        alt={widget.name}
-                        width={800}
-                        height={96}
-                        unoptimized
-                        className="max-w-full max-h-24 object-contain"
-                        onError={(e) => {
-                          const target = e.currentTarget
-                          target.style.display = 'none'
-                        }}
-                      />
+                      {previewWidget(widget, 'flex w-full items-center justify-center')}
                     </div>
                   </div>
 
                   <div className="px-3 pb-3 space-y-2">
-                    <Link
-                      href={`/widgets/${widget.id}`}
-                      className="w-full inline-flex items-center justify-center gap-2 font-bold text-[12px] uppercase py-2 px-4 cursor-pointer transition-all active:translate-y-px"
-                      style={{
-                        color: '#ffffff',
-                        backgroundColor: '#6b6b6b',
-                        boxShadow:
-                          'inset 2px 2px 0px #8b8b8b, inset -2px -2px 0px #373737, 0 0 0 2px #000000',
-                        textShadow: '1px 1px 0 #2a2a2a',
-                      }}
-                    >
-                      <span>View Docs</span>
-                      <ArrowRight size={12} />
-                    </Link>
+                    {Object.hasOwn(WIDGET_DOCS_MAP, widget.id) && (
+                      <Link
+                        href={`/widgets/${widget.id}`}
+                        className="w-full inline-flex items-center justify-center gap-2 font-bold text-[12px] uppercase py-2 px-4 cursor-pointer transition-all active:translate-y-px"
+                        style={{
+                          color: '#ffffff',
+                          backgroundColor: '#6b6b6b',
+                          boxShadow:
+                            'inset 2px 2px 0px #8b8b8b, inset -2px -2px 0px #373737, 0 0 0 2px #000000',
+                          textShadow: '1px 1px 0 #2a2a2a',
+                        }}
+                      >
+                        <span>View Docs</span>
+                        <ArrowRight size={12} />
+                      </Link>
+                    )}
 
-                    <Link
-                      href={{
-                        pathname: '/',
-                        query: { username: activeUsername, widget: widget.id },
-                      }}
+                    <button
+                      type="button"
+                      onClick={() => editWidget(widget.id)}
                       className="w-full inline-flex items-center justify-center gap-2 font-bold text-[12px] uppercase py-2 px-4 cursor-pointer transition-all active:translate-y-px"
                       style={{
                         color: '#ffffff',
@@ -711,8 +591,8 @@ export function WidgetShowcase() {
                         textShadow: '1px 1px 0 #2a2a2a',
                       }}
                     >
-                      <span>Edit in Visual Builder</span>
-                    </Link>
+                      <span>{t('widget_showcase.edit_builder', 'Edit in Visual Builder')}</span>
+                    </button>
                   </div>
                 </div>
               </article>
@@ -747,11 +627,9 @@ export function WidgetShowcase() {
 
         <div className="space-y-4">
           {externalWidgets.map((widget) => {
-            const liveUrl = getLiveUrl(widget)
-            const markdownSnippet = widget.codeSnippet.replace('YOUR_USERNAME', activeUsername)
-
             return (
               <article
+                id={`widget-${widget.id}`}
                 key={widget.id}
                 className="bg-carbon border border-graphite p-6 flex flex-col lg:flex-row justify-between items-start gap-6 hover:border-signal-lime/40 transition-all duration-200 group relative overflow-hidden"
               >
@@ -789,62 +667,33 @@ export function WidgetShowcase() {
                       </span>
                     ))}
                   </div>
-
-                  <div className="bg-void-black border border-graphite p-3 font-jetbrains-mono text-caption text-signal-lime flex items-center justify-between gap-4">
-                    <code className="truncate">{markdownSnippet}</code>
-                    <button
-                      onClick={() => handleCopyMarkdown(widget)}
-                      className="shrink-0 text-ash hover:text-signal-lime p-1 cursor-pointer transition-colors"
-                      title={t('widget_showcase.copy_markdown', 'Copy Markdown')}
-                    >
-                      {copiedId === widget.id ? (
-                        <Check className="size-4 text-signal-lime" />
-                      ) : (
-                        <Copy className="size-4" />
-                      )}
-                    </button>
-                  </div>
                 </div>
 
                 <div className="w-full lg:w-72 shrink-0 bg-void-black border border-graphite p-4 flex flex-col justify-between gap-4 self-stretch lg:self-start relative z-10">
                   <div>
-                    <span className="font-jetbrains-mono text-caption text-ash uppercase tracking-wider block mb-2 items-center gap-1.5">
-                      {t('widget_showcase.live_preview', '[ LIVE PREVIEW ]')}
-                    </span>
                     <div className="bg-carbon border border-graphite p-2.5 rounded-none flex flex-col items-center justify-center text-center overflow-hidden min-h-22.5">
-                      <Image
-                        src={liveUrl}
-                        alt={widget.name}
-                        width={800}
-                        height={96}
-                        unoptimized
-                        className="max-w-full max-h-24 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
-                        onError={(e) => {
-                          const target = e.currentTarget
-                          target.style.display = 'none'
-                        }}
-                      />
+                      {previewWidget(widget, 'flex w-full items-center justify-center')}
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <Link
-                      href={`/widgets/${widget.id}`}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-graphite hover:bg-signal-lime hover:text-black text-chalk font-medium text-caption py-2 uppercase tracking-wider transition-all"
-                    >
-                      <span>{t('widget_showcase.view_docs', 'View Docs & API Params')}</span>
-                      <ArrowRight size={12} />
-                    </Link>
+                    {Object.hasOwn(WIDGET_DOCS_MAP, widget.id) && (
+                      <Link
+                        href={`/widgets/${widget.id}`}
+                        className="w-full inline-flex items-center justify-center gap-2 bg-graphite hover:bg-signal-lime hover:text-black text-chalk font-medium text-caption py-2 uppercase tracking-wider transition-all"
+                      >
+                        <span>{t('widget_showcase.view_docs', 'View Docs & API Params')}</span>
+                        <ArrowRight size={12} />
+                      </Link>
+                    )}
 
-                    <Link
-                      href={{
-                        pathname: '/',
-                        query: { username: activeUsername, widget: widget.id },
-                      }}
+                    <button
+                      type="button"
+                      onClick={() => editWidget(widget.id)}
                       className="w-full inline-flex items-center justify-center gap-2 bg-void-black border border-graphite hover:border-signal-lime text-ash hover:text-white font-medium text-caption py-1.5 uppercase tracking-wider transition-all"
                     >
                       <span>{t('widget_showcase.edit_builder', 'Edit in Visual Builder')}</span>
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </article>

@@ -1,13 +1,14 @@
 'use client'
 
-import { ArrowRight, Github } from 'lucide-react'
+import { Github } from 'lucide-react'
 import Link from 'next/link'
-import React from 'react'
 
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import type { WidgetDocData } from '@/constants'
+import { GalleryUsernameForm, useGalleryUsername } from '@/features/gallery/GalleryPreview'
 import { Footer } from '@/features/landing/components/Footer'
 import Navbar from '@/features/landing/components/Navbar'
+import { widgetIdForGallery } from '@/features/widgets/galleryCatalog'
 import { useI18n } from '@/i18n'
 
 interface WidgetDetailClientProps {
@@ -18,6 +19,7 @@ interface WidgetDetailClientProps {
 
 export function WidgetDetailClient({ data, allWidgets, widgetMap }: WidgetDetailClientProps) {
   const { t } = useI18n()
+  const account = useGalleryUsername()
 
   return (
     <main className="min-h-screen bg-carbon text-chalk font-inter-tight">
@@ -98,15 +100,15 @@ export function WidgetDetailClient({ data, allWidgets, widgetMap }: WidgetDetail
             {t('widget_detail.embed_code', 'Markdown Embed Code')}
           </h2>
           <div className="bg-carbon border border-graphite p-4 font-jetbrains-mono text-caption text-signal-lime overflow-x-auto mb-6">
-            <pre>{data.codeSnippet}</pre>
+            <pre>
+              {data.codeSnippet.replaceAll('YOUR_USERNAME', account.handle || 'YOUR_USERNAME')}
+            </pre>
           </div>
-          <Link
-            href={`/?widget=${data.id}`}
-            className="inline-flex items-center gap-2 bg-signal-lime text-black font-medium text-label px-6 py-3 uppercase tracking-wider hover:brightness-110"
-          >
-            <span>{t('widget_detail.open_editor', 'Open in Visual Editor')}</span>
-            <ArrowRight size={14} />
-          </Link>
+          <GalleryUsernameForm
+            account={account}
+            title={data.name}
+            editor={{ widget: widgetIdForGallery(data.id) }}
+          />
         </div>
 
         <div className="bg-onyx border border-graphite p-8">

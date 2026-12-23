@@ -1,21 +1,15 @@
 'use client'
 
 import { usePathname, useSearchParams } from 'next/navigation'
-import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import React, { Suspense, useCallback, useEffect, useRef } from 'react'
 
-import { getConsentChoice } from '@/lib/consent'
 import { ConsentBanner } from '@/lib/consent/ConsentBanner'
-import { safeStorage } from '@/utils/storage'
 
-import { GoogleAnalyticsProvider } from './google-analytics'
-import { AnalyticsProvider } from './interface'
+import { analytics } from './google-analytics'
+import { analyticsPagePath, analyticsRoute } from './route-context'
 import { AnalyticsEvents, ConsentState, UserProperties } from './types'
 
-export const analytics: AnalyticsProvider = new GoogleAnalyticsProvider()
-
-if (typeof window !== 'undefined') {
-  analytics.init()
-}
+export { analytics }
 
 export function useAnalytics() {
   return {
@@ -123,15 +117,6 @@ export function useAnalytics() {
   }
 }
 
-function safePagePath(pathname: string, searchParams: URLSearchParams | null): string {
-  const safeParams = new URLSearchParams()
-  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
-    const value = searchParams?.get(key)
-    if (value) safeParams.set(key, value.slice(0, 100))
-  }
-  return pathname + (safeParams.size ? `?${safeParams.toString()}` : '')
-}
-
 function RouteTrackListener() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -139,33 +124,48 @@ function RouteTrackListener() {
 
   useEffect(() => {
     if (!pathname) return
-    const url = safePagePath(pathname, searchParams)
-    if (lastTrackedPath.current === url) return
-    lastTrackedPath.current = url
-    analytics.trackPageView(url, typeof document !== 'undefined' ? document.title : '')
+    const url = analyticsPagePath(pathname, searchParams)
+    const navigationKey = `${pathname}\n${url}`
+    if (lastTrackedPath.current === navigationKey) return
+    lastTrackedPath.current = navigationKey
+    analytics.trackPageView(url)
   }, [pathname, searchParams])
+
+  useEffect(() => {
+    if (!pathname || !analyticsRoute(pathname).editor) return
+    let startedAt: number | null = document.hidden ? null : performance.now()
+
+    const flush = () => {
+      if (startedAt === null) return
+      const duration = Math.round((performance.now() - startedAt) / 1000)
+      startedAt = null
+      if (duration > 0) analytics.track('editor_time', { duration_seconds: duration })
+    }
+    const resume = () => {
+      if (!document.hidden && startedAt === null) startedAt = performance.now()
+    }
+    const onVisibility = () => (document.hidden ? flush() : resume())
+
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('pagehide', flush)
+    window.addEventListener('pageshow', resume)
+    return () => {
+      flush()
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('pagehide', flush)
+      window.removeEventListener('pageshow', resume)
+    }
+  }, [pathname])
 
   return null
 }
 
 export function AutoAnalyticsTracker({ children }: { children: React.ReactNode }) {
-  const editorStartTime = useRef<number | null>(null)
-  const previewStartTime = useRef<number | null>(null)
-
-  const [_clarityConsentGranted, setClarityConsentGranted] = useState<boolean>(false)
-
-  useEffect(() => {
-    const stored = getConsentChoice()
-    if (stored === 'granted') {
-      setClarityConsentGranted(true)
-    }
-  }, [])
-
+  const firstInteractionTracked = useRef(false)
   const handleConsentDecision = useCallback((choice: 'granted' | 'denied') => {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('analytics-consent-decision', { detail: { choice } }))
     }
-    setClarityConsentGranted(choice === 'granted')
   }, [])
 
   useEffect(() => {
@@ -174,21 +174,17 @@ export function AutoAnalyticsTracker({ children }: { children: React.ReactNode }
       if (!(target instanceof Element)) return
       const element = target.closest<HTMLElement>('[data-analytics-cta]')
       if (!element) return
+      const href = element.getAttribute('href')
       analytics.track('cta_clicked', {
         location: element.dataset.analyticsCta || 'unknown',
-        destination: element.getAttribute('href')?.split('?')[0] || 'editor',
+        destination: href?.startsWith('/') ? analyticsRoute(href.split(/[?#]/)[0]).path : '/editor',
       })
     }
     document.addEventListener('click', handleCtaClick)
 
-    const isFirstVisit = !safeStorage.getItem('gitascii_visited')
-    if (isFirstVisit) {
-      analytics.track('first_visit')
-      safeStorage.setItem('gitascii_visited', 'true')
-    }
-    analytics.track('session_start')
-
     const handleFirstInteraction = (e: Event) => {
+      if (firstInteractionTracked.current) return
+      firstInteractionTracked.current = true
       analytics.track('first_interaction', { action: e.type })
       window.removeEventListener('click', handleFirstInteraction)
       window.removeEventListener('keydown', handleFirstInteraction)
@@ -196,50 +192,10 @@ export function AutoAnalyticsTracker({ children }: { children: React.ReactNode }
     window.addEventListener('click', handleFirstInteraction)
     window.addEventListener('keydown', handleFirstInteraction)
 
-    const handleVisibilityChange = () => {
-      const isEditor = window.location.pathname.includes('/editor')
-      if (document.hidden) {
-        flushTimers()
-      } else {
-        if (isEditor) editorStartTime.current = Date.now()
-        else previewStartTime.current = Date.now()
-      }
-    }
-
-    const flushTimers = () => {
-      if (editorStartTime.current) {
-        const duration = Math.round((Date.now() - editorStartTime.current) / 1000)
-        if (duration > 0) {
-          analytics.track('editor_time', { durationSeconds: duration })
-        }
-        editorStartTime.current = null
-      }
-      if (previewStartTime.current) {
-        const duration = Math.round((Date.now() - previewStartTime.current) / 1000)
-        if (duration > 0) {
-          analytics.track('preview_time', { durationSeconds: duration })
-        }
-        previewStartTime.current = null
-      }
-    }
-
-    const pathname = window.location.pathname
-    if (pathname.includes('/editor')) {
-      editorStartTime.current = Date.now()
-    } else {
-      previewStartTime.current = Date.now()
-    }
-
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-    window.addEventListener('beforeunload', flushTimers)
-
     const handleGlobalError = (event: ErrorEvent) => {
       if (!event.error && !event.message) return
       analytics.trackError('render_error', event.error || new Error(event.message), {
         context: 'window_onerror',
-        filename: event.filename,
-        lineno: event.lineno,
-        colno: event.colno,
       })
     }
 
@@ -258,11 +214,8 @@ export function AutoAnalyticsTracker({ children }: { children: React.ReactNode }
 
     return () => {
       document.removeEventListener('click', handleCtaClick)
-      flushTimers()
       window.removeEventListener('click', handleFirstInteraction)
       window.removeEventListener('keydown', handleFirstInteraction)
-      document.removeEventListener('visibilitychange', handleVisibilityChange)
-      window.removeEventListener('beforeunload', flushTimers)
       window.removeEventListener('error', handleGlobalError)
       window.removeEventListener('unhandledrejection', handleUnhandledRejection)
     }

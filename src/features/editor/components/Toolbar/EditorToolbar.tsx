@@ -12,12 +12,13 @@ import {
   Search,
 } from 'lucide-react'
 import Link from 'next/link'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 import { LanguageSelector } from '@/components/ui/LanguageSelector'
 import { UserMenuDropdown } from '@/components/ui/UserMenuDropdown'
 import { EDITOR_EVENTS } from '@/constants/editorEvents'
 import { useI18n } from '@/i18n'
+import { analytics } from '@/lib/analytics'
 import { generateV2EmbedCode } from '@/lib/migration/markdownGenerator'
 import { API_ENDPOINTS } from '@/services/endpoints'
 import { safeStorage } from '@/utils/storage'
@@ -43,7 +44,8 @@ export function EditorToolbar({
   username: propUsername,
   profileSlug: propProfileSlug = 'default',
 }: EditorToolbarProps) {
-  const { t } = useI18n()
+  const { t, language } = useI18n()
+  const isPortuguese = language === 'pt'
 
   const storeUsername = useEditorStore((state) => state.config?.username)
   const storeProfileSlug = useEditorStore((state) => state.config?.profileSlug)
@@ -52,6 +54,8 @@ export function EditorToolbar({
   const hasData = useEditorStore((state) => Boolean(state.config && state.githubData))
   const session = useEditorStore((state) => state.session)
   const isDirty = useEditorStore((state) => state.isDirty)
+  const hasPublishedProfile = useEditorStore((state) => state.hasPublishedProfile)
+  const hasWidgets = useEditorStore((state) => Boolean(state.config?.widgets.length))
   const markClean = useEditorStore((state) => state.markClean)
   const triggerPreviewNudge = useViewModeStore((state) => state.triggerPreviewNudge)
   const showPreviewNudge = useViewModeStore((state) => state.showPreviewNudge)
@@ -64,6 +68,11 @@ export function EditorToolbar({
   const [commitStatus, setCommitStatus] = useState<'idle' | 'committing' | 'success' | 'error'>(
     'idle'
   )
+  const [publishProblem, setPublishProblem] = useState<'profile_limit' | 'request_failed' | null>(
+    null
+  )
+  const [published, setPublished] = useState(false)
+  const publishing = useRef(false)
   const [isLoginLoading, setIsLoginLoading] = useState(false)
   const [showDevDropdown, setShowDevDropdown] = useState(false)
   const isDev = process.env.NODE_ENV === 'development'
@@ -320,6 +329,9 @@ export function EditorToolbar({
   if (!hasData || !username) return null
 
   const viewerUsername = session?.username || username
+  const profilePath = profileSlug === 'default' ? `/${username}` : `/${username}/${profileSlug}`
+  const isOwnProfile = session?.username.toLowerCase() === username.toLowerCase()
+  const firstPublication = !published && (!hasPublishedProfile || !isOwnProfile)
 
   const embedCode = generateV2EmbedCode({
     username: viewerUsername,
@@ -328,9 +340,22 @@ export function EditorToolbar({
   })
 
   const handleCommitToGithub = async () => {
+    const editor = useEditorStore.getState()
+    const currentConfig = editor.config
+    if (embedded || publishing.current || !currentConfig?.widgets.length) return
+    if (!firstPublication && !editor.isDirty) return
+
+    publishing.current = true
+    setPublishProblem(null)
+    const eventContext = {
+      profile_type: profileSlug === 'default' ? ('default' as const) : ('named' as const),
+      first_publication: firstPublication,
+    }
+    analytics.track('publish_started', eventContext)
     if (!session) {
+      editor.saveLocalDraft()
       setCommitStatus('committing')
-      window.location.href = API_ENDPOINTS.AUTH.LOGIN(`/${username}`)
+      window.location.href = API_ENDPOINTS.AUTH.LOGIN(profilePath)
       return
     }
 
@@ -340,9 +365,6 @@ export function EditorToolbar({
       profileSlug,
       includeBadge: false,
     })
-
-    const currentConfig = useEditorStore.getState().config
-    if (!currentConfig) return
 
     const exportData = {
       username: session.username,
@@ -364,37 +386,64 @@ export function EditorToolbar({
       if (!res.ok) {
         if (data.error === 'not_installed' && data.installUrl) {
           const urlObj = new URL(data.installUrl)
-          urlObj.searchParams.set('state', username)
+          urlObj.searchParams.set('state', profilePath.slice(1))
+          editor.saveLocalDraft()
+          await analytics.trackBeforeNavigation('publish_failed', { reason: 'github_app_required' })
           window.location.href = urlObj.toString()
+          return
+        }
+        if (res.status === 401) {
+          editor.saveLocalDraft()
+          await analytics.trackBeforeNavigation('publish_failed', { reason: 'sign_in_required' })
+          window.location.href = API_ENDPOINTS.AUTH.LOGIN(profilePath)
+          return
+        }
+        if (data.code === 'profile_limit') {
+          analytics.track('publish_failed', { reason: 'profile_limit' })
+          setCommitStatus('error')
+          setPublishProblem('profile_limit')
           return
         }
         throw new Error(data.error || 'Failed to commit')
       }
+      if (data.success !== true) throw new Error('Publication was not confirmed')
 
-      markClean()
+      markClean(currentConfig)
       setCommitStatus('success')
+      setPublished(true)
+      analytics.track('publish_profile', {
+        ...eventContext,
+        widgets_count: currentConfig.widgets.length,
+      })
       window.dispatchEvent(new CustomEvent(EDITOR_EVENTS.SAVED))
       setTimeout(() => setCommitStatus('idle'), 2500)
       setTimeout(() => {
         triggerPreviewNudge()
       }, 800)
-      setTimeout(() => {
-        triggerStarPromptIfNeeded('commit')
-      }, 600)
+      if (!firstPublication) setTimeout(() => triggerStarPromptIfNeeded('commit'), 600)
     } catch (e) {
       console.error(e)
       setCommitStatus('error')
+      setPublishProblem('request_failed')
+      analytics.track('publish_failed', { reason: 'request_failed' })
       window.dispatchEvent(new CustomEvent(EDITOR_EVENTS.PUBLISH_ERROR))
-      setTimeout(() => setCommitStatus('idle'), 3000)
+    } finally {
+      publishing.current = false
     }
   }
 
   const renderUpdateReadmeButton = () => {
-    const isCommitDisabled = commitStatus === 'committing' || (!isDirty && commitStatus === 'idle')
-    const buttonTitle =
-      !isDirty && commitStatus === 'idle'
+    const isUpToDate = !firstPublication && !isDirty && commitStatus === 'idle'
+    const isCommitDisabled = !hasWidgets || commitStatus === 'committing' || isUpToDate
+    const buttonTitle = !hasWidgets
+      ? isPortuguese
+        ? 'Adicione pelo menos um widget para publicar'
+        : 'Add at least one widget to publish'
+      : isUpToDate
         ? t('editor.toolbar.no_changes_title', 'README is up to date (no pending changes)')
-        : undefined
+        : isPortuguese
+          ? 'Publicar no seu README do GitHub'
+          : 'Publish to your GitHub README'
 
     const baseLabel =
       commitStatus === 'committing'
@@ -402,8 +451,12 @@ export function EditorToolbar({
         : commitStatus === 'success'
           ? t('editor.toolbar.updated', 'Updated!')
           : commitStatus === 'error'
-            ? t('editor.toolbar.error', 'Failed to save')
-            : t('editor.toolbar.update_readme', 'Update README')
+            ? t('editor.error_screen.retry_title', 'Try again')
+            : firstPublication
+              ? isPortuguese
+                ? 'Publicar README'
+                : 'Publish README'
+              : t('editor.toolbar.update_readme', 'Update README')
 
     const baseIcon =
       commitStatus === 'committing' ? (
@@ -431,6 +484,7 @@ export function EditorToolbar({
           id="tour-commit-button"
           data-testid="commit-github-btn"
           disabled={isCommitDisabled}
+          aria-label={baseLabel}
           title={buttonTitle}
           className={`${btnClass} rounded-sm`}
         >
@@ -450,6 +504,7 @@ export function EditorToolbar({
         <button
           onClick={handleCommitToGithub}
           disabled={isCommitDisabled}
+          aria-label={baseLabel}
           className={`${btnClass} rounded-l-sm border-r border-black/20`}
           title={buttonTitle || t('editor.toolbar.dev_commit_real_title', 'Real commit to GitHub')}
         >
@@ -523,162 +578,221 @@ export function EditorToolbar({
   }
 
   return (
-    <header
-      className={`relative h-14 w-full bg-void-black border-b border-graphite/60 flex items-center text-chalk shrink-0 transition-[z-index] ${
-        showPreviewNudge ? 'z-[9995]' : 'z-60'
-      }`}
-    >
-      <div className="flex items-center h-full pl-3 pr-2 gap-0 shrink-0">
-        <Link
-          href="/"
-          className="flex items-center gap-2 pr-3 mr-1 hover:opacity-80 transition-opacity shrink-0"
-        >
-          <div className="w-5 h-5 bg-signal-lime flex items-center justify-center font-mono font-bold text-xs text-black shrink-0">
-            G
-          </div>
-          <span className="font-mono text-[13px] font-semibold text-white tracking-tight hidden sm:block">
-            GitAscii
-          </span>
-        </Link>
+    <>
+      <header
+        className={`relative h-14 w-full bg-void-black border-b border-graphite/60 flex items-center text-chalk shrink-0 transition-[z-index] ${
+          showPreviewNudge ? 'z-[9995]' : 'z-60'
+        }`}
+      >
+        <div className="flex items-center h-full pl-3 pr-2 gap-0 shrink-0">
+          <Link
+            href="/"
+            className="flex items-center gap-2 pr-3 mr-1 hover:opacity-80 transition-opacity shrink-0"
+          >
+            <div className="w-5 h-5 bg-signal-lime flex items-center justify-center font-mono font-bold text-xs text-black shrink-0">
+              G
+            </div>
+            <span className="font-mono text-[13px] font-semibold text-white tracking-tight hidden sm:block">
+              GitAscii
+            </span>
+          </Link>
 
-        <span className="h-5 w-px bg-graphite/80 shrink-0" />
-
-        <div className="flex items-center gap-1 px-2">
-          <LanguageSelector align="left" />
-          <ViewModeToggle />
-        </div>
-
-        {!embedded && <span className="h-5 w-px bg-graphite/80 shrink-0" />}
-
-        {!embedded && (
-          <div className="flex items-center pl-2 z-10">
-            {session ? (
-              <UserMenuDropdown username={session.username} align="left" onLogout={handleLogout} />
-            ) : (
-              <button
-                onClick={() => {
-                  setIsLoginLoading(true)
-                  window.location.href = API_ENDPOINTS.AUTH.LOGIN(`/${username}`)
-                }}
-                disabled={isLoginLoading}
-                className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-graphite/60 bg-onyx px-3 h-[30px] w-[116px] font-inter-tight text-[11px] font-medium text-white transition-all duration-200 hover:border-graphite hover:shadow-[0_0_12px_rgba(197,255,74,0.12)] active:scale-[0.98] group cursor-pointer disabled:opacity-60 disabled:hover:scale-100 overflow-hidden relative"
-              >
-                <div className="absolute inset-0 bg-signal-lime/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                {isLoginLoading ? (
-                  <span className="w-3 h-3 border-[1.5px] border-signal-lime border-t-transparent rounded-full animate-spin shrink-0" />
-                ) : (
-                  <LogIn className="size-3 text-signal-lime group-hover:translate-x-0.5 transition-transform duration-200 shrink-0" />
-                )}
-                <span className="font-inter-tight font-medium text-white tracking-wide z-10">
-                  Log
-                  <span className="font-pt-serif italic text-signal-lime ml-0.5 font-light text-[13px]">
-                    in
-                  </span>
-                </span>
-              </button>
-            )}
-          </div>
-        )}
-      </div>
-
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center gap-1.5">
-        <button
-          onClick={embedded ? undefined : () => setCommandPaletteOpen(true)}
-          disabled={embedded}
-          data-testid="command-palette-btn"
-          id="tour-global-search"
-          title={
-            embedded
-              ? t('editor.toolbar.search_commands', 'Search widgets, templates...')
-              : t('editor.toolbar.search_shortcut', 'Global Search (Ctrl+K)')
-          }
-          className={`flex items-center gap-2 w-64 xl:w-80 px-2.5 h-[30px] rounded-sm bg-onyx border border-graphite/60 text-ash transition-all duration-200 ${
-            embedded
-              ? 'opacity-60 cursor-not-allowed'
-              : 'hover:border-graphite hover:bg-carbon/60 hover:text-chalk cursor-pointer group'
-          }`}
-        >
-          <Search size={12} className="shrink-0 text-fog/80" />
-          <span className="font-inter-tight text-[11px] text-fog/80 flex-1 text-left">
-            {t('editor.toolbar.search_commands', 'Search widgets, templates...')}
-          </span>
-          <kbd className="flex items-center gap-0.5 bg-void-black border border-graphite/40 text-fog/60 text-[9px] px-1.5 py-0.5 rounded-[2px] font-inter-tight shrink-0 leading-none">
-            <Command size={8} />K
-          </kbd>
-        </button>
-
-        <button
-          onClick={() => window.dispatchEvent(new CustomEvent(EDITOR_EVENTS.START_TOUR))}
-          title={t('editor.toolbar.tour', 'Take Tour')}
-          className="h-[30px] w-[30px] flex items-center justify-center text-ash/70 hover:text-signal-lime hover:bg-graphite/40 rounded-sm transition-all duration-150 cursor-pointer"
-        >
-          <Info size={13} />
-        </button>
-      </div>
-
-      {!embedded ? (
-        <div
-          className="flex items-center h-full ml-auto pr-3 pl-2 gap-2"
-          id="tour-export-buttons"
-          data-strobi-context="export"
-        >
-          <ProfileSwitcher username={username} currentProfileSlug={profileSlug} />
-          <CloudDraftControls username={username} slug={profileSlug} />
           <span className="h-5 w-px bg-graphite/80 shrink-0" />
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleExport}
-              data-testid="export-layout-btn"
-              title={t('editor.toolbar.export_json', 'Export Layout (JSON)')}
-              className="flex items-center gap-1.5 px-2.5 h-[30px] rounded-sm font-inter-tight font-medium text-[10px] uppercase tracking-[0.08em] transition-all duration-150 cursor-pointer bg-onyx text-ash border border-graphite/60 hover:border-graphite hover:bg-graphite/60 hover:text-chalk"
-            >
-              <Download size={12} />
-              <span className="hidden sm:inline">
-                {t('editor.toolbar.export', 'Export Layout')}
-              </span>
-            </button>
-            {renderUpdateReadmeButton()}
+          <div className="flex items-center gap-1 px-2">
+            <LanguageSelector align="left" />
+            <ViewModeToggle />
           </div>
+
+          {!embedded && <span className="h-5 w-px bg-graphite/80 shrink-0" />}
+
+          {!embedded && (
+            <div className="flex items-center pl-2 z-10">
+              {session ? (
+                <UserMenuDropdown
+                  username={session.username}
+                  align="left"
+                  onLogout={handleLogout}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    useEditorStore.getState().saveLocalDraft()
+                    setIsLoginLoading(true)
+                    window.location.href = API_ENDPOINTS.AUTH.LOGIN(profilePath)
+                  }}
+                  disabled={isLoginLoading}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-graphite/60 bg-onyx px-3 h-[30px] w-[116px] font-inter-tight text-[11px] font-medium text-white transition-all duration-200 hover:border-graphite hover:shadow-[0_0_12px_rgba(197,255,74,0.12)] active:scale-[0.98] group cursor-pointer disabled:opacity-60 disabled:hover:scale-100 overflow-hidden relative"
+                >
+                  <div className="absolute inset-0 bg-signal-lime/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  {isLoginLoading ? (
+                    <span className="w-3 h-3 border-[1.5px] border-signal-lime border-t-transparent rounded-full animate-spin shrink-0" />
+                  ) : (
+                    <LogIn className="size-3 text-signal-lime group-hover:translate-x-0.5 transition-transform duration-200 shrink-0" />
+                  )}
+                  <span className="font-inter-tight font-medium text-white tracking-wide z-10">
+                    Log
+                    <span className="font-pt-serif italic text-signal-lime ml-0.5 font-light text-[13px]">
+                      in
+                    </span>
+                  </span>
+                </button>
+              )}
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="flex items-center ml-auto pr-3 gap-2">
-          <div className="px-2.5 py-1 bg-signal-lime/10 border border-signal-lime/30 text-signal-lime font-jetbrains-mono text-[9px] uppercase tracking-[0.12em] hidden sm:flex items-center gap-1.5 rounded-[2px]">
-            <span className="w-1.5 h-1.5 rounded-full bg-signal-lime animate-pulse" />
-            <span>Interactive Demo</span>
+
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center gap-1.5">
+          <button
+            onClick={embedded ? undefined : () => setCommandPaletteOpen(true)}
+            disabled={embedded}
+            data-testid="command-palette-btn"
+            id="tour-global-search"
+            title={
+              embedded
+                ? t('editor.toolbar.search_commands', 'Search widgets, templates...')
+                : t('editor.toolbar.search_shortcut', 'Global Search (Ctrl+K)')
+            }
+            className={`flex items-center gap-2 w-64 xl:w-80 px-2.5 h-[30px] rounded-sm bg-onyx border border-graphite/60 text-ash transition-all duration-200 ${
+              embedded
+                ? 'opacity-60 cursor-not-allowed'
+                : 'hover:border-graphite hover:bg-carbon/60 hover:text-chalk cursor-pointer group'
+            }`}
+          >
+            <Search size={12} className="shrink-0 text-fog/80" />
+            <span className="font-inter-tight text-[11px] text-fog/80 flex-1 text-left">
+              {t('editor.toolbar.search_commands', 'Search widgets, templates...')}
+            </span>
+            <kbd className="flex items-center gap-0.5 bg-void-black border border-graphite/40 text-fog/60 text-[9px] px-1.5 py-0.5 rounded-[2px] font-inter-tight shrink-0 leading-none">
+              <Command size={8} />K
+            </kbd>
+          </button>
+
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent(EDITOR_EVENTS.START_TOUR))}
+            title={t('editor.toolbar.tour', 'Take Tour')}
+            className="h-[30px] w-[30px] flex items-center justify-center text-ash/70 hover:text-signal-lime hover:bg-graphite/40 rounded-sm transition-all duration-150 cursor-pointer"
+          >
+            <Info size={13} />
+          </button>
+        </div>
+
+        {!embedded ? (
+          <div
+            className="flex items-center h-full ml-auto pr-3 pl-2 gap-2"
+            id="tour-export-buttons"
+            data-strobi-context="export"
+          >
+            <ProfileSwitcher username={username} currentProfileSlug={profileSlug} />
+            <CloudDraftControls username={username} slug={profileSlug} />
+            <span className="h-5 w-px bg-graphite/80 shrink-0" />
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleExport}
+                data-testid="export-layout-btn"
+                title={t('editor.toolbar.export_json', 'Export Layout (JSON)')}
+                className="flex items-center gap-1.5 px-2.5 h-[30px] rounded-sm font-inter-tight font-medium text-[10px] uppercase tracking-[0.08em] transition-all duration-150 cursor-pointer bg-onyx text-ash border border-graphite/60 hover:border-graphite hover:bg-graphite/60 hover:text-chalk"
+              >
+                <Download size={12} />
+                <span className="hidden sm:inline">
+                  {t('editor.toolbar.export', 'Export Layout')}
+                </span>
+              </button>
+              {renderUpdateReadmeButton()}
+            </div>
           </div>
+        ) : (
+          <div className="flex items-center ml-auto pr-3 gap-2">
+            <div className="px-2.5 py-1 bg-signal-lime/10 border border-signal-lime/30 text-signal-lime font-jetbrains-mono text-[9px] uppercase tracking-[0.12em] hidden sm:flex items-center gap-1.5 rounded-[2px]">
+              <span className="w-1.5 h-1.5 rounded-full bg-signal-lime animate-pulse" />
+              <span>Interactive Demo</span>
+            </div>
+          </div>
+        )}
+
+        <CommandPalette
+          open={commandPaletteOpen}
+          onClose={() => setCommandPaletteOpen(false)}
+          onCommit={handleCommitToGithub}
+          onExport={handleExport}
+          commitStatus={commitStatus}
+        />
+        <ExportGuideModal
+          isOpen={showExportGuide}
+          onClose={() => setShowExportGuide(false)}
+          username={username}
+          profileSlug={profileSlug}
+          onDownload={handleExport}
+          embedCode={embedCode}
+          onFinished={handleExportFinished}
+        />
+        <GuestLoginModal
+          isOpen={showGuestModal}
+          onClose={() => {
+            setShowGuestModal(false)
+            triggerStarPromptIfNeeded('export')
+          }}
+          username={username}
+        />
+        <StarPromptModal
+          isOpen={showStarPrompt}
+          onClose={() => setShowStarPrompt(false)}
+          source={starPromptSource}
+        />
+      </header>
+      {!embedded && publishProblem && (
+        <div
+          role="alert"
+          className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-b border-graphite bg-onyx px-4 py-2 text-note text-pearl"
+        >
+          {publishProblem === 'profile_limit' ? (
+            <>
+              <span>
+                {isPortuguese
+                  ? 'Perfis adicionais exigem o GitAscii Pro.'
+                  : 'Additional profiles require GitAscii Pro.'}
+              </span>
+              <Link href="/pro/profiles" className="text-signal-lime underline underline-offset-2">
+                {isPortuguese ? 'Conhecer múltiplos perfis' : 'See how multiple profiles work'}
+              </Link>
+            </>
+          ) : (
+            <>
+              <span>
+                {isPortuguese
+                  ? 'Falha ao publicar. Tente novamente ou exporte seu layout.'
+                  : 'Publication failed. Try again or export your layout.'}
+              </span>
+              <button
+                type="button"
+                onClick={handleExport}
+                className="cursor-pointer text-signal-lime underline underline-offset-2"
+              >
+                {t('editor.toolbar.export', 'Export Layout')}
+              </button>
+            </>
+          )}
         </div>
       )}
-
-      <CommandPalette
-        open={commandPaletteOpen}
-        onClose={() => setCommandPaletteOpen(false)}
-        onCommit={handleCommitToGithub}
-        onExport={handleExport}
-        commitStatus={commitStatus}
-      />
-      <ExportGuideModal
-        isOpen={showExportGuide}
-        onClose={() => setShowExportGuide(false)}
-        username={username}
-        profileSlug={profileSlug}
-        onDownload={handleExport}
-        embedCode={embedCode}
-        onFinished={handleExportFinished}
-      />
-      <GuestLoginModal
-        isOpen={showGuestModal}
-        onClose={() => {
-          setShowGuestModal(false)
-          triggerStarPromptIfNeeded('export')
-        }}
-        username={username}
-      />
-      <StarPromptModal
-        isOpen={showStarPrompt}
-        onClose={() => setShowStarPrompt(false)}
-        source={starPromptSource}
-      />
-    </header>
+      {!embedded && published && !publishProblem && session && (
+        <div
+          role="status"
+          className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-b border-graphite bg-onyx px-4 py-2 text-note text-pearl"
+        >
+          <a
+            href={API_ENDPOINTS.GITHUB.USER_PROFILE(session.username)}
+            target="_blank"
+            rel="noreferrer"
+            className="text-signal-lime underline underline-offset-2"
+          >
+            {isPortuguese ? 'Ver README no GitHub' : 'View README on GitHub'}
+          </a>
+          <Link href="/pro/analytics" className="text-pearl underline underline-offset-2">
+            {isPortuguese ? 'Acompanhar visitas com o Pro' : 'Track README visits with Pro'}
+          </Link>
+        </div>
+      )}
+    </>
   )
 }

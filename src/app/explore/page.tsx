@@ -4,8 +4,8 @@ import ExploreClientPage from './ExploreClientPage'
 
 export const revalidate = 600
 
-export default async function ExplorePage() {
-  const profiles = await getStoredProfiles()
+export default function ExplorePage() {
+  const profiles = getStoredProfiles()
 
   return <ExploreClientPage profiles={profiles} />
 }

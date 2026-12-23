@@ -2,42 +2,28 @@ import type { Metadata } from 'next'
 
 import { APP_URL } from '@/constants'
 
+const title = 'GitHub Profile README Templates'
+const description =
+  'Explore GitHub profile README templates for terminal, minimalist and themed layouts. Preview with your GitHub username, edit a template or copy its SVG.'
+
 export const metadata: Metadata = {
-  title: '13+ Best GitHub README Templates',
-  description:
-    'Explore 13+ responsive GitHub Profile README templates: Terminal, Cyberpunk, Minimalist, Dracula, and Nord. 100% Free.',
-  keywords: [
-    'GitHub profile README templates',
-    'Best GitHub README templates',
-    'Terminal GitHub profile template',
-    'Cyberpunk GitHub profile template',
-    'Dracula theme README',
-    'Nord theme GitHub profile',
-    'Free GitHub profile maker',
-  ],
+  title,
+  description,
   alternates: {
     canonical: `${APP_URL}/templates`,
   },
   openGraph: {
-    title: '13+ Best GitHub Profile README Templates | GitAscii Marketplace',
-    description:
-      'Handcrafted, responsive GitHub Profile README templates with live SVG stats, ASCII art, and custom themes.',
+    title: `${title} | GitAscii`,
+    description,
     url: `${APP_URL}/templates`,
     siteName: 'GitAscii',
     type: 'website',
-    images: [
-      {
-        url: `${APP_URL}/opengraph-image`,
-        width: 1200,
-        height: 630,
-        alt: 'GitAscii GitHub Profile README Templates Marketplace',
-      },
-    ],
+    images: [{ url: `${APP_URL}/opengraph-image`, width: 1200, height: 630, alt: title }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: '13+ Best GitHub Profile README Templates | GitAscii',
-    description: 'Handcrafted GitHub Profile README templates with live SVG widgets and ASCII art.',
+    title: `${title} | GitAscii`,
+    description,
   },
 }
 

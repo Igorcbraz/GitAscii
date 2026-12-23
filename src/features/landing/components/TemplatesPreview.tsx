@@ -48,9 +48,8 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
   }, [])
 
   const templateList: TemplatePreset[] = useMemo(() => {
-    return Object.values(TEMPLATE_PRESETS)
-      .filter((p) => p.id !== 'blank')
-      .slice(0, 5)
+    const featured = ['native', 'ascii_native', 'wrapped', 'f1', 'y2k']
+    return featured.map((id) => TEMPLATE_PRESETS[id]).filter(Boolean)
   }, [])
 
   const [selectedId, setSelectedId] = useState<string>('native')
@@ -267,6 +266,15 @@ export function TemplatesPreview({ count = 18 }: TemplatesPreviewProps) {
                   <motion.div
                     key={template.id}
                     data-template-item={template.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isSelected}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        setSelectedId(template.id)
+                      }
+                    }}
                     onClick={() => setSelectedId(template.id)}
                     whileHover={{ x: -4 }}
                     transition={{ duration: 0.2 }}

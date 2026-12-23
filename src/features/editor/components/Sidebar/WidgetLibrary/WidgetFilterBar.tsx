@@ -38,6 +38,8 @@ export function WidgetFilterBar({
         <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-ash" />
         <input
           type="text"
+          id="editor-widget-search"
+          aria-label={searchPlaceholder}
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={searchPlaceholder}

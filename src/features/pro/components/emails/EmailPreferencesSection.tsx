@@ -8,8 +8,6 @@ import { useI18n } from '@/i18n'
 interface EmailPreferencesSectionProps {
   emailAlertsEnabled: boolean
   setEmailAlertsEnabled: (val: boolean) => void
-  digestEnabled: boolean
-  setDigestEnabled: (val: boolean) => void
   alertEmail: string
   setAlertEmail: (val: string) => void
   savingAlerts: boolean
@@ -20,8 +18,6 @@ interface EmailPreferencesSectionProps {
 export const EmailPreferencesSection: React.FC<EmailPreferencesSectionProps> = ({
   emailAlertsEnabled,
   setEmailAlertsEnabled,
-  digestEnabled,
-  setDigestEnabled,
   alertEmail,
   setAlertEmail,
   savingAlerts,
@@ -41,18 +37,19 @@ export const EmailPreferencesSection: React.FC<EmailPreferencesSectionProps> = (
 
       <div className="flex items-center justify-between gap-4">
         <div className="space-y-0.5">
-          <p className="text-xs font-semibold text-white">
+          <label htmlFor="email-alerts-enabled" className="text-xs font-semibold text-white">
             {t('pro.health.enable_alerts', 'Instant Failure Alerts')}
-          </p>
+          </label>
           <p className="text-[11px] text-[#5a5a5a]">
             {t(
-              'pro.health.enable_alerts_desc',
-              'Receive instant email notifications when a widget in your GitHub README fails or times out.'
+              'pro.emails.widget_alerts_desc',
+              'Send an email when a GitHub Actions publication reports a widget failure.'
             )}
           </p>
         </div>
         <input
           type="checkbox"
+          id="email-alerts-enabled"
           checked={emailAlertsEnabled}
           onChange={(e) => setEmailAlertsEnabled(e.target.checked)}
           className="w-4 h-4 rounded text-[#c5ff4a] accent-[#c5ff4a] cursor-pointer shrink-0"
@@ -64,36 +61,34 @@ export const EmailPreferencesSection: React.FC<EmailPreferencesSectionProps> = (
       <div className="flex items-center justify-between gap-4">
         <div className="space-y-0.5">
           <p className="text-xs font-semibold text-white">
-            {t('pro.emails.weekly_digest_title', 'Weekly Telemetry Digest')}
+            {t('pro.emails.scheduled_digest', 'Scheduled digests')}
           </p>
           <p className="text-[11px] text-[#5a5a5a]">
             {t(
-              'pro.emails.weekly_digest_desc',
-              'Receive weekly summary emails with profile impressions, health uptime, and top referral stats.'
+              'pro.emails.scheduled_digest_unavailable',
+              'Scheduled delivery is unavailable. You can send a test digest from the history tab.'
             )}
           </p>
         </div>
-        <input
-          type="checkbox"
-          checked={digestEnabled}
-          onChange={(e) => setDigestEnabled(e.target.checked)}
-          className="w-4 h-4 rounded text-[#c5ff4a] accent-[#c5ff4a] cursor-pointer shrink-0"
-        />
       </div>
 
       <div className="border-t border-white/[0.05]" />
 
       <div className="space-y-1.5">
-        <label className="text-[11px] font-medium text-[#7a7a7a]">
+        <label htmlFor="alert-email" className="text-[11px] font-medium text-[#7a7a7a]">
           {t('pro.health.recipient_email', 'Alert Recipient Email')}
         </label>
         <input
           type="email"
+          id="alert-email"
           value={alertEmail}
           onChange={(e) => setAlertEmail(e.target.value)}
           placeholder={t('pro.emails.email_placeholder', 'developer@example.com')}
           className="w-full px-3 py-2 rounded bg-white/[0.04] border border-white/[0.08] text-white font-mono text-xs focus:border-[#c5ff4a]/60 focus:outline-none transition-colors"
         />
+        <p className="text-[11px] text-[#7a7a7a]">
+          {t('pro.emails.account_email_default', 'Leave blank to use your GitHub account email.')}
+        </p>
       </div>
 
       <p className="text-[11px] text-[#5a5a5a] leading-relaxed">

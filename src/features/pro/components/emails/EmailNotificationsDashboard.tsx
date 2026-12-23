@@ -21,44 +21,57 @@ export const EmailNotificationsDashboard: React.FC = () => {
   const [emails, setEmails] = useState<ProEmailLogRecord[]>([])
   const [canSendTest, setCanSendTest] = useState<boolean>(false)
   const [recipientEmail, setRecipientEmail] = useState<string>('')
-  const [isFallback, setIsFallback] = useState<boolean>(false)
+  const [emailProviderAvailable, setEmailProviderAvailable] = useState(false)
+  const [recipientSuppressed, setRecipientSuppressed] = useState(false)
+  const [testDigestCount, setTestDigestCount] = useState(0)
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [sendingTest, setSendingTest] = useState(false)
   const [selectedEmail, setSelectedEmail] = useState<ProEmailLogRecord | null>(null)
 
   const [emailAlertsEnabled, setEmailAlertsEnabled] = useState(true)
-  const [digestEnabled, setDigestEnabled] = useState(true)
   const [alertEmail, setAlertEmail] = useState('')
   const [savingAlerts, setSavingAlerts] = useState(false)
   const [alertSaveSuccess, setAlertSaveSuccess] = useState(false)
+  const [notice, setNotice] = useState<{ text: string; error?: boolean } | null>(null)
 
+  const applyDashboard = useCallback(
+    (data: {
+      emails: ProEmailLogRecord[]
+      canSendTest: boolean
+      recipientEmail: string | null
+      providerAvailable: boolean
+      suppressed: boolean
+      testDigestCount: number
+    }) => {
+      setEmails(data.emails)
+      setCanSendTest(data.canSendTest)
+      setRecipientEmail(data.recipientEmail || '')
+      setEmailProviderAvailable(data.providerAvailable)
+      setRecipientSuppressed(data.suppressed)
+      setTestDigestCount(data.testDigestCount)
+    },
+    []
+  )
   const fetchEmails = useCallback(async () => {
     try {
       setRefreshing(true)
       const res = await fetch(API_ENDPOINTS.PRO.EMAILS)
       if (!res.ok) throw new Error(t('pro.emails.fetch_error', 'Failed to fetch email logs'))
       const data = await res.json()
-      const list: ProEmailLogRecord[] = Array.isArray(data.emails) ? data.emails : []
-      setEmails(list)
-      const sentDigestCount = list.filter(
-        (e: ProEmailLogRecord) =>
-          e.templateName === 'ProDigestEmail' && (e.status === 'sent' || e.status === 'delivered')
-      ).length
-      setCanSendTest(
-        data.canSendTest !== undefined ? Boolean(data.canSendTest) : sentDigestCount < 3
-      )
-      const target = data.recipientEmail || ''
-      setRecipientEmail(target)
-      setAlertEmail((prev) => prev || target)
-      setIsFallback(Boolean(data.isFallback))
+      applyDashboard(data)
+      setAlertEmail(data.customAlertEmail || '')
+      setEmailAlertsEnabled(data.emailAlertsEnabled)
     } catch (err) {
-      console.warn('Error fetching emails:', err)
+      setNotice({
+        text: err instanceof Error ? err.message : 'Email settings could not be loaded.',
+        error: true,
+      })
     } finally {
       setLoading(false)
       setRefreshing(false)
     }
-  }, [t])
+  }, [applyDashboard, t])
 
   useEffect(() => {
     void fetchEmails()
@@ -66,48 +79,52 @@ export const EmailNotificationsDashboard: React.FC = () => {
 
   const handleSendTest = async () => {
     try {
+      setNotice(null)
       setSendingTest(true)
       const res = await fetch(API_ENDPOINTS.PRO.EMAILS, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          templateName: 'ProDigestEmail',
-          subject: '⚡ GitAscii Pro Weekly Traffic & Growth Digest',
-          reason: 'Weekly profile telemetry digest dispatched to account',
-          relatedProfile: 'default',
-        }),
       })
-      if (res.ok) {
-        const data = await res.json()
-        setEmails(data.emails || [])
-        setCanSendTest(data.canSendTest !== undefined ? Boolean(data.canSendTest) : false)
-        if (data.recipientEmail) setRecipientEmail(data.recipientEmail)
-        if (data.isFallback !== undefined) setIsFallback(Boolean(data.isFallback))
-      }
+      const data = await res.json()
+      if (Array.isArray(data.emails)) applyDashboard(data)
+      if (!res.ok) throw new Error(data.error)
+      setNotice({ text: t('pro.emails.test_accepted', 'Resend accepted the test digest.') })
     } catch (err) {
-      console.error('Failed to send test email:', err)
+      setNotice({
+        text: err instanceof Error ? err.message : 'Test digest could not be sent.',
+        error: true,
+      })
     } finally {
       setSendingTest(false)
     }
   }
 
-  const handleSaveSettings = () => {
-    setSavingAlerts(true)
-    setTimeout(() => {
-      setSavingAlerts(false)
+  const handleSaveSettings = async () => {
+    try {
+      setNotice(null)
+      setAlertSaveSuccess(false)
+      setSavingAlerts(true)
+      const res = await fetch(API_ENDPOINTS.PRO.EMAILS, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ emailAlertsEnabled, alertEmailAddress: alertEmail }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error)
+      applyDashboard(data)
+      setAlertEmail(data.customAlertEmail || '')
+      setEmailAlertsEnabled(data.emailAlertsEnabled)
       setAlertSaveSuccess(true)
-      setTimeout(() => setAlertSaveSuccess(false), 2500)
-    }, 600)
+    } catch (err) {
+      setNotice({
+        text: err instanceof Error ? err.message : 'Preferences could not be saved.',
+        error: true,
+      })
+    } finally {
+      setSavingAlerts(false)
+    }
   }
 
-  const deliveredCount = emails.filter(
-    (e) => e.status === 'sent' || e.status === 'delivered'
-  ).length
-  const deliveryRate = emails.length > 0 ? Math.round((deliveredCount / emails.length) * 100) : 100
-
-  const sentDigestCount = emails.filter(
-    (e) => e.templateName === 'ProDigestEmail' && (e.status === 'sent' || e.status === 'delivered')
-  ).length
+  const acceptedCount = emails.filter((e) => e.status === 'sent' || e.status === 'delivered').length
 
   const sections = useMemo(() => {
     return [
@@ -168,19 +185,14 @@ export const EmailNotificationsDashboard: React.FC = () => {
             </nav>
           </div>
         </div>
-
-        <div className="text-[10px] font-mono text-[#555] flex items-center justify-between px-1 pb-1">
-          <span>{t('pro.emails.delivery_sla', 'Delivery SLA')}</span>
-          <span className="text-emerald-400">{deliveryRate}%</span>
-        </div>
       </aside>
 
       <div className="flex-1 flex flex-col h-screen overflow-y-auto overflow-x-hidden min-w-0 max-w-full bg-[#0a0a0a]">
         <ProHeader
           title={t('pro.emails.title', 'Email Notifications & Dispatch Logs')}
           subtitle={t(
-            'pro.emails.subtitle',
-            'Audit trail of automated telemetry digests, widget failure alerts, and transactional dispatches.'
+            'pro.emails.dispatch_subtitle',
+            'Manage widget failure alerts and send a test digest.'
           )}
           actions={
             <div className="flex items-center gap-2">
@@ -239,14 +251,23 @@ export const EmailNotificationsDashboard: React.FC = () => {
         </div>
 
         <div className="flex-1 p-5 xl:p-7 space-y-5">
+          {notice && (
+            <p
+              role={notice.error ? 'alert' : 'status'}
+              className={notice.error ? 'text-sm text-red-400' : 'text-sm text-emerald-400'}
+            >
+              {notice.text}
+            </p>
+          )}
           {activeSection === 'logs' ? (
             <EmailLogsTable
               emails={emails}
               canSendTest={canSendTest}
               recipientEmail={recipientEmail}
-              isFallback={isFallback}
-              deliveryRate={deliveryRate}
-              sentDigestCount={sentDigestCount}
+              emailProviderAvailable={emailProviderAvailable}
+              recipientSuppressed={recipientSuppressed}
+              acceptedCount={acceptedCount}
+              testDigestCount={testDigestCount}
               onSendTest={handleSendTest}
               onSelectEmail={setSelectedEmail}
             />
@@ -254,8 +275,6 @@ export const EmailNotificationsDashboard: React.FC = () => {
             <EmailPreferencesSection
               emailAlertsEnabled={emailAlertsEnabled}
               setEmailAlertsEnabled={setEmailAlertsEnabled}
-              digestEnabled={digestEnabled}
-              setDigestEnabled={setDigestEnabled}
               alertEmail={alertEmail}
               setAlertEmail={setAlertEmail}
               savingAlerts={savingAlerts}

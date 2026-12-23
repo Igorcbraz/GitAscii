@@ -1,6 +1,6 @@
 'use client'
 
-import { Layout } from 'lucide-react'
+import Link from 'next/link'
 
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { APP_URL } from '@/constants'
@@ -16,9 +16,9 @@ export default function TemplatesPage() {
   const collectionLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: '13+ Best GitHub Profile README Templates Marketplace',
+    name: 'GitHub Profile README Templates',
     description:
-      'Handcrafted, responsive GitHub Profile README templates with live SVG stats, ASCII art, and custom themes.',
+      'Preview GitHub profile README templates with your public GitHub data, then customize a layout or copy its SVG Markdown.',
     url: `${APP_URL}/templates`,
     mainEntity: {
       '@type': 'ItemList',
@@ -28,6 +28,7 @@ export default function TemplatesPage() {
         position: idx + 1,
         name: tpl.name,
         description: tpl.description,
+        url: `${APP_URL}/templates#template-${tpl.slug}`,
       })),
     },
   }
@@ -55,11 +56,11 @@ export default function TemplatesPage() {
     <main className="min-h-screen bg-carbon text-chalk font-inter-tight">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c') }}
       />
 
       <Navbar />
@@ -70,58 +71,26 @@ export default function TemplatesPage() {
         </div>
       </div>
 
-      <section className="py-16 px-6 max-w-5xl mx-auto text-center">
-        <span className="font-jetbrains-mono text-caption uppercase tracking-[0.22em] text-ash mb-4 block">
-          {t('templates.showcase', '[ CATALOG & MARKETPLACE SHOWCASE ]')}
-        </span>
-        <h1 className="font-pt-serif font-light text-4xl md:text-heading-lg leading-tight mb-6">
-          {t('templates.heading_part1', '13+ Handcrafted ')}
+      <section className="py-10 md:py-12 px-6 max-w-5xl mx-auto text-center">
+        <h1 className="font-pt-serif font-light text-4xl md:text-heading-lg leading-tight mb-4">
           <span className="italic text-signal-lime">
-            {t('templates.heading_part2', 'GitHub Profile')}
+            {t('gallery.templates_heading_start', 'GitHub Profile')}
           </span>{' '}
-          {t('templates.heading_part3', 'Templates')}
+          {t('gallery.templates_heading_end', 'README Templates')}
         </h1>
-        <p className="text-body text-bone max-w-2xl mx-auto leading-relaxed mb-8">
+        <p className="text-body text-bone max-w-2xl mx-auto leading-relaxed">
           {t(
-            'templates.description',
-            'Elevate your developer identity with templates designed for every aesthetic. Filter by ecosystem stack, classic CLI terminal style, or vibrant dark mode themes. Fully interactive in our visual drag-and-drop editor.'
+            'gallery.templates_intro',
+            'Preview GitHub profile README templates with your public GitHub data, then customize a layout or copy its SVG Markdown.'
           )}
         </p>
-
-        <div className="bg-onyx border border-graphite p-6 rounded-none text-left max-w-3xl mx-auto mb-4">
-          <h2 className="text-label font-medium uppercase tracking-widest text-signal-lime mb-2 flex items-center gap-2">
-            <Layout size={16} /> {t('templates.key_capabilities', 'Key Platform Capabilities')}
-          </h2>
-          <ul className="text-note text-bone space-y-2">
-            <li>
-              • <strong>{t('templates.feat1_strong', 'Real-time Live SVGs:')}</strong>{' '}
-              {t(
-                'templates.feat1_text',
-                'Rendered dynamically via serverless endpoints without manual file uploads.'
-              )}
-            </li>
-            <li>
-              • <strong>{t('templates.feat2_strong', 'Dark/Light Theme Adaptive:')}</strong>{' '}
-              {t('templates.feat2_text_part1', 'Native HTML ')}
-              <code>&lt;picture&gt;</code>{' '}
-              {t('templates.feat2_text_part2', 'support for automatic theme switching.')}
-            </li>
-            <li>
-              • <strong>{t('templates.feat3_strong', 'Zero Maintenance:')}</strong>{' '}
-              {t(
-                'templates.feat3_text',
-                'Your GitHub contributions, star counts, and language charts update automatically.'
-              )}
-            </li>
-            <li>
-              • <strong>{t('templates.feat4_strong', '100% Free & Open Source:')}</strong>{' '}
-              {t(
-                'templates.feat4_text',
-                'Licensed under MIT — full design control without subscriptions.'
-              )}
-            </li>
-          </ul>
-        </div>
+        <Link
+          href="/widgets"
+          className="mt-3 inline-block text-label font-medium text-signal-lime hover:underline"
+        >
+          {t('gallery.browse_widgets', 'Browse individual widgets')}{' '}
+          <span aria-hidden="true">↗</span>
+        </Link>
       </section>
 
       <section className="max-w-7xl mx-auto px-6 pb-20">

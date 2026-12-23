@@ -72,6 +72,14 @@ export function CompetitorDetailClient({ data, allCompetitors }: CompetitorDetai
           GitAscii vs <span className="italic text-signal-lime">{data.name}</span>
         </h1>
         <p className="text-body text-bone leading-relaxed max-w-2xl mx-auto mb-8">{data.summary}</p>
+        <div className="flex flex-wrap justify-center gap-5 mb-8 text-signal-lime underline underline-offset-4">
+          <Link href="/" data-analytics-cta="comparison_generator">
+            GitHub README Generator
+          </Link>
+          <Link href="/templates" data-analytics-cta="comparison_templates">
+            {t('landing.navbar.item.templates', 'Templates Catalog')}
+          </Link>
+        </div>
 
         <div className="bg-onyx border border-graphite p-6 text-left mb-8">
           <h2 className="text-label uppercase tracking-widest text-signal-lime mb-2 flex items-center gap-2 font-medium">

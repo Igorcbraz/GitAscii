@@ -256,7 +256,7 @@ export const NAVBAR_DROPDOWN_SECTIONS: readonly NavbarMenuSectionRaw[] = [
         titleNormal: 'GitAscii ',
         titleHighlight: 'Pro',
         titleEnd: '',
-        defaultDesc: 'Lifetime analytics, 24/7 monitoring, multi-profile & edge CDN. Pay once.',
+        defaultDesc: 'Badge analytics, publication health and multiple profiles. Pay once.',
         href: '/pro',
         badge: 'LIFETIME ACCESS',
         featured: true,
@@ -656,17 +656,17 @@ export const LANDING_FAQS: readonly FaqItemRaw[] = [
   {
     question: 'What is GitAscii?',
     answer:
-      'GitAscii is a platform for creating premium GitHub Profile READMEs using customizable SVGs and a visual editor. Think of it as Canva for your GitHub profile.',
+      'GitAscii is a free GitHub README generator for your profile. Enter your username, choose a template and arrange your projects, language stats and ASCII art in the visual editor.',
   },
   {
     question: 'Is GitAscii free?',
     answer:
-      'Yes! GitAscii is completely free and open source. We believe every developer deserves a beautiful profile.',
+      'You can design and publish one profile for free. Pro adds multiple profiles, more frequent refreshes and publication monitoring.',
   },
   {
-    question: 'How does the live SVG rendering work?',
+    question: 'How do I publish and update my GitHub profile README?',
     answer:
-      'Instead of uploading SVG files to GitHub, you embed a URL that points to our servers. We generate your SVG on-the-fly with your latest GitHub data, so your profile is always up to date.',
+      'Save a copy of your current README.md before publishing. Sign in with GitHub and authorize your profile repository (username/username). GitAscii writes a README with light and dark SVGs. A GitHub Action refreshes the images on a schedule.',
   },
   {
     question: 'What is ASCII Art conversion?',
@@ -676,7 +676,7 @@ export const LANDING_FAQS: readonly FaqItemRaw[] = [
   {
     question: 'Can I have multiple profile layouts?',
     answer:
-      'Absolutely! Each user can create multiple named profiles (e.g., Portfolio, Terminal, Resume) with different templates and configurations.',
+      'Yes. Pro lets you save multiple named layouts, so you can keep a portfolio and a separate version for open source projects.',
   },
   {
     question: 'Does it support dark and light mode?',
@@ -696,12 +696,12 @@ export const LANDING_FAQS: readonly FaqItemRaw[] = [
   {
     question: 'What is GitAscii Pro and how does the lifetime access work?',
     answer:
-      'GitAscii Pro unlocks privacy-friendly real-time telemetry (unique visitors, countries, referrers), 24/7 widget error alerts via email, up to 10 dynamic profiles, instant GitHub Camo cache purging, priority sub-10ms Edge CDN, and lifetime updates. You pay once and own it forever with zero monthly or renewal fees.',
+      'Pro is a one-time purchase for the connected GitHub account. It includes multiple profiles, publication health reports and analytics based on badge requests. GitHub caches images, so these requests cannot identify individual readers.',
   },
   {
     question: 'How does payment and instant activation work?',
     answer:
-      'Payments are processed securely via Stripe/Polar with 256-bit encryption. As soon as checkout completes, your GitHub account is instantly upgraded to Pro lifetime access.',
+      'Stripe processes the payment. Once it is confirmed, sign in with the GitHub account you used at checkout to access Pro.',
   },
   {
     question: 'What payment methods are supported?',
@@ -730,7 +730,7 @@ export const LANDING_COMPARISON: readonly LandingComparisonRow[] = [
   { id: 'widgets', feature: 'Dynamic SVG Widgets (30+)', free: true, pro: true },
   { id: 'themes', feature: 'Light/Dark Auto-Toggle', free: true, pro: true },
   { id: 'ascii', feature: 'ASCII Art Engine', free: true, pro: true },
-  { id: 'open_source', feature: 'MIT Open Source & Self-Hostable', free: true, pro: true },
+  { id: 'open_source', feature: 'Open source (GPL-3.0) & self-hosting', free: true, pro: true },
   {
     id: 'profiles',
     feature: 'Active Profiles (AWS Summit, OSS launch, Sponsors…)',
@@ -741,23 +741,20 @@ export const LANDING_COMPARISON: readonly LandingComparisonRow[] = [
   },
   {
     id: 'analytics',
-    feature: 'Who viewed your profile & when',
+    feature: 'Analytics badge request history',
     free: false,
     pro: '90 Days of History',
     proKey: 'landing.pricing.cell.90_days_history',
   },
-  { id: 'geo', feature: 'Where visitors come from (country & source)', free: false, pro: true },
-  { id: 'alerts', feature: 'Broken widget & badge error alerts (24/7)', free: false, pro: true },
-  { id: 'camo', feature: 'Instant GitHub cache-purge on save', free: false, pro: true },
-  { id: 'speed', feature: 'Global edge-cached SVG delivery (sub-50ms)', free: false, pro: true },
-  { id: 'export', feature: 'Audience reports (PDF, CSV, 1200x630 cards)', free: false, pro: true },
-  { id: 'future', feature: 'All future widgets & updates included', free: false, pro: true },
+  { id: 'health', feature: 'Publication reports from GitHub Actions', free: false, pro: true },
+  { id: 'alerts', feature: 'Email alerts for reported widget failures', free: false, pro: true },
+  { id: 'refresh', feature: 'Hourly GitHub Actions schedule', free: false, pro: true },
   {
     id: 'price',
     feature: 'Price & Billing Model',
     free: '$0 Forever',
-    pro: '$0/month Forever',
+    pro: 'One-time payment',
     freeKey: 'landing.pricing.cell.free_0',
-    proKey: 'landing.pricing.no_recurring',
+    proKey: 'landing.pricing.one_time',
   },
 ]

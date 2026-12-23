@@ -2,8 +2,10 @@ import { create } from 'zustand'
 
 import { GridMode } from '@/constants'
 import { convertTextToAscii } from '@/engine/ascii/textConverter'
-import { createConfiguration } from '@/engine/core/TemplateRenderer'
+import { createConfiguration, TEMPLATE_PRESETS } from '@/engine/core/TemplateRenderer'
 import type { NormalizedGitHubData, SavedConfiguration, WidgetInstance } from '@/engine/types'
+import { analytics } from '@/lib/analytics/google-analytics'
+import type { TemplateSelectedParams, WidgetParams } from '@/lib/analytics/types'
 import { safeStorage } from '@/utils/storage'
 
 import { WIDGET_CATALOG } from '../config/widgets'
@@ -17,7 +19,8 @@ interface HistoryState {
 const MAX_HISTORY_STEPS = 50
 
 function saveToLocalStorage(config: SavedConfiguration) {
-  safeStorage.setJSON(`gitascii_${config.githubId}_${config.profileSlug || 'default'}`, config)
+  const owner = config.githubId || `offline_${config.username.toLowerCase()}`
+  safeStorage.setJSON(`gitascii_${owner}_${config.profileSlug || 'default'}`, config)
 }
 
 export interface EditorStore {
@@ -28,6 +31,8 @@ export interface EditorStore {
   history: HistoryState
   zoom: number
   isSaving: boolean
+  hasPublishedProfile: boolean
+  trackFunnel: boolean
   activeTab: 'widgets' | 'layers' | 'templates'
   session: { username: string; githubId: number } | null
   clipboard: WidgetInstance[]
@@ -35,7 +40,11 @@ export interface EditorStore {
   setSession: (session: { username: string; githubId: number } | null) => void
   setActiveMobilePanel: (panel: 'widgets' | 'canvas' | 'properties') => void
 
-  initEditor: (config: SavedConfiguration, data: NormalizedGitHubData) => void
+  initEditor: (
+    config: SavedConfiguration,
+    data: NormalizedGitHubData,
+    options?: { publishedConfig?: SavedConfiguration | null; trackFunnel?: boolean }
+  ) => void
   selectWidget: (instanceId: string | null, multi?: boolean, isShift?: boolean) => void
   setSelection: (instanceIds: string[]) => void
   copyWidgets: () => void
@@ -76,11 +85,15 @@ export interface EditorStore {
   renameWidget: (instanceId: string, name: string) => void
   removeWidget: (instanceId: string) => void
   removeWidgets: (instanceIds: string[]) => void
-  addWidget: (widgetId: string, position?: { x: number; y: number }) => void
+  addWidget: (
+    widgetId: string,
+    position?: { x: number; y: number },
+    source?: WidgetParams['source']
+  ) => void
   duplicateWidget: (instanceId: string) => void
   reorderWidgets: (fromIndex: number, toIndex: number) => void
   moveWidgetLayer: (instanceId: string, direction: 'up' | 'down' | 'top' | 'bottom') => void
-  applyTemplate: (templateId: string) => void
+  applyTemplate: (templateId: string, source?: TemplateSelectedParams['source']) => void
   setZoom: (zoom: number) => void
   setActiveTab: (tab: 'widgets' | 'layers' | 'templates') => void
   recordHistorySnapshot: () => void
@@ -94,7 +107,8 @@ export interface EditorStore {
   canRedo: boolean
   initialConfigSnapshot: string | null
   isDirty: boolean
-  markClean: () => void
+  markClean: (publishedConfig?: SavedConfiguration) => void
+  saveLocalDraft: () => void
   importLayout: (
     widgets: WidgetInstance[],
     globalStyles?: SavedConfiguration['globalStyles'],
@@ -158,6 +172,8 @@ export const createEditorStore = (persist = saveToLocalStorage) =>
       history: { past: [], future: [] },
       zoom: 1,
       isSaving: false,
+      hasPublishedProfile: false,
+      trackFunnel: false,
       activeTab: 'widgets',
       session: null,
       clipboard: [],
@@ -183,28 +199,38 @@ export const createEditorStore = (persist = saveToLocalStorage) =>
           showGrid: mode !== 'off',
         }),
 
-      initEditor: (config, data) => {
-        const snapshot = getConfigSignature(config)
+      initEditor: (config, data, options) => {
+        const snapshot = getConfigSignature(options?.publishedConfig ?? config)
         set({
           config,
           githubData: data,
           initialConfigSnapshot: snapshot,
-          isDirty: false,
+          isDirty: snapshot !== getConfigSignature(config),
+          hasPublishedProfile: Boolean(options?.publishedConfig),
+          trackFunnel: options?.trackFunnel ?? false,
           selectedInstanceId: config.widgets[0]?.instanceId || null,
           selectedInstanceIds: config.widgets[0]?.instanceId ? [config.widgets[0].instanceId] : [],
           history: { past: [], future: [] },
           canUndo: false,
           canRedo: false,
+          activeTab: 'widgets',
+          activeMobilePanel: 'canvas',
         })
       },
 
-      markClean: () => {
+      markClean: (publishedConfig) => {
         const { config } = get()
-        const snapshot = getConfigSignature(config)
+        const snapshot = getConfigSignature(publishedConfig ?? config)
         set({
           initialConfigSnapshot: snapshot,
-          isDirty: false,
+          isDirty: snapshot !== getConfigSignature(config),
+          hasPublishedProfile: Boolean(publishedConfig) || get().hasPublishedProfile,
         })
+      },
+
+      saveLocalDraft: () => {
+        const { config } = get()
+        if (config) persist(config)
       },
 
       recordHistorySnapshot: () => {
@@ -810,7 +836,7 @@ export const createEditorStore = (persist = saveToLocalStorage) =>
         set({ selectedInstanceId: null, selectedInstanceIds: [] })
       },
 
-      addWidget: (widgetId, position) => {
+      addWidget: (widgetId, position, source = 'editor') => {
         const { config, githubData } = get()
         if (!config) return
 
@@ -959,6 +985,14 @@ export const createEditorStore = (persist = saveToLocalStorage) =>
         }
 
         applyConfigChange(newConfig, true)
+        if (get().trackFunnel && catalogItem) {
+          analytics.track('widget_added', {
+            widget_id: catalogItem.id,
+            category: catalogItem.category,
+            total_widgets_used: newConfig.widgets.length,
+            source,
+          })
+        }
         set((state) => ({
           selectedInstanceId: newInstance.instanceId,
           selectedInstanceIds: [newInstance.instanceId],
@@ -1043,9 +1077,9 @@ export const createEditorStore = (persist = saveToLocalStorage) =>
         }
       },
 
-      applyTemplate: (templateId) => {
+      applyTemplate: (templateId, source = 'editor') => {
         const { config, githubData } = get()
-        if (!config || !githubData) return
+        if (!config || !githubData || !Object.hasOwn(TEMPLATE_PRESETS, templateId)) return
 
         const newConfig = createConfiguration(
           config.githubId,
@@ -1057,6 +1091,13 @@ export const createEditorStore = (persist = saveToLocalStorage) =>
         )
 
         applyConfigChange(newConfig, true)
+        if (get().trackFunnel) {
+          analytics.track('template_selected', {
+            template: templateId,
+            category: TEMPLATE_PRESETS[templateId].widgetCategory,
+            source,
+          })
+        }
         set({
           selectedInstanceId: newConfig.widgets[0]?.instanceId || null,
           selectedInstanceIds: newConfig.widgets[0]?.instanceId
@@ -1078,6 +1119,7 @@ export const createEditorStore = (persist = saveToLocalStorage) =>
 
         set({
           config: previous,
+          isDirty: getConfigSignature(previous) !== get().initialConfigSnapshot,
           history: { past: newPast, future: newFuture },
           canUndo: newPast.length > 0,
           canRedo: true,
@@ -1108,6 +1150,7 @@ export const createEditorStore = (persist = saveToLocalStorage) =>
 
         set({
           config: next,
+          isDirty: getConfigSignature(next) !== get().initialConfigSnapshot,
           history: { past: newPast, future: newFuture },
           canUndo: true,
           canRedo: newFuture.length > 0,
