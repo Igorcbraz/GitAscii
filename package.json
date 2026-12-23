@@ -80,7 +80,7 @@
     "react-joyride": "^3.2.0",
     "react-server-dom-webpack": "^19.3.1",
     "resend": "^6.26.0",
-    "stripe": "^22.6.2",
+    "stripe": "^23.4.0",
     "tailwind-merge": "^3.7.3",
     "topojson-client": "^3.1.0",
     "undici": "^8.10.2",
