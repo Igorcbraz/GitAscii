@@ -131,7 +131,7 @@
     "lint-staged": "^17.4.1",
     "playwright": "^1.62.1",
     "postcss": "^8.5.28",
-    "prettier": "^3.9.6",
+    "prettier": "^3.10.3",
     "react-email": "^6.11.21",
     "storybook": "^10.6.0",
     "tailwindcss": "^4.0.0",
