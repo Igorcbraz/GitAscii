@@ -81,11 +81,14 @@ const DEFAULT_SIZE_MAP: Record<string, { width: number; height: number }> = {
   [WIDGET_IDS.WINXP_TASKBAR]: { width: 780, height: 48 },
   [WIDGET_IDS.WINXP_ERROR_DIALOG]: { width: 520, height: 210 },
   [WIDGET_IDS.WINXP_SYSTEM_PROPERTIES]: { width: 780, height: 400 },
+  [WIDGET_IDS.MINECRAFT_BEACON]: { width: 640, height: 110 },
+  [WIDGET_IDS.MINECRAFT_FREIGHT]: { width: 640, height: 118 },
   [WIDGET_IDS.MINECRAFT_HUD]: { width: 480, height: 180 },
-  [WIDGET_IDS.MINECRAFT_INVENTORY]: { width: 480, height: 260 },
-  [WIDGET_IDS.MINECRAFT_CHAT]: { width: 480, height: 240 },
-  [WIDGET_IDS.MINECRAFT_ACHIEVEMENT]: { width: 480, height: 220 },
-  [WIDGET_IDS.MINECRAFT_SERVER]: { width: 480, height: 200 },
+  [WIDGET_IDS.MINECRAFT_INVENTORY]: { width: 480, height: 155 },
+  [WIDGET_IDS.MINECRAFT_CHAT]: { width: 480, height: 155 },
+  [WIDGET_IDS.MINECRAFT_ACHIEVEMENT]: { width: 480, height: 96 },
+  [WIDGET_IDS.MINECRAFT_SERVER]: { width: 480, height: 110 },
+  [WIDGET_IDS.MINECRAFT_DEATH_SCREEN]: { width: 480, height: 110 },
 }
 
 function extractExternalUrls(html: string): string[] {
@@ -121,7 +124,7 @@ export function WidgetPreviewTooltip({
 
   const size = useMemo(() => {
     return widgetItem
-      ? DEFAULT_SIZE_MAP[widgetItem.id] || { width: 800, height: 120 }
+      ? DEFAULT_SIZE_MAP[widgetItem.id] || widgetItem.defaultSize || { width: 800, height: 120 }
       : { width: 800, height: 120 }
   }, [widgetItem])
   const data = githubData || getMockGitHubData('Igorcbraz')

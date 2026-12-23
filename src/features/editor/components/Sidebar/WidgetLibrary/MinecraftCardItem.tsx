@@ -1,7 +1,6 @@
 'use client'
 
 import { Plus } from 'lucide-react'
-import React, { useState } from 'react'
 
 import type { WidgetCatalogItem } from '../../../config/widgets'
 import { handleWidgetDragEnd, handleWidgetDragStart } from '../widgetDragHelper'
@@ -14,102 +13,44 @@ interface MinecraftCardItemProps {
 }
 
 export function MinecraftCardItem({ item, onAdd, onHover, onLeave }: MinecraftCardItemProps) {
-  const Icon = item.icon
-  const [pressed, setPressed] = useState(false)
-
+  const marks: Record<string, string> = {
+    hud: 'M1 18v-5h6V8h6V3h6v7h6v4h6v5Z',
+    inventory: 'M2 7l14-5 14 5-14 5ZM2 9l13 5v8L2 17Zm16 5 12-5v8l-12 5Z',
+    chat: 'M1 4q7-3 14 1v15q-7-4-14-1Zm16 1q7-4 14-1v15q-7-3-14 1Z',
+    achievement: 'M5 2h5v5h4V2h5v5h4V2h4v11l-8 4v2h4v3H9v-3h4v-2l-8-4Z',
+    server: 'M1 13l14-7 15 7-15 8Zm11-9 5-3 6 3v6l-6 3-5-3Z',
+    'death-screen': 'M0 21 14 6v-5h8l-4 3h-3v2l16 15Z',
+    freight: 'M1 5h30l-4 12H5Zm5 14h5v3H6Zm15 0h5v3h-5Z',
+    beacon: 'M4 19h24v3H4Zm4-4h16v3H8Zm5-4h6v3h-6Zm1-11h4v10h-4Z',
+  }
+  const key = item.id.slice('minecraft-'.length)
   return (
-    <div
-      key={item.id}
+    <button
+      type="button"
       draggable
       onDragStart={(e) => handleWidgetDragStart(e, item)}
       onDragEnd={handleWidgetDragEnd}
       onClick={() => onAdd(item.id)}
       data-testid={`add-widget-${item.id}`}
       onMouseEnter={(e) => onHover(item, e.currentTarget.getBoundingClientRect())}
-      onMouseLeave={() => {
-        setPressed(false)
-        onLeave()
-      }}
-      onMouseDown={() => setPressed(true)}
-      onMouseUp={() => setPressed(false)}
-      className="group relative cursor-pointer flex items-center justify-between overflow-hidden select-none transition-transform duration-75"
-      style={{
-        backgroundColor: pressed ? '#585858' : '#6b6b6b',
-        boxShadow: pressed
-          ? 'inset 2px 2px 0px #1e1e1e, inset -2px -2px 0px #8b8b8b, 0 0 0 2px #000000'
-          : 'inset 2px 2px 0px #8b8b8b, inset -2px -2px 0px #373737, 0 0 0 2px #000000',
-        padding: '7px 10px',
-        margin: '2px',
-        fontFamily: "'Minecraft', 'Courier New', monospace",
-        imageRendering: 'pixelated',
-        transform: pressed ? 'translateY(1px)' : undefined,
-      }}
+      onMouseLeave={onLeave}
+      onFocus={(e) => onHover(item, e.currentTarget.getBoundingClientRect())}
+      onBlur={onLeave}
+      className="group flex h-8 w-full cursor-pointer items-center gap-2 border-l-2 border-[#527d40] bg-[#26251f] px-2 text-left text-xs text-[#f7fbf3] shadow-[inset_0_-2px_#14281e] hover:bg-[#403b2e] focus-visible:outline-2 focus-visible:outline-[#b5eb76]"
     >
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-        style={{
-          background: 'rgba(255, 255, 255, 0.12)',
-          boxShadow: 'inset 2px 2px 0px #ffffff, inset -2px -2px 0px #555555',
-        }}
-      />
-
-      <div className="flex items-center gap-3 relative z-10">
-        <div
-          className="p-2 shrink-0 flex items-center justify-center"
-          style={{
-            background: '#1a1a1a',
-            boxShadow: 'inset 2px 2px 0px #0a0a0a, inset -2px -2px 0px #555555',
-            color: '#55ffff',
-          }}
+      <span className="grid h-7 w-10 shrink-0 place-items-center border-r border-[#605440] bg-[#191b18] text-[#cfb389]">
+        <svg
+          viewBox="0 0 32 24"
+          width="27"
+          height="21"
+          aria-hidden
+          className="motion-safe:transition-transform motion-safe:duration-300 group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5"
         >
-          <Icon size={14} />
-        </div>
-
-        <div>
-          <div className="flex items-center gap-1.5">
-            <h4
-              className="font-bold text-[12px] tracking-wide transition-colors group-hover:text-[#ffffa0]"
-              style={{
-                color: '#ffffff',
-                textShadow: '1px 1px 0 #2a2a2a, 2px 2px 0 #000000',
-              }}
-            >
-              {item.name}
-            </h4>
-            {item.badge && (
-              <span
-                className="text-[8px] font-bold px-1 py-0.5 uppercase tracking-wider shrink-0"
-                style={{
-                  color: '#55ff55',
-                  background: '#141414',
-                  boxShadow: 'inset 1px 1px 0px #000000, inset -1px -1px 0px #373737',
-                  textShadow: '1px 1px 0 #003300',
-                }}
-              >
-                {item.badge.text}
-              </span>
-            )}
-          </div>
-          <p
-            className="text-[10px] tracking-tight line-clamp-1 mt-0.5 transition-colors group-hover:text-[#ddddaa]"
-            style={{
-              color: '#aaaaaa',
-              textShadow: '1px 1px 0 #222222',
-            }}
-          >
-            {item.desc}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex items-center shrink-0 relative z-10">
-        <div
-          className="p-1 transition-colors text-[#55ff55] group-hover:text-[#ffff55]"
-          style={{ textShadow: '1px 1px 0 #000000' }}
-        >
-          <Plus size={15} strokeWidth={3} />
-        </div>
-      </div>
-    </div>
+          <path d={marks[key]} fill="currentColor" />
+        </svg>
+      </span>
+      <span className="min-w-0 flex-1 truncate">{item.name}</span>
+      <Plus size={15} aria-hidden="true" className="shrink-0 text-[#b5eb76]" />
+    </button>
   )
 }

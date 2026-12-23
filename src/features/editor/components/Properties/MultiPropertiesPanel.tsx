@@ -42,6 +42,7 @@ import {
   WIDGET_IDS,
 } from '@/constants'
 import type { WidgetInstance } from '@/engine/types'
+import { THEME_PACKS } from '@/features/widgets/themes'
 import { useI18n } from '@/i18n'
 
 import { WIDGET_CATALOG } from '../../config/widgets'
@@ -94,6 +95,9 @@ const CATEGORY_NAMES: Record<string, { label: string; icon: React.ElementType }>
   [WIDGET_CATEGORIES.PREMIUM_ASCII]: { label: 'ASCII Premium Kit', icon: Terminal },
   [WIDGET_CATEGORIES.ESSENTIAL]: { label: 'Essenciais', icon: Flame },
   [WIDGET_CATEGORIES.INTERACTIVE]: { label: 'Interativos', icon: Sparkles },
+  ...Object.fromEntries(
+    THEME_PACKS.map((pack) => [pack.category, { label: pack.label, icon: pack.icon }])
+  ),
   stats: { label: 'Estatísticas & Métricas', icon: Flame },
 }
 
@@ -122,6 +126,7 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
   const primaryCategory = getWidgetCategory(primaryWidget)
 
   const isSameCategory = selectedWidgets.every((w) => getWidgetCategory(w) === primaryCategory)
+  const allWrapped = selectedWidgets.every((w) => w.widgetId.startsWith('wrapped-'))
 
   const allLocked = selectedWidgets.every((w) => w.locked)
   const allVisible = selectedWidgets.every((w) => w.visible)
@@ -219,6 +224,35 @@ export function MultiPropertiesPanel({ selectedWidgets }: MultiPropertiesPanelPr
       </div>
 
       <div className="p-4 space-y-6 flex-1">
+        {allWrapped && (
+          <div className="space-y-1.5 border-b border-graphite pb-4">
+            <label className="text-eyebrow text-ash block font-inter-tight">
+              {t('editor.properties.wrapped.color_palette', 'Color Palette')}
+            </label>
+            <div className="grid grid-cols-3 gap-1.5">
+              {(['citrus', 'ocean', 'sunset'] as const).map((palette) => {
+                const active = selectedWidgets.every(
+                  (w) => (w.config.wrapPalette ?? 'citrus') === palette
+                )
+                return (
+                  <button
+                    key={palette}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => updateWidgetsConfig(instanceIds, { wrapPalette: palette })}
+                    className={`py-1.5 px-2 rounded-xs text-eyebrow font-inter-tight transition-all cursor-pointer border ${
+                      active
+                        ? 'bg-signal-lime text-black border-signal-lime font-bold'
+                        : 'bg-graphite text-ash border-graphite hover:border-slate hover:text-chalk'
+                    }`}
+                  >
+                    {t(`editor.properties.wrapped.palette_${palette}`, palette)}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
         {isSameCategory ? (
           <div className="p-3 bg-signal-lime/10 border border-signal-lime/30 rounded-xs space-y-1">
             <div className="flex items-center gap-1.5 text-signal-lime font-inter-tight font-semibold text-eyebrow uppercase tracking-wider">

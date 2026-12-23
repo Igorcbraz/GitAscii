@@ -448,6 +448,47 @@ Ao permitir que o usuário selecione ou oculte linguagens/tecnologias:
   - _Do seu Perfil_: Exibe as linguagens reais detectadas no GitHub do usuário com badges clicáveis de status.
   - _Catálogo Completo_: Oferece busca instantânea e permite adicionar/ocultar qualquer stack com um clique.
 
+### 5.14. Padrão Canva de Personalização Obrigatória (Regra 50/50)
+
+> [!IMPORTANT]
+> **Um widget bonito sem personalização está apenas 50% pronto.**  
+> O propósito do GitAscii é funcionar como um **Canva para perfis GitHub**: o usuário deve conseguir editar textos, ligar/desligar elementos visuais, trocar métricas, reordenar itens e sobrescrever cores com o máximo de liberdade possível, mantendo padrões úteis para quem só adiciona o widget.
+
+#### Regras obrigatórias de UX e Arquitetura de Controles:
+
+1. **Reutilize apenas os elementos nativos do editor** (não crie componentes exclusivos por widget/categoria):
+   - **Booleanos / visibilidade**: sempre `<Switch />` dentro de `flex items-center justify-between p-2 bg-graphite rounded-sm border border-graphite` com ícone `lucide-react`. Nunca `<input type="checkbox">`.
+   - **Opções curtas (2–5 escolhas)**: botões visuais em grid (`grid-cols-2`, `grid-cols-3`, `grid-cols-4`) com ícones Lucide ou swatches de cor — **nunca `<select>`**.
+   - **Coleções visuais** (times, construtores, biomas, paletas, cores de papel/bilhete, acabamentos): tabela/grade visual com miniaturas SVG ou faixas de cor e campo de busca com ícone `Search` quando a lista for longa.
+   - **Listas de repositórios / itens do perfil**: lista pesquisável com scroll (`max-h-32` / `max-h-36 overflow-y-auto custom-scrollbar`), opção `Auto` no topo e contagem com ícone `<Star />` (nunca `<select>`).
+   - **Quantidades numéricas** (itens exibidos, discos, número de corrida, tamanho): `input type="range"` com rótulo e valor em `font-jetbrains-mono`.
+   - **Linguagens ruidosas**: chips de exclusão rápida (`COMMON_LANGUAGES`) com botão `<X />` para remover.
+
+2. **Liberdade granular sobre conteúdo, estrutura e ordem**:
+   - **Textos editáveis**: todo título, subtítulo, selo, legenda, chamada ou rodapé visível no SVG deve aceitar override no painel (com placeholder indicando o valor automático).
+   - **Visibilidade granular**: cada seção ou ornamento relevante (avatar, gráfico, rodapé, selo, código de barras, animação, métricas individuais) deve poder ser ligado/desligado via `Switch`.
+   - **Reordenação de listas e métricas**: quando o widget exibir linhas/colunas de métricas configuráveis (ex: Jornal, Wrapped Share Card, F1 Driver Card, World Directory), ofereça botões `ArrowUp` / `ArrowDown` junto ao `Switch` para o usuário escolher tanto _o que_ aparece quanto _em que ordem_.
+   - **Controles condicionais**: esconda inputs/pickers filhos quando a seção pai estiver desligada ou quando o modo ativo não usar aquela opção.
+
+3. **Zero controles mortos no `PropertiesPanel`**:
+   - Todo controle visível no painel **precisa** produzir efeito real no SVG.
+   - Widgets temáticos com arte própria (`isSelfStyledPack` em `PropertiesPanel.tsx`) devem conectar `backgroundColor` e `accentColor` (e `secondaryColor` quando houver cor de detalhe) como overrides livres sobre a paleta do tema, acompanhados do botão **Restaurar cores do tema**, enquanto escondem toggles genéricos de moldura (`Sem Borda`, `Sem Detalhes (+)`, `Exibir Título`) que não se aplicam àquele objeto.
+
+### 5.15. Internacionalização (i18n) 100% & Fidelidade ao Design System
+
+> [!IMPORTANT]
+> **Nunca deixe strings hardcoded ou atalhos bilíngues (`language === 'pt' ? ... : ...` / `say(en, pt)`).**  
+> O GitAscii suporta **8 idiomas** (`en`, `pt`, `es`, `fr`, `de`, `it`, `ja`, `zh`) em `src/i18n/locales/`. Todo texto visível de UI — labels, títulos de seção, botões, tooltips (`title`), `aria-label` e placeholders — deve passar por `t('namespace.chave', 'Fallback em inglês')` com **paridade de 100% nas 8 traduções**.
+
+- **Namespaces padronizados**:
+  - Controles de painel: `editor.properties.<pack>.<chave>` (reutilize chaves comuns como `editor.properties.stars`, `editor.properties.move_up`, `editor.properties.move_down`, `editor.properties.auto`, `editor.properties.reset_theme_colors`).
+  - Sidebar e biblioteca: `editor.sidebar.<chave>` e `widget.catalog.<id>.name` / `widget.catalog.<id>.desc`.
+  - Formatação numérica e pluralização: use `Intl.NumberFormat` e variáveis `{var}` do `t(key, fallback, { var })`.
+- **Fidelidade estrita ao Design System do Editor**:
+  - Use apenas os tokens oficiais do editor (`bg-graphite`, `bg-carbon`, `border-graphite`, `text-chalk`, `text-ash`, `signal-lime`, `text-eyebrow`, `text-note`, `text-caption`, `font-inter-tight`, `font-jetbrains-mono`).
+  - Nunca crie componentes wrapper desnecessários (ex.: wrappers redundantes de ícones Lucide), nunca deixe código morto (`{false && ...}`) e não use `<fieldset>/<legend>` ou estilos ad-hoc fora do padrão dos painéis existentes.
+  - CSS Modules (`*.module.css`) são permitidos apenas para arte/animação específica dos cards temáticos na sidebar ou modais imersivos do tema — nunca para estilizar controles de `Properties/`.
+
 ---
 
 ## 6. Estilização Única por Categoria na Library
@@ -520,6 +561,10 @@ Antes de considerar um novo widget ou categoria concluído, execute esta verific
 - [ ] **Tinting Dinâmico de Fotos**: Imagens/avatares usam matriz de filtro SVG dinâmica derivada de `${rNorm}, ${gNorm}, ${bNorm}` (sem `hue-rotate` estático).
 - [ ] **Tech Stack & Badges**: Widgets de ferramentas/skills suportam `displayMode` (`both`, `logo`, `name`) e ícones de `skillicons.dev`.
 - [ ] **Identidade do Perfil Travada**: O widget consome exclusivamente `data.user.login` do perfil ativo sem permitir seleção de terceiros.
+- [ ] **Padrão Canva de Personalização**: Todos os textos, seções, ornamentos e métricas relevantes são editáveis ou ligáveis/desligáveis; listas de métricas suportam reordenação (`↑`/`↓`); controles adaptados ao tipo de dado (swatches, tabelas visuais, sliders, pickers pesquisáveis — sem `<select>` em opções curtas).
+- [ ] **Zero Controles Mortos**: Todo `ColorPicker`, `Switch` e input exibido no `PropertiesPanel` altera de fato o SVG gerado; widgets temáticos conectam overrides de cor e ocultam controles genéricos de moldura que não utilizam.
+- [ ] **i18n 100% nos 8 Idiomas**: Zero strings hardcoded ou `language === 'pt'` na UI; todas as chaves novas (`t(...)`), `aria-label`, `title` e placeholders existem com paridade total em `en`, `pt`, `es`, `fr`, `de`, `it`, `ja` e `zh`.
+- [ ] **Fidelidade ao Design System**: Apenas primitivos e tokens do editor (`Switch`, `ColorPicker`, `lucide-react`, `bg-graphite`, `text-eyebrow`, `signal-lime`), sem componentes wrappers redundantes ou código morto.
 - [ ] **Switches Vetoriais**: Todas as opções booleanas usam o componente `<Switch />` em vez de `<input type="checkbox">`.
 - [ ] **Auto-Resize sem History Pollution**: Mudanças estruturais ajustam a altura com `recordHistory: false`.
 - [ ] **Scroll em Listas Longas**: Containers de seleção têm `max-h` com scroll customizado.

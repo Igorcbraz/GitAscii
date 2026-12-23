@@ -1,0 +1,530 @@
+.card {
+  --ease: cubic-bezier(0.18, 0.8, 0.22, 1);
+  --spring: cubic-bezier(0.24, 1.12, 0.36, 1);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 60px;
+  cursor: pointer;
+  perspective: 650px;
+}
+.card:focus-visible {
+  outline: 2px solid #b6ff36;
+  outline-offset: 3px;
+}
+.tracking {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  pointer-events: none;
+  transition:
+    transform 0.7s var(--ease),
+    filter 0.5s;
+  filter: drop-shadow(0 3px 2px #0005);
+}
+.card:is(:hover, :focus-visible) {
+  z-index: 2;
+}
+.card:is(:hover, :focus-visible) .stage {
+  transform: translateY(-3px) rotateX(5deg) rotateZ(-0.8deg) scale(1.026);
+  filter: drop-shadow(0 7px 5px #0009);
+}
+.card:active .stage {
+  scale: 0.97;
+}
+.add {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  align-self: stretch;
+  flex: none;
+}
+.add svg {
+  transition: transform 0.65s var(--spring);
+}
+.card:is(:hover, :focus-visible) .add svg {
+  transform: rotate(180deg) scale(1.28);
+}
+/* Newspaper: the folded stock lifts, a proofreader marks the masthead. */
+.paper .stage {
+  color: #191814;
+  padding: 0 5px 3px 13px;
+  transform: skewY(-0.8deg);
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(
+    1% 5%,
+    47% 0,
+    51% 4%,
+    96% 0,
+    100% 17%,
+    99% 92%,
+    55% 99%,
+    49% 95%,
+    3% 100%,
+    0 85%
+  );
+  background: linear-gradient(
+    94deg,
+    #c3bdad,
+    #fffef4 4%,
+    #ede8dc 46%,
+    #cbc6b9 49%,
+    #fff 52%,
+    #eeeadd 94%,
+    #bab5a9
+  );
+  box-shadow:
+    inset 0 -4px #aaa495,
+    inset 0 -6px #fefdf6;
+  transition: transform 0.75s var(--spring);
+}
+.sheet:before {
+  content: '';
+  position: absolute;
+  inset: 8px 10px 12px;
+  border-block: 3px double;
+  transform: rotate(-0.5deg);
+}
+.sheet:after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 10px;
+  right: 5px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #524e4855 0 2px, transparent 2px 3px);
+}
+.paper svg[role] {
+  width: min(81%, 210px);
+  max-height: 36px;
+  transition: transform 0.65s var(--ease);
+}
+.corner {
+  position: absolute;
+  bottom: 3%;
+  right: 1%;
+  width: 48px;
+  aspect-ratio: 1;
+  transform-origin: bottom right;
+  transform: scale(0.22);
+  transition: transform 0.82s cubic-bezier(0.29, 0.03, 0.17, 1);
+  filter: drop-shadow(-3px -2px 2px #211c1940);
+}
+.corner:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    135deg,
+    #918879,
+    #fffdf6 44%,
+    #bbb6ab 49%,
+    #a9a293 50%,
+    #ece9e0 60%,
+    #b0ab9f
+  );
+  transform-origin: bottom right;
+}
+.pencil {
+  position: absolute;
+  left: 4%;
+  width: 76%;
+  bottom: 9px;
+  fill: none;
+  stroke: #ac2318;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.42s var(--ease);
+}
+.paper:is(:hover, :focus-visible) .pencil {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s 0.08s cubic-bezier(0.4, 0, 0.24, 1);
+}
+.paper:is(:hover, :focus-visible) .sheet {
+  transform: scaleY(1.12) skewX(-2deg);
+}
+.paper:is(:hover, :focus-visible) svg[role] {
+  transform: translateY(-4px) scale(1.035);
+}
+.paper:is(:hover, :focus-visible) .corner {
+  transform: scale(1);
+}
+.paper:is(:hover, :focus-visible) .corner:after {
+  animation: curl 2.6s ease-in-out infinite;
+}
+@keyframes curl {
+  50% {
+    transform: scale(0.65, 0.72) rotate(-5deg);
+  }
+}
+/* Boarding pass: independent flight, scan and tear-off stub. */
+.ticket .stage {
+  color: #fff;
+  inset: 1px 3px 1px 0;
+}
+.ticket .stage:before {
+  content: '';
+  position: absolute;
+  inset: 0 43px 0 0;
+  z-index: -1;
+  border-radius: 6px 2px 2px 6px;
+  background:
+    linear-gradient(118deg, #ff5b32 0 7%, #ffbe55 7% 10%, transparent 10%),
+    repeating-radial-gradient(ellipse 52% 118% at 62% 148%, #95c6fe25 0 1px, transparent 1px 5px),
+    linear-gradient(120deg, #071f42, #104787 29%, #08244a 48%, #187fbe 66%, #094680 84%, #041732);
+  background-size:
+    100% 100%,
+    165% 130%,
+    230% 100%;
+  background-position:
+    0 0,
+    100% 30%,
+    0 50%;
+  transition: background-position 1.05s cubic-bezier(0.27, 0.05, 0.18, 1);
+  box-shadow:
+    inset 0 0 0 1px #c5e4ff45,
+    inset 0 3px 8px #ffffff15;
+  mask:
+    radial-gradient(circle at right top, transparent 5px, black 6px) top/100% 51% no-repeat,
+    radial-gradient(circle at right bottom, transparent 5px, black 6px) bottom/100% 51% no-repeat;
+}
+.ticket:is(:hover, :focus-visible) .stage:before {
+  background-position:
+    0 0,
+    0 90%,
+    100% 50%;
+}
+.ticket strong {
+  font:
+    italic 750 18px/1 'Inter Tight',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.75px;
+  white-space: nowrap;
+  transition: transform 0.6s var(--ease);
+}
+.flight {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 51px;
+  height: 100%;
+  overflow: hidden;
+}
+.flight svg {
+  width: 26px;
+  transform: translateX(-3px) rotate(62deg);
+  transition: transform 0.85s cubic-bezier(0.24, 0.08, 0.22, 1);
+  filter: drop-shadow(0 2px 3px #0004);
+}
+.barcode {
+  width: 11%;
+  height: 23px;
+  margin-left: auto;
+  margin-right: 12px;
+  position: relative;
+  background: repeating-linear-gradient(
+    90deg,
+    #fff 0 1px,
+    transparent 1px 3px,
+    #fff 3px 5px,
+    transparent 5px 6px,
+    #fff 6px 7px,
+    transparent 7px 10px
+  );
+}
+.barcode:after {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px 0;
+  width: 3px;
+  background: #ffb52d;
+  box-shadow: 0 0 6px #ff6335;
+  opacity: 0;
+}
+.ticket .add {
+  margin-left: 0;
+  width: 43px;
+  background: linear-gradient(105deg, #e0dfd6, #fffef4 30%, #f7f1dd);
+  border-left: 1px dashed #112b53a0;
+  border-radius: 0 5px 5px 0;
+  color: #0b3462;
+  mask:
+    radial-gradient(circle at left top, transparent 5px, black 6px) top/100% 51% no-repeat,
+    radial-gradient(circle at left bottom, transparent 5px, black 6px) bottom/100% 51% no-repeat;
+  transition: transform 0.75s var(--spring);
+  transform-origin: bottom left;
+}
+.ticket .add svg {
+  border: 1px solid;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  padding: 2px;
+}
+.ticket:is(:hover, :focus-visible) .add {
+  transform: translate(6px, 2px) rotate(8deg);
+}
+.ticket:is(:hover, :focus-visible) .barcode:after {
+  animation: scan 1.8s ease-in-out infinite;
+}
+.ticket:is(:hover, :focus-visible) .flight svg {
+  transform: translate(6px, -8px) rotate(35deg) scale(1.18);
+}
+.ticket:is(:hover, :focus-visible) strong {
+  transform: translateX(-3px) scale(1.04);
+}
+@keyframes scan {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  68% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    left: 100%;
+  }
+}
+.flight:before {
+  content: '';
+  position: absolute;
+  width: 38px;
+  height: 4px;
+  border-block: 1px solid #d3eeff;
+  transform-origin: right;
+  transform: translate(-3px, 2px) rotate(-46deg) scaleX(0);
+  opacity: 0;
+  transition:
+    transform 0.7s var(--ease),
+    opacity 0.45s;
+  mask: linear-gradient(to right, transparent, #000);
+}
+.ticket:is(:hover, :focus-visible) .flight:before {
+  transform: translate(-3px, 2px) rotate(-46deg) scaleX(1);
+  opacity: 0.9;
+}
+/* Locker Room: a screen-printed ball rolls under the torn title strip. */
+.jersey {
+  height: 63px;
+  color: white;
+}
+.jersey .stage:before,
+.jersey .stage:after {
+  content: '';
+  position: absolute;
+  inset: 4px 0;
+  clip-path: polygon(
+    5% 4%,
+    59% 8%,
+    66% 0,
+    100% 0,
+    96% 50%,
+    100% 100%,
+    67% 94%,
+    58% 100%,
+    0 90%,
+    3% 47%
+  );
+  z-index: -3;
+  background: #ffc432;
+  transition: transform 0.65s var(--spring);
+}
+.jersey .stage:after {
+  z-index: -2;
+  inset: 7px 0;
+  background:
+    radial-gradient(#19083477 0.85px, transparent 1px) 0 0/4px 4px,
+    linear-gradient(110deg, #2b104d, #603291 63%, #301658);
+}
+.court {
+  position: absolute;
+  inset: 6px 14px 7px 0;
+  overflow: hidden;
+  z-index: -1;
+  clip-path: polygon(6% 4%, 63% 8%, 100% 0, 97% 95%, 70% 91%, 61% 100%, 0 90%);
+}
+.ball {
+  position: absolute;
+  width: 43px;
+  right: 60px;
+  top: 4px;
+  opacity: 0;
+  transform: translate(51px, 4px) rotate(295deg) scale(0.72);
+  transition:
+    transform 0.56s cubic-bezier(0.55, 0, 0.32, 1),
+    opacity 0.2s 0.25s;
+}
+.court:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#1505245e 0.8px, transparent 1px) 0 0/3px 3px;
+}
+.rip {
+  position: absolute;
+  left: 3%;
+  width: min(55%, 148px);
+  height: 36px;
+  top: calc(50% - 15px);
+  background: #ffcd33;
+  clip-path: polygon(
+    2% 16%,
+    36% 9%,
+    39% 14%,
+    100% 0,
+    92% 17%,
+    97% 20%,
+    91% 33%,
+    96% 39%,
+    89% 59%,
+    97% 58%,
+    92% 73%,
+    98% 86%,
+    57% 91%,
+    52% 86%,
+    0 100%,
+    5% 70%,
+    1% 61%,
+    4% 39%
+  );
+  transform: rotate(-3deg);
+  mask: linear-gradient(105deg, #000 47%, transparent 50%) 100% 0 / 230% 100% no-repeat;
+  transition: mask-position 0.48s cubic-bezier(0.55, 0, 0.35, 1);
+  z-index: -1;
+}
+.jersey:is(:hover, :focus-visible) .ball {
+  opacity: 1;
+  transform: translate(0, 0) rotate(-25deg) scale(1);
+  transition:
+    transform 0.92s 0.24s cubic-bezier(0.18, 1.22, 0.38, 1),
+    opacity 0.18s 0.24s;
+}
+.jersey:is(:hover, :focus-visible) .rip {
+  mask-position: 0 0;
+  transition: mask-position 0.7s cubic-bezier(0.5, 0.02, 0.18, 1);
+}
+.jersey strong {
+  font:
+    italic 21px Impact,
+    'Arial Narrow',
+    sans-serif;
+  text-transform: uppercase;
+  margin-left: 17px;
+  -webkit-text-stroke: 3px #2d104b;
+  paint-order: stroke fill;
+  text-shadow: 2px 2px #240b43;
+  transition:
+    transform 0.65s var(--spring),
+    color 0.23s 0.13s,
+    text-shadow 0.25s 0.13s;
+}
+.uniform {
+  position: absolute;
+  height: 56px;
+  right: 34px;
+  top: 2px;
+  transform: rotate(10deg);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1.22, 0.34, 1),
+    filter 0.6s;
+}
+.uniform svg {
+  height: 100%;
+  transform-origin: 50% 4%;
+  filter: drop-shadow(2px 4px 2px #19063499);
+}
+.jersey .add {
+  color: #ffcb42;
+  margin-right: 4px;
+}
+.jersey:is(:hover, :focus-visible) .uniform {
+  transform: perspective(230px) translate(1px, -4px) rotateY(-18deg) rotate(-10deg) scale(1.18);
+  filter: drop-shadow(1px 5px 5px #1b0629aa);
+}
+.jersey:is(:hover, :focus-visible) .uniform svg {
+  animation: swing 3.2s 0.45s ease-in-out infinite;
+}
+.jersey:is(:hover, :focus-visible) strong {
+  transform: translateX(2px) rotate(-4deg) skew(-4deg);
+  color: #fff;
+  -webkit-text-stroke: 3px #2d104b;
+  paint-order: stroke fill;
+  text-shadow: 2px 3px #37135b;
+}
+.jersey:is(:hover, :focus-visible) .stage:before {
+  transform: scaleY(1.1);
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  26% {
+    transform: rotate(14deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+}
+/* Keep local gestures reversible. Only the full-motion variant loops or tilts the card. */
+@media (prefers-reduced-motion: reduce) {
+  .card *,
+  .card *::before,
+  .card *::after {
+    animation: none !important;
+  }
+  .card:is(:hover, :focus-visible) .stage {
+    transform: none;
+  }
+  .card:is(:hover, :focus-visible) .add svg {
+    transform: none;
+  }
+  .paper:is(:hover, :focus-visible) .sheet {
+    transform: scaleY(1.045);
+  }
+  .paper:is(:hover, :focus-visible) .corner {
+    transform: scale(0.8);
+  }
+  .paper:is(:hover, :focus-visible) svg[role] {
+    transform: translateY(-2px);
+  }
+  .ticket:is(:hover, :focus-visible) .add {
+    transform: translateX(3px);
+  }
+  .ticket:is(:hover, :focus-visible) .flight svg {
+    transform: translate(4px, -4px) rotate(36deg) scale(1.12);
+  }
+  .jersey:is(:hover, :focus-visible) .uniform {
+    transform: perspective(220px) translateY(-2px) rotateY(-14deg) rotate(-6deg) scale(1.12);
+  }
+  .ball {
+    transform: translate(28px, 3px) rotate(93deg) scale(0.82);
+  }
+  .jersey:is(:hover, :focus-visible) .ball {
+    transition:
+      transform 0.8s 0.25s var(--ease),
+      opacity 0.32s 0.25s;
+  }
+  .jersey:is(:hover, :focus-visible) strong {
+    transform: none;
+  }
+}

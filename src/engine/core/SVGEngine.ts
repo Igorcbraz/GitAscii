@@ -184,10 +184,16 @@ export function renderSvg(
   const width = options.width || (shrinkWrap ? Math.max(maxX, 1) : 800)
   const height = options.height || (shrinkWrap ? Math.max(maxY, 1) : maxY + 16)
 
+  // A template can contain several standalone SVGs with the same embedded fonts.
+  const embeddedFonts = new Set<string>()
   const widgetsSvg = adjustedWidgets
     .sort((a, b) => (a.zIndex || 0) - (b.zIndex || 0))
     .map((widget) => renderWidgetSvg(widget, safeData, globalStyles))
     .join('\n')
+    .replace(/<style>@font-face\{font-family:WrappedBricolage;[^<]+<\/style>/g, (fonts) => {
+      embeddedFonts.add(fonts)
+      return ''
+    })
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -222,6 +228,7 @@ export function renderSvg(
 
   ${!isTransparent ? `<rect class="${isAdaptiveBg ? 'gitascii-canvas-bg' : ''}" width="${width}" height="${height}" fill="${bg}" rx="${globalStyles.borderRadius || 0}" />` : ''}
 
+  ${Array.from(embeddedFonts).join('')}
   ${widgetsSvg}
 </svg>`
 }

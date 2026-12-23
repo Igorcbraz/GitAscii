@@ -49,14 +49,15 @@ describe('fetchGitHubProfile public resilience', () => {
     const result = await fetchGitHubProfile('Octocat', { publicOnly: true })
 
     expect(result.languages).toEqual({ TypeScript: 1 })
-    expect(redis.set).toHaveBeenCalledWith('github-profile:v1:octocat', expect.any(String), {
+    expect(result.contributions?.weeks).toEqual([])
+    expect(redis.set).toHaveBeenCalledWith('github-profile:v2:octocat', expect.any(String), {
       ex: 604800,
     })
   }, 15000)
 
   it('uses stale complete data when GitHub rate-limits repositories', async () => {
     redis.values.set(
-      'github-profile:v1:octocat',
+      'github-profile:v2:octocat',
       JSON.stringify({
         data: {
           user,

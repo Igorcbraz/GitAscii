@@ -10,6 +10,8 @@ export function Switch({ checked, onChange, className = '' }: SwitchProps) {
   return (
     <button
       type="button"
+      role="switch"
+      aria-checked={checked}
       className={`w-9 h-5 rounded-full transition-colors relative flex items-center shrink-0 ${checked ? 'bg-signal-lime' : 'bg-zinc-700'} focus:outline-none ${className}`}
       onClick={(e) => {
         e.preventDefault()

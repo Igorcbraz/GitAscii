@@ -23,20 +23,26 @@ import { CodewebDevControls } from './CodewebDevControls'
 import { ColorPicker } from './ColorPicker'
 import { ControlPlaneControls } from './ControlPlaneControls'
 import { CustomImageControls } from './CustomImageControls'
+import { EditionControls } from './EditionControls'
 import { FeaturedReposControls } from './FeaturedReposControls'
 import { GitFutCardControls } from './GitFutCardControls'
 import { GithubStatsControls } from './GithubStatsControls'
 import { GodProfileControls } from './GodProfileControls'
 import { IntegrationsControls } from './IntegrationsControls'
+import { IpodControls } from './IpodControls'
+import { MinecraftControls } from './MinecraftControls'
 import { MultiPropertiesPanel } from './MultiPropertiesPanel'
 import { PokemonCardControls } from './PokemonCardControls'
 import { PremiumAsciiControls } from './PremiumAsciiControls'
+import { SherexControls } from './SherexControls'
 import { SocialMediaControls } from './SocialMediaControls'
+import { SportsControls } from './SportsControls'
 import { SurveillanceControls } from './SurveillanceControls'
 import { TechStackControls } from './TechStackControls'
 import { TerminalInfoControls } from './TerminalInfoControls'
 import { TopLanguagesControls } from './TopLanguagesControls'
 import { WinXPControls } from './WinXPControls'
+import { WrappedControls } from './WrappedControls'
 
 function DimensionInput({
   value,
@@ -311,13 +317,27 @@ export function PropertiesPanel() {
 
   const isSurveillance = selectedWidget.widgetId.startsWith('surveillance-')
   const isAsciiPremium = selectedWidget.widgetId.startsWith('premium-ascii-')
+  const isSelfStyledPack =
+    selectedWidget.widgetId.startsWith('f1-') ||
+    selectedWidget.widgetId.startsWith('wrapped-') ||
+    selectedWidget.widgetId.startsWith('y2k-') ||
+    selectedWidget.widgetId.startsWith('shrek-') ||
+    selectedWidget.widgetId.startsWith('minecraft-') ||
+    selectedWidget.widgetId === WIDGET_IDS.NBA_JERSEY ||
+    selectedWidget.widgetId === WIDGET_IDS.PRESS_NEWSPAPER ||
+    selectedWidget.widgetId === WIDGET_IDS.AIRPORT_BOARDING_PASS
 
   const supportsSecondaryColor =
     isSurveillance ||
     isAsciiPremium ||
     selectedWidget.widgetId.startsWith('controlplane-') ||
     selectedWidget.widgetId === 'codeweb-retro-grid' ||
+    selectedWidget.widgetId === WIDGET_IDS.NBA_JERSEY ||
+    selectedWidget.widgetId.startsWith('wrapped-') ||
     'secondaryColor' in cfg
+
+  const hasCustomPackColors =
+    isSelfStyledPack && Boolean(cfg.backgroundColor || cfg.accentColor || cfg.secondaryColor)
 
   return (
     <aside
@@ -410,24 +430,44 @@ export function PropertiesPanel() {
               />
             )}
 
-            <ColorPicker
-              label={t('editor.properties.color_texto', 'Cor do Texto')}
-              align={supportsSecondaryColor ? 'right' : 'left'}
-              value={(cfg.textColor as string) || globalStyles.textColor || '#ffffff'}
-              onChange={(color) =>
-                updateWidgetConfig(selectedWidget.instanceId, { textColor: color })
-              }
-            />
+            {!isSelfStyledPack && (
+              <>
+                <ColorPicker
+                  label={t('editor.properties.color_texto', 'Cor do Texto')}
+                  align={supportsSecondaryColor ? 'right' : 'left'}
+                  value={(cfg.textColor as string) || globalStyles.textColor || '#ffffff'}
+                  onChange={(color) =>
+                    updateWidgetConfig(selectedWidget.instanceId, { textColor: color })
+                  }
+                />
 
-            <ColorPicker
-              label={t('editor.properties.color_borda', 'Cor da Borda')}
-              align={supportsSecondaryColor ? 'left' : 'right'}
-              value={(cfg.borderColor as string) || globalStyles.borderColor || '#252525'}
-              onChange={(color) =>
-                updateWidgetConfig(selectedWidget.instanceId, { borderColor: color })
-              }
-            />
+                <ColorPicker
+                  label={t('editor.properties.color_borda', 'Cor da Borda')}
+                  align={supportsSecondaryColor ? 'left' : 'right'}
+                  value={(cfg.borderColor as string) || globalStyles.borderColor || '#252525'}
+                  onChange={(color) =>
+                    updateWidgetConfig(selectedWidget.instanceId, { borderColor: color })
+                  }
+                />
+              </>
+            )}
           </div>
+
+          {hasCustomPackColors && (
+            <button
+              type="button"
+              onClick={() =>
+                updateWidgetConfig(selectedWidget.instanceId, {
+                  backgroundColor: '',
+                  accentColor: '',
+                  secondaryColor: '',
+                })
+              }
+              className="w-full py-1.5 px-2 rounded-xs bg-graphite border border-graphite hover:border-signal-lime text-eyebrow text-ash hover:text-chalk font-inter-tight transition-colors cursor-pointer"
+            >
+              {t('editor.properties.reset_theme_colors', 'Restaurar cores do tema')}
+            </button>
+          )}
 
           {isAsciiPremium && (
             <div className="space-y-1.5 pt-1">
@@ -483,7 +523,7 @@ export function PropertiesPanel() {
             </div>
           )}
 
-          {!isAsciiPremium && supportsSecondaryColor && (
+          {!isAsciiPremium && !isSelfStyledPack && supportsSecondaryColor && (
             <div className="space-y-1.5 pt-1">
               <label className="text-eyebrow text-ash font-inter-tight block font-mono">
                 {t('editor.surveillance.color_presets', 'Surveillance Theme Presets')}
@@ -537,95 +577,99 @@ export function PropertiesPanel() {
             </div>
           )}
 
-          <div className="flex items-center justify-between p-2 bg-graphite rounded-sm border border-graphite mt-3">
-            <label
-              className="text-eyebrow text-chalk font-inter-tight cursor-pointer"
-              onClick={() =>
-                updateWidgetConfig(selectedWidget.instanceId, { hideBorder: !cfg.hideBorder })
-              }
-            >
-              {t('editor.properties.hide_border', 'Sem Borda')}
-            </label>
-            <button
-              type="button"
-              className={`w-9 h-5 rounded-full transition-colors relative flex items-center shrink-0 ${cfg.hideBorder ? 'bg-signal-lime' : 'bg-zinc-700'} focus:outline-none`}
-              onClick={() =>
-                updateWidgetConfig(selectedWidget.instanceId, { hideBorder: !cfg.hideBorder })
-              }
-            >
-              <span
-                className={`absolute left-0.5 w-4 h-4 rounded-full transition-transform ${cfg.hideBorder ? 'bg-graphite translate-x-4' : 'bg-chalk translate-x-0'}`}
-              />
-            </button>
-          </div>
+          {!isSelfStyledPack && (
+            <>
+              <div className="flex items-center justify-between p-2 bg-graphite rounded-sm border border-graphite mt-3">
+                <label
+                  className="text-eyebrow text-chalk font-inter-tight cursor-pointer"
+                  onClick={() =>
+                    updateWidgetConfig(selectedWidget.instanceId, { hideBorder: !cfg.hideBorder })
+                  }
+                >
+                  {t('editor.properties.hide_border', 'Sem Borda')}
+                </label>
+                <button
+                  type="button"
+                  className={`w-9 h-5 rounded-full transition-colors relative flex items-center shrink-0 ${cfg.hideBorder ? 'bg-signal-lime' : 'bg-zinc-700'} focus:outline-none`}
+                  onClick={() =>
+                    updateWidgetConfig(selectedWidget.instanceId, { hideBorder: !cfg.hideBorder })
+                  }
+                >
+                  <span
+                    className={`absolute left-0.5 w-4 h-4 rounded-full transition-transform ${cfg.hideBorder ? 'bg-graphite translate-x-4' : 'bg-chalk translate-x-0'}`}
+                  />
+                </button>
+              </div>
 
-          <div className="flex items-center justify-between p-2 bg-graphite rounded-sm border border-graphite mt-3">
-            <label
-              className="text-eyebrow text-chalk font-inter-tight cursor-pointer"
-              onClick={() =>
-                updateWidgetConfig(selectedWidget.instanceId, {
-                  hideDecorations: !cfg.hideDecorations,
-                })
-              }
-            >
-              {t('editor.properties.hide_decorations', 'Sem Detalhes (+)')}
-            </label>
-            <button
-              type="button"
-              className={`w-9 h-5 rounded-full transition-colors relative flex items-center shrink-0 ${cfg.hideDecorations ? 'bg-signal-lime' : 'bg-zinc-700'} focus:outline-none`}
-              onClick={() =>
-                updateWidgetConfig(selectedWidget.instanceId, {
-                  hideDecorations: !cfg.hideDecorations,
-                })
-              }
-            >
-              <span
-                className={`absolute left-0.5 w-4 h-4 rounded-full transition-transform ${cfg.hideDecorations ? 'bg-graphite translate-x-4' : 'bg-chalk translate-x-0'}`}
-              />
-            </button>
-          </div>
+              <div className="flex items-center justify-between p-2 bg-graphite rounded-sm border border-graphite mt-3">
+                <label
+                  className="text-eyebrow text-chalk font-inter-tight cursor-pointer"
+                  onClick={() =>
+                    updateWidgetConfig(selectedWidget.instanceId, {
+                      hideDecorations: !cfg.hideDecorations,
+                    })
+                  }
+                >
+                  {t('editor.properties.hide_decorations', 'Sem Detalhes (+)')}
+                </label>
+                <button
+                  type="button"
+                  className={`w-9 h-5 rounded-full transition-colors relative flex items-center shrink-0 ${cfg.hideDecorations ? 'bg-signal-lime' : 'bg-zinc-700'} focus:outline-none`}
+                  onClick={() =>
+                    updateWidgetConfig(selectedWidget.instanceId, {
+                      hideDecorations: !cfg.hideDecorations,
+                    })
+                  }
+                >
+                  <span
+                    className={`absolute left-0.5 w-4 h-4 rounded-full transition-transform ${cfg.hideDecorations ? 'bg-graphite translate-x-4' : 'bg-chalk translate-x-0'}`}
+                  />
+                </button>
+              </div>
 
-          <div className="flex items-center justify-between p-2 bg-graphite rounded-sm border border-graphite mt-3">
-            <label
-              className="text-eyebrow text-chalk font-inter-tight cursor-pointer"
-              onClick={() =>
-                updateWidgetConfig(selectedWidget.instanceId, {
-                  showTitle: cfg.showTitle === false,
-                })
-              }
-            >
-              {t('editor.properties.show_title', 'Exibir Título do Widget')}
-            </label>
-            <button
-              type="button"
-              className={`w-9 h-5 rounded-full transition-colors relative flex items-center shrink-0 ${cfg.showTitle !== false ? 'bg-signal-lime' : 'bg-zinc-700'} focus:outline-none`}
-              onClick={() =>
-                updateWidgetConfig(selectedWidget.instanceId, {
-                  showTitle: cfg.showTitle === false,
-                })
-              }
-            >
-              <span
-                className={`absolute left-0.5 w-4 h-4 rounded-full transition-transform ${cfg.showTitle !== false ? 'bg-graphite translate-x-4' : 'bg-chalk translate-x-0'}`}
-              />
-            </button>
-          </div>
+              <div className="flex items-center justify-between p-2 bg-graphite rounded-sm border border-graphite mt-3">
+                <label
+                  className="text-eyebrow text-chalk font-inter-tight cursor-pointer"
+                  onClick={() =>
+                    updateWidgetConfig(selectedWidget.instanceId, {
+                      showTitle: cfg.showTitle === false,
+                    })
+                  }
+                >
+                  {t('editor.properties.show_title', 'Exibir Título do Widget')}
+                </label>
+                <button
+                  type="button"
+                  className={`w-9 h-5 rounded-full transition-colors relative flex items-center shrink-0 ${cfg.showTitle !== false ? 'bg-signal-lime' : 'bg-zinc-700'} focus:outline-none`}
+                  onClick={() =>
+                    updateWidgetConfig(selectedWidget.instanceId, {
+                      showTitle: cfg.showTitle === false,
+                    })
+                  }
+                >
+                  <span
+                    className={`absolute left-0.5 w-4 h-4 rounded-full transition-transform ${cfg.showTitle !== false ? 'bg-graphite translate-x-4' : 'bg-chalk translate-x-0'}`}
+                  />
+                </button>
+              </div>
 
-          {cfg.showTitle !== false && (
-            <div className="mt-3">
-              <label className="text-eyebrow text-ash block mb-1 font-inter-tight">
-                {t('editor.properties.widget_name', 'Nome do Widget (Título)')}
-              </label>
-              <input
-                type="text"
-                value={(cfg.customTitle as string) || ''}
-                onChange={(e) =>
-                  updateWidgetConfig(selectedWidget.instanceId, { customTitle: e.target.value })
-                }
-                placeholder={t('editor.properties.widget_name_placeholder', 'Ex: Meu Widget')}
-                className="w-full bg-graphite border border-graphite text-chalk font-inter-tight text-note px-2 py-1.5 rounded-xs focus:border-signal-lime focus:outline-none"
-              />
-            </div>
+              {cfg.showTitle !== false && (
+                <div className="mt-3">
+                  <label className="text-eyebrow text-ash block mb-1 font-inter-tight">
+                    {t('editor.properties.widget_name', 'Nome do Widget (Título)')}
+                  </label>
+                  <input
+                    type="text"
+                    value={(cfg.customTitle as string) || ''}
+                    onChange={(e) =>
+                      updateWidgetConfig(selectedWidget.instanceId, { customTitle: e.target.value })
+                    }
+                    placeholder={t('editor.properties.widget_name_placeholder', 'Ex: Meu Widget')}
+                    className="w-full bg-graphite border border-graphite text-chalk font-inter-tight text-note px-2 py-1.5 rounded-xs focus:border-signal-lime focus:outline-none"
+                  />
+                </div>
+              )}
+            </>
           )}
         </div>
 
@@ -749,6 +793,35 @@ export function PropertiesPanel() {
           <AsciiTextControls instanceId={selectedWidget.instanceId} config={cfg} />
         )}
 
+        {selectedWidget.widgetId.startsWith('shrek-') && (
+          <SherexControls key={selectedWidget.instanceId} widget={selectedWidget} />
+        )}
+        {selectedWidget.widgetId.startsWith('minecraft-') && (
+          <MinecraftControls key={selectedWidget.instanceId} widget={selectedWidget} />
+        )}
+        {selectedWidget.widgetId.startsWith('wrapped-') && (
+          <WrappedControls key={selectedWidget.instanceId} widget={selectedWidget} />
+        )}
+        {selectedWidget.widgetId.startsWith('y2k-') && (
+          <IpodControls key={selectedWidget.instanceId} widget={selectedWidget} />
+        )}
+        {(selectedWidget.widgetId === WIDGET_IDS.NBA_JERSEY ||
+          selectedWidget.widgetId === WIDGET_IDS.PRESS_NEWSPAPER ||
+          selectedWidget.widgetId === WIDGET_IDS.AIRPORT_BOARDING_PASS) && (
+          <EditionControls
+            key={selectedWidget.instanceId}
+            widgetId={selectedWidget.widgetId}
+            instanceId={selectedWidget.instanceId}
+            config={cfg}
+          />
+        )}
+        {selectedWidget.widgetId.startsWith('f1-') && (
+          <SportsControls
+            widgetId={selectedWidget.widgetId}
+            instanceId={selectedWidget.instanceId}
+            config={cfg}
+          />
+        )}
         {(selectedWidget.widgetId === WIDGET_IDS.TERMINAL_INFO ||
           selectedWidget.widgetId === 'terminal-card') && (
           <TerminalInfoControls instanceId={selectedWidget.instanceId} config={cfg} />

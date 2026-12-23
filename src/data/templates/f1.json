@@ -1,0 +1,65 @@
+{
+  "id": "f1",
+  "name": "F1 Pit Wall",
+  "description": "Select a constructor and driver. Compare repos by stars and track contributions across three four-week sectors.",
+  "category": "Sports",
+  "widgetCategory": "f1",
+  "widgets": [
+    {
+      "instanceId": "widget_f1_lights_1",
+      "widgetId": "f1-start-lights",
+      "name": "Start Lights",
+      "position": { "x": 16, "y": 16 },
+      "size": { "width": 768, "height": 112 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 1
+    },
+    {
+      "instanceId": "widget_f1_tower_2",
+      "widgetId": "f1-timing-tower",
+      "name": "Timing Tower",
+      "position": { "x": 16, "y": 144 },
+      "size": { "width": 268, "height": 420 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 2
+    },
+    {
+      "instanceId": "widget_f1_driver_3",
+      "widgetId": "f1-driver-card",
+      "name": "Driver Card",
+      "position": { "x": 300, "y": 144 },
+      "size": { "width": 484, "height": 185 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 3
+    },
+    {
+      "instanceId": "widget_f1_telemetry_4",
+      "widgetId": "f1-telemetry",
+      "name": "Sector Telemetry",
+      "position": { "x": 300, "y": 345 },
+      "size": { "width": 484, "height": 220 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 4
+    }
+  ],
+  "globalStyles": {
+    "backgroundColor": "#0a0a0d",
+    "textColor": "#ffffff",
+    "accentColor": "#E10600",
+    "borderColor": "#272733",
+    "fontFamily": "'Arial Narrow', 'Inter Tight', sans-serif",
+    "borderRadius": 0,
+    "padding": 16,
+    "themeMode": "dark",
+    "templateStyle": "minimal"
+  },
+  "templateId": "f1"
+}

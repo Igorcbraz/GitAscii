@@ -1,0 +1,157 @@
+{
+  "id": "wrapped",
+  "name": "GitHub Wrapped",
+  "description": "Eight stories about your coding rhythm, favorite languages and projects.",
+  "category": "Wrapped",
+  "widgetCategory": "wrapped",
+  "widgets": [
+    {
+      "instanceId": "widget_wrapped_intro_1",
+      "widgetId": "wrapped-intro",
+      "name": "Year in Code",
+      "position": {
+        "x": 16,
+        "y": 16
+      },
+      "size": {
+        "width": 768,
+        "height": 190
+      },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 1
+    },
+    {
+      "instanceId": "widget_wrapped_langs_2",
+      "widgetId": "wrapped-top-languages",
+      "name": "Stack Charts",
+      "position": {
+        "x": 16,
+        "y": 222
+      },
+      "size": {
+        "width": 476,
+        "height": 340
+      },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 2
+    },
+    {
+      "instanceId": "widget_wrapped_receipt_3",
+      "widgetId": "wrapped-receipt",
+      "name": "Receiptify",
+      "position": {
+        "x": 508,
+        "y": 222
+      },
+      "size": {
+        "width": 276,
+        "height": 340
+      },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 3
+    },
+    {
+      "instanceId": "widget_wrapped_commits_4",
+      "widgetId": "wrapped-total-commits",
+      "name": "On Repeat",
+      "position": {
+        "x": 16,
+        "y": 578
+      },
+      "size": {
+        "width": 768,
+        "height": 210
+      },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 4
+    },
+    {
+      "instanceId": "widget_wrapped_persona",
+      "widgetId": "wrapped-persona",
+      "name": "Coding Club",
+      "position": {
+        "x": 16,
+        "y": 804
+      },
+      "size": {
+        "width": 376,
+        "height": 250
+      },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 5
+    },
+    {
+      "instanceId": "widget_wrapped_top_repo",
+      "widgetId": "wrapped-top-repo",
+      "name": "Project Spotlight",
+      "position": {
+        "x": 408,
+        "y": 804
+      },
+      "size": {
+        "width": 376,
+        "height": 250
+      },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 6
+    },
+    {
+      "instanceId": "widget_wrapped_eras",
+      "widgetId": "wrapped-eras",
+      "name": "Monthly Replay",
+      "position": {
+        "x": 16,
+        "y": 1070
+      },
+      "size": {
+        "width": 768,
+        "height": 244
+      },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 7
+    },
+    {
+      "instanceId": "widget_wrapped_summary_5",
+      "widgetId": "wrapped-summary",
+      "name": "Share Card",
+      "position": {
+        "x": 16,
+        "y": 1330
+      },
+      "size": {
+        "width": 768,
+        "height": 250
+      },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 8
+    }
+  ],
+  "globalStyles": {
+    "backgroundColor": "#0B0B0D",
+    "textColor": "#FFFFFF",
+    "accentColor": "#C6F432",
+    "borderColor": "#2D0F59",
+    "fontFamily": "'Inter Tight', 'Helvetica Neue', Arial, sans-serif",
+    "borderRadius": 16,
+    "padding": 16,
+    "themeMode": "dark",
+    "templateStyle": "minimal"
+  },
+  "templateId": "wrapped"
+}

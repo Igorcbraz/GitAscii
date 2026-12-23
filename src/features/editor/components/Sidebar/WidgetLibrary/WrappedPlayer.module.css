@@ -1,0 +1,193 @@
+.launch {
+  position: absolute;
+  right: 49px;
+  top: 8px;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  background: #121212;
+  color: #d3ff35;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+.launch:is(:hover, :focus-visible) {
+  transform: scale(1.14);
+}
+.player {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 19px 24px 24px;
+  background: #121212;
+  color: #fff;
+  border: 1px solid #ffffff24;
+  border-radius: 14px;
+  width: min(780px, 95vw);
+  max-height: 95dvh;
+  font-family: WrappedBricolage, Arial, sans-serif;
+}
+.player::backdrop {
+  background: #000c;
+  backdrop-filter: blur(9px);
+}
+.player button {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.player button:disabled {
+  opacity: 0.3;
+}
+.timeline,
+.top,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.timeline button {
+  height: 16px;
+  flex: 1;
+  position: relative;
+}
+.timeline button:before,
+.timeline button:after {
+  content: '';
+  height: 3px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: #ffffff30;
+}
+.timeline button:after {
+  background: #ceff34;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.timeline button[data-done='true']:after,
+.timeline button[aria-current='true']:after {
+  transform: scaleX(1);
+}
+.timeline button[data-playing='true']:after {
+  animation: progress 7s linear;
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.top {
+  font-size: 15px;
+  letter-spacing: -0.4px;
+  color: #d3ff35;
+}
+.top span {
+  font:
+    11px WrappedSpaceMono,
+    monospace;
+  margin-left: auto;
+  color: #eee;
+}
+.top button,
+.controls button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.top button:hover,
+.controls button:hover {
+  background: #ffffff24;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  height: min(58dvh, 525px);
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 30% minmax(0, 1fr);
+}
+.scene h2 {
+  align-self: center;
+  font-family: WrappedBricolage, sans-serif;
+  font-size: clamp(16px, min(4.8vw, 4.5dvh), 37px);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  text-align: center;
+  max-width: 630px;
+  margin: 0 auto;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.art {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.art > svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.controls {
+  margin-top: 20px;
+}
+.controls .add,
+.controls .template {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  width: auto;
+  padding: 0 16px;
+  color: #101010;
+  background: #d3ff35;
+  font-size: 13px;
+  font-weight: 700;
+  margin-left: auto;
+  border-radius: 24px;
+}
+.controls .add:hover {
+  background: white;
+}
+.controls .template {
+  margin-left: 0;
+}
+.controls .add {
+  background: #292929;
+  color: white;
+}
+.controls .add:hover {
+  background: #383838;
+}
+.controls .template:hover {
+  background: white;
+}
+@media (max-width: 600px) {
+  .player {
+    padding: 12px;
+  }
+  .controls {
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .controls .add {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .controls .template {
+    width: 100%;
+    margin-top: 5px;
+  }
+}

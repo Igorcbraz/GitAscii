@@ -4,10 +4,12 @@ import { ChevronDown, ExternalLink, GitFork, Plus, Sparkles, Zap } from 'lucide-
 import { AnimatePresence, motion } from 'motion/react'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 
-import { EXTERNAL_LINKS, WIDGET_CATEGORIES, WIDGET_IDS } from '@/constants'
+import { EXTERNAL_LINKS, WIDGET_CATEGORIES } from '@/constants'
+import { THEME_PACKS } from '@/features/widgets/themes'
 import { useI18n } from '@/i18n'
 
 import {
+  FEATURED_WIDGET_IDS,
   isExternalWidget,
   isNativeWidget,
   WIDGET_CATALOG,
@@ -16,6 +18,7 @@ import {
 } from '../../config/widgets'
 import { useEditorStore } from '../../store/editorStore'
 import { AsciiProfileCardItem } from './WidgetLibrary/AsciiProfileCardItem'
+import { CategoryFold } from './WidgetLibrary/CategoryFold'
 import { ContributeCommunityWidgetModal } from './WidgetLibrary/ContributeCommunityWidgetModal'
 import { ContributeFeaturedWidgetModal } from './WidgetLibrary/ContributeFeaturedWidgetModal'
 import { ControlPlaneCardItem } from './WidgetLibrary/ControlPlaneCardItem'
@@ -24,16 +27,19 @@ import { MinecraftCardItem } from './WidgetLibrary/MinecraftCardItem'
 import { PremiumAsciiWidgetCardItem } from './WidgetLibrary/PremiumAsciiWidgetCardItem'
 import { SurveillanceCardItem } from './WidgetLibrary/SurveillanceCardItem'
 import { TemplateLibrarySection } from './WidgetLibrary/TemplateLibrarySection'
+import { ThemePackSection } from './WidgetLibrary/ThemePackCardItem'
 import { WidgetCardItem } from './WidgetLibrary/WidgetCardItem'
 import { WidgetFilterBar } from './WidgetLibrary/WidgetFilterBar'
 import { WinXPCardItem } from './WidgetLibrary/WinXPCardItem'
 import { WidgetPreviewTooltip } from './WidgetPreviewTooltip'
 
 export function WidgetLibrary() {
-  const { t } = useI18n()
+  const { t, language } = useI18n()
   const hasConfig = useEditorStore((state) => Boolean(state.config))
   const globalStyles = useEditorStore((state) => state.config?.globalStyles)
   const githubData = useEditorStore((state) => state.githubData)
+  const wrappedWidgets = useEditorStore((state) => state.config?.widgets)
+  const updateWidgetsConfig = useEditorStore((state) => state.updateWidgetsConfig)
   const addWidget = useEditorStore((state) => state.addWidget)
   const applyTemplate = useEditorStore((state) => state.applyTemplate)
   const importLayout = useEditorStore((state) => state.importLayout)
@@ -50,6 +56,15 @@ export function WidgetLibrary() {
   const [categoryFilter, setCategoryFilter] = useState<string>('all')
   const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>({})
   const [expandedLists, setExpandedLists] = useState<Record<string, boolean>>({})
+
+  useEffect(() => {
+    const locale = language === 'pt' ? 'pt' : 'en'
+    const ids =
+      wrappedWidgets
+        ?.filter((w) => w.widgetId.startsWith('wrapped-') && w.config.wrapLocale !== locale)
+        .map((w) => w.instanceId) ?? []
+    if (ids.length) updateWidgetsConfig(ids, { wrapLocale: locale })
+  }, [language, wrappedWidgets, updateWidgetsConfig])
 
   const toggleSection = (sectionId: string) => {
     setCollapsedSections((prev) => ({ ...prev, [sectionId]: !prev[sectionId] }))
@@ -117,7 +132,7 @@ export function WidgetLibrary() {
   }, [t])
 
   const filteredWidgets = useMemo(() => {
-    return translatedCatalog.filter((item) => {
+    const matchingWidgets = translatedCatalog.filter((item) => {
       const filter = WIDGET_FILTERS.find((f) => f.id === categoryFilter)
       if (filter && !filter.match(item)) {
         return false
@@ -132,6 +147,7 @@ export function WidgetLibrary() {
         item.id.toLowerCase().includes(q)
       )
     })
+    return matchingWidgets
   }, [categoryFilter, searchQuery, translatedCatalog])
 
   if (!hasConfig || !globalStyles || !githubData) return null
@@ -195,36 +211,17 @@ export function WidgetLibrary() {
                 <div className="label-stamp text-signal-lime/80 mb-3">
                   {t('editor.sidebar.featured_widgets', '[ FEATURED WIDGETS ]')}
                 </div>
-                {translatedCatalog.find((w) => w.id === WIDGET_IDS.GITFEST_LINEUP) && (
-                  <WidgetCardItem
-                    key={WIDGET_IDS.GITFEST_LINEUP}
-                    item={translatedCatalog.find((w) => w.id === WIDGET_IDS.GITFEST_LINEUP)!}
-                    onAdd={addWidget}
-                    onHover={handleHover}
-                    onLeave={handleLeave}
-                  />
-                )}
-
-                {translatedCatalog.find((w) => w.id === WIDGET_IDS.POKEMON_CARD) && (
-                  <WidgetCardItem
-                    key={WIDGET_IDS.POKEMON_CARD}
-                    item={translatedCatalog.find((w) => w.id === WIDGET_IDS.POKEMON_CARD)!}
-                    onAdd={addWidget}
-                    onHover={handleHover}
-                    onLeave={handleLeave}
-                  />
-                )}
-
-                {translatedCatalog.find((w) => w.id === WIDGET_IDS.GITFUT_CARD) && (
-                  <WidgetCardItem
-                    key={WIDGET_IDS.GITFUT_CARD}
-                    item={translatedCatalog.find((w) => w.id === WIDGET_IDS.GITFUT_CARD)!}
-                    onAdd={addWidget}
-                    onHover={handleHover}
-                    onLeave={handleLeave}
-                  />
-                )}
-
+                {Array.from(FEATURED_WIDGET_IDS)
+                  .flatMap((id) => filteredWidgets.filter((item) => item.id === id))
+                  .map((item) => (
+                    <WidgetCardItem
+                      key={item.id}
+                      item={item}
+                      onAdd={addWidget}
+                      onHover={handleHover}
+                      onLeave={handleLeave}
+                    />
+                  ))}
                 <div
                   onClick={() => setIsFeaturedWidgetModalOpen(true)}
                   className="group relative p-3 border border-dashed border-graphite hover:border-signal-lime bg-void-black/30 hover:bg-signal-lime/5 rounded-xs flex items-center justify-between cursor-pointer transition-all duration-300"
@@ -261,9 +258,14 @@ export function WidgetLibrary() {
                 })}
               </div>
             ) : categoryFilter === 'all' && !searchQuery ? (
-              <div className="space-y-5">
-                <div id="tour-normal-widgets">
-                  <div className="flex items-center gap-1.5 mb-2 px-0.5">
+              <div className="flex flex-col gap-5 [&>div.border-t]:hidden">
+                <div id="tour-normal-widgets" className="order-0">
+                  <button
+                    type="button"
+                    onClick={() => toggleSection('native')}
+                    aria-expanded={!collapsedSections.native}
+                    className="flex w-full items-center gap-1.5 mb-2 px-0.5 cursor-pointer"
+                  >
                     <Zap size={10} className="text-signal-lime shrink-0" />
                     <span className="font-inter-tight text-caption font-medium text-signal-lime uppercase tracking-[0.16em]">
                       {t('editor.sidebar.native_category', 'GitAscii Native')}
@@ -271,66 +273,72 @@ export function WidgetLibrary() {
                     <span className="ml-auto font-inter-tight text-caption text-ash/50">
                       {filteredWidgets.filter(isNativeWidget).length}
                     </span>
-                  </div>
-                  <div className="space-y-1.5">
-                    {(() => {
-                      const items = filteredWidgets.filter(isNativeWidget)
-                      const baseItems = items.slice(0, 5)
-                      const extraItems = items.slice(5)
-                      return (
-                        <>
-                          {baseItems.map((item) => (
-                            <WidgetCardItem
-                              key={item.id}
-                              item={item}
-                              onAdd={addWidget}
-                              onHover={handleHover}
-                              onLeave={handleLeave}
-                            />
-                          ))}
-                          <AnimatePresence initial={false}>
-                            {expandedLists['native'] && extraItems.length > 0 && (
-                              <motion.div
-                                key="extra-native"
-                                initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                                animate={{ height: 'auto', opacity: 1, marginTop: '0.375rem' }}
-                                exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                                transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-                                className="space-y-1.5 overflow-hidden"
+                    <ChevronDown
+                      size={12}
+                      className={`text-signal-lime transition-transform ${collapsedSections.native ? '-rotate-90' : ''}`}
+                    />
+                  </button>
+                  <CategoryFold open={!collapsedSections.native}>
+                    <div className="space-y-1.5">
+                      {(() => {
+                        const items = filteredWidgets.filter(isNativeWidget)
+                        const baseItems = items.slice(0, 5)
+                        const extraItems = items.slice(5)
+                        return (
+                          <>
+                            {baseItems.map((item) => (
+                              <WidgetCardItem
+                                key={item.id}
+                                item={item}
+                                onAdd={addWidget}
+                                onHover={handleHover}
+                                onLeave={handleLeave}
+                              />
+                            ))}
+                            <AnimatePresence initial={false}>
+                              {expandedLists['native'] && extraItems.length > 0 && (
+                                <motion.div
+                                  key="extra-native"
+                                  initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                                  animate={{ height: 'auto', opacity: 1, marginTop: '0.375rem' }}
+                                  exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                                  transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+                                  className="space-y-1.5 overflow-hidden"
+                                >
+                                  {extraItems.map((item) => (
+                                    <WidgetCardItem
+                                      key={item.id}
+                                      item={item}
+                                      onAdd={addWidget}
+                                      onHover={handleHover}
+                                      onLeave={handleLeave}
+                                    />
+                                  ))}
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                            {items.length > 5 && (
+                              <button
+                                onClick={() =>
+                                  setExpandedLists((prev) => ({ ...prev, native: !prev.native }))
+                                }
+                                className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
                               >
-                                {extraItems.map((item) => (
-                                  <WidgetCardItem
-                                    key={item.id}
-                                    item={item}
-                                    onAdd={addWidget}
-                                    onHover={handleHover}
-                                    onLeave={handleLeave}
-                                  />
-                                ))}
-                              </motion.div>
+                                {expandedLists['native']
+                                  ? t('editor.sidebar.show_less', 'Mostrar menos')
+                                  : t('editor.sidebar.load_more', 'Carregar mais')}
+                              </button>
                             )}
-                          </AnimatePresence>
-                          {items.length > 5 && (
-                            <button
-                              onClick={() =>
-                                setExpandedLists((prev) => ({ ...prev, native: !prev.native }))
-                              }
-                              className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
-                            >
-                              {expandedLists['native']
-                                ? t('editor.sidebar.show_less', 'Mostrar menos')
-                                : t('editor.sidebar.load_more', 'Carregar mais')}
-                            </button>
-                          )}
-                        </>
-                      )
-                    })()}
-                  </div>
+                          </>
+                        )
+                      })()}
+                    </div>
+                  </CategoryFold>
                 </div>
 
                 <div className="border-t border-graphite/50" />
 
-                <div>
+                <div className="order-1">
                   <button
                     onClick={() => toggleSection('premiumascii')}
                     className="w-full flex items-center gap-1.5 mb-2 px-0.5 cursor-pointer group"
@@ -360,7 +368,7 @@ export function WidgetLibrary() {
                       className={`text-[#3fb950]/60 transition-transform duration-200 ${collapsedSections['premiumascii'] ? '-rotate-90' : ''}`}
                     />
                   </button>
-                  {!collapsedSections['premiumascii'] && (
+                  <CategoryFold open={!collapsedSections['premiumascii']}>
                     <div className="space-y-2">
                       {(() => {
                         const items = filteredWidgets.filter(
@@ -426,12 +434,12 @@ export function WidgetLibrary() {
                         )
                       })()}
                     </div>
-                  )}
+                  </CategoryFold>
                 </div>
 
                 <div className="border-t border-graphite/50" />
 
-                <div>
+                <div className="order-2">
                   <button
                     onClick={() => toggleSection('asciiprofile')}
                     className="w-full flex items-center gap-1.5 mb-2 px-0.5 cursor-pointer group"
@@ -460,7 +468,7 @@ export function WidgetLibrary() {
                       className={`text-[#ffa657]/60 transition-transform duration-200 ${collapsedSections['asciiprofile'] ? '-rotate-90' : ''}`}
                     />
                   </button>
-                  {!collapsedSections['asciiprofile'] && (
+                  <CategoryFold open={!collapsedSections['asciiprofile']}>
                     <div className="space-y-2">
                       {(() => {
                         const items = filteredWidgets.filter(
@@ -520,12 +528,12 @@ export function WidgetLibrary() {
                         )
                       })()}
                     </div>
-                  )}
+                  </CategoryFold>
                 </div>
 
                 <div className="border-t border-graphite/50" />
 
-                <div>
+                <div className="order-7">
                   <button
                     onClick={() => toggleSection('godprofile')}
                     className="w-full flex items-center gap-1.5 mb-2 px-0.5 cursor-pointer group"
@@ -554,7 +562,7 @@ export function WidgetLibrary() {
                       className={`text-[#b6a891]/60 transition-transform duration-200 ${collapsedSections['godprofile'] ? '-rotate-90' : ''}`}
                     />
                   </button>
-                  {!collapsedSections['godprofile'] && (
+                  <CategoryFold open={!collapsedSections['godprofile']}>
                     <div className="space-y-1.5">
                       {(() => {
                         const items = filteredWidgets.filter(
@@ -614,12 +622,12 @@ export function WidgetLibrary() {
                         )
                       })()}
                     </div>
-                  )}
+                  </CategoryFold>
                 </div>
 
                 <div className="border-t border-graphite/50" />
 
-                <div>
+                <div className="order-4">
                   <button
                     onClick={() => toggleSection('controlplane')}
                     className="w-full flex items-center gap-2 mb-2 px-1 py-1.5 bg-[#030d1a] border border-[#0A2744] hover:border-[#00E5FF]/40 rounded-none cursor-pointer group transition-all duration-300 relative overflow-hidden"
@@ -654,7 +662,7 @@ export function WidgetLibrary() {
                       className={`text-[#4A6B8C] transition-transform duration-200 ${collapsedSections['controlplane'] ? '-rotate-90' : ''}`}
                     />
                   </button>
-                  {!collapsedSections['controlplane'] && (
+                  <CategoryFold open={!collapsedSections['controlplane']}>
                     <div className="space-y-2">
                       {(() => {
                         const items = filteredWidgets.filter(
@@ -714,12 +722,12 @@ export function WidgetLibrary() {
                         )
                       })()}
                     </div>
-                  )}
+                  </CategoryFold>
                 </div>
 
                 <div className="border-t border-graphite/50" />
 
-                <div>
+                <div className="order-3">
                   <button
                     onClick={() => toggleSection('codeweb')}
                     className="w-full flex items-center gap-2 mb-2 px-1 py-1.5 bg-[#0a0a14] border border-[#1e1e38] hover:border-[#6cc382]/40 rounded-xl cursor-pointer group transition-all duration-300 relative overflow-hidden"
@@ -754,7 +762,7 @@ export function WidgetLibrary() {
                       className={`text-[#6b6b8a] transition-transform duration-200 ${collapsedSections['codeweb'] ? '-rotate-90' : ''}`}
                     />
                   </button>
-                  {!collapsedSections['codeweb'] && (
+                  <CategoryFold open={!collapsedSections['codeweb']}>
                     <div className="space-y-2">
                       {(() => {
                         const items = filteredWidgets.filter(
@@ -814,12 +822,12 @@ export function WidgetLibrary() {
                         )
                       })()}
                     </div>
-                  )}
+                  </CategoryFold>
                 </div>
 
                 <div className="border-t border-graphite/50" />
 
-                <div>
+                <div className="order-9">
                   <button
                     onClick={() => toggleSection('surveillance')}
                     className="w-full flex items-center gap-2 mb-2 px-1 py-1.5 bg-[#050308] border border-[#1a1424] hover:border-[#55ffff]/40 rounded-none cursor-pointer group transition-all duration-300 relative overflow-hidden"
@@ -854,7 +862,7 @@ export function WidgetLibrary() {
                       className={`text-[#6f6478] transition-transform duration-200 ${collapsedSections['surveillance'] ? '-rotate-90' : ''}`}
                     />
                   </button>
-                  {!collapsedSections['surveillance'] && (
+                  <CategoryFold open={!collapsedSections['surveillance']}>
                     <div className="space-y-2">
                       {(() => {
                         const items = filteredWidgets.filter(
@@ -914,12 +922,12 @@ export function WidgetLibrary() {
                         )
                       })()}
                     </div>
-                  )}
+                  </CategoryFold>
                 </div>
 
                 <div className="border-t border-graphite/50" />
 
-                <div>
+                <div className="order-11">
                   <button
                     type="button"
                     onClick={() => toggleSection('windows-xp')}
@@ -978,7 +986,7 @@ export function WidgetLibrary() {
                       </div>
                     </div>
                   </button>
-                  {!collapsedSections['windows-xp'] && (
+                  <CategoryFold open={!collapsedSections['windows-xp']}>
                     <div className="space-y-2">
                       {(() => {
                         const items = filteredWidgets.filter(
@@ -1038,48 +1046,174 @@ export function WidgetLibrary() {
                         )
                       })()}
                     </div>
-                  )}
+                  </CategoryFold>
                 </div>
+
+                {filteredWidgets.some((item) => item.category === WIDGET_CATEGORIES.MINECRAFT) && (
+                  <div className="order-8 border-t border-graphite/50 pt-3">
+                    <button
+                      type="button"
+                      aria-expanded={!collapsedSections.minecraft}
+                      onClick={() => toggleSection('minecraft')}
+                      className="w-full flex items-center gap-1.5 mb-2 px-0.5 cursor-pointer group"
+                    >
+                      <div className="flex items-center gap-1 p-0.5 rounded-sm bg-[#203a2b] border border-[#527d40]">
+                        <Sparkles size={10} className="text-[#80e040] shrink-0" />
+                      </div>
+                      <span
+                        className="font-mono text-caption font-bold text-white uppercase tracking-widest group-hover:text-gray-200 transition-colors"
+                        style={{ textShadow: '1px 1px 0 #3f3f3f' }}
+                      >
+                        Minecraft
+                      </span>
+                      <span className="ml-auto font-inter-tight text-caption text-ash">
+                        {
+                          filteredWidgets.filter((w) => w.category === WIDGET_CATEGORIES.MINECRAFT)
+                            .length
+                        }
+                      </span>
+                      <ChevronDown
+                        size={12}
+                        className={`text-[#c6c6c6] transition-transform duration-200 ${collapsedSections['minecraft'] ? '-rotate-90' : ''}`}
+                      />
+                    </button>
+                    <CategoryFold open={!collapsedSections['minecraft']}>
+                      <div className="space-y-1.5">
+                        {(() => {
+                          const items = filteredWidgets.filter(
+                            (w) => w.category === WIDGET_CATEGORIES.MINECRAFT
+                          )
+                          const baseItems = items.slice(0, 3)
+                          const extraItems = items.slice(3)
+                          return (
+                            <>
+                              {baseItems.map((item) => (
+                                <MinecraftCardItem
+                                  key={item.id}
+                                  item={item}
+                                  onAdd={addWidget}
+                                  onHover={handleHover}
+                                  onLeave={handleLeave}
+                                />
+                              ))}
+                              <AnimatePresence initial={false}>
+                                {expandedLists['minecraft'] && extraItems.length > 0 && (
+                                  <motion.div
+                                    key="extra-minecraft"
+                                    initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                                    animate={{ height: 'auto', opacity: 1, marginTop: '0.375rem' }}
+                                    exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                                    transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+                                    className="space-y-1.5 overflow-hidden"
+                                  >
+                                    {extraItems.map((item) => (
+                                      <MinecraftCardItem
+                                        key={item.id}
+                                        item={item}
+                                        onAdd={addWidget}
+                                        onHover={handleHover}
+                                        onLeave={handleLeave}
+                                      />
+                                    ))}
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
+                              {items.length > 3 && (
+                                <button
+                                  onClick={() =>
+                                    setExpandedLists((prev) => ({
+                                      ...prev,
+                                      minecraft: !prev.minecraft,
+                                    }))
+                                  }
+                                  className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
+                                >
+                                  {expandedLists['minecraft']
+                                    ? t('editor.sidebar.show_less', 'Mostrar menos')
+                                    : t('editor.sidebar.load_more', 'Carregar mais')}
+                                </button>
+                              )}
+                            </>
+                          )
+                        })()}
+                      </div>
+                    </CategoryFold>
+                  </div>
+                )}
+
+                {[...THEME_PACKS]
+                  .sort((a, b) =>
+                    a.label.localeCompare(b.label, undefined, { sensitivity: 'base' })
+                  )
+                  .map((pack) => {
+                    const packItems = filteredWidgets.filter((w) => w.category === pack.category)
+                    if (packItems.length === 0) return null
+                    return (
+                      <div
+                        key={pack.id}
+                        style={{
+                          order:
+                            ({ f1: 5, wrapped: 6, shrek: 10, y2k: 12 } as Record<string, number>)[
+                              pack.id
+                            ] ?? 10,
+                        }}
+                      >
+                        <ThemePackSection
+                          key={pack.id}
+                          pack={pack}
+                          items={packItems}
+                          previewLabel={t('editor.sidebar.preview', 'Preview')}
+                          label={t(`editor.sidebar.filter.${pack.id}`, pack.label)}
+                          collapsed={!!collapsedSections[pack.id]}
+                          expanded={!!expandedLists[pack.id]}
+                          toggle={() => toggleSection(pack.id)}
+                          expand={() =>
+                            setExpandedLists((prev) => ({ ...prev, [pack.id]: !prev[pack.id] }))
+                          }
+                          more={
+                            expandedLists[pack.id]
+                              ? t('editor.sidebar.show_less', 'Mostrar menos')
+                              : t('editor.sidebar.load_more', 'Carregar mais')
+                          }
+                          onAdd={addWidget}
+                          onHover={handleHover}
+                          onLeave={handleLeave}
+                        />
+                      </div>
+                    )
+                  })}
 
                 <div className="border-t border-graphite/50" />
 
-                <div>
+                <div className="order-last">
                   <button
-                    onClick={() => toggleSection('minecraft')}
-                    className="w-full flex items-center gap-1.5 mb-2 px-0.5 cursor-pointer group"
+                    type="button"
+                    onClick={() => toggleSection('external')}
+                    aria-expanded={!collapsedSections.external}
+                    className="flex w-full items-center gap-1.5 mb-2 px-0.5 cursor-pointer"
                   >
-                    <div className="flex items-center gap-1 p-0.5 rounded-sm bg-[#555] border border-b-[#373737] border-r-[#373737] border-t-white border-l-white">
-                      <Sparkles size={10} className="text-[#80e040] shrink-0" />
-                    </div>
-                    <span
-                      className="font-mono text-caption font-bold text-white uppercase tracking-widest group-hover:text-gray-200 transition-colors"
-                      style={{ textShadow: '1px 1px 0 #3f3f3f' }}
-                    >
-                      Minecraft
+                    <Sparkles size={10} className="text-violet-400 shrink-0" />
+                    <span className="font-inter-tight text-caption font-medium text-violet-400 uppercase tracking-[0.16em]">
+                      {t('editor.sidebar.community_category', 'Community & External')}
                     </span>
-                    <span className="ml-auto font-inter-tight text-caption text-ash">
-                      {
-                        filteredWidgets.filter((w) => w.category === WIDGET_CATEGORIES.MINECRAFT)
-                          .length
-                      }
+                    <span className="ml-auto font-inter-tight text-caption text-ash/50">
+                      {filteredWidgets.filter(isExternalWidget).length}
                     </span>
                     <ChevronDown
                       size={12}
-                      className={`text-[#c6c6c6] transition-transform duration-200 ${collapsedSections['minecraft'] ? '-rotate-90' : ''}`}
+                      className={`text-violet-400 transition-transform ${collapsedSections.external ? '-rotate-90' : ''}`}
                     />
                   </button>
-                  {!collapsedSections['minecraft'] && (
+                  <CategoryFold open={!collapsedSections.external}>
                     <div className="space-y-1.5">
                       {(() => {
-                        const items = filteredWidgets.filter(
-                          (w) => w.category === WIDGET_CATEGORIES.MINECRAFT
-                        )
-                        const baseItems = items.slice(0, 3)
-                        const extraItems = items.slice(3)
+                        const items = filteredWidgets.filter(isExternalWidget)
+                        const baseItems = items.slice(0, 5)
+                        const extraItems = items.slice(5)
                         return (
                           <>
                             {baseItems.map((item) => (
-                              <MinecraftCardItem
+                              <WidgetCardItem
                                 key={item.id}
                                 item={item}
                                 onAdd={addWidget}
@@ -1088,9 +1222,9 @@ export function WidgetLibrary() {
                               />
                             ))}
                             <AnimatePresence initial={false}>
-                              {expandedLists['minecraft'] && extraItems.length > 0 && (
+                              {expandedLists['external'] && extraItems.length > 0 && (
                                 <motion.div
-                                  key="extra-minecraft"
+                                  key="extra-external"
                                   initial={{ height: 0, opacity: 0, marginTop: 0 }}
                                   animate={{ height: 'auto', opacity: 1, marginTop: '0.375rem' }}
                                   exit={{ height: 0, opacity: 0, marginTop: 0 }}
@@ -1098,7 +1232,7 @@ export function WidgetLibrary() {
                                   className="space-y-1.5 overflow-hidden"
                                 >
                                   {extraItems.map((item) => (
-                                    <MinecraftCardItem
+                                    <WidgetCardItem
                                       key={item.id}
                                       item={item}
                                       onAdd={addWidget}
@@ -1109,17 +1243,17 @@ export function WidgetLibrary() {
                                 </motion.div>
                               )}
                             </AnimatePresence>
-                            {items.length > 3 && (
+                            {items.length > 5 && (
                               <button
                                 onClick={() =>
                                   setExpandedLists((prev) => ({
                                     ...prev,
-                                    minecraft: !prev.minecraft,
+                                    external: !prev.external,
                                   }))
                                 }
                                 className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
                               >
-                                {expandedLists['minecraft']
+                                {expandedLists['external']
                                   ? t('editor.sidebar.show_less', 'Mostrar menos')
                                   : t('editor.sidebar.load_more', 'Carregar mais')}
                               </button>
@@ -1128,91 +1262,30 @@ export function WidgetLibrary() {
                         )
                       })()}
                     </div>
-                  )}
-                </div>
-
-                <div className="border-t border-graphite/50" />
-
-                <div>
-                  <div className="flex items-center gap-1.5 mb-2 px-0.5">
-                    <Sparkles size={10} className="text-violet-400 shrink-0" />
-                    <span className="font-inter-tight text-caption font-medium text-violet-400 uppercase tracking-[0.16em]">
-                      {t('editor.sidebar.community_category', 'Community & External')}
-                    </span>
-                    <span className="ml-auto font-inter-tight text-caption text-ash/50">
-                      {filteredWidgets.filter(isExternalWidget).length}
-                    </span>
-                  </div>
-                  <div className="space-y-1.5">
-                    {(() => {
-                      const items = filteredWidgets.filter(isExternalWidget)
-                      const baseItems = items.slice(0, 5)
-                      const extraItems = items.slice(5)
-                      return (
-                        <>
-                          {baseItems.map((item) => (
-                            <WidgetCardItem
-                              key={item.id}
-                              item={item}
-                              onAdd={addWidget}
-                              onHover={handleHover}
-                              onLeave={handleLeave}
-                            />
-                          ))}
-                          <AnimatePresence initial={false}>
-                            {expandedLists['external'] && extraItems.length > 0 && (
-                              <motion.div
-                                key="extra-external"
-                                initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                                animate={{ height: 'auto', opacity: 1, marginTop: '0.375rem' }}
-                                exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                                transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-                                className="space-y-1.5 overflow-hidden"
-                              >
-                                {extraItems.map((item) => (
-                                  <WidgetCardItem
-                                    key={item.id}
-                                    item={item}
-                                    onAdd={addWidget}
-                                    onHover={handleHover}
-                                    onLeave={handleLeave}
-                                  />
-                                ))}
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                          {items.length > 5 && (
-                            <button
-                              onClick={() =>
-                                setExpandedLists((prev) => ({
-                                  ...prev,
-                                  external: !prev.external,
-                                }))
-                              }
-                              className="group w-full py-2.5 mt-2 cursor-pointer flex items-center justify-center gap-2 text-caption font-inter-tight font-medium text-ash hover:text-signal-lime uppercase tracking-[0.16em] border border-dashed border-graphite hover:border-signal-lime/40 bg-void-black/40 hover:bg-signal-lime/5 rounded-xs transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5"
-                            >
-                              {expandedLists['external']
-                                ? t('editor.sidebar.show_less', 'Mostrar menos')
-                                : t('editor.sidebar.load_more', 'Carregar mais')}
-                            </button>
-                          )}
-                        </>
-                      )
-                    })()}
-                  </div>
+                  </CategoryFold>
                 </div>
               </div>
             ) : (
               <div className="space-y-1.5">
-                {filteredWidgets.map((item) => (
-                  <WidgetCardItem
-                    key={item.id}
-                    item={item}
-                    onAdd={addWidget}
-                    onHover={handleHover}
-                    onLeave={handleLeave}
-                  />
-                ))}
+                {filteredWidgets.map((item) =>
+                  item.category === WIDGET_CATEGORIES.MINECRAFT ? (
+                    <MinecraftCardItem
+                      key={item.id}
+                      item={item}
+                      onAdd={addWidget}
+                      onHover={handleHover}
+                      onLeave={handleLeave}
+                    />
+                  ) : (
+                    <WidgetCardItem
+                      key={item.id}
+                      item={item}
+                      onAdd={addWidget}
+                      onHover={handleHover}
+                      onLeave={handleLeave}
+                    />
+                  )
+                )}
               </div>
             )}
 

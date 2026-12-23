@@ -1,0 +1,65 @@
+{
+  "id": "shrek",
+  "name": "Sherex do El Gato",
+  "description": "ShareX.exe, 8.000 prints e o Claude Code no computador do El Gato.",
+  "category": "Meme",
+  "widgetCategory": "shrek",
+  "widgets": [
+    {
+      "instanceId": "widget_sherex_task_1",
+      "widgetId": "shrek-swamp-sign",
+      "name": "Gerenciador de Tarefas",
+      "position": { "x": 16, "y": 16 },
+      "size": { "width": 768, "height": 240 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 1
+    },
+    {
+      "instanceId": "widget_sherex_claude_2",
+      "widgetId": "shrek-storybook",
+      "name": "Terminal do Claude",
+      "position": { "x": 16, "y": 272 },
+      "size": { "width": 476, "height": 260 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 2
+    },
+    {
+      "instanceId": "widget_sherex_popup_3",
+      "widgetId": "shrek-eyes",
+      "name": "Quem instalou o Sherex?!",
+      "position": { "x": 508, "y": 272 },
+      "size": { "width": 276, "height": 260 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 3
+    },
+    {
+      "instanceId": "widget_sherex_chat_4",
+      "widgetId": "shrek-wanted",
+      "name": "Chat da Live",
+      "position": { "x": 16, "y": 548 },
+      "size": { "width": 768, "height": 150 },
+      "config": {},
+      "locked": false,
+      "visible": true,
+      "zIndex": 4
+    }
+  ],
+  "globalStyles": {
+    "backgroundColor": "#0e100d",
+    "textColor": "#f4f4f5",
+    "accentColor": "#84cc16",
+    "borderColor": "#ef4444",
+    "fontFamily": "'JetBrains Mono', Consolas, monospace",
+    "borderRadius": 0,
+    "padding": 16,
+    "themeMode": "dark",
+    "templateStyle": "minimal"
+  },
+  "templateId": "shrek"
+}

@@ -13,7 +13,8 @@ import {
   calculateDeveloperDNA,
   calculateDeveloperScores,
 } from '../utils/scoreCalculator'
-import { generateMockContributions, getMockGitHubData } from './mockProfile'
+import { getMockGitHubData } from './mockProfile'
+import { publicCalendar } from './publicCalendar'
 
 interface CacheEntry {
   data: NormalizedGitHubData
@@ -23,7 +24,7 @@ interface CacheEntry {
 const profileCache = new Map<string, CacheEntry>()
 const CACHE_TTL_MS = 10 * 60 * 1000 // 10 minutes cache
 const PERSISTENT_CACHE_TTL_SECONDS = 7 * 24 * 60 * 60
-const PERSISTENT_CACHE_PREFIX = 'github-profile:v1'
+const PERSISTENT_CACHE_PREFIX = 'github-profile:v2'
 
 interface PersistentProfileEntry {
   data: NormalizedGitHubData
@@ -151,7 +152,7 @@ export async function fetchGitHubProfile(
       totalForks,
       readmeContent: null,
       socialAccounts: [],
-      contributions: generateMockContributions(),
+      contributions: { weeks: [], totalContributions: 0 },
     }
 
     const loadSocial = async () => {
@@ -210,6 +211,10 @@ export async function fetchGitHubProfile(
                   }
                 }
                 contributionsCollection {
+                  totalCommitContributions
+                  totalIssueContributions
+                  totalPullRequestContributions
+                  totalPullRequestReviewContributions
                   contributionCalendar {
                     totalContributions
                     weeks {
@@ -272,6 +277,12 @@ export async function fetchGitHubProfile(
           if (calendar) {
             result.contributions = {
               totalContributions: calendar.totalContributions,
+              totalCommitContributions:
+                gqlData.data.user.contributionsCollection.totalCommitContributions,
+              totalIssues: gqlData.data.user.contributionsCollection.totalIssueContributions,
+              totalPRs: gqlData.data.user.contributionsCollection.totalPullRequestContributions,
+              totalReviews:
+                gqlData.data.user.contributionsCollection.totalPullRequestReviewContributions,
               weeks: calendar.weeks,
             }
           }
@@ -283,7 +294,42 @@ export async function fetchGitHubProfile(
 
     // Optional enrichments are independent. Running them together keeps a cold
     // public render bounded by the slowest GitHub call instead of their sum.
-    await Promise.all([loadSocial(), loadGraphql()])
+    // Without GraphQL, count public commits by author in the same one-year window.
+    // Never use the contribution calendar (which also includes issues and reviews).
+    const loadCommitCount = async () => {
+      if (
+        !result.contributions ||
+        typeof result.contributions.totalCommitContributions === 'number'
+      )
+        return
+      const since = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10)
+      const query = new URLSearchParams({
+        q: `author:${result.user.login} author-date:>=${since}`,
+        per_page: '1',
+      })
+      try {
+        const response = await fetch(`${API_ENDPOINTS.GITHUB.API_BASE}/search/commits?${query}`, {
+          signal: AbortSignal.timeout(2500),
+          next: { revalidate: 3600 },
+        })
+        if (!response.ok) return
+        const count = await response.json()
+        if (Number.isSafeInteger(count.total_count) && !count.incomplete_results) {
+          result.contributions.totalCommitContributions = count.total_count
+        }
+      } catch {
+        // A rate limit or timeout should not prevent the profile from opening.
+      }
+    }
+    const enrich = async () => {
+      await loadGraphql()
+      const [calendar] = await Promise.all([
+        result.contributions?.weeks.length ? undefined : publicCalendar(result.user.login),
+        loadCommitCount(),
+      ])
+      if (calendar) result.contributions = { ...result.contributions, ...calendar }
+    }
+    await Promise.all([loadSocial(), enrich()])
 
     if (!options.publicOnly)
       try {
@@ -368,6 +414,6 @@ export async function fetchGitHubProfile(
     }
     if (persistent) return persistent.data
     console.warn("Falling back to mock data for user '%s':", username.replace(/[\r\n]/g, ''), error)
-    return getMockGitHubData(username)
+    return { ...getMockGitHubData(username), isDemo: true }
   }
 }
