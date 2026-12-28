@@ -1,3 +1,5 @@
+import { TEMPLATES_COUNT, WIDGETS_COUNT } from '@/constants/metrics'
+
 export interface ProFeatureItem {
   id: string
   titleKey: string
@@ -224,14 +226,14 @@ export const PRO_PRICING_CONFIG: ProPricingConfig = {
     {
       id: 'editor_templates',
       featureKey: 'pro.pricing.comp.editor_templates',
-      featureDefault: 'Visual Editor & 13+ Designer Presets',
+      featureDefault: `Visual Editor & ${TEMPLATES_COUNT}+ Designer Presets`,
       free: true,
       pro: true,
     },
     {
       id: 'dynamic_widgets',
       featureKey: 'pro.pricing.comp.dynamic_widgets',
-      featureDefault: 'Dynamic Live Widgets (30+)',
+      featureDefault: `Dynamic Live Widgets (${WIDGETS_COUNT}+)`,
       free: true,
       pro: true,
     },

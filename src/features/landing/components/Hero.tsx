@@ -9,7 +9,7 @@ import AsciiHands from '@/components/ui/ascii-hands'
 import Magnet from '@/components/ui/Magnet'
 import ShinyText from '@/components/ui/ShinyText'
 import { useToast } from '@/components/ui/toast'
-import { getProPricing, PRO_PLAN_TIERS, PRO_PRICING_CONFIG } from '@/constants'
+import { getProPricing, PRO_PLAN_TIERS } from '@/constants'
 import { getClientSession } from '@/features/auth/clientSession'
 import { StrobiAnchor } from '@/features/mascot'
 import { useI18n } from '@/i18n'
@@ -220,7 +220,7 @@ export default function Hero() {
                             GitAscii Pro
                           </span>
                           <span className="font-jetbrains-mono text-[8px] font-bold uppercase tracking-wider px-1 py-0.2 rounded bg-signal-lime/20 text-signal-lime leading-tight">
-                            {PRO_PRICING_CONFIG.discountPercentage}% OFF
+                            {pricing.discountPercentage}% OFF
                           </span>
                         </div>
                         <span className="font-inter-tight text-eyebrow text-bone/70 group-hover:text-bone transition-colors truncate">

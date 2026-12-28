@@ -41,9 +41,10 @@ function hasProAccess(session: UserSessionState | null) {
   )
 }
 
-async function loadSession(signal?: AbortSignal): Promise<UserSessionState | null> {
+async function loadSession(signal?: AbortSignal, sync = false): Promise<UserSessionState | null> {
   try {
-    const response = await fetch(API_ENDPOINTS.AUTH.SESSION, { cache: 'no-store', signal })
+    const url = sync ? `${API_ENDPOINTS.AUTH.SESSION}?sync=1` : API_ENDPOINTS.AUTH.SESSION
+    const response = await fetch(url, { cache: 'no-store', signal })
     if (!response.ok) return null
     const data = await response.json()
     return data.session ?? null
@@ -77,7 +78,7 @@ export const ProAuthGuard: React.FC<ProAuthGuardProps> = ({ children, loadingFal
     setConfirming(confirmAccess)
 
     const check = async (attempt = 0) => {
-      const next = await loadSession(controller.signal)
+      const next = await loadSession(controller.signal, confirmAccess)
       if (controller.signal.aborted) return
       setSession(next)
       setLoading(false)
@@ -137,7 +138,7 @@ export const ProAuthGuard: React.FC<ProAuthGuardProps> = ({ children, loadingFal
       const res = await fetch(API_ENDPOINTS.PRO.SUBSCRIBE, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...identifiers, return_path: pathname }),
+        body: JSON.stringify({ ...identifiers, return_path: pathname, locale: language }),
         signal: AbortSignal.timeout(30000),
       })
       const data = await res.json().catch(() => null)

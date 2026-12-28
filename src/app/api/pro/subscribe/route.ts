@@ -16,6 +16,56 @@ function getStripeClient() {
   return new Stripe(apiKey, { timeout: 8000, maxNetworkRetries: 1 })
 }
 
+const EUROZONE_COUNTRIES = new Set([
+  'AT',
+  'BE',
+  'CY',
+  'EE',
+  'FI',
+  'FR',
+  'DE',
+  'GR',
+  'HR',
+  'IE',
+  'IT',
+  'LT',
+  'LU',
+  'LV',
+  'MT',
+  'NL',
+  'PT',
+  'SI',
+  'SK',
+  'ES',
+])
+
+function resolveCheckoutCurrency(
+  headers: Headers | undefined,
+  bodyLocale?: unknown
+): 'brl' | 'usd' | 'eur' | 'gbp' | 'jpy' | 'inr' | 'cad' | 'aud' {
+  const cfCountry = headers?.get('cf-ipcountry')?.trim().toUpperCase()
+  if (cfCountry && cfCountry !== 'XX' && cfCountry !== 'T1') {
+    if (cfCountry === 'BR') return 'brl'
+    if (EUROZONE_COUNTRIES.has(cfCountry)) return 'eur'
+    if (cfCountry === 'GB') return 'gbp'
+    if (cfCountry === 'JP') return 'jpy'
+    if (cfCountry === 'IN') return 'inr'
+    if (cfCountry === 'CA') return 'cad'
+    if (cfCountry === 'AU') return 'aud'
+    return 'usd'
+  }
+
+  const localeHint =
+    typeof bodyLocale === 'string' && bodyLocale.trim()
+      ? bodyLocale.trim().toLowerCase()
+      : (headers?.get('accept-language') ?? '').toLowerCase()
+
+  if (/^pt(-br)?\b/.test(localeHint)) return 'brl'
+  if (/^(de|fr|es|it)\b/.test(localeHint)) return 'eur'
+  if (/^ja\b/.test(localeHint)) return 'jpy'
+  return 'usd'
+}
+
 function resolvePriceId(acceptLanguage: string | null): string | undefined {
   const basePriceId = process.env.STRIPE_PRICE_ID
   if (basePriceId) {
@@ -65,15 +115,33 @@ export async function POST(request: Request) {
   if (secretKey && (priceId || priceLookupKey)) {
     try {
       const stripe = getStripeClient()
-      const checkoutPriceId = priceLookupKey
-        ? (await stripe.prices.list({ lookup_keys: [priceLookupKey], active: true, limit: 1 }))
-            .data[0]?.id
-        : priceId
+      let checkoutPriceId = priceId
+      let checkoutCurrency: string | undefined
+
+      if (priceLookupKey) {
+        const priceList = await stripe.prices.list({
+          lookup_keys: [priceLookupKey],
+          active: true,
+          limit: 1,
+          expand: ['data.currency_options'],
+        })
+        const matchedPrice = priceList.data[0]
+        checkoutPriceId = matchedPrice?.id
+        const desiredCurrency = resolveCheckoutCurrency(headers, body?.locale)
+        const options = matchedPrice?.currency_options
+        if (options && desiredCurrency in options) {
+          checkoutCurrency = desiredCurrency
+        } else if (options && 'usd' in options) {
+          checkoutCurrency = 'usd'
+        }
+      }
+
       if (!checkoutPriceId) throw new Error('The configured Pro price is unavailable.')
       const checkoutSession = await stripe.checkout.sessions.create({
         mode: 'payment',
         customer_creation: 'always',
         customer_email: userEmail,
+        ...(checkoutCurrency ? { currency: checkoutCurrency } : {}),
         line_items: [
           {
             price: checkoutPriceId,
