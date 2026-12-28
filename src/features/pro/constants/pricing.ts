@@ -199,7 +199,7 @@ export const PRO_PRICING_CONFIG: ProPricingConfig = {
     {
       id: 'updates',
       titleKey: 'pro.pricing.feat.updates.title',
-      titleDefault: 'Pay R$ 29,90 Once. Keep Every Feature Forever.',
+      titleDefault: 'Pay $3 Once. Keep Every Feature Forever.',
       descKey: 'pro.pricing.feat.updates.desc',
       descDefault:
         'No monthly subscriptions draining your wallet. Pay once and get full lifetime access, plus every future widget, template, and feature we ever build, delivered automatically at no extra charge.',
@@ -297,7 +297,7 @@ export const PRO_PRICING_CONFIG: ProPricingConfig = {
       featureKey: 'pro.pricing.comp.recurring_fees',
       featureDefault: 'Monthly Subscriptions',
       free: '$0',
-      pro: 'R$ 0/mês (Pague R$ 29,90 Uma Vez, Tenha Para Sempre)',
+      pro: '$0/mo (Pay $3 Once, Own Forever)',
       freeKey: 'landing.pricing.cell.free_0',
       proKey: 'pro.pricing.comp.pro_recurring_val',
     },
@@ -310,7 +310,7 @@ export const PRO_PRICING_CONFIG: ProPricingConfig = {
       questionDefault: 'Is it truly a one-time payment with no subscriptions?',
       answerKey: 'pro.pricing.faq.lifetime_a',
       answerDefault:
-        "Yes — R$ 29,90 once, yours forever. No monthly billing, no annual renewals, no price increases. We're building a tool we'd want to use ourselves, and that means no subscription traps.",
+        "Yes — $3 once, yours forever. No monthly billing, no annual renewals, no price increases. We're building a tool we'd want to use ourselves, and that means no subscription traps.",
     },
     {
       id: 'faq_camo',

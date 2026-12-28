@@ -5,6 +5,8 @@ import { bootstrapGitasciiBranch, bootstrapGitasciiProfiles } from '@/lib/migrat
 import { loadProfileConfig } from '@/lib/profileStorage'
 import { API_ENDPOINTS } from '@/services/endpoints'
 
+const GITHUB_TIMEOUT_MS = 10_000
+
 const headersFor = (token: string) => ({
   Authorization: `Bearer ${token}`,
   Accept: 'application/vnd.github.v3+json',
@@ -20,7 +22,10 @@ async function requireToken(username: string): Promise<string> {
 
 async function dispatchPublisher(username: string, token: string): Promise<void> {
   const headers = headersFor(token)
-  const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(username, username), { headers })
+  const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(username, username), {
+    headers,
+    signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
+  })
   if (!repoRes.ok) throw new Error(`Unable to read GitHub profile repository (${repoRes.status})`)
   const repo = await repoRes.json()
   const res = await fetch(
@@ -29,6 +34,7 @@ async function dispatchPublisher(username: string, token: string): Promise<void>
       method: 'POST',
       headers,
       body: JSON.stringify({ ref: repo.default_branch || 'main' }),
+      signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
     }
   )
   if (!res.ok) {
@@ -44,6 +50,11 @@ export async function publishProfileConfigV2(
 ): Promise<void> {
   const token = await requireToken(username)
   const data = await fetchGitHubProfile(username, { fresh: true })
+  if (data.isDemo) {
+    throw new Error(
+      'Unable to fetch live GitHub profile data right now; refusing to publish demo data'
+    )
+  }
   const result = await bootstrapGitasciiBranch(
     username,
     username,
@@ -60,7 +71,10 @@ export async function publishProfileConfigV2(
 async function deleteBranchFile(username: string, token: string, path: string): Promise<void> {
   const headers = headersFor(token)
   const endpoint = API_ENDPOINTS.GITHUB.REPO_CONTENTS(username, username, path)
-  const current = await fetch(`${endpoint}?ref=gitascii`, { headers })
+  const current = await fetch(`${endpoint}?ref=gitascii`, {
+    headers,
+    signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
+  })
   if (current.status === 404) return
   if (!current.ok) throw new Error(`Unable to inspect ${path} (${current.status})`)
   const data = await current.json()
@@ -72,6 +86,7 @@ async function deleteBranchFile(username: string, token: string, path: string): 
       sha: data.sha,
       branch: 'gitascii',
     }),
+    signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
   })
   if (!removed.ok) throw new Error(`Unable to remove ${path} (${removed.status})`)
 }
@@ -82,12 +97,18 @@ async function removeProfileEmbedFromReadme(
   slug: string
 ): Promise<void> {
   const headers = headersFor(token)
-  const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(username, username), { headers })
+  const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(username, username), {
+    headers,
+    signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
+  })
   if (!repoRes.ok) throw new Error(`Unable to read GitHub profile repository (${repoRes.status})`)
   const repo = await repoRes.json()
   const branch = repo.default_branch || 'main'
   const endpoint = API_ENDPOINTS.GITHUB.REPO_CONTENTS(username, username, 'README.md')
-  const current = await fetch(`${endpoint}?ref=${encodeURIComponent(branch)}`, { headers })
+  const current = await fetch(`${endpoint}?ref=${encodeURIComponent(branch)}`, {
+    headers,
+    signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
+  })
   if (current.status === 404) return
   if (!current.ok) throw new Error(`Unable to inspect README.md (${current.status})`)
 
@@ -114,6 +135,7 @@ async function removeProfileEmbedFromReadme(
       sha: data.sha,
       branch,
     }),
+    signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
   })
   if (!saved.ok) throw new Error(`Unable to remove ${slug} embed from README.md (${saved.status})`)
 }
@@ -183,6 +205,11 @@ export async function promoteProfileToDefaultV2(
   }
   const token = await requireToken(username)
   const data = await fetchGitHubProfile(username, { fresh: true })
+  if (data.isDemo) {
+    throw new Error(
+      'Unable to fetch live GitHub profile data right now; refusing to promote with demo data'
+    )
+  }
   const result = await bootstrapGitasciiProfiles(username, username, token, configs, data)
   if (!result.success) throw new Error(result.error || 'Unable to promote profile')
   await dispatchPublisher(username, token).catch((error) => {

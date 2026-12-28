@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { getAnalyticsSummary } from '@/features/pro/server/analyticsStore'
+import { isProUser } from '@/features/pro/server/entitlements'
 import { getWidgetErrors } from '@/features/pro/server/errorTrackerStore'
 import { getUserProfiles } from '@/features/pro/server/profileManagerStore'
 import type { TimeRange } from '@/features/pro/types'
@@ -12,6 +13,10 @@ export async function GET(request: Request) {
   const session = await getSession()
   if (!session || !session.username) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  if (!(await isProUser(session.username))) {
+    return NextResponse.json({ error: 'Pro subscription required' }, { status: 403 })
   }
 
   const { searchParams } = new URL(request.url)

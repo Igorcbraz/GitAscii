@@ -90,18 +90,7 @@ export async function getWidgetErrors(username: string): Promise<WidgetErrorReco
   const listKey = REDIS_KEYS.errorList(u)
 
   if (hasDbConfig()) {
-    const dbErrors = await getWidgetErrorsFromDb(u, 50)
-    if (dbErrors.length > 0) {
-      const p = redis.pipeline()
-      for (const error of dbErrors) {
-        p.hset(REDIS_KEYS.errorItem(u, error.id), error as unknown as Record<string, any>)
-        p.zadd(listKey, { score: new Date(error.lastSeenAt).getTime(), member: error.id })
-      }
-      void p
-        .exec()
-        .catch((error) => console.warn('[ErrorTrackerStore cache operation] Failed:', error))
-    }
-    return dbErrors
+    return getWidgetErrorsFromDb(u, 50)
   }
 
   const errorIds = await redis.zrevrange<string[]>(listKey, 0, 50).catch(() => [])

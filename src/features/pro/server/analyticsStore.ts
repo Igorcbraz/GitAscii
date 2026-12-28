@@ -396,19 +396,17 @@ export async function ingestProfileView(payload: IngestViewPayload): Promise<voi
 
     await p.exec()
 
-    void redis
-      .zrange(activityKey, 0, -1)
-      .then((totalEvents) => {
-        if (Array.isArray(totalEvents) && totalEvents.length > 50) {
-          const itemsToRemove = totalEvents.slice(0, totalEvents.length - 50)
-          if (itemsToRemove.length > 0) {
-            void redis.zrem(activityKey, ...itemsToRemove)
-          }
+    try {
+      const totalEvents = await redis.zrange<string[]>(activityKey, 0, -1)
+      if (Array.isArray(totalEvents) && totalEvents.length > 50) {
+        const itemsToRemove = totalEvents.slice(0, totalEvents.length - 50)
+        if (itemsToRemove.length > 0) {
+          await redis.zrem(activityKey, ...itemsToRemove)
         }
-      })
-      .catch((error) => {
-        console.warn('[AnalyticsStore] Failed to trim the activity stream:', error)
-      })
+      }
+    } catch (error) {
+      console.warn('[AnalyticsStore] Failed to trim the activity stream:', error)
+    }
 
     invalidateAnalyticsCache(username)
   } catch (err) {

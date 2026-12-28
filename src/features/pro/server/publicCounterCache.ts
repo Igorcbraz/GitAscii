@@ -32,6 +32,7 @@ export interface PublicCounterStore {
     value: unknown,
     options: { ex: number; nx: true } | { ex: number; nx?: never }
   ): Promise<unknown>
+  incr?(key: string): Promise<number>
 }
 
 let redis: Redis | null = null

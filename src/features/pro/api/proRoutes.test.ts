@@ -203,7 +203,20 @@ describe('Pro API Route Handlers Test Suite', () => {
   })
 
   describe('GET /api/pro/reports', () => {
-    it('returns full performance report for current period', async () => {
+    it('returns 403 for authenticated free users', async () => {
+      mockedGetSession.mockResolvedValue({
+        username: 'FreeReportUser',
+        githubId: 887,
+      } as any)
+
+      const req = new Request('http://localhost:3000/api/pro/reports?range=30d')
+      const res = await getReports(req)
+      expect(res.status).toBe(403)
+    })
+
+    it('returns full performance report for current period for Pro users', async () => {
+      const { updateUserSettings } = await import('@/features/pro/server/entitlements')
+      await updateUserSettings('ReportUser', { planTier: 'pro' })
       mockedGetSession.mockResolvedValue({
         username: 'ReportUser',
         githubId: 888,

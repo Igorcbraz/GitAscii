@@ -240,7 +240,7 @@ export async function processExternalAssets(
           'Content-Type': contentType || 'application/octet-stream',
           'Cache-Control': `public, max-age=${ASSET_EDGE_CACHE_TTL_SECONDS}`,
         })
-        edgeCache
+        await edgeCache
           .put(cacheReq, new Response(buffer.slice(0), { status: 200, headers: cacheHeaders }))
           .catch(() => {})
       }
