@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/nextjs'
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
 
 import { MIGRATION_TEMPLATES } from '@/constants'
 import { fetchGitHubProfile } from '@/features/github/api/fetchProfile'
@@ -63,18 +63,27 @@ export async function publishProfileRequest(request: Request, session: UserSessi
       const { token, installUrl } = await getInstallationTokenForUser(username)
       if (!token) {
         if (session.email) {
-          const { emailService } = await import('@/lib/email/service')
-          void emailService
-            .sendAppDisconnectedEmail({
-              username: session.username,
-              name: session.name,
-              email: session.email,
-              installUrl: installUrl || undefined,
-              repoName: `${session.username}/${session.username}`,
-            })
-            .catch((err) => {
+          const email = session.email
+          const name = session.name
+          const runDisconnectedEmail = async () => {
+            try {
+              const { emailService } = await import('@/lib/email/service')
+              await emailService.sendAppDisconnectedEmail({
+                username: session.username,
+                name,
+                email,
+                installUrl: installUrl || undefined,
+                repoName: `${session.username}/${session.username}`,
+              })
+            } catch (err) {
               console.error('[Commit Route] Non-blocking app disconnected email error:', err)
-            })
+            }
+          }
+          try {
+            after(runDisconnectedEmail)
+          } catch {
+            void runDisconnectedEmail()
+          }
         }
 
         if (installUrl) {
@@ -289,18 +298,28 @@ export async function publishProfileRequest(request: Request, session: UserSessi
     }
 
     if (session.email) {
-      const { emailService } = await import('@/lib/email/service')
-      void emailService
-        .sendFirstExportEmail({
-          username: session.username,
-          name: session.name,
-          email: session.email,
-          profileSlug,
-          widgetCount: Array.isArray(exportData?.widgets) ? exportData.widgets.length : undefined,
-        })
-        .catch((err) => {
+      const email = session.email
+      const name = session.name
+      const widgetCount = Array.isArray(exportData?.widgets) ? exportData.widgets.length : undefined
+      const runFirstExportEmail = async () => {
+        try {
+          const { emailService } = await import('@/lib/email/service')
+          await emailService.sendFirstExportEmail({
+            username: session.username,
+            name,
+            email,
+            profileSlug,
+            widgetCount,
+          })
+        } catch (err) {
           console.error('[Commit Route] Non-blocking first export email error:', err)
-        })
+        }
+      }
+      try {
+        after(runFirstExportEmail)
+      } catch {
+        void runFirstExportEmail()
+      }
     }
 
     return NextResponse.json({

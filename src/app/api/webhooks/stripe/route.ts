@@ -2,6 +2,7 @@ import { headers } from 'next/headers'
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 
+import { getEmailRecipient } from '@/features/pro/server/emailDispatch'
 import {
   getUserByStripeCustomer,
   getUserSettings,
@@ -18,6 +19,7 @@ import {
   tryRecordStripeEvent,
   updateEntitlement,
 } from '@/lib/db/repositories/userRepository'
+import { emailService } from '@/lib/email/service'
 
 export const dynamic = 'force-dynamic'
 
@@ -257,6 +259,22 @@ export async function POST(req: Request) {
           await sendCheckoutEvent(session, 'purchase').catch((error) => {
             console.warn('[Stripe Webhook] Purchase analytics delivery failed:', error)
           })
+          try {
+            const dbAccount = await getUserByUsername(username)
+            const recipient = getEmailRecipient(
+              session.customer_details?.email || undefined,
+              dbAccount?.user.email || undefined
+            )
+            if (recipient) {
+              await emailService.sendProWelcomeEmail({
+                username,
+                name: dbAccount?.user.name || session.customer_details?.name || username,
+                email: recipient,
+              })
+            }
+          } catch (error) {
+            console.warn('[Stripe Webhook] Non-blocking Pro welcome email failed:', error)
+          }
         }
         break
       }
@@ -266,6 +284,33 @@ export async function POST(req: Request) {
         await sendCheckoutEvent(session, 'checkout_expired').catch((error) => {
           console.warn('[Stripe Webhook] Checkout expiration analytics delivery failed:', error)
         })
+        try {
+          const customerId =
+            typeof session.customer === 'string' ? session.customer : session.customer?.id || null
+          const username = await resolveUsername(stripe, {
+            clientReferenceId: session.client_reference_id,
+            metadata: session.metadata,
+            customerId,
+          })
+          if (username) {
+            const dbAccount = await getUserByUsername(username)
+            if (dbAccount?.entitlement.plan_tier !== 'pro') {
+              const recipient = getEmailRecipient(
+                session.customer_details?.email || undefined,
+                dbAccount?.user.email || undefined
+              )
+              if (recipient) {
+                await emailService.sendCheckoutAbandonedEmail({
+                  username,
+                  name: dbAccount?.user.name || session.customer_details?.name || username,
+                  email: recipient,
+                })
+              }
+            }
+          }
+        } catch (error) {
+          console.warn('[Stripe Webhook] Non-blocking checkout abandoned email failed:', error)
+        }
         break
       }
 
@@ -274,6 +319,35 @@ export async function POST(req: Request) {
         await sendCheckoutPaymentFailure(intent).catch((error) => {
           console.warn('[Stripe Webhook] Payment failure analytics delivery failed:', error)
         })
+        try {
+          const customerId =
+            typeof intent.customer === 'string' ? intent.customer : intent.customer?.id || null
+          const username = await resolveUsername(stripe, {
+            metadata: intent.metadata,
+            customerId,
+          })
+          if (username) {
+            const dbAccount = await getUserByUsername(username)
+            const recipient = getEmailRecipient(
+              intent.receipt_email || undefined,
+              dbAccount?.user.email || undefined
+            )
+            if (recipient) {
+              const amountDue =
+                typeof intent.amount === 'number' && intent.currency
+                  ? `${(intent.amount / 100).toFixed(2)} ${intent.currency.toUpperCase()}`
+                  : undefined
+              await emailService.sendPaymentFailedEmail({
+                username,
+                name: dbAccount?.user.name || username,
+                email: recipient,
+                amountDue,
+              })
+            }
+          }
+        } catch (error) {
+          console.warn('[Stripe Webhook] Non-blocking payment failed email failed:', error)
+        }
         break
       }
 
@@ -396,6 +470,22 @@ export async function POST(req: Request) {
             stripeSubscriptionStatus: 'canceled',
           })
 
+          try {
+            const recipient = getEmailRecipient(undefined, current.user.email || undefined)
+            if (recipient) {
+              await emailService.sendSubscriptionCancelledEmail({
+                username,
+                name: current.user.name || username,
+                email: recipient,
+              })
+            }
+          } catch (error) {
+            console.warn(
+              '[Stripe Webhook] Non-blocking subscription cancelled email failed:',
+              error
+            )
+          }
+
           console.log(`[Stripe Webhook] Subscription deleted. Revoked PRO access for: ${username}`)
         }
         break
@@ -480,6 +570,30 @@ export async function POST(req: Request) {
             stripeSubscriptionId: subscriptionId,
             stripeSubscriptionStatus: subscriptionStatus,
           })
+
+          try {
+            const recipient = getEmailRecipient(
+              invoice.customer_email || undefined,
+              current.user.email || undefined
+            )
+            if (recipient) {
+              const amountDue =
+                typeof invoice.amount_due === 'number' && invoice.currency
+                  ? `${(invoice.amount_due / 100).toFixed(2)} ${invoice.currency.toUpperCase()}`
+                  : undefined
+              await emailService.sendPaymentFailedEmail({
+                username,
+                name: current.user.name || username,
+                email: recipient,
+                amountDue,
+              })
+            }
+          } catch (error) {
+            console.warn(
+              '[Stripe Webhook] Non-blocking invoice payment failed email failed:',
+              error
+            )
+          }
         }
         break
       }

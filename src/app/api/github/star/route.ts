@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
 
 import { EXTERNAL_LINKS } from '@/constants/links'
 import { getSession } from '@/lib/auth'
@@ -94,17 +94,26 @@ export async function POST() {
 
     if (response.status === 204 || response.ok) {
       if (session.email) {
-        const { emailService } = await import('@/lib/email/service')
-        void emailService
-          .sendStarThankYouEmail({
-            username: session.username,
-            name: session.name,
-            email: session.email,
-            repoUrl: REPO_URL,
-          })
-          .catch((err) => {
+        const email = session.email
+        const name = session.name
+        const runStarThankYou = async () => {
+          try {
+            const { emailService } = await import('@/lib/email/service')
+            await emailService.sendStarThankYouEmail({
+              username: session.username,
+              name,
+              email,
+              repoUrl: REPO_URL,
+            })
+          } catch (err) {
             console.error('[Star Route] Non-blocking star thank-you email error:', err)
-          })
+          }
+        }
+        try {
+          after(runStarThankYou)
+        } catch {
+          void runStarThankYou()
+        }
       }
 
       return NextResponse.json({

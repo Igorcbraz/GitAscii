@@ -20,9 +20,12 @@ import {
   recordSuppression,
 } from './ledger'
 import { AppDisconnectedEmail } from './templates/AppDisconnectedEmail'
+import { CheckoutAbandonedEmail } from './templates/CheckoutAbandonedEmail'
 import { DailyDigestEmail } from './templates/DailyDigestEmail'
 import { FirstExportEmail } from './templates/FirstExportEmail'
+import { OnboardingNudgeEmail } from './templates/OnboardingNudgeEmail'
 import { PaymentFailedEmail } from './templates/PaymentFailedEmail'
+import { ProUpsellEmail } from './templates/ProUpsellEmail'
 import { ProWelcomeEmail } from './templates/ProWelcomeEmail'
 import { ReengagementEmail } from './templates/ReengagementEmail'
 import { RequestStarEmail } from './templates/RequestStarEmail'
@@ -33,9 +36,12 @@ import { WidgetErrorAlertEmail } from './templates/WidgetErrorAlertEmail'
 import { getUnsubscribeUrl } from './tokens'
 import type {
   AppDisconnectedEmailPayload,
+  CheckoutAbandonedEmailPayload,
   DailyDigestEmailPayload,
   FirstExportEmailPayload,
+  OnboardingNudgeEmailPayload,
   PaymentFailedEmailPayload,
+  ProUpsellEmailPayload,
   ProWelcomeEmailPayload,
   ReengagementEmailPayload,
   RequestStarEmailPayload,
@@ -55,6 +61,32 @@ function providerRejected(status: number | null): boolean {
 }
 
 export class EmailService {
+  private async claimPersistentEvent(
+    username: string,
+    eventKey: string,
+    cooldownSeconds: number | null
+  ): Promise<{ claimed: boolean; attemptId: string | null }> {
+    if (!hasDbConfig()) return { claimed: true, attemptId: null }
+    try {
+      const attemptId = await claimEmailDispatch(username, eventKey, cooldownSeconds)
+      return { claimed: Boolean(attemptId), attemptId }
+    } catch {
+      return { claimed: false, attemptId: null }
+    }
+  }
+
+  private async finalizePersistentEvent(
+    attemptId: string | null,
+    result: { messageId?: string; release?: boolean }
+  ): Promise<void> {
+    if (!attemptId) return
+    try {
+      await finishEmailDispatch(attemptId, result)
+    } catch {
+      // Non-blocking finalization
+    }
+  }
+
   private buildHeaders(email: string, username: string) {
     const unsubUrl = getUnsubscribeUrl(email, username)
     return {
@@ -160,7 +192,7 @@ export class EmailService {
       return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
     }
 
-    if (hasEventBeenSent(username, 'first_export')) {
+    if (!hasDbConfig() && hasEventBeenSent(username, 'first_export')) {
       return { success: false, skipped: true, reason: 'First export email already sent to user' }
     }
 
@@ -184,8 +216,14 @@ export class EmailService {
       return { success: false, skipped: true, reason: 'Resend API key not configured' }
     }
 
+    let attemptId: string | null = null
     try {
-      const idempotencyKey = `first-export/${username.toLowerCase().trim()}-${Date.now()}`
+      const claim = await this.claimPersistentEvent(username, 'first_export', null)
+      if (!claim.claimed) {
+        return { success: false, skipped: true, reason: 'First export email already sent to user' }
+      }
+      attemptId = claim.attemptId
+      const idempotencyKey = `first-export/${attemptId ?? `${username.toLowerCase().trim()}-${Date.now()}`}`
       const headers = this.buildHeaders(email, username)
 
       const { data, error } = await resend.emails.send(
@@ -201,6 +239,9 @@ export class EmailService {
       )
 
       if (error) {
+        if (providerRejected(error.statusCode)) {
+          await this.finalizePersistentEvent(attemptId, { release: true })
+        }
         console.error(
           `[EmailService] Failed to send first export email to @${safeLog(username)}:`,
           safeLog(error.message)
@@ -209,6 +250,7 @@ export class EmailService {
         return { success: false, error: error.message }
       }
 
+      await this.finalizePersistentEvent(attemptId, { messageId: data?.id })
       recordEventSent(username, 'first_export')
       return { success: true, messageId: data?.id }
     } catch (err: unknown) {
@@ -246,9 +288,15 @@ export class EmailService {
       }
     } catch {}
 
-    const lastSent = getLastEventTimestamp(username, 'app_disconnected')
-    if (lastSent && Date.now() - lastSent < 7 * 24 * 60 * 60 * 1000) {
-      return { success: false, skipped: true, reason: 'App disconnected alert in cooldown period' }
+    if (!hasDbConfig()) {
+      const lastSent = getLastEventTimestamp(username, 'app_disconnected')
+      if (lastSent && Date.now() - lastSent < 7 * 24 * 60 * 60 * 1000) {
+        return {
+          success: false,
+          skipped: true,
+          reason: 'App disconnected alert in cooldown period',
+        }
+      }
     }
 
     const subject = t(
@@ -271,7 +319,15 @@ export class EmailService {
     }
 
     try {
-      const idempotencyKey = `app-disconnected/${username.toLowerCase().trim()}-${Date.now()}`
+      const claim = await this.claimPersistentEvent(username, 'app_disconnected', 7 * 24 * 3600)
+      if (!claim.claimed) {
+        return {
+          success: false,
+          skipped: true,
+          reason: 'App disconnected alert in cooldown period',
+        }
+      }
+      const idempotencyKey = `app-disconnected/${claim.attemptId ?? `${username.toLowerCase().trim()}-${Date.now()}`}`
       const headers = this.buildHeaders(email, username)
 
       const { data, error } = await resend.emails.send(
@@ -287,6 +343,9 @@ export class EmailService {
       )
 
       if (error) {
+        if (providerRejected(error.statusCode)) {
+          await this.finalizePersistentEvent(claim.attemptId, { release: true })
+        }
         console.error(
           `[EmailService] Failed to send app disconnected alert to @${safeLog(username)}:`,
           safeLog(error.message)
@@ -295,6 +354,7 @@ export class EmailService {
         return { success: false, error: error.message }
       }
 
+      await this.finalizePersistentEvent(claim.attemptId, { messageId: data?.id })
       recordEventSent(username, 'app_disconnected')
       return { success: true, messageId: data?.id }
     } catch (err: unknown) {
@@ -316,7 +376,7 @@ export class EmailService {
       return { success: false, skipped: true, reason: 'Missing email or username' }
     }
 
-    if (hasEventBeenSent(username, 'star_thank_you')) {
+    if (!hasDbConfig() && hasEventBeenSent(username, 'star_thank_you')) {
       return { success: false, skipped: true, reason: 'Star thank-you email already sent' }
     }
 
@@ -340,7 +400,11 @@ export class EmailService {
     }
 
     try {
-      const idempotencyKey = `star-thank-you/${username.toLowerCase().trim()}-${Date.now()}`
+      const claim = await this.claimPersistentEvent(username, 'star_thank_you', null)
+      if (!claim.claimed) {
+        return { success: false, skipped: true, reason: 'Star thank-you email already sent' }
+      }
+      const idempotencyKey = `star-thank-you/${claim.attemptId ?? `${username.toLowerCase().trim()}-${Date.now()}`}`
       const headers = this.buildHeaders(email, username)
 
       const { data, error } = await resend.emails.send(
@@ -356,6 +420,9 @@ export class EmailService {
       )
 
       if (error) {
+        if (providerRejected(error.statusCode)) {
+          await this.finalizePersistentEvent(claim.attemptId, { release: true })
+        }
         console.error(
           `[EmailService] Failed to send star thank-you email to @${safeLog(username)}:`,
           safeLog(error.message)
@@ -364,6 +431,7 @@ export class EmailService {
         return { success: false, error: error.message }
       }
 
+      await this.finalizePersistentEvent(claim.attemptId, { messageId: data?.id })
       recordEventSent(username, 'star_thank_you')
       return { success: true, messageId: data?.id }
     } catch (err: unknown) {
@@ -390,8 +458,8 @@ export class EmailService {
     }
 
     if (
-      hasEventBeenSent(username, 'request_star') ||
-      hasEventBeenSent(username, 'star_thank_you')
+      !hasDbConfig() &&
+      (hasEventBeenSent(username, 'request_star') || hasEventBeenSent(username, 'star_thank_you'))
     ) {
       return {
         success: false,
@@ -419,7 +487,15 @@ export class EmailService {
     }
 
     try {
-      const idempotencyKey = `request-star/${username.toLowerCase().trim()}-${Date.now()}`
+      const claim = await this.claimPersistentEvent(username, 'request_star', null)
+      if (!claim.claimed) {
+        return {
+          success: false,
+          skipped: true,
+          reason: 'Request star email already sent or user already starred',
+        }
+      }
+      const idempotencyKey = `request-star/${claim.attemptId ?? `${username.toLowerCase().trim()}-${Date.now()}`}`
       const headers = this.buildHeaders(email, username)
 
       const { data, error } = await resend.emails.send(
@@ -435,6 +511,9 @@ export class EmailService {
       )
 
       if (error) {
+        if (providerRejected(error.statusCode)) {
+          await this.finalizePersistentEvent(claim.attemptId, { release: true })
+        }
         console.error(
           '[EmailService] Failed to send request star email to @%s:',
           safeLog(username),
@@ -444,6 +523,7 @@ export class EmailService {
         return { success: false, error: error.message }
       }
 
+      await this.finalizePersistentEvent(claim.attemptId, { messageId: data?.id })
       recordEventSent(username, 'request_star')
       return { success: true, messageId: data?.id }
     } catch (err: unknown) {
@@ -470,7 +550,7 @@ export class EmailService {
       return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
     }
 
-    if (!canSendReengagement(username, inactiveDays)) {
+    if (!hasDbConfig() && !canSendReengagement(username, inactiveDays)) {
       return { success: false, skipped: true, reason: 'Reengagement email in cooldown period' }
     }
 
@@ -498,8 +578,12 @@ export class EmailService {
     }
 
     try {
+      const claim = await this.claimPersistentEvent(username, 'reengagement', 30 * 24 * 3600)
+      if (!claim.claimed) {
+        return { success: false, skipped: true, reason: 'Reengagement email in cooldown period' }
+      }
       const currentMonth = new Date().toISOString().slice(0, 7)
-      const idempotencyKey = `reengagement/${username.toLowerCase().trim()}/${currentMonth}`
+      const idempotencyKey = `reengagement/${claim.attemptId ?? `${username.toLowerCase().trim()}/${currentMonth}`}`
       const headers = this.buildHeaders(email, username)
 
       const { data, error } = await resend.emails.send(
@@ -515,6 +599,9 @@ export class EmailService {
       )
 
       if (error) {
+        if (providerRejected(error.statusCode)) {
+          await this.finalizePersistentEvent(claim.attemptId, { release: true })
+        }
         console.error(
           '[EmailService] Failed to send re-engagement email',
           { username: safeLog(username) },
@@ -524,6 +611,7 @@ export class EmailService {
         return { success: false, error: error.message }
       }
 
+      await this.finalizePersistentEvent(claim.attemptId, { messageId: data?.id })
       recordEventSent(username, 'reengagement')
       return { success: true, messageId: data?.id }
     } catch (err: unknown) {
@@ -548,7 +636,7 @@ export class EmailService {
     if (await this.isDeliverySuppressed(email))
       return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
 
-    if (hasEventBeenSent(username, 'pro_welcome')) {
+    if (!hasDbConfig() && hasEventBeenSent(username, 'pro_welcome')) {
       return { success: false, skipped: true, reason: 'Pro welcome email already sent' }
     }
 
@@ -557,12 +645,19 @@ export class EmailService {
     })
     const resend = getResendClient()
     if (!resend || !isEmailConfigured()) {
-      recordEventSent(username, 'pro_welcome')
-      return { success: true, messageId: `dev-simulated-pro-welcome-${Date.now()}` }
+      if (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test') {
+        recordEventSent(username, 'pro_welcome')
+        return { success: true, messageId: `dev-simulated-pro-welcome-${Date.now()}` }
+      }
+      return { success: false, skipped: true, reason: 'Resend API key not configured' }
     }
 
     try {
-      const idempotencyKey = `pro-welcome/${username.toLowerCase().trim()}-${Date.now()}`
+      const claim = await this.claimPersistentEvent(username, 'pro_welcome', null)
+      if (!claim.claimed) {
+        return { success: false, skipped: true, reason: 'Pro welcome email already sent' }
+      }
+      const idempotencyKey = `pro-welcome/${claim.attemptId ?? `${username.toLowerCase().trim()}-${Date.now()}`}`
       const { data, error } = await resend.emails.send(
         {
           from: getEmailSender(),
@@ -574,7 +669,13 @@ export class EmailService {
         },
         { idempotencyKey }
       )
-      if (error) throw new Error(error.message)
+      if (error) {
+        if (providerRejected(error.statusCode)) {
+          await this.finalizePersistentEvent(claim.attemptId, { release: true })
+        }
+        throw new Error(error.message)
+      }
+      await this.finalizePersistentEvent(claim.attemptId, { messageId: data?.id })
       recordEventSent(username, 'pro_welcome')
       return { success: true, messageId: data?.id }
     } catch (err: unknown) {
@@ -653,6 +754,169 @@ export class EmailService {
       )
       if (error) throw new Error(error.message)
       recordEventSent(username, 'subscription_cancelled')
+      return { success: true, messageId: data?.id }
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Unknown error'
+      Sentry.captureException(err)
+      return { success: false, error: message }
+    }
+  }
+
+  async sendCheckoutAbandonedEmail(
+    payload: CheckoutAbandonedEmailPayload
+  ): Promise<SendEmailResult> {
+    const { email, username, locale = 'en' } = payload
+    const t = getEmailTranslator(locale)
+
+    if (!email || !username) {
+      return { success: false, skipped: true, reason: 'Missing email or username' }
+    }
+    if (await this.isDeliverySuppressed(email)) {
+      return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
+    }
+
+    const subject = t(
+      'email.checkout_abandoned.subject',
+      'Still thinking about GitAscii Pro, @{username}?',
+      { username }
+    )
+    const resend = getResendClient()
+    if (!resend || !isEmailConfigured()) {
+      return { success: false, skipped: true, reason: 'Resend API key not configured' }
+    }
+
+    try {
+      const claim = await this.claimPersistentEvent(username, 'checkout_abandoned', 7 * 24 * 3600)
+      if (!claim.claimed) {
+        return { success: false, skipped: true, reason: 'Checkout reminder already sent recently' }
+      }
+      const idempotencyKey = `checkout-abandoned/${claim.attemptId ?? `${username.toLowerCase().trim()}-${Date.now()}`}`
+      const { data, error } = await resend.emails.send(
+        {
+          from: getEmailSender(),
+          replyTo: getEmailReplyTo(),
+          to: [email],
+          subject,
+          react: React.createElement(CheckoutAbandonedEmail, payload),
+          headers: this.buildHeaders(email, username),
+        },
+        { idempotencyKey }
+      )
+      if (error) {
+        if (providerRejected(error.statusCode)) {
+          await this.finalizePersistentEvent(claim.attemptId, { release: true })
+        }
+        Sentry.captureException(new Error(`Resend Checkout Abandoned Error: ${error.message}`))
+        return { success: false, error: error.message }
+      }
+      await this.finalizePersistentEvent(claim.attemptId, { messageId: data?.id })
+      return { success: true, messageId: data?.id }
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Unknown error'
+      Sentry.captureException(err)
+      return { success: false, error: message }
+    }
+  }
+
+  async sendOnboardingNudgeEmail(payload: OnboardingNudgeEmailPayload): Promise<SendEmailResult> {
+    const { email, username, locale = 'en' } = payload
+    const t = getEmailTranslator(locale)
+
+    if (!email || !username) {
+      return { success: false, skipped: true, reason: 'Missing email or username' }
+    }
+    if (await this.isDeliverySuppressed(email)) {
+      return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
+    }
+
+    const subject = t(
+      'email.onboarding_nudge.subject',
+      'Your GitHub profile README for @{username} is 1 click away',
+      { username }
+    )
+    const resend = getResendClient()
+    if (!resend || !isEmailConfigured()) {
+      return { success: false, skipped: true, reason: 'Resend API key not configured' }
+    }
+
+    try {
+      const claim = await this.claimPersistentEvent(username, 'onboarding_nudge', null)
+      if (!claim.claimed) {
+        return { success: false, skipped: true, reason: 'Onboarding nudge already sent' }
+      }
+      const idempotencyKey = `onboarding-nudge/${claim.attemptId ?? `${username.toLowerCase().trim()}-${Date.now()}`}`
+      const { data, error } = await resend.emails.send(
+        {
+          from: getEmailSender(),
+          replyTo: getEmailReplyTo(),
+          to: [email],
+          subject,
+          react: React.createElement(OnboardingNudgeEmail, payload),
+          headers: this.buildHeaders(email, username),
+        },
+        { idempotencyKey }
+      )
+      if (error) {
+        if (providerRejected(error.statusCode)) {
+          await this.finalizePersistentEvent(claim.attemptId, { release: true })
+        }
+        Sentry.captureException(new Error(`Resend Onboarding Nudge Error: ${error.message}`))
+        return { success: false, error: error.message }
+      }
+      await this.finalizePersistentEvent(claim.attemptId, { messageId: data?.id })
+      return { success: true, messageId: data?.id }
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Unknown error'
+      Sentry.captureException(err)
+      return { success: false, error: message }
+    }
+  }
+
+  async sendProUpsellEmail(payload: ProUpsellEmailPayload): Promise<SendEmailResult> {
+    const { email, username, locale = 'en' } = payload
+    const t = getEmailTranslator(locale)
+
+    if (!email || !username) {
+      return { success: false, skipped: true, reason: 'Missing email or username' }
+    }
+    if (await this.isDeliverySuppressed(email)) {
+      return { success: false, skipped: true, reason: 'Email is suppressed/unsubscribed' }
+    }
+
+    const subject = t(
+      'email.pro_upsell.subject',
+      'See who is viewing your GitHub README with GitAscii Pro'
+    )
+    const resend = getResendClient()
+    if (!resend || !isEmailConfigured()) {
+      return { success: false, skipped: true, reason: 'Resend API key not configured' }
+    }
+
+    try {
+      const claim = await this.claimPersistentEvent(username, 'pro_upsell', null)
+      if (!claim.claimed) {
+        return { success: false, skipped: true, reason: 'Pro upsell already sent' }
+      }
+      const idempotencyKey = `pro-upsell/${claim.attemptId ?? `${username.toLowerCase().trim()}-${Date.now()}`}`
+      const { data, error } = await resend.emails.send(
+        {
+          from: getEmailSender(),
+          replyTo: getEmailReplyTo(),
+          to: [email],
+          subject,
+          react: React.createElement(ProUpsellEmail, payload),
+          headers: this.buildHeaders(email, username),
+        },
+        { idempotencyKey }
+      )
+      if (error) {
+        if (providerRejected(error.statusCode)) {
+          await this.finalizePersistentEvent(claim.attemptId, { release: true })
+        }
+        Sentry.captureException(new Error(`Resend Pro Upsell Error: ${error.message}`))
+        return { success: false, error: error.message }
+      }
+      await this.finalizePersistentEvent(claim.attemptId, { messageId: data?.id })
       return { success: true, messageId: data?.id }
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Unknown error'

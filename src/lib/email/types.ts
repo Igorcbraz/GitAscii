@@ -12,6 +12,9 @@ export type EmailEventType =
   | 'subscription_cancelled'
   | 'widget_error_alert'
   | 'daily_digest'
+  | 'checkout_abandoned'
+  | 'onboarding_nudge'
+  | 'pro_upsell'
 
 export interface BaseEmailRecipient {
   email: string
@@ -81,6 +84,20 @@ export interface DailyDigestEmailPayload extends BaseEmailRecipient {
   topWidget?: string
   dashboardUrl?: string
   test?: boolean
+}
+
+export interface CheckoutAbandonedEmailPayload extends BaseEmailRecipient {
+  proUrl?: string
+}
+
+export interface OnboardingNudgeEmailPayload extends BaseEmailRecipient {
+  editorUrl?: string
+  templatesUrl?: string
+}
+
+export interface ProUpsellEmailPayload extends BaseEmailRecipient {
+  proUrl?: string
+  editorUrl?: string
 }
 
 export interface SendEmailResult {
