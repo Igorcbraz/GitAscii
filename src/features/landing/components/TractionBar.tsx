@@ -15,6 +15,8 @@ interface TractionBarProps {
 
 export function TractionBar({ metrics = DEFAULT_LANDING_METRICS }: TractionBarProps) {
   const { t } = useI18n()
+  const resolvedProCustomers =
+    metrics.proCustomers > 0 ? metrics.proCustomers : DEFAULT_LANDING_METRICS.proCustomers
 
   const baseStats = [
     {
@@ -35,7 +37,10 @@ export function TractionBar({ metrics = DEFAULT_LANDING_METRICS }: TractionBarPr
     },
     {
       icon: UserCheck,
-      value: metrics.loggedInUsers > 0 ? metrics.loggedInUsers : Math.max(metrics.users, 15),
+      value:
+        metrics.loggedInUsers > 0
+          ? metrics.loggedInUsers
+          : Math.max(metrics.users, DEFAULT_LANDING_METRICS.loggedInUsers),
       suffix: '+',
       label: t('landing.traction.logged_in', 'Users Registered'),
       subtext: t('landing.traction.logged_in_sub', 'GitHub logins'),
@@ -43,8 +48,8 @@ export function TractionBar({ metrics = DEFAULT_LANDING_METRICS }: TractionBarPr
     },
     {
       icon: Crown,
-      value: metrics.proCustomers > 0 ? metrics.proCustomers : 3,
-      suffix: metrics.proCustomers > 5 ? '+' : '',
+      value: resolvedProCustomers,
+      suffix: resolvedProCustomers > 5 ? '+' : '',
       label: t('landing.traction.pro_customers', 'Pro Members'),
       subtext: t('landing.traction.pro_customers_sub', 'Lifetime access'),
       accent: true,

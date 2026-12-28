@@ -1,0 +1,27 @@
+name: Refresh Landing Metrics
+
+on:
+  schedule:
+    # Runs twice a week (Monday & Thursday) at 06:00 UTC (03:00 BRT)
+    - cron: '0 6 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh-metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger landing metrics refresh
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          APP_URL: ${{ vars.APP_URL || 'https://gitascii.com' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::CRON_SECRET secret is not configured in repository secrets."
+            exit 1
+          fi
+          curl --fail-with-body -sS -X POST "${APP_URL}/api/internal/refresh-landing-metrics" \
+            -H "Authorization: Bearer ${CRON_SECRET}"

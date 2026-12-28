@@ -9,6 +9,7 @@ import {
   updateUserSettings,
 } from '@/features/pro/server/entitlements'
 import { getProRedisClient } from '@/features/pro/server/redisClient'
+import { refreshProSocialProof } from '@/features/pro/server/socialProofStore'
 import { sendCheckoutEvent, sendCheckoutPaymentFailure } from '@/lib/analytics/measurement-protocol'
 import {
   getUserBySubscriptionId,
@@ -246,7 +247,7 @@ export async function POST(req: Request) {
         try {
           const redis = getProRedisClient()
           await redis.sadd('gitascii:pro:customers', username)
-          await redis.del('gitascii:pro:social_proof_cache')
+          await refreshProSocialProof()
         } catch (e) {
           console.warn('[Stripe Webhook] Failed to update social proof set:', e)
         }
@@ -304,7 +305,9 @@ export async function POST(req: Request) {
 
         const current = await getUserByUsername(username)
         const isLifetimePro = Boolean(
-          current?.entitlement.stripe_payment_intent_id && current?.entitlement.plan_tier === 'pro'
+          current?.entitlement.plan_tier === 'pro' &&
+          (current.entitlement.stripe_payment_intent_id ||
+            current.entitlement.stripe_subscription_status === 'paid')
         )
 
         const effectiveTier = isActive || isLifetimePro ? 'pro' : 'free'
@@ -366,8 +369,9 @@ export async function POST(req: Request) {
           }
 
           if (
-            current.entitlement.stripe_payment_intent_id &&
-            current.entitlement.plan_tier === 'pro'
+            current.entitlement.plan_tier === 'pro' &&
+            (current.entitlement.stripe_payment_intent_id ||
+              current.entitlement.stripe_subscription_status === 'paid')
           ) {
             console.log(
               `[Stripe Webhook] Preserving Pro for @${username} due to lifetime one-time payment`
@@ -418,8 +422,9 @@ export async function POST(req: Request) {
           if (!current) break
 
           if (
-            current.entitlement.stripe_payment_intent_id &&
-            current.entitlement.plan_tier === 'pro'
+            current.entitlement.plan_tier === 'pro' &&
+            (current.entitlement.stripe_payment_intent_id ||
+              current.entitlement.stripe_subscription_status === 'paid')
           ) {
             console.log(
               `[Stripe Webhook] Preserving Pro for @${username} with lifetime payment despite failed invoice`

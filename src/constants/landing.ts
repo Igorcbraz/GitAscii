@@ -1,6 +1,8 @@
 import type { LucideIcon } from 'lucide-react'
 import { BookOpen, Cpu, Layout, Paintbrush, Sparkles, Terminal, Users, Zap } from 'lucide-react'
 
+import { TEMPLATES_COUNT, WIDGETS_COUNT } from './metrics'
+
 export interface TemplateShowcaseItem {
   name: string
   gradient: string
@@ -267,18 +269,18 @@ export const NAVBAR_DROPDOWN_SECTIONS: readonly NavbarMenuSectionRaw[] = [
         titleNormal: 'Explore ',
         titleHighlight: 'Templates',
         titleEnd: ' Catalog',
-        defaultDesc: '13+ battle-tested layout presets ready to clone & customize.',
+        defaultDesc: `${TEMPLATES_COUNT}+ battle-tested layout presets ready to clone & customize.`,
         href: '/templates',
-        badge: '13+',
+        badge: `${TEMPLATES_COUNT}+`,
       },
       {
         key: 'widgets',
         defaultTitle: 'Dynamic Widgets',
         titleNormal: 'Dynamic ',
         titleHighlight: 'Widgets',
-        defaultDesc: '30+ live SVG widgets mapping GitHub stats & ASCII art.',
+        defaultDesc: `${WIDGETS_COUNT}+ live SVG widgets mapping GitHub stats & ASCII art.`,
         href: '/widgets',
-        badge: '30+ SVG',
+        badge: `${WIDGETS_COUNT}+ SVG`,
       },
       {
         key: 'explore',
@@ -619,8 +621,7 @@ export const FEATURES_GRID_LIST: readonly FeatureGridItemRaw[] = [
     titleDef: 'Premium Templates',
     icon: Layout,
     descKey: 'landing.features.templates.desc',
-    descDef:
-      '13+ handcrafted templates. From Terminal to Cyberpunk. One-click apply, fully customizable.',
+    descDef: `${TEMPLATES_COUNT}+ handcrafted templates. From Terminal to Cyberpunk. One-click apply, fully customizable.`,
   },
   {
     titleKey: 'landing.features.live_rendering.title',
@@ -726,8 +727,8 @@ export interface LandingComparisonRow {
 
 export const LANDING_COMPARISON: readonly LandingComparisonRow[] = [
   { id: 'editor', feature: 'Visual Drag-and-Drop Editor', free: true, pro: true },
-  { id: 'templates', feature: 'Templates Catalog (13+)', free: true, pro: true },
-  { id: 'widgets', feature: 'Dynamic SVG Widgets (30+)', free: true, pro: true },
+  { id: 'templates', feature: `Templates Catalog (${TEMPLATES_COUNT}+)`, free: true, pro: true },
+  { id: 'widgets', feature: `Dynamic SVG Widgets (${WIDGETS_COUNT}+)`, free: true, pro: true },
   { id: 'themes', feature: 'Light/Dark Auto-Toggle', free: true, pro: true },
   { id: 'ascii', feature: 'ASCII Art Engine', free: true, pro: true },
   { id: 'open_source', feature: 'Open source (GPL-3.0) & self-hosting', free: true, pro: true },

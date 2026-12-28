@@ -1,7 +1,29 @@
 import { Redis } from '@upstash/redis'
 
 export const PUBLIC_COUNTER_REFRESH_SECONDS = 3600
-const RETAIN_SECONDS = 24 * 3600
+export const PUBLIC_COUNTER_RETAIN_SECONDS = 24 * 3600
+const RETAIN_SECONDS = PUBLIC_COUNTER_RETAIN_SECONDS
+
+export async function writePublicCounterSnapshot<T>(options: {
+  key: string
+  value: T
+  refreshSeconds?: number
+  retainSeconds?: number
+  getStore?: () => PublicCounterStore | null
+}): Promise<boolean> {
+  const store = (options.getStore ?? getPublicCounterStore)()
+  if (!store) return false
+  const refreshSeconds = options.refreshSeconds ?? PUBLIC_COUNTER_REFRESH_SECONDS
+  const retainSeconds = Math.max(refreshSeconds, options.retainSeconds ?? RETAIN_SECONDS)
+  const now = Date.now()
+  const snapshot: Snapshot<T> = {
+    value: options.value,
+    freshUntil: now + refreshSeconds * 1000,
+    retainUntil: now + retainSeconds * 1000,
+  }
+  await store.set(options.key, snapshot, { ex: retainSeconds })
+  return true
+}
 
 export interface PublicCounterStore {
   get(key: string): Promise<unknown>

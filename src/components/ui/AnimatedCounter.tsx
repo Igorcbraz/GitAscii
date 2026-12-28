@@ -29,6 +29,11 @@ export function AnimatedCounter({
     const el = ref.current
     if (!el || typeof window === 'undefined') return
 
+    if (hasRun.current) {
+      setDisplayValue(value)
+      return
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const [entry] = entries

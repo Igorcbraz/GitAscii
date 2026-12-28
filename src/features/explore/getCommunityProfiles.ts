@@ -10,11 +10,19 @@ import type { CommunityProfileItem } from './constants'
 export type { CommunityProfileItem }
 
 const DIRECTORY_COUNT_KEY = 'gitascii:public:directory-count:v1'
+const DIRECTORY_COUNT_TTL_SECONDS = 14 * 86400
 
 // Reuse the last public directory scan without fetching the directory on every homepage miss.
 export async function getDirectoryCount(): Promise<number | null> {
   const count = await getPublicCounterStore()?.get(DIRECTORY_COUNT_KEY)
   return typeof count === 'number' && Number.isSafeInteger(count) && count >= 0 ? count : null
+}
+
+export async function setDirectoryCount(count: number): Promise<void> {
+  if (!Number.isSafeInteger(count) || count < 0) return
+  await getPublicCounterStore()?.set(DIRECTORY_COUNT_KEY, count, {
+    ex: DIRECTORY_COUNT_TTL_SECONDS,
+  })
 }
 
 function parseConfigToProfileItem(config: SavedConfiguration): CommunityProfileItem | null {
@@ -135,7 +143,7 @@ export const getStoredProfiles = unstable_cache(
 
     if (profileMap.size > 0) {
       try {
-        await getPublicCounterStore()?.set(DIRECTORY_COUNT_KEY, profileMap.size, { ex: 86400 })
+        await setDirectoryCount(profileMap.size)
       } catch {
         // The count is optional. A cache outage must not affect the public directory.
       }

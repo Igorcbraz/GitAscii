@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 import React, { useState } from 'react'
 
+import { DEFAULT_LANDING_METRICS } from '@/constants/metrics'
 import { useI18n } from '@/i18n'
 
 export interface ProSocialProofProps {
@@ -85,8 +86,13 @@ function AvatarBubble({
 
 export function ProSocialProof({ count, usernames, variant = 'inline' }: ProSocialProofProps) {
   const { t } = useI18n()
-  const fallbackUsernames = ['Igorcbraz', 'schunckleonardo', 'developit']
-  const effectiveCount = count > 0 ? count : usernames.length > 0 ? usernames.length : 3
+  const fallbackUsernames = DEFAULT_LANDING_METRICS.proUsernames
+  const effectiveCount =
+    count > 0
+      ? count
+      : usernames.length > 0
+        ? usernames.length
+        : DEFAULT_LANDING_METRICS.proCustomers
   const effectiveUsernames = usernames.length > 0 ? usernames : fallbackUsernames
 
   const isHero = variant === 'hero'

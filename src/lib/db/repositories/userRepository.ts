@@ -414,7 +414,9 @@ export async function updateEntitlement(
   }
 
   const isLifetimePro = Boolean(
-    currentEntitlement?.stripe_payment_intent_id && currentEntitlement.plan_tier === 'pro'
+    currentEntitlement?.plan_tier === 'pro' &&
+    (currentEntitlement.stripe_payment_intent_id ||
+      currentEntitlement.stripe_subscription_status === 'paid')
   )
   const isDemotion = params.planTier === 'free' || params.stripeSubscriptionStatus === 'canceled'
 
@@ -530,7 +532,9 @@ export async function updateEntitlement(
         WHERE EXISTS (SELECT 1 FROM ins_event)
         ON CONFLICT (user_id) DO UPDATE SET
           plan_tier = CASE
-            WHEN user_entitlements.stripe_payment_intent_id IS NOT NULL THEN 'pro'
+            WHEN user_entitlements.stripe_payment_intent_id IS NOT NULL
+              OR (user_entitlements.plan_tier = 'pro' AND user_entitlements.stripe_subscription_status = 'paid')
+            THEN 'pro'
             ELSE COALESCE(${params.planTier || null}, user_entitlements.plan_tier)
           END,
           stripe_subscription_id = CASE
@@ -591,7 +595,9 @@ export async function updateEntitlement(
       )
       ON CONFLICT (user_id) DO UPDATE SET
         plan_tier = CASE
-          WHEN user_entitlements.stripe_payment_intent_id IS NOT NULL THEN 'pro'
+          WHEN user_entitlements.stripe_payment_intent_id IS NOT NULL
+            OR (user_entitlements.plan_tier = 'pro' AND user_entitlements.stripe_subscription_status = 'paid')
+          THEN 'pro'
           ELSE COALESCE(${params.planTier || null}, user_entitlements.plan_tier)
         END,
         stripe_subscription_id = CASE
@@ -780,7 +786,6 @@ export async function getProUsersFromDb(): Promise<string[]> {
     JOIN user_entitlements e ON e.user_id = u.id
     WHERE e.plan_tier = 'pro'
     ORDER BY e.updated_at DESC
-    LIMIT 100
   `
   return rows.map((r) => String(r.username))
 }
