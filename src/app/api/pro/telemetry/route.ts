@@ -59,13 +59,17 @@ export async function POST(request: Request) {
     if (body.status === 'policy_check') {
       const entitlements = await getProEntitlements(username)
       const settings = await getUserSettings(username)
+      // Pro users get hourly refreshes (60m) by default unless they explicitly
+      // configured a custom interval via /api/pro/publish-settings.
+      const configuredMinutes = settings.publishIntervalMinutes
+      const proInterval =
+        configuredMinutes && configuredMinutes >= 60 && configuredMinutes < 1440
+          ? configuredMinutes
+          : 60
       return NextResponse.json({
         success: true,
         tier: entitlements.tier,
-        minimumIntervalMinutes:
-          entitlements.tier === 'free'
-            ? 1440
-            : Math.max(60, settings.publishIntervalMinutes || 1440),
+        minimumIntervalMinutes: entitlements.tier === 'free' ? 1440 : proInterval,
       })
     }
 

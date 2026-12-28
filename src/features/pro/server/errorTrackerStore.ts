@@ -31,7 +31,11 @@ export async function recordWidgetError(
     const listKey = REDIS_KEYS.errorList(username)
 
     const existing = databaseConfigured
-      ? (await getWidgetErrorsFromDb(username, 50)).find((error) => error.id === errorId) || null
+      ? (await getWidgetErrorsFromDb(username, 50)).find(
+          (error) =>
+            error.profileSlug.toLowerCase().trim() === slug &&
+            error.widgetId.toLowerCase().trim() === widgetId
+        ) || null
       : await redis.hgetall<Record<string, any>>(itemKey).catch(() => null)
 
     const recordToSave: WidgetErrorRecord = {

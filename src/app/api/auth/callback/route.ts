@@ -45,10 +45,12 @@ export async function GET(request: Request) {
     }
 
     const [receivedNonce, redirectB64] = state.split(':')
+    const receivedNonceBuf = Buffer.from(receivedNonce || '', 'utf8')
+    const savedNonceBuf = Buffer.from(savedNonce, 'utf8')
     if (
       !receivedNonce ||
-      receivedNonce.length !== savedNonce.length ||
-      !crypto.timingSafeEqual(Buffer.from(receivedNonce), Buffer.from(savedNonce))
+      receivedNonceBuf.length !== savedNonceBuf.length ||
+      !crypto.timingSafeEqual(receivedNonceBuf, savedNonceBuf)
     ) {
       return NextResponse.json(
         { error: 'Invalid OAuth state parameter (CSRF validation failed)' },

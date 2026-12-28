@@ -22,9 +22,26 @@ interface CacheEntry {
 }
 
 const profileCache = new Map<string, CacheEntry>()
+const MAX_PROFILE_CACHE_ENTRIES = 200
 const CACHE_TTL_MS = 10 * 60 * 1000 // 10 minutes cache
 const PERSISTENT_CACHE_TTL_SECONDS = 7 * 24 * 60 * 60
 const PERSISTENT_CACHE_PREFIX = 'github-profile:v2'
+
+function rememberProfileCache(key: string, entry: CacheEntry): void {
+  profileCache.delete(key)
+  if (profileCache.size >= MAX_PROFILE_CACHE_ENTRIES) {
+    const now = Date.now()
+    for (const [k, v] of profileCache) {
+      if (now - v.timestamp >= CACHE_TTL_MS) profileCache.delete(k)
+    }
+  }
+  while (profileCache.size >= MAX_PROFILE_CACHE_ENTRIES) {
+    const oldest = profileCache.keys().next().value
+    if (oldest === undefined) break
+    profileCache.delete(oldest)
+  }
+  profileCache.set(key, entry)
+}
 
 interface PersistentProfileEntry {
   data: NormalizedGitHubData
@@ -79,42 +96,57 @@ export async function fetchGitHubProfile(
   }
 
   const persistent = options.publicOnly ? await readPersistentProfile(username) : null
-  if (persistent && Date.now() - persistent.timestamp < CACHE_TTL_MS) {
-    profileCache.set(cacheKey, persistent)
+  if (!options.fresh && persistent && Date.now() - persistent.timestamp < CACHE_TTL_MS) {
+    rememberProfileCache(cacheKey, persistent)
     return persistent.data
   }
 
   try {
     const session = options.publicOnly ? null : await getSession().catch(() => null)
-    const token = session?.accessToken || process.env.GITHUB_TOKEN
+    let token = session?.accessToken || process.env.GITHUB_TOKEN
 
-    const headers: Record<string, string> = {
-      Accept: 'application/vnd.github.v3+json',
-      'User-Agent': 'GitAscii-App',
-    }
-
-    if (token) {
-      headers.Authorization = `token ${token}`
-    }
-
-    const userRequest = fetch(API_ENDPOINTS.GITHUB.USER_INFO(username), {
-      headers,
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(8000),
-    })
-    const reposRequest = fetch(
-      `${API_ENDPOINTS.GITHUB.USER_INFO(username)}/repos?sort=updated&per_page=100`,
-      {
-        headers: {
-          ...headers,
-          Accept: 'application/vnd.github.mercy-preview+json, application/vnd.github.v3+json',
-        },
-        next: { revalidate: 3600 },
-        signal: AbortSignal.timeout(8000),
+    const buildHeaders = (authToken?: string): Record<string, string> => {
+      const h: Record<string, string> = {
+        Accept: 'application/vnd.github.v3+json',
+        'User-Agent': 'GitAscii-App',
       }
-    )
+      if (authToken) {
+        h.Authorization = `token ${authToken}`
+      }
+      return h
+    }
 
-    const [userRes, reposRes] = await Promise.all([userRequest, reposRequest])
+    let headers = buildHeaders(token)
+    const fetchCacheOpts = options.fresh
+      ? { cache: 'no-store' as const }
+      : { next: { revalidate: 3600 } }
+
+    const fetchCore = (reqHeaders: Record<string, string>) =>
+      Promise.all([
+        fetch(API_ENDPOINTS.GITHUB.USER_INFO(username), {
+          headers: reqHeaders,
+          ...fetchCacheOpts,
+          signal: AbortSignal.timeout(8000),
+        }),
+        fetch(`${API_ENDPOINTS.GITHUB.USER_INFO(username)}/repos?sort=updated&per_page=100`, {
+          headers: {
+            ...reqHeaders,
+            Accept: 'application/vnd.github.mercy-preview+json, application/vnd.github.v3+json',
+          },
+          ...fetchCacheOpts,
+          signal: AbortSignal.timeout(8000),
+        }),
+      ])
+
+    let [userRes, reposRes] = await fetchCore(headers)
+
+    // If a stored OAuth session token was revoked/expired (401), retry once
+    // with the server GITHUB_TOKEN (or unauthenticated) instead of falling back to mock data.
+    if ((userRes.status === 401 || reposRes.status === 401) && session?.accessToken) {
+      token = process.env.GITHUB_TOKEN
+      headers = buildHeaders(token)
+      ;[userRes, reposRes] = await fetchCore(headers)
+    }
 
     if (!userRes.ok) {
       if (userRes.status === 404) throw new GitHubUserNotFoundError(username)
@@ -190,7 +222,7 @@ export async function fetchGitHubProfile(
                     url
                   }
                 }
-                repositories(first: 100, ownerAffiliations: [OWNER], orderBy: {field: UPDATED_AT, direction: DESC}) {
+                repositories(first: 100, isFork: false, ownerAffiliations: [OWNER], orderBy: {field: UPDATED_AT, direction: DESC}) {
                   nodes {
                     name
                     description
@@ -255,11 +287,12 @@ export async function fetchGitHubProfile(
 
           const gqlRepos = gqlData?.data?.user?.repositories?.nodes
           if (Array.isArray(gqlRepos)) {
+            const gqlLangCounts: Record<string, number> = {}
             gqlRepos.forEach((r: any) => {
               const langNodes = r.languages?.nodes || []
               langNodes.forEach((l: any) => {
                 if (l.name) {
-                  result.languages[l.name] = (result.languages[l.name] || 0) + 1
+                  gqlLangCounts[l.name] = (gqlLangCounts[l.name] || 0) + 1
                 }
               })
               const topicNodes = r.repositoryTopics?.nodes || []
@@ -271,6 +304,9 @@ export async function fetchGitHubProfile(
                 }
               }
             })
+            if (Object.keys(gqlLangCounts).length > 0) {
+              result.languages = gqlLangCounts
+            }
           }
 
           const calendar = gqlData?.data?.user?.contributionsCollection?.contributionCalendar
@@ -309,6 +345,7 @@ export async function fetchGitHubProfile(
       })
       try {
         const response = await fetch(`${API_ENDPOINTS.GITHUB.API_BASE}/search/commits?${query}`, {
+          headers,
           signal: AbortSignal.timeout(2500),
           next: { revalidate: 3600 },
         })
@@ -401,7 +438,7 @@ export async function fetchGitHubProfile(
       console.warn('Failed to calculate derived insights/scores:', calcErr)
     }
 
-    profileCache.set(cacheKey, {
+    rememberProfileCache(cacheKey, {
       data: result,
       timestamp: Date.now(),
     })

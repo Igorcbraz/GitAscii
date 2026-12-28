@@ -26,8 +26,13 @@ export async function checkAndUpgradeActionInRepo(
     'User-Agent': 'GitAscii-UpgradeEngine',
   }
 
+  const timeoutSignal = () => AbortSignal.timeout(10_000)
+
   try {
-    const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(owner, repo), { headers })
+    const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(owner, repo), {
+      headers,
+      signal: timeoutSignal(),
+    })
     if (repoRes.status === 404) return { status: 'skipped', error: 'Repo not found' }
     if (!repoRes.ok) return { status: 'failed', error: `HTTP ${repoRes.status}` }
 
@@ -36,7 +41,7 @@ export async function checkAndUpgradeActionInRepo(
 
     const workflowRes = await fetch(
       `${API_ENDPOINTS.GITHUB.REPO_CONTENTS(owner, repo, '.github/workflows/gitascii.yml')}?ref=${defaultBranch}`,
-      { headers }
+      { headers, signal: timeoutSignal() }
     )
 
     if (workflowRes.status === 404) {
@@ -49,7 +54,7 @@ export async function checkAndUpgradeActionInRepo(
     const workflowData = await workflowRes.json()
     const content = Buffer.from(workflowData.content, 'base64').toString('utf8')
 
-    const match = content.match(/uses:\s*Igorcbraz\/GitAscii\/action@([a-zA-Z0-9_-]+)/i)
+    const match = content.match(/uses:\s*Igorcbraz\/GitAscii\/action@([^\s#]+)/i)
     const currentDeployedSha = match ? match[1] : null
 
     if (currentDeployedSha === targetActionSha) {
@@ -59,7 +64,7 @@ export async function checkAndUpgradeActionInRepo(
     const upgradeBranchName = 'gitascii-action-upgrade'
     const prsRes = await fetch(
       API_ENDPOINTS.GITHUB.REPO_PULLS(owner, repo, `state=all&head=${owner}:${upgradeBranchName}`),
-      { headers }
+      { headers, signal: timeoutSignal() }
     )
 
     if (prsRes.ok) {
@@ -85,14 +90,21 @@ export async function checkAndUpgradeActionInRepo(
 
     const defaultBranchRes = await fetch(
       API_ENDPOINTS.GITHUB.REPO_BRANCHES(owner, repo, defaultBranch),
-      { headers }
+      { headers, signal: timeoutSignal() }
     )
+    if (!defaultBranchRes.ok) {
+      return { status: 'failed', error: `HTTP ${defaultBranchRes.status} reading default branch` }
+    }
     const defaultBranchData = await defaultBranchRes.json()
-    const baseCommitSha = defaultBranchData.commit.sha
+    const baseCommitSha = defaultBranchData?.commit?.sha
+    if (!baseCommitSha) {
+      return { status: 'failed', error: 'Default branch commit SHA unavailable' }
+    }
 
     await fetch(API_ENDPOINTS.GITHUB.GIT_REFS_HEADS(owner, repo, upgradeBranchName), {
       method: 'DELETE',
       headers,
+      signal: timeoutSignal(),
     }).catch(() => {})
 
     const createRefRes = await fetch(API_ENDPOINTS.GITHUB.GIT_REFS(owner, repo), {
@@ -102,6 +114,7 @@ export async function checkAndUpgradeActionInRepo(
         ref: `refs/heads/${upgradeBranchName}`,
         sha: baseCommitSha,
       }),
+      signal: timeoutSignal(),
     })
 
     if (!createRefRes.ok) {
@@ -109,7 +122,7 @@ export async function checkAndUpgradeActionInRepo(
     }
 
     const updatedContent = content.replace(
-      /uses:\s*Igorcbraz\/GitAscii\/action@[a-zA-Z0-9_-]+/gi,
+      /uses:\s*Igorcbraz\/GitAscii\/action@[^\s#]+/gi,
       `uses: ${MIGRATION_TEMPLATES.WORKFLOW.ACTION_REPO}@${targetActionSha}`
     )
 
@@ -124,6 +137,7 @@ export async function checkAndUpgradeActionInRepo(
           branch: upgradeBranchName,
           sha: workflowData.sha,
         }),
+        signal: timeoutSignal(),
       }
     )
 
@@ -140,6 +154,7 @@ export async function checkAndUpgradeActionInRepo(
         head: upgradeBranchName,
         base: defaultBranch,
       }),
+      signal: timeoutSignal(),
     })
 
     if (!createPrRes.ok) {

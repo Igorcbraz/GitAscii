@@ -34,7 +34,7 @@ export async function recordWidgetErrorInDb(
       ${user.id},
       ${record.widgetId},
       ${record.widgetName},
-      ${record.profileSlug || 'default'},
+      ${cleanSlug},
       ${record.errorType},
       ${record.message},
       ${record.details || null},

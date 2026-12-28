@@ -69,7 +69,10 @@ async function run(): Promise<void> {
     const isScheduledRun = github.context.eventName === 'schedule'
     if (isScheduledRun && lastPublishedAt) {
       const elapsedMinutes = (Date.now() - new Date(lastPublishedAt).getTime()) / 60_000
-      if (elapsedMinutes < effectiveIntervalMinutes) {
+      // Account for GitHub Actions schedule cron jitter so runs triggered slightly
+      // early don't skip and double the effective refresh period.
+      const jitterGraceMinutes = effectiveIntervalMinutes >= 720 ? 30 : 10
+      if (elapsedMinutes < Math.max(0, effectiveIntervalMinutes - jitterGraceMinutes)) {
         core.setOutput('status', 'skipped_interval')
         core.setOutput('svg_changed', 'false')
         console.log(

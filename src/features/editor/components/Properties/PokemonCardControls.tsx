@@ -156,7 +156,7 @@ export async function fetchCardAsDataUri(cardImageUrl: string): Promise<string> 
   }
 
   try {
-    const res = await fetch(targetUrl)
+    const res = await fetch(targetUrl, { signal: AbortSignal.timeout(5000) })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const blob = await res.blob()
     return await new Promise<string>((resolve, reject) => {

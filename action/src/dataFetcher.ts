@@ -84,7 +84,7 @@ export async function fetchGitHubDataForAction(
                 url
               }
             }
-            repositories(first: 100, privacy: PUBLIC, ownerAffiliations: [OWNER], orderBy: {field: UPDATED_AT, direction: DESC}) {
+            repositories(first: 100, privacy: PUBLIC, isFork: false, ownerAffiliations: [OWNER], orderBy: {field: UPDATED_AT, direction: DESC}) {
               nodes {
                 name
                 description
@@ -105,6 +105,10 @@ export async function fetchGitHubDataForAction(
               }
             }
             contributionsCollection {
+              totalCommitContributions
+              totalIssueContributions
+              totalPullRequestContributions
+              totalPullRequestReviewContributions
               contributionCalendar {
                 totalContributions
                 weeks {
@@ -132,43 +136,59 @@ export async function fetchGitHubDataForAction(
       signal: AbortSignal.timeout(8000),
     })
 
-    if (gqlRes.ok) {
-      const gqlData = await gqlRes.json()
-      const calendar = gqlData?.data?.user?.contributionsCollection?.contributionCalendar
-      if (calendar) {
-        result.contributions = {
-          totalContributions: calendar.totalContributions,
-          weeks: calendar.weeks,
-        }
-      }
+    if (!gqlRes.ok) {
+      throw new Error(`GitHub GraphQL returned HTTP ${gqlRes.status}`)
+    }
 
-      const gqlSocials = gqlData?.data?.user?.socialAccounts?.nodes
-      if (Array.isArray(gqlSocials) && gqlSocials.length > 0) {
-        result.socialAccounts = gqlSocials
+    const gqlData = await gqlRes.json()
+    if (Array.isArray(gqlData?.errors) && gqlData.errors.length > 0 && !gqlData?.data?.user) {
+      throw new Error(`GitHub GraphQL error: ${gqlData.errors[0]?.message || 'Unknown error'}`)
+    }
+    const collection = gqlData?.data?.user?.contributionsCollection
+    const calendar = collection?.contributionCalendar
+    if (calendar) {
+      result.contributions = {
+        totalContributions: calendar.totalContributions,
+        totalCommitContributions: Number(collection.totalCommitContributions || 0),
+        totalIssues: Number(collection.totalIssueContributions || 0),
+        totalPRs: Number(collection.totalPullRequestContributions || 0),
+        totalReviews: Number(collection.totalPullRequestReviewContributions || 0),
+        weeks: calendar.weeks,
       }
+    }
 
-      const gqlRepos = gqlData?.data?.user?.repositories?.nodes
-      if (Array.isArray(gqlRepos)) {
-        gqlRepos.forEach((r: any) => {
-          const langNodes = r.languages?.nodes || []
-          langNodes.forEach((l: any) => {
-            if (l.name) {
-              result.languages[l.name] = (result.languages[l.name] || 0) + 1
-            }
-          })
-          const topicNodes = r.repositoryTopics?.nodes || []
-          const topics = topicNodes.map((t: any) => t.topic?.name).filter(Boolean)
-          if (topics.length > 0) {
-            const existing = result.repos.find((er) => er.name === r.name)
-            if (existing) {
-              existing.topics = topics
-            }
+    const gqlSocials = gqlData?.data?.user?.socialAccounts?.nodes
+    if (Array.isArray(gqlSocials) && gqlSocials.length > 0) {
+      result.socialAccounts = gqlSocials
+    }
+
+    const gqlRepos = gqlData?.data?.user?.repositories?.nodes
+    if (Array.isArray(gqlRepos)) {
+      const gqlLangCounts: Record<string, number> = {}
+      gqlRepos.forEach((r: any) => {
+        const langNodes = r.languages?.nodes || []
+        langNodes.forEach((l: any) => {
+          if (l.name) {
+            gqlLangCounts[l.name] = (gqlLangCounts[l.name] || 0) + 1
           }
         })
+        const topicNodes = r.repositoryTopics?.nodes || []
+        const topics = topicNodes.map((t: any) => t.topic?.name).filter(Boolean)
+        if (topics.length > 0) {
+          const existing = result.repos.find((er) => er.name === r.name)
+          if (existing) {
+            existing.topics = topics
+          }
+        }
+      })
+      if (Object.keys(gqlLangCounts).length > 0) {
+        result.languages = gqlLangCounts
       }
     }
   } catch (gqlErr) {
-    console.warn('Action GraphQL fetch warning:', gqlErr)
+    throw new Error(
+      `Failed to fetch GitHub GraphQL contributions for ${username}: ${gqlErr instanceof Error ? gqlErr.message : String(gqlErr)}`
+    )
   }
 
   try {

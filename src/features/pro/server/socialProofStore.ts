@@ -41,12 +41,15 @@ async function loadProSocialProof(): Promise<ProSocialProofData> {
     try {
       const redis = getProRedisClient()
       let cursor = 0
+      let iterations = 0
+      const MAX_SCAN_ITERATIONS = 50
       do {
+        iterations += 1
         const [nextCursor, keys] = await redis.scan(cursor, {
           match: 'gitascii:pro:*:settings',
           count: 100,
         })
-        cursor = nextCursor
+        cursor = Number(nextCursor) || 0
 
         if (keys.length > 0) {
           const pipeline = redis.pipeline()
@@ -69,7 +72,7 @@ async function loadProSocialProof(): Promise<ProSocialProofData> {
             }
           }
         }
-      } while (cursor !== 0)
+      } while (String(cursor) !== '0' && iterations < MAX_SCAN_ITERATIONS)
     } catch (err) {
       console.warn('[SocialProof] Fallback scan failed:', err)
     }

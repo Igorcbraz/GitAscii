@@ -251,12 +251,15 @@ export async function getUserSettings(username: string): Promise<ProUserSettings
   }
 
   return {
-    emailAlertsEnabled: raw?.emailAlertsEnabled === 'true' || raw?.emailAlertsEnabled === undefined,
+    emailAlertsEnabled:
+      raw?.emailAlertsEnabled === true ||
+      raw?.emailAlertsEnabled === 'true' ||
+      raw?.emailAlertsEnabled === undefined,
     alertEmailAddress:
       typeof raw?.alertEmailAddress === 'string' ? raw.alertEmailAddress : undefined,
-    dailyDigestEnabled: raw?.dailyDigestEnabled === 'true',
+    dailyDigestEnabled: raw?.dailyDigestEnabled === true || raw?.dailyDigestEnabled === 'true',
     themePreference: (raw?.themePreference as 'system' | 'dark' | 'light') || 'system',
-    anonymizeReferrers: raw?.anonymizeReferrers !== 'false',
+    anonymizeReferrers: raw?.anonymizeReferrers !== false && raw?.anonymizeReferrers !== 'false',
     publishIntervalMinutes: raw?.publishIntervalMinutes
       ? Math.max(60, Number(raw.publishIntervalMinutes))
       : 1440,

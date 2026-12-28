@@ -108,9 +108,9 @@ export async function getUserProfilesFromDb(username: string): Promise<ProProfil
       isDefault: Boolean(r.is_default),
       widgetsCount: Number(r.widgets_count || 1),
       totalViews: Number(r.total_views || 0),
-      versionCount: Number(r.version || 1),
+      versionCount: Number(r.version_count ?? 0),
       healthStatus: (r.health_status as any) || 'operational',
-      renderSuccessRate: Number(r.render_success_rate || 100),
+      renderSuccessRate: Number(r.render_success_rate ?? 100),
       lastRenderDurationMs: r.last_render_duration_ms
         ? Number(r.last_render_duration_ms)
         : undefined,
@@ -163,7 +163,7 @@ export async function createProfileInDb(
       ${record.widgetsCount || 1},
       ${record.totalViews || 0},
       ${record.healthStatus || 'operational'},
-      ${record.renderSuccessRate || 100},
+      ${record.renderSuccessRate ?? 100},
       ${record.lastRenderDurationMs || null},
       ${record.lastRenderedAt ? new Date(record.lastRenderedAt) : null},
       1,
@@ -263,7 +263,7 @@ export async function updateProfileInDb(
     versionCount: Number(r.version || 1),
     version: Number(r.version || 1),
     healthStatus: (r.health_status as any) || 'operational',
-    renderSuccessRate: Number(r.render_success_rate || 100),
+    renderSuccessRate: Number(r.render_success_rate ?? 100),
     lastRenderDurationMs: r.last_render_duration_ms ? Number(r.last_render_duration_ms) : undefined,
     lastRenderedAt: r.last_rendered_at ? new Date(r.last_rendered_at).toISOString() : undefined,
     createdAt: new Date(r.created_at).toISOString(),
@@ -294,6 +294,14 @@ export async function deleteProfileFromDb(username: string, slug: string): Promi
   const cleanSlug = slug.toLowerCase().trim()
   const user = await ensureUser(u)
 
+  await sql`
+    DELETE FROM profile_configurations
+    WHERE user_id = ${user.id} AND slug = ${cleanSlug};
+  `
+  await sql`
+    DELETE FROM profile_versions
+    WHERE user_id = ${user.id} AND slug = ${cleanSlug};
+  `
   const res = await sql`
     DELETE FROM profiles
     WHERE user_id = ${user.id} AND slug = ${cleanSlug}

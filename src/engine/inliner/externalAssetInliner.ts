@@ -201,11 +201,19 @@ export async function processExternalAssets(
           signal: AbortSignal.timeout(timeoutMs),
         })
       } catch (fetchErr) {
-        if (allowTrustedFallback) {
+        const errMsg = fetchErr instanceof Error ? fetchErr.message.toLowerCase() : ''
+        const isSecurityBlock =
+          errMsg.includes('ssrf') ||
+          errMsg.includes('blocked') ||
+          errMsg.includes('private') ||
+          errMsg.includes('internal') ||
+          errMsg.includes('redirect')
+        if (allowTrustedFallback && !isSecurityBlock) {
           const urlObj = new URL(url)
           if (isTrustedCdnHostname(urlObj.hostname)) {
             response = await fetch(url, {
               headers: { accept: acceptHeader },
+              redirect: 'error',
               signal: AbortSignal.timeout(timeoutMs),
             })
           } else {

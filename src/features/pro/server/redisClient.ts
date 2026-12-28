@@ -293,7 +293,9 @@ class UpstashRedisAdapter implements IProRedisStore {
         match: opts?.match,
         count: opts?.count ?? 100,
       })
-      return res as unknown as [number, string[]]
+      const [rawCursor, keys] = res as unknown as [string | number, string[]]
+      const parsedCursor = Number(rawCursor)
+      return [Number.isFinite(parsedCursor) ? parsedCursor : 0, Array.isArray(keys) ? keys : []]
     } catch (err) {
       this.logError('scan', err)
       return this.fallback.scan(cursor, opts)
@@ -800,6 +802,8 @@ export function getProRedisClient(): IProRedisStore {
       const upstashRedis = new Redis({
         url: url.trim(),
         token: token.trim(),
+        retry: false,
+        signal: () => AbortSignal.timeout(2000),
       })
       globalAdapterInstance = new UpstashRedisAdapter(upstashRedis, memoryStoreInstance)
       return globalAdapterInstance

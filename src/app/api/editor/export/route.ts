@@ -1,11 +1,11 @@
 import { z } from 'zod'
 
 import { renderSvg } from '@/engine/core/SVGEngine'
+import { processExternalAssets } from '@/engine/inliner/externalAssetInliner'
 import { readDraft } from '@/features/automation/drafts'
 import { slugSchema } from '@/features/automation/editor'
 import { browserActor, errorResponse, privateHeaders } from '@/features/automation/http'
 import { fetchGitHubProfile } from '@/features/github/api/fetchProfile'
-import { sanitizeSvg } from '@/utils/svgSanitizer'
 
 export async function GET(request: Request) {
   try {
@@ -18,7 +18,11 @@ export async function GET(request: Request) {
     const content =
       format === 'json'
         ? JSON.stringify(config, null, 2)
-        : sanitizeSvg(renderSvg(config, await fetchGitHubProfile(actor.username), { theme }))
+        : (
+            await processExternalAssets(
+              renderSvg(config, await fetchGitHubProfile(actor.username), { theme })
+            )
+          ).svg
     return new Response(content, {
       headers: {
         ...privateHeaders,

@@ -11,8 +11,12 @@ function base64url(input: string | Buffer): string {
 }
 
 export function generateGitHubAppJWT(): string {
-  const appId = process.env.GITHUB_APP_ID
+  const appId = process.env.GITHUB_APP_ID?.trim()
   let privateKey = process.env.GITHUB_APP_PRIVATE_KEY
+
+  if (!appId) {
+    throw new Error('Missing GITHUB_APP_ID environment variable')
+  }
 
   if (!privateKey) {
     throw new Error('Missing GITHUB_APP_PRIVATE_KEY environment variable')
@@ -48,28 +52,38 @@ export function generateGitHubAppJWT(): string {
   return `${dataToSign}.${signatureEncoded}`
 }
 
-export async function getInstallationTokenForUser(
-  username: string
-): Promise<{ token: string | null; installUrl: string | null }> {
+const DEFAULT_APP_INSTALL_URL =
+  process.env.NODE_ENV === 'development'
+    ? API_ENDPOINTS.GITHUB.APP_DEV_INSTALL
+    : API_ENDPOINTS.GITHUB.APP_INSTALL
+
+async function resolveInstallUrl(jwt: string): Promise<string> {
   try {
-    const jwt = generateGitHubAppJWT()
     const appRes = await fetch(API_ENDPOINTS.GITHUB.APP_INFO, {
       headers: {
         Authorization: `Bearer ${jwt}`,
         Accept: 'application/vnd.github.v3+json',
         'User-Agent': 'GitAscii-App',
       },
+      signal: AbortSignal.timeout(5000),
     })
-
-    let htmlUrl = ''
     if (appRes.ok) {
       const appData = await appRes.json()
-      htmlUrl = appData.html_url
+      if (appData?.html_url) {
+        return `${appData.html_url}/installations/new`
+      }
     }
+  } catch {
+    // Fall back to default install URL
+  }
+  return DEFAULT_APP_INSTALL_URL
+}
 
-    const installUrl = htmlUrl
-      ? `${htmlUrl}/installations/new`
-      : API_ENDPOINTS.GITHUB.APP_DEV_INSTALL
+export async function getInstallationTokenForUser(
+  username: string
+): Promise<{ token: string | null; installUrl: string | null }> {
+  try {
+    const jwt = generateGitHubAppJWT()
 
     const instRes = await fetch(API_ENDPOINTS.GITHUB.USER_INSTALLATION(username), {
       headers: {
@@ -77,9 +91,11 @@ export async function getInstallationTokenForUser(
         Accept: 'application/vnd.github.v3+json',
         'User-Agent': 'GitAscii-App',
       },
+      signal: AbortSignal.timeout(10_000),
     })
 
     if (instRes.status === 404) {
+      const installUrl = await resolveInstallUrl(jwt)
       return { token: null, installUrl }
     }
 
@@ -97,6 +113,7 @@ export async function getInstallationTokenForUser(
         Accept: 'application/vnd.github.v3+json',
         'User-Agent': 'GitAscii-App',
       },
+      signal: AbortSignal.timeout(10_000),
     })
 
     if (!tokenRes.ok) {
@@ -104,7 +121,7 @@ export async function getInstallationTokenForUser(
     }
 
     const tokenData = await tokenRes.json()
-    return { token: tokenData.token, installUrl }
+    return { token: tokenData.token, installUrl: DEFAULT_APP_INSTALL_URL }
   } catch (error) {
     console.error('Error getting installation token:', error)
     return { token: null, installUrl: null }
@@ -123,6 +140,7 @@ export async function getInstallationTokenById(
         Accept: 'application/vnd.github.v3+json',
         'User-Agent': 'GitAscii-App',
       },
+      signal: AbortSignal.timeout(10_000),
     })
 
     if (!instRes.ok) {
@@ -140,6 +158,7 @@ export async function getInstallationTokenById(
         Accept: 'application/vnd.github.v3+json',
         'User-Agent': 'GitAscii-App',
       },
+      signal: AbortSignal.timeout(10_000),
     })
 
     if (!tokenRes.ok) {
@@ -195,34 +214,37 @@ export const getAppInstallations = unstable_cache(
       if (lastMatch) {
         const lastPage = parseInt(lastMatch[1], 10)
         if (lastPage > 1) {
-          const pagePromises = []
-          // Limit to max 25 pages to avoid extreme abuse/rate limits during build
+          // Limit to max 25 pages and fetch in batches of 4 to stay under
+          // Cloudflare Workers' 6 concurrent outbound connection limit.
           const maxPages = Math.min(lastPage, 25)
-          for (let p = 2; p <= maxPages; p++) {
-            const pageUrl = `${API_ENDPOINTS.GITHUB.APP_INSTALLATIONS}&page=${p}`
-            pagePromises.push(
-              fetch(pageUrl, {
-                headers: {
-                  Authorization: `Bearer ${jwt}`,
-                  Accept: 'application/vnd.github.v3+json',
-                  'User-Agent': 'GitAscii-App',
-                },
-                next: { revalidate: 600 },
-                signal: AbortSignal.timeout(10000),
-              })
-                .then(async (res) => {
-                  if (res.ok) {
-                    return processPageData(await res.json())
-                  }
-                  return []
+          const batchSize = 4
+          for (let start = 2; start <= maxPages; start += batchSize) {
+            const pageBatch: Promise<string[]>[] = []
+            for (let p = start; p < Math.min(start + batchSize, maxPages + 1); p++) {
+              const pageUrl = `${API_ENDPOINTS.GITHUB.APP_INSTALLATIONS}&page=${p}`
+              pageBatch.push(
+                fetch(pageUrl, {
+                  headers: {
+                    Authorization: `Bearer ${jwt}`,
+                    Accept: 'application/vnd.github.v3+json',
+                    'User-Agent': 'GitAscii-App',
+                  },
+                  next: { revalidate: 600 },
+                  signal: AbortSignal.timeout(10000),
                 })
-                .catch(() => [])
-            )
-          }
-
-          const results = await Promise.all(pagePromises)
-          for (const logins of results) {
-            allLogins.push(...logins)
+                  .then(async (res) => {
+                    if (res.ok) {
+                      return processPageData(await res.json())
+                    }
+                    return []
+                  })
+                  .catch(() => [])
+              )
+            }
+            const results = await Promise.all(pageBatch)
+            for (const logins of results) {
+              allLogins.push(...logins)
+            }
           }
         }
       }
@@ -240,22 +262,9 @@ export const getAppInstallations = unstable_cache(
 export async function getAppInstallUrl(): Promise<string> {
   try {
     const jwt = generateGitHubAppJWT()
-    const appRes = await fetch(API_ENDPOINTS.GITHUB.APP_INFO, {
-      headers: {
-        Authorization: `Bearer ${jwt}`,
-        Accept: 'application/vnd.github.v3+json',
-        'User-Agent': 'GitAscii-App',
-      },
-      signal: AbortSignal.timeout(5000),
-    })
-    if (appRes.ok) {
-      const appData = await appRes.json()
-      if (appData && appData.html_url) {
-        return `${appData.html_url}/installations/new`
-      }
-    }
+    return await resolveInstallUrl(jwt)
   } catch (e) {
     console.warn('Unable to fetch GitHub App info, falling back to default install URL:', e)
   }
-  return API_ENDPOINTS.GITHUB.APP_DEV_INSTALL
+  return DEFAULT_APP_INSTALL_URL
 }

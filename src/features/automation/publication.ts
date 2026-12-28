@@ -38,6 +38,15 @@ export async function publishDraft(
   const { widgets, globalStyles, templateId } = draft.config
   validateLayout({ widgets, globalStyles, templateId })
   await rateLimit(`publish:${actor.githubId}`, 30, 3600)
+  // Reap stale 'running' locks older than 5 minutes (e.g. Worker termination mid-publish)
+  // so an interrupted attempt never permanently locks out future publications.
+  await sql`UPDATE assistant_publications
+    SET status = 'failed',
+        result = COALESCE(result, '{"code":"PUBLICATION_TIMEOUT","message":"Previous publication attempt timed out."}'::jsonb)
+    WHERE github_id = ${actor.githubId}
+      AND slug = ${slug}
+      AND status = 'running'
+      AND created_at < NOW() - INTERVAL '5 minutes'`
   const inserted =
     await sql`INSERT INTO assistant_publications (github_id, request_id, slug, revision)
     VALUES (${actor.githubId}, ${requestId}::uuid, ${slug}, ${revision}) ON CONFLICT DO NOTHING RETURNING request_id`

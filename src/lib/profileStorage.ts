@@ -1,3 +1,5 @@
+import { after } from 'next/server'
+
 import type { SavedConfiguration } from '@/engine/types'
 import { REDIS_KEYS } from '@/features/pro/server/analyticsStore'
 import { getProRedisClient } from '@/features/pro/server/redisClient'
@@ -15,26 +17,64 @@ interface CacheEntry {
 }
 
 const memoryCache = new Map<string, CacheEntry>()
+const MAX_MEMORY_CACHE_ENTRIES = 200
 const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000
 const GITHUB_CACHE_TTL_SECONDS = 15 * 60
+
+function setMemoryCache(key: string, entry: CacheEntry): void {
+  memoryCache.delete(key)
+  if (memoryCache.size >= MAX_MEMORY_CACHE_ENTRIES) {
+    const now = Date.now()
+    for (const [k, v] of memoryCache) {
+      if (v.expiresAt <= now) memoryCache.delete(k)
+    }
+  }
+  while (memoryCache.size >= MAX_MEMORY_CACHE_ENTRIES) {
+    const oldest = memoryCache.keys().next().value
+    if (oldest === undefined) break
+    memoryCache.delete(oldest)
+  }
+  memoryCache.set(key, entry)
+}
+
+function scheduleBackground(task: () => Promise<void>): void {
+  try {
+    after(task)
+  } catch {
+    void task()
+  }
+}
 
 async function purgeCommonEdgeSvgEntries(username: string, slug: string): Promise<void> {
   if (typeof caches === 'undefined') return
   const edgeCache = (caches as CacheStorage & { default?: Cache }).default
   if (!edgeCache) return
   const suffix = slug === 'default' ? '' : `/${slug}`
-  const paths = [
+  const basePaths = [
     `/api/${username}${suffix}`,
     `/api/svg/${username}${suffix}`,
     `/${username}${suffix}.svg`,
+    `/${username}${suffix}/dark.svg`,
+    `/${username}${suffix}/light.svg`,
+    `/api/svg/${username}${suffix}/dark.svg`,
+    `/api/svg/${username}${suffix}/light.svg`,
   ]
-  await Promise.all(
-    paths.map((path) => {
-      const url = new URL(path, 'https://gitascii.com')
-      url.searchParams.set('__gitascii_user', username)
-      return edgeCache.delete(new Request(url))
-    })
-  )
+  const requests: Request[] = []
+  for (const path of basePaths) {
+    const bare = new URL(path, 'https://gitascii.com')
+    bare.searchParams.set('__gitascii_user', username)
+    requests.push(new Request(bare))
+    if (!path.endsWith('/dark.svg') && !path.endsWith('/light.svg')) {
+      for (const theme of ['dark', 'light']) {
+        const themed = new URL(path, 'https://gitascii.com')
+        themed.searchParams.set('__gitascii_user', username)
+        themed.searchParams.set('theme', theme)
+        themed.searchParams.sort()
+        requests.push(new Request(themed))
+      }
+    }
+  }
+  await Promise.all(requests.map((req) => edgeCache.delete(req)))
 }
 
 export async function invalidateProfileConfig(
@@ -64,7 +104,7 @@ export function cacheProfileConfig(config: SavedConfiguration): void {
   const slug = (config.profileSlug || 'default').toLowerCase()
   const cacheKey = `${username}_${slug}`
 
-  memoryCache.set(cacheKey, {
+  setMemoryCache(cacheKey, {
     config,
     expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
   })
@@ -88,6 +128,9 @@ export async function saveProfileConfig(config: SavedConfiguration): Promise<voi
   }
 
   await invalidateSvgCache(username)
+  await purgeCommonEdgeSvgEntries(username, slug).catch((error) =>
+    console.warn('[ProfileStorage cache operation] Failed:', error)
+  )
 }
 
 async function fetchConfigFromGitHub(
@@ -131,7 +174,7 @@ async function fetchConfigFromGitHub(
 async function readProfileConfig(
   username: string,
   slug: string,
-  options: { bypassMemory?: boolean } = {}
+  options: { bypassMemory?: boolean; skipGitHubFallback?: boolean } = {}
 ): Promise<SavedConfiguration | null> {
   const usernameLower = username.toLowerCase()
   const slugLower = slug.toLowerCase()
@@ -148,7 +191,7 @@ async function readProfileConfig(
     try {
       const dbConfig = await getProfileConfigFromDb(usernameLower, slugLower)
       if (dbConfig && Array.isArray(dbConfig.widgets)) {
-        memoryCache.set(cacheKey, {
+        setMemoryCache(cacheKey, {
           config: dbConfig,
           expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
         })
@@ -167,7 +210,7 @@ async function readProfileConfig(
         const parsedConfig =
           typeof redisData === 'string' ? (JSON.parse(redisData) as SavedConfiguration) : redisData
         if (parsedConfig && Array.isArray(parsedConfig.widgets)) {
-          memoryCache.set(cacheKey, {
+          setMemoryCache(cacheKey, {
             config: parsedConfig,
             expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
           })
@@ -179,22 +222,38 @@ async function readProfileConfig(
     }
   }
 
+  if (options.skipGitHubFallback) {
+    memoryCache.delete(cacheKey)
+    return null
+  }
+
   const config = await fetchConfigFromGitHub(username, slugLower)
 
   if (config) {
-    memoryCache.set(cacheKey, {
+    setMemoryCache(cacheKey, {
       config,
       expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
     })
 
     if (databaseConfigured && !databaseLookupFailed) {
-      void saveProfileConfigInDb(usernameLower, slugLower, config).catch((error) => {
-        console.warn('[ProfileStorage] Failed to persist GitHub fallback in PostgreSQL:', error)
+      scheduleBackground(async () => {
+        try {
+          await saveProfileConfigInDb(usernameLower, slugLower, config)
+        } catch (error) {
+          console.warn('[ProfileStorage] Failed to persist GitHub fallback in PostgreSQL:', error)
+        }
       })
     } else if (!databaseConfigured) {
-      void getProRedisClient()
-        .set(REDIS_KEYS.profileConfig(usernameLower, slugLower), JSON.stringify(config))
-        .catch((error) => console.warn('[ProfileStorage] Failed to cache GitHub fallback:', error))
+      scheduleBackground(async () => {
+        try {
+          await getProRedisClient().set(
+            REDIS_KEYS.profileConfig(usernameLower, slugLower),
+            JSON.stringify(config)
+          )
+        } catch (error) {
+          console.warn('[ProfileStorage] Failed to cache GitHub fallback:', error)
+        }
+      })
     }
   } else {
     memoryCache.delete(cacheKey)
@@ -211,7 +270,7 @@ export async function loadProfileConfig(
   const profileSlug = slug.toLowerCase().trim()
   const config = options.preferGitHub
     ? (await fetchConfigFromGitHub(owner, profileSlug)) ||
-      (await readProfileConfig(owner, profileSlug, options))
+      (await readProfileConfig(owner, profileSlug, { ...options, skipGitHubFallback: true }))
     : await readProfileConfig(owner, profileSlug, options)
   // Stored/imported JSON describes content, never the authority to write another account.
   return config ? { ...config, username: owner, profileSlug } : null

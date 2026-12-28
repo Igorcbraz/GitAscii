@@ -31,7 +31,11 @@ export function proxy(request: NextRequest) {
     requestHeaders.set('x-lang', lang)
   }
 
-  if (pathname.endsWith('.svg') && !STATIC_SVG_FILES.has(pathname.toLowerCase())) {
+  if (
+    pathname.endsWith('.svg') &&
+    !pathname.startsWith('/api/') &&
+    !STATIC_SVG_FILES.has(pathname.toLowerCase())
+  ) {
     const url = request.nextUrl.clone()
     url.pathname = `/api/svg${pathname}`
     return NextResponse.rewrite(url, {

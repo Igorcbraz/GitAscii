@@ -162,7 +162,7 @@ export async function getDynamicRulesConfig(username: string): Promise<DynamicRu
     }
   }
 
-  const enabled = rawConfig?.enabled === 'true'
+  const enabled = rawConfig?.enabled === true || rawConfig?.enabled === 'true'
   const fallbackProfileSlug = rawConfig?.fallbackProfileSlug || 'default'
   const defaultTimezone = rawConfig?.defaultTimezone || 'UTC'
 
@@ -375,7 +375,10 @@ export async function evaluateDynamicProfile(
 
   const activeTimezone = options?.simulatedTimezone || config.defaultTimezone || 'UTC'
 
-  const userProfiles = await getUserProfiles(u)
+  const userProfiles = await getUserProfiles(u, {
+    includeSyncStatus: false,
+    createDefaultIfMissing: false,
+  })
   const defaultProfile = userProfiles.find((p) => p.isDefault) ||
     userProfiles.find((p) => p.slug === config.fallbackProfileSlug) ||
     userProfiles[0] || { slug: 'default' }

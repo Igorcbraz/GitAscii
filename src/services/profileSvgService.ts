@@ -58,7 +58,8 @@ function getEdgeCacheRequest(request: Request, username: string): Request | null
     url.searchParams.has('preview_date') ||
     url.searchParams.has('date') ||
     url.searchParams.has('timezone') ||
-    url.searchParams.has('tz')
+    url.searchParams.has('tz') ||
+    url.searchParams.get('dynamic') === '1'
   ) {
     return null
   }
@@ -142,8 +143,9 @@ async function getCachedSvgPayload(
       const svgContent = embedResult.svg
       const etag = computeEtag(svgContent)
       const hasIncompleteGitHubData =
-        Number(data.user.public_repos || 0) > 0 &&
-        (data.repos.length === 0 || Object.keys(data.languages).length === 0)
+        Boolean(data.isDemo) ||
+        (Number(data.user.public_repos || 0) > 0 &&
+          (data.repos.length === 0 || Object.keys(data.languages).length === 0))
       const hasErrors = embedResult.hasErrors || hasIncompleteGitHubData
 
       return { svgContent, etag, hasErrors, renderedWidgetIds }
@@ -153,6 +155,14 @@ async function getCachedSvgPayload(
 }
 
 const v2RawSvgCache = new Map<string, { exists: boolean; expiresAt: number }>()
+const MAX_V2_RAW_SVG_CACHE_ENTRIES = 500
+
+export function clearV2RawSvgCache(username: string): void {
+  const prefix = `${username.toLowerCase()}:`
+  for (const key of v2RawSvgCache.keys()) {
+    if (key.startsWith(prefix)) v2RawSvgCache.delete(key)
+  }
+}
 
 async function checkV2RawSvgExists(
   username: string,
@@ -174,6 +184,10 @@ async function checkV2RawSvgExists(
     })
     const exists = res.status === 200
     const cacheTtl = exists ? RAW_SVG_EXISTS_CACHE_TTL_MS : RAW_SVG_MISSING_CACHE_TTL_MS
+    if (v2RawSvgCache.size >= MAX_V2_RAW_SVG_CACHE_ENTRIES) {
+      const oldest = v2RawSvgCache.keys().next().value
+      if (oldest !== undefined) v2RawSvgCache.delete(oldest)
+    }
     v2RawSvgCache.set(key, { exists, expiresAt: now + cacheTtl })
     return exists
   } catch (error) {
@@ -265,7 +279,7 @@ export async function generateProfileSvgResponse(
       : undefined
 
     const hasOverrides = Boolean(
-      templateParam || widgetsParam || previewDateParam || isDynamicResolved
+      templateParam || widgetsParam || previewDateParam || dynamicMode || isDynamicResolved
     )
     if (!hasOverrides) {
       const v2Exists = await checkV2RawSvgExists(username, profileSlug, theme)
@@ -314,13 +328,13 @@ export async function generateProfileSvgResponse(
 
     const cacheControl = hasErrors
       ? 'public, max-age=60'
-      : isDynamicResolved
+      : dynamicMode || isDynamicResolved
         ? 'public, max-age=30'
         : 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
 
     const cdnCacheControl = hasErrors
       ? 'public, max-age=120, stale-while-revalidate=300'
-      : isDynamicResolved
+      : dynamicMode || isDynamicResolved
         ? 'public, max-age=60, stale-while-revalidate=180'
         : 'public, max-age=3600, stale-while-revalidate=86400'
 

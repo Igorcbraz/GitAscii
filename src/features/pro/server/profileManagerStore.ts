@@ -72,7 +72,7 @@ async function getPublishedProfileSlugs(username: string): Promise<Set<string>> 
 
 export async function getUserProfiles(
   username: string,
-  options: { includeSyncStatus?: boolean } = {}
+  options: { includeSyncStatus?: boolean; createDefaultIfMissing?: boolean } = {}
 ): Promise<ProProfileRecord[]> {
   const redis = getProRedisClient()
   const u = username.toLowerCase().trim()
@@ -89,7 +89,7 @@ export async function getUserProfiles(
     console.warn(`[ProfileManager] PostgreSQL lookup warning for ${u}:`, dbErr)
   }
 
-  if (hasDbConfig() && dbProfiles.length === 0) {
+  if (hasDbConfig() && dbProfiles.length === 0 && options.createDefaultIfMissing !== false) {
     const now = new Date().toISOString()
     const defaultProfile: ProProfileRecord = {
       id: `prof_${u}_default`,
@@ -722,8 +722,9 @@ export async function createProfileVersion(
 
   const versionsListKey = REDIS_KEYS.profileVersions(u, cleanSlug)
   const dbVersions = hasDbConfig() ? await getProfileVersionsFromDb(u, cleanSlug) : []
+  // getProfileVersionsFromDb returns newest-first; normalize to oldest-first so eviction removes oldest versions.
   const existingVersionIds = hasDbConfig()
-    ? dbVersions.map((version) => version.id)
+    ? [...dbVersions].reverse().map((version) => version.id)
     : await redis.zrange<string[]>(versionsListKey, 0, -1).catch(() => [])
   const nextVersionNumber =
     (dbVersions.length > 0

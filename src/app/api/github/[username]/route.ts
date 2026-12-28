@@ -10,11 +10,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ user
       return NextResponse.json({ error: 'Username is required' }, { status: 400 })
     }
 
-    const data = await fetchGitHubProfile(username)
+    const data = await fetchGitHubProfile(username, { publicOnly: true })
 
     return NextResponse.json(data, {
       headers: {
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        'Cache-Control': data.isDemo
+          ? 'no-store'
+          : 'public, s-maxage=3600, stale-while-revalidate=86400',
       },
     })
   } catch (error: unknown) {

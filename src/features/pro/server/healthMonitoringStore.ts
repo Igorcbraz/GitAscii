@@ -109,11 +109,7 @@ export async function getOverallHealth(username: string): Promise<OverallHealthM
   const now = new Date()
   const _todayStr = formatDate(now)
 
-  const [profiles, widgetErrors, _userProfiles] = await Promise.all([
-    getProfileHealthList(u),
-    getWidgetErrors(u),
-    getUserProfiles(u),
-  ])
+  const [profiles, widgetErrors] = await Promise.all([getProfileHealthList(u), getWidgetErrors(u)])
 
   const activeErrors = widgetErrors.filter((e) => e.status !== WIDGET_ERROR_STATUS.RESOLVED)
   const errorsLast24h = widgetErrors.filter((e) => {
@@ -186,7 +182,10 @@ export async function getOverallHealth(username: string): Promise<OverallHealthM
 export async function getProfileHealthList(username: string): Promise<ProfileHealthSummary[]> {
   const redis = getProRedisClient()
   const u = username.toLowerCase().trim()
-  const profiles = await getUserProfiles(u)
+  const profiles = await getUserProfiles(u, {
+    includeSyncStatus: false,
+    createDefaultIfMissing: false,
+  })
   const todayStr = formatDate(new Date())
 
   const widgetErrors = await getWidgetErrors(u)
@@ -303,7 +302,10 @@ export async function getHealthHistory(
   const points: HealthHistoryPoint[] = []
   const today = new Date()
 
-  const profiles = await getUserProfiles(u)
+  const profiles = await getUserProfiles(u, {
+    includeSyncStatus: false,
+    createDefaultIfMissing: false,
+  })
   const historyDates: Array<{ date: Date; dateStr: string }> = []
 
   for (let i = days - 1; i >= 0; i--) {
