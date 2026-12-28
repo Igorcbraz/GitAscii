@@ -90,7 +90,13 @@ export async function POST(request: Request) {
   }
 
   const username = session.username.toLowerCase().trim()
-  const userEmail = session.email && session.email.includes('@') ? session.email.trim() : undefined
+  const rawEmail = session.email?.trim()
+  const userEmail =
+    rawEmail &&
+    rawEmail.includes('@') &&
+    !rawEmail.toLowerCase().endsWith('@users.noreply.github.com')
+      ? rawEmail
+      : undefined
 
   const isAlreadyPro = await isProUser(username)
   if (isAlreadyPro) {
@@ -156,7 +162,11 @@ export async function POST(request: Request) {
           ...analyticsMetadata,
         },
         payment_intent_data: {
-          metadata: analyticsMetadata,
+          metadata: {
+            username,
+            githubId: String(session.githubId),
+            ...analyticsMetadata,
+          },
         },
         success_url: `${origin}${returnPath}?checkout=success`,
         cancel_url: `${origin}${returnPath}?checkout=cancelled`,

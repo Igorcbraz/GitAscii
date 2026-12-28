@@ -779,6 +779,39 @@ export async function isStripeEventProcessed(eventId: string): Promise<boolean> 
   return res.length > 0
 }
 
+export async function revokeRefundedProEntitlement(params: {
+  username: string
+  eventId: string
+  eventCreatedAt: number
+}): Promise<boolean> {
+  const user = await getUserByUsername(params.username)
+  if (!user) return false
+
+  const res = await sql`
+    WITH ins_event AS (
+      INSERT INTO stripe_processed_events (event_id, event_type, stripe_created_at, username, status, processed_at)
+      VALUES (${params.eventId}, 'charge.refunded', ${params.eventCreatedAt || 0}, ${user.user.username}, 'processed', NOW())
+      ON CONFLICT (event_id) DO NOTHING
+      RETURNING event_id
+    ),
+    upd_entitlement AS (
+      UPDATE user_entitlements
+      SET
+        plan_tier = 'free',
+        stripe_payment_intent_id = NULL,
+        stripe_subscription_status = 'refunded',
+        last_event_created_at = GREATEST(last_event_created_at, ${params.eventCreatedAt || 0}),
+        updated_at = NOW()
+      WHERE user_id = ${user.user.id}
+        AND EXISTS (SELECT 1 FROM ins_event)
+      RETURNING user_id
+    )
+    SELECT (SELECT event_id FROM ins_event) AS inserted_event_id;
+  `
+
+  return Boolean(res[0]?.inserted_event_id)
+}
+
 export async function getProUsersFromDb(): Promise<string[]> {
   // Let the caller distinguish an outage from a valid empty result before caching.
   const rows = await sql`
