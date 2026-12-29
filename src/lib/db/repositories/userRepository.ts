@@ -43,21 +43,73 @@ export async function ensureUser(
 
   const githubIdStr = details?.githubId ? String(details.githubId) : null
 
-  const existing = await sql`
-    SELECT id, username, github_id FROM users
-    WHERE username = ${username}
-    OR (${githubIdStr}::bigint IS NOT NULL AND github_id = ${githubIdStr}::bigint)
-    LIMIT 1
-  `
+  // 1. Prefer immutable github_id lookup so recycled GitHub handles can never hijack another account.
+  let matchedRow: { id: string; username: string; github_id: string | null } | null = null
 
-  if (existing.length > 0) {
-    const existingId = existing[0].id
+  if (githubIdStr) {
+    const byGithubId = await sql`
+      SELECT id, username, github_id FROM users
+      WHERE github_id = ${githubIdStr}::bigint
+      LIMIT 1
+    `
+    if (byGithubId.length > 0) {
+      matchedRow = byGithubId[0] as { id: string; username: string; github_id: string | null }
+    }
+  }
+
+  if (!matchedRow) {
+    const byUsername = await sql`
+      SELECT id, username, github_id FROM users
+      WHERE username = ${username}
+      LIMIT 1
+    `
+    if (byUsername.length > 0) {
+      const candidate = byUsername[0] as { id: string; username: string; github_id: string | null }
+      if (
+        !githubIdStr ||
+        candidate.github_id === null ||
+        String(candidate.github_id) === githubIdStr
+      ) {
+        matchedRow = candidate
+      } else {
+        // The existing row belongs to a different GitHub account that previously held this handle.
+        // Detach its stale username instead of overwriting its github_id and transferring Pro/data.
+        const detachedUsername = `renamed_${candidate.id}_${username}`.slice(0, 120)
+        await sql`
+          UPDATE users
+          SET username = ${detachedUsername}, updated_at = NOW()
+          WHERE id = ${candidate.id}
+        `
+      }
+    }
+  }
+
+  if (matchedRow) {
+    const existingId = matchedRow.id
+    if (matchedRow.username !== username) {
+      // If another account previously held the new username, detach it first.
+      const conflicting = await sql`
+        SELECT id FROM users
+        WHERE username = ${username} AND id <> ${existingId}
+        LIMIT 1
+      `
+      if (conflicting.length > 0) {
+        const conflictId = conflicting[0].id as string
+        const detachedUsername = `renamed_${conflictId}_${username}`.slice(0, 120)
+        await sql`
+          UPDATE users
+          SET username = ${detachedUsername}, updated_at = NOW()
+          WHERE id = ${conflictId}
+        `
+      }
+    }
+
     const updated = await sql`
       WITH upd_user AS (
         UPDATE users
         SET
           username = ${username},
-          github_id = COALESCE(${githubIdStr}::bigint, github_id),
+          github_id = COALESCE(github_id, ${githubIdStr}::bigint),
           email = COALESCE(${details?.email || null}, email),
           name = COALESCE(${details?.name || null}, name),
           updated_at = NOW()
@@ -85,7 +137,7 @@ export async function ensureUser(
       VALUES (${username}, ${githubIdStr}::bigint, ${details?.email || null}, ${details?.name || null})
       ON CONFLICT (username) DO UPDATE
       SET
-        github_id = COALESCE(EXCLUDED.github_id, users.github_id),
+        github_id = COALESCE(users.github_id, EXCLUDED.github_id),
         email = COALESCE(EXCLUDED.email, users.email),
         name = COALESCE(EXCLUDED.name, users.name),
         updated_at = NOW()

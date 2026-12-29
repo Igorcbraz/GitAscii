@@ -76,6 +76,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ user
     'CDN-Cache-Control': `public, s-maxage=${CACHE_S_MAXAGE}, stale-while-revalidate=${CACHE_STALE_WHILE_REVALIDATE}`,
     'Cloudflare-CDN-Cache-Control': `public, s-maxage=${CACHE_S_MAXAGE}, stale-while-revalidate=${CACHE_STALE_WHILE_REVALIDATE}`,
     'X-Content-Type-Options': 'nosniff',
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline';",
   }
   if (edgeCache) {
     const cacheHeaders = new Headers(headers)

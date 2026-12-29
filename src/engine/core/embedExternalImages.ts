@@ -351,12 +351,20 @@ export async function embedExternalImages(svgContent: string): Promise<Processed
           signal: AbortSignal.timeout(4000),
         })
       } catch (fetchErr) {
+        const errMsg = fetchErr instanceof Error ? fetchErr.message.toLowerCase() : ''
+        const isSecurityBlock =
+          errMsg.includes('ssrf') ||
+          errMsg.includes('blocked') ||
+          errMsg.includes('private') ||
+          errMsg.includes('internal') ||
+          errMsg.includes('redirect')
         const urlObj = new URL(url)
         const isTrustedCdn = isTrustedCdnHostname(urlObj.hostname)
 
-        if (isTrustedCdn) {
+        if (isTrustedCdn && !isSecurityBlock) {
           response = await fetch(url, {
             headers: { accept: 'image/*, */*' },
+            redirect: 'error',
             signal: AbortSignal.timeout(4000),
           })
         } else {

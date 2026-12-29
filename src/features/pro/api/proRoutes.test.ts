@@ -129,7 +129,37 @@ describe('Pro API Route Handlers Test Suite', () => {
   })
 
   describe('GET /api/pro/overview', () => {
-    it('returns structured overview data for authenticated user', async () => {
+    it('returns 403 for authenticated free users across Pro-only routes', async () => {
+      mockedGetSession.mockResolvedValue({
+        username: 'FreeDashboardUser',
+        githubId: 12344,
+      } as any)
+
+      const { GET: getDynRules } = await import('@/app/api/pro/dynamic-rules/route')
+      const { GET: getHealth } = await import('@/app/api/pro/health/route')
+      const { POST: postVersion } = await import('@/app/api/pro/profiles/[slug]/versions/route')
+
+      expect((await getOverview()).status).toBe(403)
+      expect((await getErrors()).status).toBe(403)
+      expect((await getDynRules()).status).toBe(403)
+      expect((await getHealth()).status).toBe(403)
+      expect(
+        (
+          await postVersion(
+            new Request('http://localhost:3000/api/pro/profiles/secret-extra/versions', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ config: { widgets: [] } }),
+            }),
+            { params: Promise.resolve({ slug: 'secret-extra' }) }
+          )
+        ).status
+      ).toBe(403)
+    })
+
+    it('returns structured overview data for authenticated Pro user', async () => {
+      const { updateUserSettings } = await import('@/features/pro/server/entitlements')
+      await updateUserSettings('ProTester', { planTier: 'pro' })
       mockedGetSession.mockResolvedValue({
         username: 'ProTester',
         githubId: 12345,
@@ -234,6 +264,8 @@ describe('Pro API Route Handlers Test Suite', () => {
 
   describe('/api/pro/errors and /api/pro/errors/[errorId]', () => {
     it('lists, simulates, resolves, and clears widget errors', async () => {
+      const { updateUserSettings } = await import('@/features/pro/server/entitlements')
+      await updateUserSettings('ErrorDev', { planTier: 'pro' })
       mockedGetSession.mockResolvedValue({
         username: 'ErrorDev',
         githubId: 777,
@@ -486,11 +518,13 @@ describe('Pro API Route Handlers Test Suite', () => {
         params: Promise.resolve({ slug: 'resume', versionId: verData.version.id }),
       })
       expect(restRes.status).toBe(200)
-    })
+    }, 15000)
   })
 
   describe('Dynamic Profiles API routes', () => {
     it('manages dynamic rules and preview simulator', async () => {
+      const { updateUserSettings } = await import('@/features/pro/server/entitlements')
+      await updateUserSettings('DynamicTester', { planTier: 'pro' })
       mockedGetSession.mockResolvedValue({
         username: 'DynamicTester',
         githubId: 202,
@@ -574,6 +608,8 @@ describe('Pro API Route Handlers Test Suite', () => {
 
   describe('GitAscii Health API routes', () => {
     it('returns overall health, widget breakdown, history, and simulation', async () => {
+      const { updateUserSettings } = await import('@/features/pro/server/entitlements')
+      await updateUserSettings('HealthTester', { planTier: 'pro' })
       mockedGetSession.mockResolvedValue({
         username: 'HealthTester',
         githubId: 303,

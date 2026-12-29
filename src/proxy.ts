@@ -4,10 +4,10 @@ import { NextResponse } from 'next/server'
 const STATIC_SVG_FILES = new Set(['/icon.svg', '/example.svg'])
 
 export function proxy(request: NextRequest) {
-  const host = request.headers.get('host')
-  if (host && host.startsWith('www.')) {
+  const host = request.headers.get('host')?.toLowerCase().trim()
+  if (host === 'www.gitascii.com') {
     const url = request.nextUrl.clone()
-    url.host = host.replace(/^www\./, '')
+    url.host = 'gitascii.com'
     return NextResponse.redirect(url, { status: 301 })
   }
 

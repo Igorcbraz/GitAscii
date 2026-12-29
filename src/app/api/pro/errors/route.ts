@@ -6,15 +6,14 @@ import {
   getWidgetErrors,
   recordWidgetError,
 } from '@/features/pro/server/errorTrackerStore'
-import { getSession } from '@/lib/auth'
+import { requireProSession } from '@/features/pro/server/requireProSession'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  const session = await getSession()
-  if (!session || !session.username) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
+  const auth = await requireProSession()
+  if (auth.error) return auth.error
+  const { session } = auth
 
   try {
     const errors = await getWidgetErrors(session.username)
@@ -26,10 +25,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const session = await getSession()
-  if (!session || !session.username) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
+  const auth = await requireProSession()
+  if (auth.error) return auth.error
+  const { session } = auth
 
   try {
     const body = await request.json().catch(() => ({}))

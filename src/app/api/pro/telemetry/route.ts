@@ -56,6 +56,14 @@ export async function POST(request: Request) {
       )
     }
 
+    const claimedRepo = (claims.repository || '').toLowerCase().trim()
+    if (claimedRepo && claimedRepo !== `${username}/${username}`) {
+      return NextResponse.json(
+        { error: 'Forbidden: Telemetry is restricted to the GitHub profile repository' },
+        { status: 403 }
+      )
+    }
+
     if (body.status === 'policy_check') {
       const entitlements = await getProEntitlements(username)
       const settings = await getUserSettings(username)
@@ -82,7 +90,7 @@ export async function POST(request: Request) {
     const isSuccess = body.status === 'published' || body.status === 'svg_unchanged'
     const statusCode = isSuccess ? 200 : 500
 
-    const profileList =
+    const rawProfileList =
       Array.isArray(body.profiles) && body.profiles.length > 0
         ? body.profiles
         : [
@@ -94,9 +102,11 @@ export async function POST(request: Request) {
             },
           ]
 
+    const profileList = rawProfileList.slice(0, 10)
+
     for (const prof of profileList) {
       const slug = (prof.slug || 'default').toLowerCase().trim()
-      const profFailedUrls = prof.failedUrls || []
+      const profFailedUrls = Array.isArray(prof.failedUrls) ? prof.failedUrls.slice(0, 10) : []
       const profHasErrors = Boolean(prof.hasErrors || profFailedUrls.length > 0)
 
       const widgetErrors =

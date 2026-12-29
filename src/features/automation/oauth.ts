@@ -47,9 +47,21 @@ export const registrationSchema = z
   })
   .strip()
 
-export async function registerClient(input: unknown) {
+export function extractClientRateLimitKey(request?: Request): string {
+  if (!request) return 'unknown'
+  const raw =
+    request.headers.get('cf-connecting-ip') ||
+    request.headers.get('x-forwarded-for')?.split(',')[0] ||
+    request.headers.get('x-real-ip') ||
+    'unknown'
+  const normalized = raw.trim().slice(0, 64)
+  return normalized ? digest(normalized).slice(0, 24) : 'unknown'
+}
+
+export async function registerClient(input: unknown, clientKey = 'unknown') {
   const value = registrationSchema.parse(input)
-  await rateLimit('oauth:registration', 100, 3600)
+  await rateLimit(`oauth:registration:ip:${clientKey}`, 30, 3600)
+  await rateLimit('oauth:registration:global', 1000, 3600)
   const id = randomUUID()
   await sql`INSERT INTO assistant_clients (id, name, redirect_uris) VALUES (${id}, ${value.client_name}, ${JSON.stringify(value.redirect_uris)}::jsonb)`
   return {
@@ -121,8 +133,9 @@ export async function authorize(ticket: string, session: UserSession, approved: 
   return redirect
 }
 
-export async function exchangeToken(params: URLSearchParams) {
-  await rateLimit('oauth:token', 1000)
+export async function exchangeToken(params: URLSearchParams, clientKey = 'unknown') {
+  await rateLimit(`oauth:token:ip:${clientKey}`, 120)
+  await rateLimit('oauth:token:global', 5000)
   const clientId = params.get('client_id') || ''
   if (params.get('resource') !== `${appOrigin()}/mcp`)
     throw new AutomationError('invalid_target', 'Invalid resource.')
@@ -194,8 +207,9 @@ export async function authenticate(request: Request): Promise<Actor> {
   return actor
 }
 
-export async function revokeToken(params: URLSearchParams) {
-  await rateLimit('oauth:revoke', 300)
+export async function revokeToken(params: URLSearchParams, clientKey = 'unknown') {
+  await rateLimit(`oauth:revoke:ip:${clientKey}`, 60)
+  await rateLimit('oauth:revoke:global', 2000)
   const hash = digest(params.get('token') || '')
   await sql`UPDATE assistant_connections SET revoked_at = NOW() WHERE client_id = ${params.get('client_id') || ''}
     AND (access_hash = ${hash} OR refresh_hash = ${hash}) AND revoked_at IS NULL`

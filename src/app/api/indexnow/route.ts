@@ -1,21 +1,30 @@
 import * as Sentry from '@sentry/nextjs'
+import crypto from 'crypto'
 import { NextResponse } from 'next/server'
 
 import { APP_DOMAIN } from '@/constants'
 import { API_ENDPOINTS } from '@/services/endpoints'
 
+function secretsMatch(provided: string | null, expected: string): boolean {
+  if (!provided) return false
+  const a = Buffer.from(provided, 'utf8')
+  const b = Buffer.from(expected, 'utf8')
+  return a.length === b.length && crypto.timingSafeEqual(a, b)
+}
+
 export async function POST(request: Request) {
   try {
     const authHeader = request.headers.get('authorization')
     const secretHeader = request.headers.get('x-indexnow-secret')
-    const configuredSecret = process.env.INDEXNOW_SECRET
+    const configuredSecret = process.env.INDEXNOW_SECRET?.trim()
 
     if (!configuredSecret) {
       return NextResponse.json({ error: 'IndexNow secret is not configured' }, { status: 500 })
     }
 
     const isAuthorized =
-      secretHeader === configuredSecret || authHeader === `Bearer ${configuredSecret}`
+      secretsMatch(secretHeader, configuredSecret) ||
+      secretsMatch(authHeader, `Bearer ${configuredSecret}`)
     if (!isAuthorized) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }

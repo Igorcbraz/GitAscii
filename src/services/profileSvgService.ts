@@ -234,15 +234,18 @@ export async function generateProfileSvgResponse(
       (!options.profileSlug || options.profileSlug === 'default')
     ) {
       try {
-        const { evaluateDynamicProfile } = await import('@/features/pro/server/dynamicRulesStore')
-        const dynamicResult = await evaluateDynamicProfile(username, {
-          simulatedDate: previewDateParam || undefined,
-          simulatedTimezone: timezoneParam || undefined,
-          requestHeaders: request.headers,
-        })
-        if (dynamicResult?.selectedProfileSlug) {
-          profileSlug = dynamicResult.selectedProfileSlug
-          isDynamicResolved = !dynamicResult.isFallback
+        const { isProUser } = await import('@/features/pro/server/entitlements')
+        if (await isProUser(username)) {
+          const { evaluateDynamicProfile } = await import('@/features/pro/server/dynamicRulesStore')
+          const dynamicResult = await evaluateDynamicProfile(username, {
+            simulatedDate: previewDateParam || undefined,
+            simulatedTimezone: timezoneParam || undefined,
+            requestHeaders: request.headers,
+          })
+          if (dynamicResult?.selectedProfileSlug) {
+            profileSlug = dynamicResult.selectedProfileSlug
+            isDynamicResolved = !dynamicResult.isFallback
+          }
         }
       } catch (dynErr) {
         console.warn(

@@ -12,9 +12,13 @@ import { getSession } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
 
+const STRIPE_SYNC_COOLDOWN_MS = 15_000
+const lastStripeSyncAt = new Map<string, number>()
+
 export async function GET(request?: Request) {
   const session = await getSession()
   if (session?.username) {
+    const normalizedUser = session.username.toLowerCase().trim()
     const forceSync = Boolean(request?.url && new URL(request.url).searchParams.get('sync') === '1')
     if (forceSync) {
       invalidateEntitlementsCache(session.username)
@@ -23,10 +27,18 @@ export async function GET(request?: Request) {
     let entitlements = await getProEntitlements(session.username)
 
     if (forceSync && entitlements.tier === PRO_PLAN_TIERS.FREE) {
-      const synced = await syncUserFromStripe(session.username).catch(() => null)
-      if (synced?.isPro) {
-        invalidateEntitlementsCache(session.username)
-        entitlements = computeEntitlements(PRO_PLAN_TIERS.PRO)
+      const now = Date.now()
+      const lastSync = lastStripeSyncAt.get(normalizedUser) ?? 0
+      if (now - lastSync >= STRIPE_SYNC_COOLDOWN_MS) {
+        if (lastStripeSyncAt.size >= 1000) {
+          lastStripeSyncAt.clear()
+        }
+        lastStripeSyncAt.set(normalizedUser, now)
+        const synced = await syncUserFromStripe(session.username).catch(() => null)
+        if (synced?.isPro) {
+          invalidateEntitlementsCache(session.username)
+          entitlements = computeEntitlements(PRO_PLAN_TIERS.PRO)
+        }
       }
     }
 

@@ -490,4 +490,71 @@ describe('Security Audit Fixes & Regression Test Suite', () => {
       expect(typeof rendered).toBe('string')
     })
   })
+
+  describe('Security Audit Hardening Regressions (SEC-01, SEC-02, SEC-07, SEC-10)', () => {
+    it('blocks unspaced event attributes, comment-style desync, and SVG data URI on links (SEC-01)', () => {
+      const unspaced = sanitizeSvg('<svg width="10"onload="alert(1)"></svg>')
+      expect(unspaced).not.toMatch(/onload\s*=/i)
+
+      const desync = sanitizeSvg(
+        '<svg><style><!--</style><img src=x onerror="alert(1)">--></style></svg>'
+      )
+      expect(desync).not.toMatch(/<img\b/i)
+      expect(desync).not.toMatch(/onerror\s*=/i)
+
+      const svgLink = sanitizeSvg('<svg><a href="data:image/svg+xml;base64,PHN2Zy8+">x</a></svg>')
+      expect(svgLink).toContain('href="#"')
+      expect(svgLink).not.toContain('data:image/svg+xml')
+
+      const markerPreserved = sanitizeSvg(
+        '<svg><!-- EXTERNAL_WIDGET_JSON:{"url":"https://example.com"} --><!-- EXTERNAL_WIDGET_END --></svg>'
+      )
+      expect(markerPreserved).toContain('<!-- EXTERNAL_WIDGET_JSON:')
+      expect(markerPreserved).toContain('<!-- EXTERNAL_WIDGET_END -->')
+    })
+
+    it('sanitizes malicious globalStyles and instanceId inside renderWidgetSvg (SEC-01)', async () => {
+      const { renderWidgetSvg } = await import('./engine/core/WidgetRenderer')
+      const widget: any = {
+        instanceId: 'w1"><script>alert(1)</script>',
+        widgetId: 'terminal-info',
+        position: { x: 0, y: 0 },
+        size: { width: 400, height: 200 },
+        visible: true,
+        config: {
+          backgroundColor: '#000"onload="alert(1)',
+          borderColor: '#111"><img src=x onerror=alert(1)>',
+        },
+      }
+      const rendered = renderWidgetSvg(widget, {} as any, {} as any)
+      expect(rendered).not.toMatch(/onload\s*=/i)
+      expect(rendered).not.toMatch(/onerror\s*=/i)
+      expect(rendered).not.toMatch(/<script/i)
+    })
+
+    it('does not retry fetch without SSRF dispatcher when dispatcher throws (SEC-02)', async () => {
+      const mockFetch = vi.fn().mockRejectedValue(
+        new TypeError('fetch failed', {
+          cause: new Error('SSRF blocked: evil.test resolved to private IPv4 169.254.169.254'),
+        })
+      )
+      vi.stubGlobal('fetch', mockFetch)
+      try {
+        await expect(safeFetch('https://api.github.com/users/octocat')).rejects.toThrow(
+          /fetch failed/
+        )
+        expect(mockFetch).toHaveBeenCalledTimes(1)
+      } finally {
+        vi.unstubAllGlobals()
+      }
+    })
+
+    it('rejects path-traversal profile slugs in /api/config/[username]/[profileSlug] (SEC-10)', async () => {
+      const { GET: getConfig } = await import('./app/api/config/[username]/[profileSlug]/route')
+      const res = await getConfig(new Request('https://gitascii.com/api/config/octocat/..%2Ffoo'), {
+        params: Promise.resolve({ username: 'octocat', profileSlug: '../foo' }),
+      })
+      expect(res.status).toBe(400)
+    })
+  })
 })

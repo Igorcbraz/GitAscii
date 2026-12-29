@@ -67,6 +67,20 @@ export async function claimTestDigest(username: string) {
   return null
 }
 
+const MAX_WIDGET_ALERTS_PER_HOUR = 3
+
+async function claimHourlyWidgetAlertSlot(username: string): Promise<boolean> {
+  for (let slot = 0; slot < MAX_WIDGET_ALERTS_PER_HOUR; slot++) {
+    const claimed = await claimEmailDispatch(
+      username,
+      `widget-alert-hourly-cap:${slot}`,
+      SECONDS_PER_HOUR
+    )
+    if (claimed) return true
+  }
+  return false
+}
+
 export async function dispatchWidgetErrorAlert(
   username: string,
   profileSlug: string,
@@ -91,6 +105,12 @@ export async function dispatchWidgetErrorAlert(
   const eventKey = `widget-alert:${JSON.stringify([profileSlug, widgetId])}`
   const attemptId = await claimEmailDispatch(username, eventKey, SECONDS_PER_HOUR)
   if (!attemptId) return
+
+  const withinHourlyCap = await claimHourlyWidgetAlertSlot(username)
+  if (!withinHourlyCap) {
+    await finishEmailDispatch(attemptId, { release: true }).catch(() => {})
+    return
+  }
 
   const displayWidgetName = widgetName.replace(/[\r\n]/g, ' ').slice(0, 100)
   const result = await emailService.sendWidgetErrorAlertEmail(

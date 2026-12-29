@@ -146,12 +146,7 @@ export async function verifyGitHubOidcToken(
 
     if (expectedAudience) {
       const audList = Array.isArray(payload.aud) ? payload.aud : [payload.aud]
-      const hasAudience = audList.some(
-        (a) =>
-          a === expectedAudience ||
-          a === 'https://github.com' ||
-          a === `https://github.com/${payload.repository_owner}`
-      )
+      const hasAudience = audList.some((a) => a === expectedAudience)
       if (!hasAudience) {
         return { valid: false, error: `Audience mismatch: expected ${expectedAudience}` }
       }

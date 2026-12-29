@@ -320,12 +320,21 @@ export async function createProfileVersionInDb(
   const cleanSlug = slug.toLowerCase().trim()
   const user = await ensureUser(u)
 
-  const profileId = `prof_${user.id}_${cleanSlug}`
-  await sql`
-    INSERT INTO profiles (id, user_id, slug, name, description, is_default, created_at, updated_at)
-    VALUES (${profileId}, ${user.id}, ${cleanSlug}, ${cleanSlug === 'default' ? 'Default' : cleanSlug}, '', ${cleanSlug === 'default'}, NOW(), NOW())
-    ON CONFLICT (user_id, slug) DO NOTHING;
-  `
+  if (cleanSlug === 'default') {
+    const profileId = `prof_${user.id}_${cleanSlug}`
+    await sql`
+      INSERT INTO profiles (id, user_id, slug, name, description, is_default, created_at, updated_at)
+      VALUES (${profileId}, ${user.id}, ${cleanSlug}, 'Default', '', true, NOW(), NOW())
+      ON CONFLICT (user_id, slug) DO NOTHING;
+    `
+  } else {
+    const existingProfile = await sql`
+      SELECT id FROM profiles WHERE user_id = ${user.id} AND slug = ${cleanSlug} LIMIT 1;
+    `
+    if (existingProfile.length === 0) {
+      throw new Error(`Profile "/${cleanSlug}" does not exist`)
+    }
+  }
 
   await sql`
     INSERT INTO profile_versions (

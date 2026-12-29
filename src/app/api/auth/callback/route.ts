@@ -58,11 +58,20 @@ export async function GET(request: Request) {
       )
     }
 
+    const origin = new URL(request.url).origin
     if (redirectB64) {
       try {
         const decoded = Buffer.from(redirectB64, 'base64url').toString('utf8')
-        if (decoded.startsWith('/') && !decoded.startsWith('//') && !decoded.includes('\\')) {
-          customRedirectPath = decoded
+        if (
+          decoded.startsWith('/') &&
+          !decoded.startsWith('//') &&
+          !decoded.includes('\\') &&
+          !/[\x00-\x1f\x7f]/.test(decoded)
+        ) {
+          const parsed = new URL(decoded, origin)
+          if (parsed.origin === origin) {
+            customRedirectPath = `${parsed.pathname}${parsed.search}${parsed.hash}`
+          }
         }
       } catch (error) {
         logGithubOAuthWarning('Invalid redirect payload; using home', error)
@@ -139,9 +148,10 @@ export async function GET(request: Request) {
       })
     }
 
-    const origin = new URL(request.url).origin
     const safePath = customRedirectPath === '/' ? `/${userData.login}` : customRedirectPath
-    const redirectUrl = new URL(safePath, origin).toString()
+    const parsedRedirect = new URL(safePath, origin)
+    const redirectUrl =
+      parsedRedirect.origin === origin ? parsedRedirect.toString() : `${origin}/${userData.login}`
 
     return NextResponse.redirect(redirectUrl)
   } catch (error: unknown) {
