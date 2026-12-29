@@ -14,10 +14,13 @@ import {
   X,
   Zap,
 } from 'lucide-react'
+import Link from 'next/link'
 import React, { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
+import { useProPricing } from '@/features/pro/hooks/useProPricing'
 import { useI18n } from '@/i18n'
+import { analytics } from '@/lib/analytics'
 import { generateWorkflowYaml } from '@/lib/migration/workflowGenerator'
 import { API_ENDPOINTS } from '@/services/endpoints'
 import { copyToClipboard } from '@/utils/clipboard'
@@ -46,7 +49,9 @@ export function ExportGuideModal({
   const [mounted, setMounted] = useState(false)
   const [reCopied, setReCopied] = useState(false)
   const [copiedWorkflow, setCopiedWorkflow] = useState(false)
-  const { t } = useI18n()
+  const { t, language } = useI18n()
+  const pricing = useProPricing()
+  const isPortuguese = language === 'pt'
 
   const fileName =
     profileSlug && profileSlug !== 'default'
@@ -140,6 +145,10 @@ export function ExportGuideModal({
   const handleCopy = async () => {
     const success = await copyToClipboard(embedCode)
     if (success) {
+      analytics.track('copy_markdown', {
+        format: 'markdown',
+        template: profileSlug || 'default',
+      })
       setReCopied(true)
       setTimeout(() => setReCopied(false), 2000)
     }
@@ -442,6 +451,34 @@ export function ExportGuideModal({
                             : t('common.copy_code', 'Copy code')}
                         </span>
                       </button>
+                    </div>
+
+                    <div className="mt-2 rounded-sm border border-signal-lime/25 bg-onyx p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="space-y-0.5">
+                        <div className="font-jetbrains-mono text-caption uppercase tracking-eyebrow text-signal-lime font-semibold">
+                          {isPortuguese
+                            ? 'PRÓXIMO PASSO · GITASCII PRO'
+                            : 'NEXT LEVEL · GITASCII PRO'}
+                        </div>
+                        <p className="font-inter-tight text-note text-bone/90">
+                          {isPortuguese
+                            ? `Acompanhe visitas ao seu novo README, receba alertas se um widget quebrar e atualize de hora em hora por ${pricing.priceFormatted} (pagamento único).`
+                            : `Track visits to your new README, get alerts if a widget breaks, and auto-refresh hourly for ${pricing.priceFormatted} one-time.`}
+                        </p>
+                      </div>
+                      <Link
+                        href="/pro"
+                        data-analytics-cta="export_guide_pro"
+                        onClick={onClose}
+                        className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-sm border border-signal-lime/40 bg-signal-lime/15 px-3 py-1.5 font-inter-tight text-note font-semibold text-signal-lime hover:bg-signal-lime hover:text-carbon transition-colors"
+                      >
+                        <Zap size={13} />
+                        <span>
+                          {isPortuguese
+                            ? `Ver Pro · ${pricing.priceFormatted}`
+                            : `Unlock Pro · ${pricing.priceFormatted}`}
+                        </span>
+                      </Link>
                     </div>
                   </div>
                 )}

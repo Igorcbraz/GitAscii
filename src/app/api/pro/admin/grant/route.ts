@@ -1,3 +1,4 @@
+import crypto from 'crypto'
 import { NextResponse } from 'next/server'
 
 import { getProEntitlements, updateUserSettings } from '@/features/pro/server/entitlements'
@@ -5,8 +6,15 @@ import type { ProPlanTier } from '@/features/pro/types/subscription'
 
 export const dynamic = 'force-dynamic'
 
+function secretsEqual(provided: string, expected: string): boolean {
+  const actualBuf = Buffer.from(provided, 'utf8')
+  const expectedBuf = Buffer.from(expected, 'utf8')
+  if (actualBuf.length !== expectedBuf.length) return false
+  return crypto.timingSafeEqual(actualBuf, expectedBuf)
+}
+
 export async function POST(request: Request) {
-  const adminSecret = process.env.PRO_ADMIN_SECRET
+  const adminSecret = process.env.PRO_ADMIN_SECRET?.trim()
   if (!adminSecret) {
     return NextResponse.json(
       { error: 'Server configuration error: PRO_ADMIN_SECRET is not set.' },
@@ -14,11 +22,13 @@ export async function POST(request: Request) {
     )
   }
 
-  const authKey =
+  const authKey = (
     request.headers.get('x-admin-key') ||
-    request.headers.get('authorization')?.replace(/^Bearer\s+/i, '')
+    request.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ||
+    ''
+  ).trim()
 
-  if (!authKey || authKey !== adminSecret) {
+  if (!authKey || !secretsEqual(authKey, adminSecret)) {
     return NextResponse.json({ error: 'Unauthorized: Invalid admin secret key.' }, { status: 401 })
   }
 

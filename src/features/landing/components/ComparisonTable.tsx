@@ -4,9 +4,10 @@ import { ArrowRight, Check, Minus, ShieldCheck, Sparkles, Zap } from 'lucide-rea
 import { motion } from 'motion/react'
 import Link from 'next/link'
 
-import { getProPricing, LANDING_COMPARISON, PRO_PRICING_CONFIG } from '@/constants'
+import { LANDING_COMPARISON } from '@/constants'
 import { StrobiAnchor } from '@/features/mascot'
 import { ProSocialProof } from '@/features/pro/components/ProSocialProof'
+import { useProPricing } from '@/features/pro/hooks/useProPricing'
 import { useI18n } from '@/i18n'
 
 export function ProPricingSection({
@@ -16,8 +17,8 @@ export function ProPricingSection({
   proCustomers?: number
   proUsernames?: string[]
 }) {
-  const { t, language } = useI18n()
-  const pricing = getProPricing(language)
+  const { t } = useI18n()
+  const pricing = useProPricing()
 
   const renderCell = (value: string | boolean, isPro: boolean, key?: string) => {
     if (typeof value === 'boolean') {
@@ -106,7 +107,7 @@ export function ProPricingSection({
               <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-5 bg-signal-lime text-carbon font-jetbrains-mono text-caption uppercase font-bold tracking-widest shadow-[0_0_12px_rgba(197,255,74,0.4)]">
                 <Zap className="w-3 h-3 fill-carbon" />
                 {t('landing.pricing.discount', 'SPECIAL OFFER — {pct}% OFF', {
-                  pct: String(PRO_PRICING_CONFIG.discountPercentage),
+                  pct: String(pricing.discountPercentage),
                 })}
               </div>
 

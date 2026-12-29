@@ -72,7 +72,7 @@ async function getPublishedProfileSlugs(username: string): Promise<Set<string>> 
 
 export async function getUserProfiles(
   username: string,
-  options: { includeSyncStatus?: boolean } = {}
+  options: { includeSyncStatus?: boolean; createDefaultIfMissing?: boolean } = {}
 ): Promise<ProProfileRecord[]> {
   const redis = getProRedisClient()
   const u = username.toLowerCase().trim()
@@ -89,7 +89,7 @@ export async function getUserProfiles(
     console.warn(`[ProfileManager] PostgreSQL lookup warning for ${u}:`, dbErr)
   }
 
-  if (hasDbConfig() && dbProfiles.length === 0) {
+  if (hasDbConfig() && dbProfiles.length === 0 && options.createDefaultIfMissing !== false) {
     const now = new Date().toISOString()
     const defaultProfile: ProProfileRecord = {
       id: `prof_${u}_default`,
@@ -276,7 +276,7 @@ export async function getUserProfiles(
           })
           .catch((error) => console.warn('[ProfileManager cache operation] Failed:', error))
 
-        void createProfileInDb(u, defaultRecord).catch((error) =>
+        await createProfileInDb(u, defaultRecord).catch((error) =>
           console.warn('[ProfileManager cache operation] Failed:', error)
         )
 
@@ -722,8 +722,9 @@ export async function createProfileVersion(
 
   const versionsListKey = REDIS_KEYS.profileVersions(u, cleanSlug)
   const dbVersions = hasDbConfig() ? await getProfileVersionsFromDb(u, cleanSlug) : []
+  // getProfileVersionsFromDb returns newest-first; normalize to oldest-first so eviction removes oldest versions.
   const existingVersionIds = hasDbConfig()
-    ? dbVersions.map((version) => version.id)
+    ? [...dbVersions].reverse().map((version) => version.id)
     : await redis.zrange<string[]>(versionsListKey, 0, -1).catch(() => [])
   const nextVersionNumber =
     (dbVersions.length > 0
@@ -827,21 +828,7 @@ export async function getProfileVersions(
   const versionsListKey = REDIS_KEYS.profileVersions(u, cleanSlug)
 
   if (hasDbConfig()) {
-    const dbVersions = await getProfileVersionsFromDb(u, cleanSlug)
-    if (dbVersions.length > 0) {
-      const p = redis.pipeline()
-      for (const version of dbVersions) {
-        p.set(REDIS_KEYS.profileVersionItem(u, cleanSlug, version.id), JSON.stringify(version))
-        p.zadd(versionsListKey, {
-          score: new Date(version.createdAt).getTime(),
-          member: version.id,
-        })
-      }
-      void p
-        .exec()
-        .catch((error) => console.warn('[ProfileManager cache operation] Failed:', error))
-    }
-    return dbVersions
+    return await getProfileVersionsFromDb(u, cleanSlug)
   }
 
   const versionIds = await redis.zrevrange<string[]>(versionsListKey, 0, -1).catch(() => [])
@@ -918,12 +905,7 @@ export async function getProfileVersionById(
   const itemKey = REDIS_KEYS.profileVersionItem(u, cleanSlug, versionId)
 
   if (hasDbConfig()) {
-    const dbVersion = await getProfileVersionByIdFromDb(u, cleanSlug, versionId)
-    if (dbVersion)
-      void redis
-        .set(itemKey, JSON.stringify(dbVersion))
-        .catch((error) => console.warn('[ProfileManager cache operation] Failed:', error))
-    return dbVersion
+    return await getProfileVersionByIdFromDb(u, cleanSlug, versionId)
   }
 
   const raw = await redis.get<string | ProfileVersionRecord>(itemKey).catch(() => null)
@@ -931,7 +913,7 @@ export async function getProfileVersionById(
     try {
       const dbVersion = await getProfileVersionByIdFromDb(u, cleanSlug, versionId)
       if (dbVersion) {
-        void redis.set(itemKey, JSON.stringify(dbVersion)).catch((error) => {
+        await redis.set(itemKey, JSON.stringify(dbVersion), { ex: 3600 }).catch((error) => {
           console.warn('[ProfileManager] Failed to cache the profile version:', error)
         })
         return dbVersion

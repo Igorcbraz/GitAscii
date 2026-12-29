@@ -201,11 +201,19 @@ export async function processExternalAssets(
           signal: AbortSignal.timeout(timeoutMs),
         })
       } catch (fetchErr) {
-        if (allowTrustedFallback) {
+        const errMsg = fetchErr instanceof Error ? fetchErr.message.toLowerCase() : ''
+        const isSecurityBlock =
+          errMsg.includes('ssrf') ||
+          errMsg.includes('blocked') ||
+          errMsg.includes('private') ||
+          errMsg.includes('internal') ||
+          errMsg.includes('redirect')
+        if (allowTrustedFallback && !isSecurityBlock) {
           const urlObj = new URL(url)
           if (isTrustedCdnHostname(urlObj.hostname)) {
             response = await fetch(url, {
               headers: { accept: acceptHeader },
+              redirect: 'error',
               signal: AbortSignal.timeout(timeoutMs),
             })
           } else {
@@ -232,7 +240,7 @@ export async function processExternalAssets(
           'Content-Type': contentType || 'application/octet-stream',
           'Cache-Control': `public, max-age=${ASSET_EDGE_CACHE_TTL_SECONDS}`,
         })
-        edgeCache
+        await edgeCache
           .put(cacheReq, new Response(buffer.slice(0), { status: 200, headers: cacheHeaders }))
           .catch(() => {})
       }

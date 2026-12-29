@@ -31,7 +31,11 @@ export async function recordWidgetError(
     const listKey = REDIS_KEYS.errorList(username)
 
     const existing = databaseConfigured
-      ? (await getWidgetErrorsFromDb(username, 50)).find((error) => error.id === errorId) || null
+      ? (await getWidgetErrorsFromDb(username, 50)).find(
+          (error) =>
+            error.profileSlug.toLowerCase().trim() === slug &&
+            error.widgetId.toLowerCase().trim() === widgetId
+        ) || null
       : await redis.hgetall<Record<string, any>>(itemKey).catch(() => null)
 
     const recordToSave: WidgetErrorRecord = {
@@ -86,18 +90,7 @@ export async function getWidgetErrors(username: string): Promise<WidgetErrorReco
   const listKey = REDIS_KEYS.errorList(u)
 
   if (hasDbConfig()) {
-    const dbErrors = await getWidgetErrorsFromDb(u, 50)
-    if (dbErrors.length > 0) {
-      const p = redis.pipeline()
-      for (const error of dbErrors) {
-        p.hset(REDIS_KEYS.errorItem(u, error.id), error as unknown as Record<string, any>)
-        p.zadd(listKey, { score: new Date(error.lastSeenAt).getTime(), member: error.id })
-      }
-      void p
-        .exec()
-        .catch((error) => console.warn('[ErrorTrackerStore cache operation] Failed:', error))
-    }
-    return dbErrors
+    return getWidgetErrorsFromDb(u, 50)
   }
 
   const errorIds = await redis.zrevrange<string[]>(listKey, 0, 50).catch(() => [])

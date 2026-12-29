@@ -81,8 +81,13 @@ export async function processCandidateMigration(
     'User-Agent': 'GitAscii-MigrationEngine',
   }
 
+  const timeoutSignal = () => AbortSignal.timeout(10_000)
+
   try {
-    const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(owner, repo), { headers })
+    const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(owner, repo), {
+      headers,
+      signal: timeoutSignal(),
+    })
     if (repoRes.status === 404) {
       return { status: 'skipped', error: 'Repository not found' }
     }
@@ -98,23 +103,26 @@ export async function processCandidateMigration(
 
     const workflowCheckRes = await fetch(
       `${API_ENDPOINTS.GITHUB.REPO_CONTENTS(owner, repo, '.github/workflows/gitascii.yml')}?ref=${defaultBranch}`,
-      { headers }
+      { headers, signal: timeoutSignal() }
     )
 
     if (workflowCheckRes.status === 200) {
       const [branchRes, darkSvgRes, lightSvgRes, readmeRes] = await Promise.all([
-        fetch(API_ENDPOINTS.GITHUB.REPO_BRANCHES(owner, repo, 'gitascii'), { headers }),
+        fetch(API_ENDPOINTS.GITHUB.REPO_BRANCHES(owner, repo, 'gitascii'), {
+          headers,
+          signal: timeoutSignal(),
+        }),
         fetch(
           `${API_ENDPOINTS.GITHUB.REPO_CONTENTS(owner, repo, 'profiles/default/dark.svg')}?ref=gitascii`,
-          { headers }
+          { headers, signal: timeoutSignal() }
         ),
         fetch(
           `${API_ENDPOINTS.GITHUB.REPO_CONTENTS(owner, repo, 'profiles/default/light.svg')}?ref=gitascii`,
-          { headers }
+          { headers, signal: timeoutSignal() }
         ),
         fetch(
           `${API_ENDPOINTS.GITHUB.REPO_CONTENTS(owner, repo, 'README.md')}?ref=${defaultBranch}`,
-          { headers }
+          { headers, signal: timeoutSignal() }
         ),
       ])
       const readmeData = readmeRes.ok ? await readmeRes.json() : null
@@ -143,6 +151,7 @@ export async function processCandidateMigration(
               sha: readmeData.sha,
               branch: defaultBranch,
             }),
+            signal: timeoutSignal(),
           }
         )
         readmeReady = repairRes.ok
@@ -155,6 +164,7 @@ export async function processCandidateMigration(
           method: 'POST',
           headers: { ...headers, 'Content-Type': 'application/json' },
           body: JSON.stringify({ ref: defaultBranch }),
+          signal: timeoutSignal(),
         }).catch(() => null)
       }
       return {
@@ -165,7 +175,7 @@ export async function processCandidateMigration(
 
     const prsRes = await fetch(
       API_ENDPOINTS.GITHUB.REPO_PULLS(owner, repo, `state=all&head=${owner}:gitascii-v2-migration`),
-      { headers }
+      { headers, signal: timeoutSignal() }
     )
 
     if (prsRes.ok) {
@@ -219,7 +229,7 @@ export async function processCandidateMigration(
       },
     }
 
-    if (!profileData) {
+    if (!profileData || profileData.isDemo) {
       return { status: 'failed', error: 'Unable to fetch GitHub profile data for initial render' }
     }
 
@@ -230,7 +240,7 @@ export async function processCandidateMigration(
 
     const defaultBranchRes = await fetch(
       API_ENDPOINTS.GITHUB.REPO_BRANCHES(owner, repo, defaultBranch),
-      { headers }
+      { headers, signal: timeoutSignal() }
     )
     if (!defaultBranchRes.ok) {
       return { status: 'failed', error: 'Failed to fetch default branch reference' }
@@ -243,6 +253,7 @@ export async function processCandidateMigration(
     await fetch(API_ENDPOINTS.GITHUB.GIT_REFS_HEADS(owner, repo, migrationBranchName), {
       method: 'DELETE',
       headers,
+      signal: timeoutSignal(),
     }).catch(() => {})
 
     const createMigrationRefRes = await fetch(API_ENDPOINTS.GITHUB.GIT_REFS(owner, repo), {
@@ -252,6 +263,7 @@ export async function processCandidateMigration(
         ref: `refs/heads/${migrationBranchName}`,
         sha: baseCommitSha,
       }),
+      signal: timeoutSignal(),
     })
 
     if (!createMigrationRefRes.ok) {
@@ -273,7 +285,7 @@ export async function processCandidateMigration(
 
     const readmeRes = await fetch(
       `${API_ENDPOINTS.GITHUB.REPO_CONTENTS(owner, repo, 'README.md')}?ref=${migrationBranchName}`,
-      { headers }
+      { headers, signal: timeoutSignal() }
     )
 
     let currentReadmeContent = ''
@@ -291,7 +303,14 @@ export async function processCandidateMigration(
         content: Buffer.from(workflowYaml, 'utf8').toString('base64'),
         encoding: 'base64',
       }),
+      signal: timeoutSignal(),
     })
+    if (!workflowBlobRes.ok) {
+      return {
+        status: 'failed',
+        error: `Failed to create workflow blob: HTTP ${workflowBlobRes.status}`,
+      }
+    }
     const workflowBlobData = await workflowBlobRes.json()
 
     const readmeBlobRes = await fetch(API_ENDPOINTS.GITHUB.GIT_BLOBS(owner, repo), {
@@ -301,7 +320,14 @@ export async function processCandidateMigration(
         content: Buffer.from(updatedReadme, 'utf8').toString('base64'),
         encoding: 'base64',
       }),
+      signal: timeoutSignal(),
     })
+    if (!readmeBlobRes.ok) {
+      return {
+        status: 'failed',
+        error: `Failed to create README blob: HTTP ${readmeBlobRes.status}`,
+      }
+    }
     const readmeBlobData = await readmeBlobRes.json()
 
     const treeEntries: Array<{
@@ -328,7 +354,7 @@ export async function processCandidateMigration(
       try {
         const legacyCheck = await fetch(
           `${API_ENDPOINTS.GITHUB.REPO_CONTENTS(owner, repo, legacyName)}?ref=${defaultBranch}`,
-          { headers }
+          { headers, signal: timeoutSignal() }
         )
         if (legacyCheck.status === 200) {
           treeEntries.push({
@@ -348,7 +374,11 @@ export async function processCandidateMigration(
         base_tree: defaultBranchData.commit.commit.tree.sha,
         tree: treeEntries,
       }),
+      signal: timeoutSignal(),
     })
+    if (!treeRes.ok) {
+      return { status: 'failed', error: `Failed to create git tree: HTTP ${treeRes.status}` }
+    }
     const treeData = await treeRes.json()
 
     const commitRes = await fetch(API_ENDPOINTS.GITHUB.GIT_COMMITS(owner, repo), {
@@ -359,17 +389,31 @@ export async function processCandidateMigration(
         tree: treeData.sha,
         parents: [baseCommitSha],
       }),
+      signal: timeoutSignal(),
     })
+    if (!commitRes.ok) {
+      return { status: 'failed', error: `Failed to create git commit: HTTP ${commitRes.status}` }
+    }
     const commitData = await commitRes.json()
 
-    await fetch(API_ENDPOINTS.GITHUB.GIT_REFS_HEADS(owner, repo, migrationBranchName), {
-      method: 'PATCH',
-      headers: { ...headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sha: commitData.sha,
-        force: true,
-      }),
-    })
+    const updateRefRes = await fetch(
+      API_ENDPOINTS.GITHUB.GIT_REFS_HEADS(owner, repo, migrationBranchName),
+      {
+        method: 'PATCH',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sha: commitData.sha,
+          force: true,
+        }),
+        signal: timeoutSignal(),
+      }
+    )
+    if (!updateRefRes.ok) {
+      return {
+        status: 'failed',
+        error: `Failed to update migration branch ref: HTTP ${updateRefRes.status}`,
+      }
+    }
 
     const prContent = generateMigrationPrContent(owner)
     const createPrRes = await fetch(API_ENDPOINTS.GITHUB.REPO_PULLS(owner, repo), {
@@ -382,6 +426,7 @@ export async function processCandidateMigration(
         base: defaultBranch,
         maintainer_can_modify: true,
       }),
+      signal: timeoutSignal(),
     })
 
     if (!createPrRes.ok) {

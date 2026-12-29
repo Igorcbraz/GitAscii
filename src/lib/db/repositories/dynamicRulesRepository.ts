@@ -188,7 +188,7 @@ export async function updateDynamicRuleInDb(
     SET
       name = CASE WHEN ${updates.name !== undefined} THEN ${updates.name || ''} ELSE name END,
       target_profile_slug = CASE WHEN ${updates.targetProfileSlug !== undefined} THEN ${updates.targetProfileSlug || 'default'} ELSE target_profile_slug END,
-      priority = CASE WHEN ${updates.priority !== undefined} THEN ${updates.priority || 50} ELSE priority END,
+      priority = CASE WHEN ${updates.priority !== undefined} THEN ${updates.priority ?? 50} ELSE priority END,
       enabled = CASE WHEN ${updates.enabled !== undefined} THEN ${updates.enabled} ELSE enabled END,
       type = CASE WHEN ${updates.type !== undefined} THEN ${updates.type || 'work_hours'} ELSE type END,
       days_of_week = CASE WHEN ${updates.daysOfWeek !== undefined} THEN ${updates.daysOfWeek ? JSON.stringify(updates.daysOfWeek) : null}::jsonb ELSE days_of_week END,

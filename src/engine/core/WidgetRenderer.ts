@@ -1,5 +1,5 @@
 import { GITHUB_THEME_KEYS, isGitHubAdaptiveTheme, WIDGET_IDS } from '@/constants'
-import { sanitizeSvg } from '@/utils/svgSanitizer'
+import { sanitizeColor, sanitizeId, sanitizeSvg } from '@/utils/svgSanitizer'
 
 import type { GlobalStyles, NormalizedGitHubData, WidgetInstance } from '../types'
 import { renderWidgetContent } from './WidgetRegistry'
@@ -82,14 +82,24 @@ export function renderWidgetSvg(
 
   const rawBg = (cfg.backgroundColor as string) || globalStylesSafe.backgroundColor || '#1f1f1f'
   const isAdaptiveWidgetBg = isGitHubAdaptiveTheme(rawBg)
-  const bg = isAdaptiveWidgetBg ? GITHUB_THEME_KEYS.DARK : rawBg
-  const border = (cfg.borderColor as string) || globalStylesSafe.borderColor || '#252525'
-  const textClr = (cfg.textColor as string) || globalStylesSafe.textColor || '#ffffff'
-  const accent = (cfg.accentColor as string) || globalStylesSafe.accentColor || '#c5ff4a'
+  const bg = isAdaptiveWidgetBg ? GITHUB_THEME_KEYS.DARK : sanitizeColor(rawBg, '#1f1f1f')
+  const border = sanitizeColor(
+    (cfg.borderColor as string) || globalStylesSafe.borderColor || '#252525',
+    '#252525'
+  )
+  const textClr = sanitizeColor(
+    (cfg.textColor as string) || globalStylesSafe.textColor || '#ffffff',
+    '#ffffff'
+  )
+  const accent = sanitizeColor(
+    (cfg.accentColor as string) || globalStylesSafe.accentColor || '#c5ff4a',
+    '#c5ff4a'
+  )
   const rx =
     cfg.borderRadius !== undefined
       ? Number(cfg.borderRadius) || 0
-      : globalStylesSafe.borderRadius || 0
+      : Number(globalStylesSafe.borderRadius) || 0
+  const safeInstanceId = sanitizeId(widget.instanceId, 'widget')
 
   let contentSvg = renderWidgetContent(widget, data, globalStylesSafe, forceStatic)
 
@@ -116,9 +126,9 @@ export function renderWidgetSvg(
     `
   } else if (tmplStyle === 'synthwave') {
     templateDecorationSvg = `
-      <rect x="0" y="0" width="${width}" height="3" fill="url(#synthwave-grad-${widget.instanceId})" rx="1" />
+      <rect x="0" y="0" width="${width}" height="3" fill="url(#synthwave-grad-${safeInstanceId})" rx="1" />
       <defs>
-        <linearGradient id="synthwave-grad-${widget.instanceId}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <linearGradient id="synthwave-grad-${safeInstanceId}" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#ff6b6b" />
           <stop offset="100%" stop-color="#a855f7" />
         </linearGradient>
@@ -386,7 +396,7 @@ export function renderWidgetSvg(
   if (!includeWrapper) return sanitizeSvg(innerHtml)
 
   return sanitizeSvg(`
-    <g transform="translate(${x}, ${y})" id="widget-${widget.instanceId}">
+    <g transform="translate(${x}, ${y})" id="widget-${safeInstanceId}">
 ${innerHtml}
     </g>
   `)

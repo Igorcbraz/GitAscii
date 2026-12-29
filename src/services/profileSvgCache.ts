@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { promisify } from 'node:util'
 import { gunzip, gzip } from 'node:zlib'
 
+import { getPublicCounterStore } from '@/features/pro/server/publicCounterCache'
 import { getProRedisClient } from '@/features/pro/server/redisClient'
 
 const compress = promisify(gzip)
@@ -65,7 +66,12 @@ export async function invalidateSvgCache(username?: string): Promise<void> {
   }
   // A generation counter invalidates every variant across function instances
   // without scanning Redis. Old values expire on their normal TTL.
-  await getProRedisClient().incr(`${PREFIX}:${user}:generation`)
+  const strictStore = getPublicCounterStore()
+  if (strictStore?.incr) {
+    await strictStore.incr(`${PREFIX}:${user}:generation`)
+  } else {
+    await getProRedisClient().incr(`${PREFIX}:${user}:generation`)
+  }
 }
 
 export async function getCachedProfileSvg(
@@ -75,10 +81,14 @@ export async function getCachedProfileSvg(
   options: { defer?: (task: () => Promise<void>) => void } = {}
 ): Promise<SvgPayload> {
   const redis = getProRedisClient()
+  const strictStore = getPublicCounterStore()
   const user = username.toLowerCase()
   let generation: number | null
   try {
-    generation = await redis.get<number>(`${PREFIX}:${user}:generation`)
+    const rawGen = strictStore
+      ? await strictStore.get(`${PREFIX}:${user}:generation`)
+      : await redis.get<number>(`${PREFIX}:${user}:generation`)
+    generation = typeof rawGen === 'number' ? rawGen : rawGen !== null ? Number(rawGen) : null
   } catch {
     // Do not reuse an unverifiable generation during an invalidation outage.
     return generate()

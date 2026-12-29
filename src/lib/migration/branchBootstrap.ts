@@ -47,6 +47,8 @@ export async function bootstrapGitasciiProfiles(
     },
   }))
 
+  const timeoutSignal = () => AbortSignal.timeout(10_000)
+
   try {
     const slugs = preparedConfigs.map((config) => config.profileSlug)
     if (slugs.length === 0 || new Set(slugs).size !== slugs.length) {
@@ -57,13 +59,17 @@ export async function bootstrapGitasciiProfiles(
 
     const branchRes = await fetch(API_ENDPOINTS.GITHUB.REPO_BRANCHES(owner, repo, branchName), {
       headers,
+      signal: timeoutSignal(),
     })
 
     if (branchRes.status === 200) {
       const branchData = await branchRes.json()
       latestCommitSha = branchData.commit.sha
     } else if (branchRes.status === 404) {
-      const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(owner, repo), { headers })
+      const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(owner, repo), {
+        headers,
+        signal: timeoutSignal(),
+      })
       if (!repoRes.ok) {
         throw new Error(`Failed to fetch repo ${owner}/${repo}: HTTP ${repoRes.status}`)
       }
@@ -72,7 +78,7 @@ export async function bootstrapGitasciiProfiles(
 
       const defaultBranchRes = await fetch(
         API_ENDPOINTS.GITHUB.REPO_BRANCHES(owner, repo, defaultBranch),
-        { headers }
+        { headers, signal: timeoutSignal() }
       )
       if (!defaultBranchRes.ok) {
         throw new Error(
@@ -89,6 +95,7 @@ export async function bootstrapGitasciiProfiles(
           ref: `refs/heads/${branchName}`,
           sha: baseCommitSha,
         }),
+        signal: timeoutSignal(),
       })
 
       if (!createRefRes.ok) {
@@ -128,6 +135,7 @@ export async function bootstrapGitasciiProfiles(
           content: Buffer.from(file.content, 'utf8').toString('base64'),
           encoding: 'base64',
         }),
+        signal: timeoutSignal(),
       })
 
       if (!blobRes.ok) {
@@ -150,6 +158,7 @@ export async function bootstrapGitasciiProfiles(
         tree: treeEntries,
         ...(latestCommitSha ? { base_tree: latestCommitSha } : {}),
       }),
+      signal: timeoutSignal(),
     })
 
     if (!treeRes.ok) {
@@ -166,6 +175,7 @@ export async function bootstrapGitasciiProfiles(
         tree: treeData.sha,
         parents: latestCommitSha ? [latestCommitSha] : [],
       }),
+      signal: timeoutSignal(),
     })
 
     if (!commitRes.ok) {
@@ -182,6 +192,7 @@ export async function bootstrapGitasciiProfiles(
         sha: newCommitSha,
         force: false,
       }),
+      signal: timeoutSignal(),
     })
 
     if (!updateRefRes.ok) {

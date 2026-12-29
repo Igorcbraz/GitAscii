@@ -280,7 +280,7 @@ export async function runRedisToPostgresBackfill(): Promise<BackfillSummary> {
           const rawDynConfig = await redis.hgetall<any>(REDIS_KEYS.dynamicRulesConfig(username))
           if (rawDynConfig) {
             await saveDynamicRulesConfigInDb(username, {
-              enabled: rawDynConfig.enabled === 'true',
+              enabled: rawDynConfig.enabled === 'true' || rawDynConfig.enabled === true,
               fallbackProfileSlug: rawDynConfig.fallbackProfileSlug || 'default',
               defaultTimezone: rawDynConfig.defaultTimezone || 'UTC',
             })

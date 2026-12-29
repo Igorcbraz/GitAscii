@@ -27,7 +27,7 @@ export function renderExternalWidgets(
       const showTitle = cfg.showTitle !== false
       const customTitle = (cfg.customTitle as string) || '[ GITFEST LINEUP ]'
 
-      const baseUrl = process.env.NEXT_PUBLIC_GITFEST_URL || 'http://localhost:3000'
+      const baseUrl = process.env.NEXT_PUBLIC_GITFEST_URL?.trim() || 'https://gitfest.com'
       const statsUrl = `${baseUrl}/api/lineup?username=${encodeURIComponent(username)}&theme=${theme}&sort=${sort}&order=${order}&type=${type}${invertColors ? '&invertColors=true' : ''}${hideRepos ? `&hideRepos=${encodeURIComponent(hideRepos)}` : ''}`
 
       return renderExternalWidgetSvg(

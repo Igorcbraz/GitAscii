@@ -1,17 +1,25 @@
+import crypto from 'crypto'
 import { NextResponse } from 'next/server'
 
 import { emailService } from '@/lib/email/service'
 import type { RequestStarEmailPayload } from '@/lib/email/types'
 
+function secretsMatch(provided: string | null, expected: string): boolean {
+  if (!provided) return false
+  const a = Buffer.from(provided, 'utf8')
+  const b = Buffer.from(expected, 'utf8')
+  return a.length === b.length && crypto.timingSafeEqual(a, b)
+}
+
 export async function POST(request: Request) {
   try {
     const authHeader = request.headers.get('authorization')
-    const cronSecret = process.env.CRON_SECRET || process.env.EMAIL_CRON_SECRET
+    const cronSecret = (process.env.CRON_SECRET || process.env.EMAIL_CRON_SECRET)?.trim()
 
-    if (!cronSecret?.trim()) {
+    if (!cronSecret) {
       return NextResponse.json({ error: 'Scheduled emails are not configured' }, { status: 503 })
     }
-    if (authHeader !== `Bearer ${cronSecret}`) {
+    if (!secretsMatch(authHeader, `Bearer ${cronSecret}`)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 

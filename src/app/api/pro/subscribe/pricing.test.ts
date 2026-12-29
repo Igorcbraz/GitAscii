@@ -22,15 +22,21 @@ const request = () =>
   new Request('https://gitascii.com/api/pro/subscribe', { method: 'POST', body: '{}' })
 
 it('uses the active lookup price instead of a stale environment price ID', async () => {
-  mocks.list.mockResolvedValue({ data: [{ id: 'price_new_usd3' }] })
+  mocks.list.mockResolvedValue({
+    data: [{ id: 'price_new_usd3', currency_options: { brl: {}, usd: {}, eur: {} } }],
+  })
   expect((await POST(request())).status).toBe(200)
   expect(mocks.list).toHaveBeenCalledWith({
     lookup_keys: ['gitascii_pro_lifetime'],
     active: true,
     limit: 1,
+    expand: ['data.currency_options'],
   })
   expect(mocks.create).toHaveBeenCalledWith(
-    expect.objectContaining({ line_items: [{ price: 'price_new_usd3', quantity: 1 }] })
+    expect.objectContaining({
+      currency: 'usd',
+      line_items: [{ price: 'price_new_usd3', quantity: 1 }],
+    })
   )
 })
 

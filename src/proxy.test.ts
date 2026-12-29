@@ -25,4 +25,16 @@ describe('Public route handling', () => {
       proxy(new NextRequest('https://gitascii.com' + path)).headers.get('x-middleware-next')
     ).toBe('1')
   })
+
+  it('sets gitascii_country cookie from valid cf-ipcountry header and ignores XX/T1', () => {
+    const brRes = proxy(
+      new NextRequest('https://gitascii.com/pro', { headers: { 'cf-ipcountry': 'BR' } })
+    )
+    expect(brRes.cookies.get('gitascii_country')?.value).toBe('BR')
+
+    const unknownRes = proxy(
+      new NextRequest('https://gitascii.com/pro', { headers: { 'cf-ipcountry': 'XX' } })
+    )
+    expect(unknownRes.cookies.get('gitascii_country')).toBeUndefined()
+  })
 })

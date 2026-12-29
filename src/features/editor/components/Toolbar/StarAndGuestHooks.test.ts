@@ -41,12 +41,13 @@ describe('GitHub Star & Guest Hooks Suite', () => {
       accessToken: 'gho_mock_token',
     })
 
-    const fetchSpy = vi
-      .spyOn(global, 'fetch')
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify({ stargazers_count: 50 }), { status: 200 })
-      )
-      .mockResolvedValueOnce(new Response(null, { status: 204 }))
+    const fetchSpy = vi.spyOn(global, 'fetch').mockImplementation(async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if (url.includes('/user/starred/')) {
+        return new Response(null, { status: 204 })
+      }
+      return new Response(JSON.stringify({ stargazers_count: 50 }), { status: 200 })
+    })
 
     const res = await getStarStatus()
     const data = await res.json()

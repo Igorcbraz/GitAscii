@@ -1,7 +1,7 @@
 import { getProRedisClient } from '@/features/pro/server/redisClient'
 import { API_ENDPOINTS } from '@/services/endpoints'
 
-export const DEFAULT_REPO_STARS = 397
+export const DEFAULT_REPO_STARS = 400
 
 const REPO_STARS_CACHE_KEY = 'gitascii:public:repo-stars:v1'
 const REPO_STARS_MEMORY_TTL_MS = 5 * 60 * 1000
@@ -13,9 +13,16 @@ function isValidStarCount(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
 }
 
-export async function getRepoStars(fallback: number = DEFAULT_REPO_STARS): Promise<number> {
+export async function getRepoStars(
+  fallback: number = DEFAULT_REPO_STARS,
+  options?: { forceRefresh?: boolean }
+): Promise<number> {
   const now = Date.now()
-  if (lastKnownStars !== null && now - lastFetchedAt < REPO_STARS_MEMORY_TTL_MS) {
+  if (
+    !options?.forceRefresh &&
+    lastKnownStars !== null &&
+    now - lastFetchedAt < REPO_STARS_MEMORY_TTL_MS
+  ) {
     return lastKnownStars
   }
 
@@ -52,7 +59,9 @@ export async function getRepoStars(fallback: number = DEFAULT_REPO_STARS): Promi
         lastKnownStars = data.stargazers_count
         lastFetchedAt = now
         // Persist without TTL so the fallback always reflects the latest fetched count.
-        void getProRedisClient()
+        // Avoid importing `next/server` here because `constants/metrics.ts` is transitively
+        // bundled into Client Components.
+        await getProRedisClient()
           .set(REPO_STARS_CACHE_KEY, data.stargazers_count)
           .catch(() => {})
         return data.stargazers_count

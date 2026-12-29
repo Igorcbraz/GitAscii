@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 
+import { isValidProfileSlug } from '@/features/pro/server/requireProSession'
 import { loadProfileConfig } from '@/lib/profileStorage'
+import { isValidGitHubUsername } from '@/utils/githubUsername'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,12 +12,18 @@ export async function GET(
 ) {
   try {
     const { username, profileSlug } = await params
+    const cleanUsername = (username || '').trim()
+    const cleanSlug = (profileSlug || 'default').toLowerCase().trim()
 
-    if (!username) {
-      return NextResponse.json({ error: 'Username is required' }, { status: 400 })
+    if (!cleanUsername || !isValidGitHubUsername(cleanUsername)) {
+      return NextResponse.json({ error: 'Invalid username' }, { status: 400 })
     }
 
-    const config = await loadProfileConfig(username, profileSlug || 'default', {
+    if (!isValidProfileSlug(cleanSlug)) {
+      return NextResponse.json({ error: 'Invalid profile slug' }, { status: 400 })
+    }
+
+    const config = await loadProfileConfig(cleanUsername, cleanSlug, {
       preferGitHub: true,
     })
 

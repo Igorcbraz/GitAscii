@@ -74,8 +74,10 @@ export function getTelemetryQueueStore(): TelemetryQueueStore {
 
 let nextAttempt = 0
 let pendingDrain: Promise<number> | undefined
-export async function flushQueuedTelemetry(): Promise<number> {
-  if (Date.now() < nextAttempt) return 0
+export async function flushQueuedTelemetry(options?: {
+  bypassLocalThrottle?: boolean
+}): Promise<number> {
+  if (!options?.bypassLocalThrottle && Date.now() < nextAttempt) return 0
   if (pendingDrain) return pendingDrain
   // Local throttle reduces Redis polling; the shared reservation is authoritative.
   nextAttempt = Date.now() + 60_000

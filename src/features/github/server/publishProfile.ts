@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/nextjs'
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
 
 import { MIGRATION_TEMPLATES } from '@/constants'
 import { fetchGitHubProfile } from '@/features/github/api/fetchProfile'
@@ -63,18 +63,27 @@ export async function publishProfileRequest(request: Request, session: UserSessi
       const { token, installUrl } = await getInstallationTokenForUser(username)
       if (!token) {
         if (session.email) {
-          const { emailService } = await import('@/lib/email/service')
-          void emailService
-            .sendAppDisconnectedEmail({
-              username: session.username,
-              name: session.name,
-              email: session.email,
-              installUrl: installUrl || undefined,
-              repoName: `${session.username}/${session.username}`,
-            })
-            .catch((err) => {
+          const email = session.email
+          const name = session.name
+          const runDisconnectedEmail = async () => {
+            try {
+              const { emailService } = await import('@/lib/email/service')
+              await emailService.sendAppDisconnectedEmail({
+                username: session.username,
+                name,
+                email,
+                installUrl: installUrl || undefined,
+                repoName: `${session.username}/${session.username}`,
+              })
+            } catch (err) {
               console.error('[Commit Route] Non-blocking app disconnected email error:', err)
-            })
+            }
+          }
+          try {
+            after(runDisconnectedEmail)
+          } catch {
+            void runDisconnectedEmail()
+          }
         }
 
         if (installUrl) {
@@ -91,6 +100,11 @@ export async function publishProfileRequest(request: Request, session: UserSessi
       Accept: 'application/vnd.github.v3+json',
       'User-Agent': 'GitAscii-App',
     }
+    const jsonHeaders = {
+      ...headers,
+      'Content-Type': 'application/json',
+    }
+    const githubTimeout = () => AbortSignal.timeout(10_000)
 
     const authorName = session.name || session.username
     const authorEmail = session.email || `${session.username}@users.noreply.github.com`
@@ -98,6 +112,7 @@ export async function publishProfileRequest(request: Request, session: UserSessi
 
     const repoRes = await fetch(API_ENDPOINTS.GITHUB.REPO_INFO(username, repoName), {
       headers,
+      signal: githubTimeout(),
     })
 
     if (repoRes.status !== 200 && repoRes.status !== 404) {
@@ -118,20 +133,36 @@ export async function publishProfileRequest(request: Request, session: UserSessi
     if (repoRes.status === 404) {
       const createRes = await fetch(API_ENDPOINTS.GITHUB.USER_REPOS, {
         method: 'POST',
-        headers,
+        headers: jsonHeaders,
         body: JSON.stringify({
           name: repoName,
           description: 'My GitHub Profile Readme generated with GitAscii',
           auto_init: true,
         }),
+        signal: githubTimeout(),
       })
 
       if (!createRes.ok) {
         const errorData = await createRes.text()
+        if (createRes.status === 403) {
+          return NextResponse.json(
+            {
+              error: 'repo_missing',
+              message: `Please create the public repository ${username}/${repoName} on GitHub first, then retry publishing.`,
+              createRepoUrl: `https://github.com/new?name=${encodeURIComponent(repoName)}`,
+            },
+            { status: 409 }
+          )
+        }
         return NextResponse.json(
           { error: 'Failed to create repository', details: errorData },
           { status: 500 }
         )
+      }
+
+      const createdRepo = await createRes.json().catch(() => null)
+      if (createdRepo?.default_branch) {
+        defaultBranch = createdRepo.default_branch
       }
 
       const REPO_CREATION_DELAY_MS = 1000
@@ -152,9 +183,9 @@ export async function publishProfileRequest(request: Request, session: UserSessi
 
     const isPro = entitlements?.tier && entitlements.tier !== 'free'
 
-    if (exportData && !profileData) {
+    if (exportData && (!profileData || profileData.isDemo)) {
       return NextResponse.json(
-        { error: 'Unable to fetch GitHub profile data required for publication' },
+        { error: 'Unable to fetch fresh GitHub profile data required for publication' },
         { status: 502 }
       )
     }
@@ -177,7 +208,7 @@ export async function publishProfileRequest(request: Request, session: UserSessi
 
     const readmeRes = await fetch(
       API_ENDPOINTS.GITHUB.REPO_CONTENTS(username, repoName, 'README.md'),
-      { headers }
+      { headers, signal: githubTimeout() }
     )
 
     let readmeSha = undefined
@@ -187,6 +218,8 @@ export async function publishProfileRequest(request: Request, session: UserSessi
       const readmeData = await readmeRes.json()
       readmeSha = readmeData.sha
       currentReadmeContent = Buffer.from(readmeData.content, 'base64').toString('utf8')
+    } else if (readmeRes.status !== 404) {
+      throw new Error(`Failed to read README.md: HTTP ${readmeRes.status}`)
     }
 
     const v2EmbedCode = generateV2EmbedCode({
@@ -204,12 +237,13 @@ export async function publishProfileRequest(request: Request, session: UserSessi
         API_ENDPOINTS.GITHUB.REPO_CONTENTS(username, repoName, 'README.md'),
         {
           method: 'PUT',
-          headers,
+          headers: jsonHeaders,
           body: JSON.stringify({
             message: `${MIGRATION_TEMPLATES.COMMITS.UPDATE_README}${coAuthorTrailer}`,
             content: Buffer.from(updatedReadmeContent, 'utf8').toString('base64'),
             sha: readmeSha,
           }),
+          signal: githubTimeout(),
         }
       )
 
@@ -289,18 +323,28 @@ export async function publishProfileRequest(request: Request, session: UserSessi
     }
 
     if (session.email) {
-      const { emailService } = await import('@/lib/email/service')
-      void emailService
-        .sendFirstExportEmail({
-          username: session.username,
-          name: session.name,
-          email: session.email,
-          profileSlug,
-          widgetCount: Array.isArray(exportData?.widgets) ? exportData.widgets.length : undefined,
-        })
-        .catch((err) => {
+      const email = session.email
+      const name = session.name
+      const widgetCount = Array.isArray(exportData?.widgets) ? exportData.widgets.length : undefined
+      const runFirstExportEmail = async () => {
+        try {
+          const { emailService } = await import('@/lib/email/service')
+          await emailService.sendFirstExportEmail({
+            username: session.username,
+            name,
+            email,
+            profileSlug,
+            widgetCount,
+          })
+        } catch (err) {
           console.error('[Commit Route] Non-blocking first export email error:', err)
-        })
+        }
+      }
+      try {
+        after(runFirstExportEmail)
+      } catch {
+        void runFirstExportEmail()
+      }
     }
 
     return NextResponse.json({

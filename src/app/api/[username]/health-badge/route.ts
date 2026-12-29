@@ -55,6 +55,7 @@ export async function GET(
       'Cache-Control': 'public, max-age=0, s-maxage=120, stale-while-revalidate=300',
       'CDN-Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
       'X-Content-Type-Options': 'nosniff',
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline';",
     },
   })
 }

@@ -2,6 +2,7 @@ import { headers } from 'next/headers'
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 
+import { getEmailRecipient } from '@/features/pro/server/emailDispatch'
 import {
   getUserByStripeCustomer,
   getUserSettings,
@@ -9,14 +10,18 @@ import {
   updateUserSettings,
 } from '@/features/pro/server/entitlements'
 import { getProRedisClient } from '@/features/pro/server/redisClient'
+import { refreshProSocialProof } from '@/features/pro/server/socialProofStore'
 import { sendCheckoutEvent, sendCheckoutPaymentFailure } from '@/lib/analytics/measurement-protocol'
 import {
+  ensureUser,
   getUserBySubscriptionId,
   getUserByUsername,
   isStripeEventProcessed,
+  revokeRefundedProEntitlement,
   tryRecordStripeEvent,
   updateEntitlement,
 } from '@/lib/db/repositories/userRepository'
+import { emailService } from '@/lib/email/service'
 
 export const dynamic = 'force-dynamic'
 
@@ -183,8 +188,16 @@ export async function POST(req: Request) {
 
   try {
     switch (event.type) {
-      case 'checkout.session.completed': {
+      case 'checkout.session.completed':
+      case 'checkout.session.async_payment_succeeded': {
         const session = event.data.object as Stripe.Checkout.Session
+
+        if (session.payment_status !== 'paid') {
+          console.log(
+            `[Stripe Webhook] Ignoring ${event.type} with unpaid status (${session.payment_status})`
+          )
+          break
+        }
 
         const customerId =
           typeof session.customer === 'string' ? session.customer : session.customer?.id || null
@@ -207,9 +220,7 @@ export async function POST(req: Request) {
         })
 
         if (!username) {
-          console.warn(
-            '[Stripe Webhook] checkout.session.completed received without identifiable user.'
-          )
+          console.warn(`[Stripe Webhook] ${event.type} received without identifiable user.`)
           break
         }
 
@@ -220,6 +231,22 @@ export async function POST(req: Request) {
             })
           } catch (error) {
             console.warn('[Stripe Webhook] Failed to attach username to Stripe customer:', error)
+          }
+        }
+
+        const stripeRealEmail = getEmailRecipient(session.customer_details?.email || undefined)
+        if (stripeRealEmail) {
+          try {
+            const existingAccount = await getUserByUsername(username)
+            const currentEmail = existingAccount?.user.email?.toLowerCase().trim() || ''
+            if (!currentEmail || currentEmail.endsWith('@users.noreply.github.com')) {
+              await ensureUser(username, {
+                email: stripeRealEmail,
+                name: existingAccount?.user.name || session.customer_details?.name || undefined,
+              })
+            }
+          } catch (error) {
+            console.warn('[Stripe Webhook] Non-blocking email sync from Stripe failed:', error)
           }
         }
 
@@ -246,16 +273,30 @@ export async function POST(req: Request) {
         try {
           const redis = getProRedisClient()
           await redis.sadd('gitascii:pro:customers', username)
-          await redis.del('gitascii:pro:social_proof_cache')
+          await refreshProSocialProof()
         } catch (e) {
           console.warn('[Stripe Webhook] Failed to update social proof set:', e)
         }
 
         console.log(`[Stripe Webhook] Verified checkout completed for user: ${username}`)
-        if (session.payment_status === 'paid') {
-          await sendCheckoutEvent(session, 'purchase').catch((error) => {
-            console.warn('[Stripe Webhook] Purchase analytics delivery failed:', error)
-          })
+        await sendCheckoutEvent(session, 'purchase').catch((error) => {
+          console.warn('[Stripe Webhook] Purchase analytics delivery failed:', error)
+        })
+        try {
+          const dbAccount = await getUserByUsername(username)
+          const recipient = getEmailRecipient(
+            session.customer_details?.email || undefined,
+            dbAccount?.user.email || undefined
+          )
+          if (recipient) {
+            await emailService.sendProWelcomeEmail({
+              username,
+              name: dbAccount?.user.name || session.customer_details?.name || username,
+              email: recipient,
+            })
+          }
+        } catch (error) {
+          console.warn('[Stripe Webhook] Non-blocking Pro welcome email failed:', error)
         }
         break
       }
@@ -265,6 +306,33 @@ export async function POST(req: Request) {
         await sendCheckoutEvent(session, 'checkout_expired').catch((error) => {
           console.warn('[Stripe Webhook] Checkout expiration analytics delivery failed:', error)
         })
+        try {
+          const customerId =
+            typeof session.customer === 'string' ? session.customer : session.customer?.id || null
+          const username = await resolveUsername(stripe, {
+            clientReferenceId: session.client_reference_id,
+            metadata: session.metadata,
+            customerId,
+          })
+          if (username) {
+            const dbAccount = await getUserByUsername(username)
+            if (dbAccount?.entitlement.plan_tier !== 'pro') {
+              const recipient = getEmailRecipient(
+                session.customer_details?.email || undefined,
+                dbAccount?.user.email || undefined
+              )
+              if (recipient) {
+                await emailService.sendCheckoutAbandonedEmail({
+                  username,
+                  name: dbAccount?.user.name || session.customer_details?.name || username,
+                  email: recipient,
+                })
+              }
+            }
+          }
+        } catch (error) {
+          console.warn('[Stripe Webhook] Non-blocking checkout abandoned email failed:', error)
+        }
         break
       }
 
@@ -273,6 +341,35 @@ export async function POST(req: Request) {
         await sendCheckoutPaymentFailure(intent).catch((error) => {
           console.warn('[Stripe Webhook] Payment failure analytics delivery failed:', error)
         })
+        try {
+          const customerId =
+            typeof intent.customer === 'string' ? intent.customer : intent.customer?.id || null
+          const username = await resolveUsername(stripe, {
+            metadata: intent.metadata,
+            customerId,
+          })
+          if (username) {
+            const dbAccount = await getUserByUsername(username)
+            const recipient = getEmailRecipient(
+              intent.receipt_email || undefined,
+              dbAccount?.user.email || undefined
+            )
+            if (recipient) {
+              const amountDue =
+                typeof intent.amount === 'number' && intent.currency
+                  ? `${(intent.amount / 100).toFixed(2)} ${intent.currency.toUpperCase()}`
+                  : undefined
+              await emailService.sendPaymentFailedEmail({
+                username,
+                name: dbAccount?.user.name || username,
+                email: recipient,
+                amountDue,
+              })
+            }
+          }
+        } catch (error) {
+          console.warn('[Stripe Webhook] Non-blocking payment failed email failed:', error)
+        }
         break
       }
 
@@ -304,7 +401,9 @@ export async function POST(req: Request) {
 
         const current = await getUserByUsername(username)
         const isLifetimePro = Boolean(
-          current?.entitlement.stripe_payment_intent_id && current?.entitlement.plan_tier === 'pro'
+          current?.entitlement.plan_tier === 'pro' &&
+          (current.entitlement.stripe_payment_intent_id ||
+            current.entitlement.stripe_subscription_status === 'paid')
         )
 
         const effectiveTier = isActive || isLifetimePro ? 'pro' : 'free'
@@ -366,8 +465,9 @@ export async function POST(req: Request) {
           }
 
           if (
-            current.entitlement.stripe_payment_intent_id &&
-            current.entitlement.plan_tier === 'pro'
+            current.entitlement.plan_tier === 'pro' &&
+            (current.entitlement.stripe_payment_intent_id ||
+              current.entitlement.stripe_subscription_status === 'paid')
           ) {
             console.log(
               `[Stripe Webhook] Preserving Pro for @${username} due to lifetime one-time payment`
@@ -391,6 +491,22 @@ export async function POST(req: Request) {
             stripeSubscriptionId: subscription.id,
             stripeSubscriptionStatus: 'canceled',
           })
+
+          try {
+            const recipient = getEmailRecipient(undefined, current.user.email || undefined)
+            if (recipient) {
+              await emailService.sendSubscriptionCancelledEmail({
+                username,
+                name: current.user.name || username,
+                email: recipient,
+              })
+            }
+          } catch (error) {
+            console.warn(
+              '[Stripe Webhook] Non-blocking subscription cancelled email failed:',
+              error
+            )
+          }
 
           console.log(`[Stripe Webhook] Subscription deleted. Revoked PRO access for: ${username}`)
         }
@@ -418,8 +534,9 @@ export async function POST(req: Request) {
           if (!current) break
 
           if (
-            current.entitlement.stripe_payment_intent_id &&
-            current.entitlement.plan_tier === 'pro'
+            current.entitlement.plan_tier === 'pro' &&
+            (current.entitlement.stripe_payment_intent_id ||
+              current.entitlement.stripe_subscription_status === 'paid')
           ) {
             console.log(
               `[Stripe Webhook] Preserving Pro for @${username} with lifetime payment despite failed invoice`
@@ -475,6 +592,91 @@ export async function POST(req: Request) {
             stripeSubscriptionId: subscriptionId,
             stripeSubscriptionStatus: subscriptionStatus,
           })
+
+          try {
+            const recipient = getEmailRecipient(
+              invoice.customer_email || undefined,
+              current.user.email || undefined
+            )
+            if (recipient) {
+              const amountDue =
+                typeof invoice.amount_due === 'number' && invoice.currency
+                  ? `${(invoice.amount_due / 100).toFixed(2)} ${invoice.currency.toUpperCase()}`
+                  : undefined
+              await emailService.sendPaymentFailedEmail({
+                username,
+                name: current.user.name || username,
+                email: recipient,
+                amountDue,
+              })
+            }
+          } catch (error) {
+            console.warn(
+              '[Stripe Webhook] Non-blocking invoice payment failed email failed:',
+              error
+            )
+          }
+        }
+        break
+      }
+
+      case 'charge.refunded': {
+        const charge = event.data.object as Stripe.Charge
+        const isFullRefund =
+          Boolean(charge.refunded) ||
+          (typeof charge.amount === 'number' &&
+            charge.amount > 0 &&
+            charge.amount_refunded >= charge.amount)
+
+        if (!isFullRefund) {
+          console.log('[Stripe Webhook] Partial refund received; preserving Pro access.')
+          break
+        }
+
+        const customerId =
+          typeof charge.customer === 'string' ? charge.customer : charge.customer?.id || null
+        const username = await resolveUsername(stripe, {
+          metadata: charge.metadata,
+          customerId,
+        })
+
+        if (!username) {
+          console.warn('[Stripe Webhook] charge.refunded received without identifiable user.')
+          break
+        }
+
+        const revoked = await revokeRefundedProEntitlement({
+          username,
+          eventId: event.id,
+          eventCreatedAt: event.created,
+        })
+
+        if (revoked) {
+          invalidateEntitlementsCache(username)
+          try {
+            const redis = getProRedisClient()
+            await redis.srem('gitascii:pro:customers', username)
+            await refreshProSocialProof()
+          } catch (e) {
+            console.warn('[Stripe Webhook] Failed to update social proof after refund:', e)
+          }
+          try {
+            const dbAccount = await getUserByUsername(username)
+            const recipient = getEmailRecipient(
+              charge.billing_details?.email || charge.receipt_email || undefined,
+              dbAccount?.user.email || undefined
+            )
+            if (recipient) {
+              await emailService.sendSubscriptionCancelledEmail({
+                username,
+                name: dbAccount?.user.name || username,
+                email: recipient,
+              })
+            }
+          } catch (error) {
+            console.warn('[Stripe Webhook] Non-blocking refund email failed:', error)
+          }
+          console.log(`[Stripe Webhook] Full refund processed. Revoked Pro for: ${username}`)
         }
         break
       }

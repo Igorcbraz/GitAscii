@@ -1,3 +1,4 @@
+import crypto from 'crypto'
 import { NextResponse } from 'next/server'
 
 import { getProEntitlements } from '@/features/pro/server/entitlements'
@@ -17,17 +18,25 @@ const MAX_BATCH_LIMIT = 50
 const MIN_RATE_LIMIT_REMAINING = 5
 const DECIMAL_RADIX = 10
 
+function isAuthorized(authHeader: string | null, secret: string): boolean {
+  if (!authHeader || !authHeader.startsWith('Bearer ')) return false
+  const actualBuf = Buffer.from(authHeader.slice('Bearer '.length), 'utf8')
+  const expectedBuf = Buffer.from(secret, 'utf8')
+  if (actualBuf.length !== expectedBuf.length) return false
+  return crypto.timingSafeEqual(actualBuf, expectedBuf)
+}
+
 export async function POST(request: Request) {
   try {
     const authHeader = request.headers.get('authorization')
-    const cronSecret = process.env.CRON_SECRET || process.env.MIGRATION_CRON_SECRET
+    const cronSecret = (process.env.CRON_SECRET || process.env.MIGRATION_CRON_SECRET)?.trim()
 
     if (!cronSecret) {
       console.error('[Migration Cron] CRON_SECRET or MIGRATION_CRON_SECRET is not configured.')
       return NextResponse.json({ error: 'Migration endpoint is not configured' }, { status: 503 })
     }
 
-    if (authHeader !== `Bearer ${cronSecret}`) {
+    if (!isAuthorized(authHeader, cronSecret)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 

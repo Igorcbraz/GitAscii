@@ -1,3 +1,11 @@
+import { TEMPLATES_COUNT, WIDGETS_COUNT } from '@/constants/metrics'
+
+import {
+  type ProCheckoutCurrency,
+  resolveCurrencyFromCountry,
+  resolveCurrencyFromLocale,
+} from './currency'
+
 export interface ProFeatureItem {
   id: string
   titleKey: string
@@ -48,50 +56,82 @@ export interface ProPricingConfig {
   faqs: ProFaqItem[]
 }
 
-export function getProPricing(lang?: string): ProPricingConfig {
-  const cleanLang = (lang || '').toLowerCase()
-
-  if (cleanLang === 'pt') {
-    return {
-      ...PRO_PRICING_CONFIG,
-      priceUsd: 29.9,
-      priceFormatted: 'R$ 29,90',
-      originalPriceUsd: 69.9,
-      originalPriceFormatted: 'R$ 69,90',
-      discountPercentage: 57,
-      currency: 'BRL',
-      currencySymbol: 'R$',
-    }
+const CURRENCY_OFFERS: Record<
+  ProCheckoutCurrency,
+  {
+    priceUsd: number
+    priceFormatted: string
+    originalPriceUsd: number
+    originalPriceFormatted: string
+    discountPercentage: number
+    currency: string
+    currencySymbol: string
   }
-
-  if (cleanLang === 'de' || cleanLang === 'fr' || cleanLang === 'es') {
-    return {
-      ...PRO_PRICING_CONFIG,
-      priceUsd: 3.0,
-      priceFormatted: '3 €',
-      originalPriceUsd: 19.0,
-      originalPriceFormatted: '19 €',
-      discountPercentage: 84,
-      currency: 'EUR',
-      currencySymbol: '€',
-    }
-  }
-
-  if (cleanLang === 'ja') {
-    return {
-      ...PRO_PRICING_CONFIG,
-      priceUsd: 3.0,
-      priceFormatted: '¥470',
-      originalPriceUsd: 19.0,
-      originalPriceFormatted: '¥3,000',
-      discountPercentage: 84,
-      currency: 'JPY',
-      currencySymbol: '¥',
-    }
-  }
-
-  return {
-    ...PRO_PRICING_CONFIG,
+> = {
+  brl: {
+    priceUsd: 29.9,
+    priceFormatted: 'R$ 29,90',
+    originalPriceUsd: 69.9,
+    originalPriceFormatted: 'R$ 69,90',
+    discountPercentage: 57,
+    currency: 'BRL',
+    currencySymbol: 'R$',
+  },
+  eur: {
+    priceUsd: 3.0,
+    priceFormatted: '3 €',
+    originalPriceUsd: 19.0,
+    originalPriceFormatted: '19 €',
+    discountPercentage: 84,
+    currency: 'EUR',
+    currencySymbol: '€',
+  },
+  gbp: {
+    priceUsd: 2.7,
+    priceFormatted: '£2.70',
+    originalPriceUsd: 15.0,
+    originalPriceFormatted: '£15',
+    discountPercentage: 82,
+    currency: 'GBP',
+    currencySymbol: '£',
+  },
+  jpy: {
+    priceUsd: 470,
+    priceFormatted: '¥470',
+    originalPriceUsd: 3000,
+    originalPriceFormatted: '¥3,000',
+    discountPercentage: 84,
+    currency: 'JPY',
+    currencySymbol: '¥',
+  },
+  inr: {
+    priceUsd: 233,
+    priceFormatted: '₹233',
+    originalPriceUsd: 1499,
+    originalPriceFormatted: '₹1,499',
+    discountPercentage: 84,
+    currency: 'INR',
+    currencySymbol: '₹',
+  },
+  cad: {
+    priceUsd: 4.0,
+    priceFormatted: 'CA$4',
+    originalPriceUsd: 25.0,
+    originalPriceFormatted: 'CA$25',
+    discountPercentage: 84,
+    currency: 'CAD',
+    currencySymbol: 'CA$',
+  },
+  aud: {
+    priceUsd: 4.7,
+    priceFormatted: 'A$4.70',
+    originalPriceUsd: 29.0,
+    originalPriceFormatted: 'A$29',
+    discountPercentage: 84,
+    currency: 'AUD',
+    currencySymbol: 'A$',
+  },
+  usd: {
     priceUsd: 3.0,
     priceFormatted: '$3',
     originalPriceUsd: 19.0,
@@ -99,6 +139,14 @@ export function getProPricing(lang?: string): ProPricingConfig {
     discountPercentage: 84,
     currency: 'USD',
     currencySymbol: '$',
+  },
+}
+
+export function getProPricing(lang?: string, country?: string | null): ProPricingConfig {
+  const resolvedCurrency = resolveCurrencyFromCountry(country) ?? resolveCurrencyFromLocale(lang)
+  return {
+    ...PRO_PRICING_CONFIG,
+    ...CURRENCY_OFFERS[resolvedCurrency],
   }
 }
 
@@ -120,15 +168,15 @@ export const PRO_PRICING_CONFIG: ProPricingConfig = {
     {
       id: 'analytics',
       titleKey: 'pro.pricing.feat.analytics.title',
-      titleDefault: 'Badge Request Analytics',
+      titleDefault: 'README Activity Analytics',
       descKey: 'pro.pricing.feat.analytics.desc',
       descDefault:
-        'See how often GitAscii receives requests for your separate README analytics badge. GitHub caching makes this an indirect signal for profile activity.',
+        'Track when your GitHub profile gains momentum over up to 90 days, compare performance across layouts, and see which profile setup gets the most attention.',
       badge: 'Up to 90 Days',
       badgeKey: 'pro.pricing.feat.analytics.badge',
       tag: '// 01 · ANALYTICS',
       tagKey: 'pro.pricing.feat.analytics.tag',
-      specs: ['Badge request totals over time', 'Breakdown by profile'],
+      specs: ['Up to 90 days of profile activity trends', 'Performance breakdown by profile'],
       specKeys: ['pro.pricing.feat.analytics.spec_1', 'pro.pricing.feat.analytics.spec_2'],
     },
     {
@@ -197,7 +245,7 @@ export const PRO_PRICING_CONFIG: ProPricingConfig = {
     {
       id: 'updates',
       titleKey: 'pro.pricing.feat.updates.title',
-      titleDefault: 'Pay R$ 29,90 Once. Keep Every Feature Forever.',
+      titleDefault: 'Pay $3 Once. Keep Every Feature Forever.',
       descKey: 'pro.pricing.feat.updates.desc',
       descDefault:
         'No monthly subscriptions draining your wallet. Pay once and get full lifetime access, plus every future widget, template, and feature we ever build, delivered automatically at no extra charge.',
@@ -224,14 +272,14 @@ export const PRO_PRICING_CONFIG: ProPricingConfig = {
     {
       id: 'editor_templates',
       featureKey: 'pro.pricing.comp.editor_templates',
-      featureDefault: 'Visual Editor & 13+ Designer Presets',
+      featureDefault: `Visual Editor & ${TEMPLATES_COUNT}+ Designer Presets`,
       free: true,
       pro: true,
     },
     {
       id: 'dynamic_widgets',
       featureKey: 'pro.pricing.comp.dynamic_widgets',
-      featureDefault: 'Dynamic Live Widgets (30+)',
+      featureDefault: `Dynamic Live Widgets (${WIDGETS_COUNT}+)`,
       free: true,
       pro: true,
     },
@@ -295,7 +343,7 @@ export const PRO_PRICING_CONFIG: ProPricingConfig = {
       featureKey: 'pro.pricing.comp.recurring_fees',
       featureDefault: 'Monthly Subscriptions',
       free: '$0',
-      pro: 'R$ 0/mês (Pague R$ 29,90 Uma Vez, Tenha Para Sempre)',
+      pro: '$0/mo (Pay $3 Once, Own Forever)',
       freeKey: 'landing.pricing.cell.free_0',
       proKey: 'pro.pricing.comp.pro_recurring_val',
     },
@@ -308,7 +356,7 @@ export const PRO_PRICING_CONFIG: ProPricingConfig = {
       questionDefault: 'Is it truly a one-time payment with no subscriptions?',
       answerKey: 'pro.pricing.faq.lifetime_a',
       answerDefault:
-        "Yes — R$ 29,90 once, yours forever. No monthly billing, no annual renewals, no price increases. We're building a tool we'd want to use ourselves, and that means no subscription traps.",
+        "Yes — $3 once, yours forever. No monthly billing, no annual renewals, no price increases. We're building a tool we'd want to use ourselves, and that means no subscription traps.",
     },
     {
       id: 'faq_camo',

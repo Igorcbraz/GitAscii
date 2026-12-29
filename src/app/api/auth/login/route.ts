@@ -13,12 +13,24 @@ export async function GET(request: Request) {
     )
   }
 
-  const { searchParams } = new URL(request.url)
-  const rawRedirect = searchParams.get('redirect_to') || '/'
-  const safeRedirect =
-    rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') && !rawRedirect.includes('\\')
-      ? rawRedirect
-      : '/'
+  const reqUrl = new URL(request.url)
+  const rawRedirect = reqUrl.searchParams.get('redirect_to') || '/'
+  let safeRedirect = '/'
+  if (
+    rawRedirect.startsWith('/') &&
+    !rawRedirect.startsWith('//') &&
+    !rawRedirect.includes('\\') &&
+    !/[\x00-\x1f\x7f]/.test(rawRedirect)
+  ) {
+    try {
+      const parsed = new URL(rawRedirect, reqUrl.origin)
+      if (parsed.origin === reqUrl.origin) {
+        safeRedirect = `${parsed.pathname}${parsed.search}${parsed.hash}`
+      }
+    } catch {
+      safeRedirect = '/'
+    }
+  }
 
   const nonce = crypto.randomBytes(24).toString('hex')
   const statePayload = `${nonce}:${Buffer.from(safeRedirect, 'utf8').toString('base64url')}`

@@ -346,19 +346,9 @@ export async function safeFetch(
       ...(dispatcher ? { dispatcher } : {}),
     }
 
-    let response: Response
-    try {
-      response = await fetch(currentUrl, fetchOptions)
-    } catch (dispatcherErr) {
-      if (dispatcher) {
-        response = await fetch(currentUrl, {
-          ...options,
-          redirect: 'manual',
-        })
-      } else {
-        throw dispatcherErr
-      }
-    }
+    // Never fall back to an unguarded fetch when the SSRF-safe dispatcher fails:
+    // undici wraps DNS-rebinding SSRF blocks in TypeError('fetch failed', { cause }).
+    const response = await fetch(currentUrl, fetchOptions)
 
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       redirectsCount++

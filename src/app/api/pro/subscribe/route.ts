@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 
+import {
+  type ProCheckoutCurrency,
+  resolveCurrencyFromCountry,
+  resolveCurrencyFromLocale,
+} from '@/features/pro/constants/currency'
 import { isProUser } from '@/features/pro/server/entitlements'
 import { checkoutPath } from '@/features/pro/utils/checkoutPath'
 import { checkoutAnalyticsMetadata } from '@/lib/analytics/measurement-protocol'
@@ -14,6 +19,21 @@ function getStripeClient() {
     throw new Error('STRIPE_SECRET_KEY is missing from environment variables.')
   }
   return new Stripe(apiKey, { timeout: 8000, maxNetworkRetries: 1 })
+}
+
+function resolveCheckoutCurrency(
+  headers: Headers | undefined,
+  bodyLocale?: unknown
+): ProCheckoutCurrency {
+  const fromCountry = resolveCurrencyFromCountry(headers?.get('cf-ipcountry'))
+  if (fromCountry) return fromCountry
+
+  const localeHint =
+    typeof bodyLocale === 'string' && bodyLocale.trim()
+      ? bodyLocale.trim()
+      : (headers?.get('accept-language') ?? '')
+
+  return resolveCurrencyFromLocale(localeHint)
 }
 
 function resolvePriceId(acceptLanguage: string | null): string | undefined {
@@ -40,7 +60,13 @@ export async function POST(request: Request) {
   }
 
   const username = session.username.toLowerCase().trim()
-  const userEmail = session.email && session.email.includes('@') ? session.email.trim() : undefined
+  const rawEmail = session.email?.trim()
+  const userEmail =
+    rawEmail &&
+    rawEmail.includes('@') &&
+    !rawEmail.toLowerCase().endsWith('@users.noreply.github.com')
+      ? rawEmail
+      : undefined
 
   const isAlreadyPro = await isProUser(username)
   if (isAlreadyPro) {
@@ -65,15 +91,33 @@ export async function POST(request: Request) {
   if (secretKey && (priceId || priceLookupKey)) {
     try {
       const stripe = getStripeClient()
-      const checkoutPriceId = priceLookupKey
-        ? (await stripe.prices.list({ lookup_keys: [priceLookupKey], active: true, limit: 1 }))
-            .data[0]?.id
-        : priceId
+      let checkoutPriceId = priceId
+      let checkoutCurrency: string | undefined
+
+      if (priceLookupKey) {
+        const priceList = await stripe.prices.list({
+          lookup_keys: [priceLookupKey],
+          active: true,
+          limit: 1,
+          expand: ['data.currency_options'],
+        })
+        const matchedPrice = priceList.data[0]
+        checkoutPriceId = matchedPrice?.id
+        const desiredCurrency = resolveCheckoutCurrency(headers, body?.locale)
+        const options = matchedPrice?.currency_options
+        if (options && desiredCurrency in options) {
+          checkoutCurrency = desiredCurrency
+        } else if (options && 'usd' in options) {
+          checkoutCurrency = 'usd'
+        }
+      }
+
       if (!checkoutPriceId) throw new Error('The configured Pro price is unavailable.')
       const checkoutSession = await stripe.checkout.sessions.create({
         mode: 'payment',
         customer_creation: 'always',
         customer_email: userEmail,
+        ...(checkoutCurrency ? { currency: checkoutCurrency } : {}),
         line_items: [
           {
             price: checkoutPriceId,
@@ -88,7 +132,11 @@ export async function POST(request: Request) {
           ...analyticsMetadata,
         },
         payment_intent_data: {
-          metadata: analyticsMetadata,
+          metadata: {
+            username,
+            githubId: String(session.githubId),
+            ...analyticsMetadata,
+          },
         },
         success_url: `${origin}${returnPath}?checkout=success`,
         cancel_url: `${origin}${returnPath}?checkout=cancelled`,

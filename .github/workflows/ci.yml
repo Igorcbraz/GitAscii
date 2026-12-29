@@ -39,6 +39,11 @@ jobs:
       - name: Run Security & Unit Tests
         run: npm test
 
+      - name: Verify Action bundle is up to date
+        run: |
+          npm run build:action
+          git diff --exit-code action/dist/index.js
+
       - name: Build
         run: npm run build
 

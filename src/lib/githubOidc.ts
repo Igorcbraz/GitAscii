@@ -32,6 +32,8 @@ interface JwksResponse {
 }
 
 let cachedJwks: { keys: Map<string, crypto.KeyObject>; expiresAt: number } | null = null
+let lastForcedJwksRefreshAt = 0
+const FORCED_JWKS_REFRESH_COOLDOWN_MS = 60_000
 
 function base64UrlToBuffer(b64url: string): Buffer {
   let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/')
@@ -57,10 +59,16 @@ function jwkToKeyObject(jwk: JwkKey): crypto.KeyObject | null {
   }
 }
 
-async function getGitHubJwks(): Promise<Map<string, crypto.KeyObject>> {
+async function getGitHubJwks(forceRefresh = false): Promise<Map<string, crypto.KeyObject>> {
   const now = Date.now()
-  if (cachedJwks && cachedJwks.expiresAt > now) {
+  if (!forceRefresh && cachedJwks && cachedJwks.expiresAt > now) {
     return cachedJwks.keys
+  }
+  if (forceRefresh && now - lastForcedJwksRefreshAt < FORCED_JWKS_REFRESH_COOLDOWN_MS) {
+    return cachedJwks?.keys || new Map()
+  }
+  if (forceRefresh) {
+    lastForcedJwksRefreshAt = now
   }
 
   try {
@@ -125,7 +133,10 @@ export async function verifyGitHubOidcToken(
     }
 
     const nowSeconds = Math.floor(Date.now() / 1000)
-    if (payload.exp && payload.exp < nowSeconds - 60) {
+    if (typeof payload.exp !== 'number' || !Number.isFinite(payload.exp)) {
+      return { valid: false, error: 'Missing token expiration' }
+    }
+    if (payload.exp < nowSeconds - 60) {
       return { valid: false, error: 'Token expired' }
     }
 
@@ -135,12 +146,7 @@ export async function verifyGitHubOidcToken(
 
     if (expectedAudience) {
       const audList = Array.isArray(payload.aud) ? payload.aud : [payload.aud]
-      const hasAudience = audList.some(
-        (a) =>
-          a === expectedAudience ||
-          a === 'https://github.com' ||
-          a === `https://github.com/${payload.repository_owner}`
-      )
+      const hasAudience = audList.some((a) => a === expectedAudience)
       if (!hasAudience) {
         return { valid: false, error: `Audience mismatch: expected ${expectedAudience}` }
       }
@@ -155,8 +161,14 @@ export async function verifyGitHubOidcToken(
       return { valid: false, error: 'Unsupported algorithm or missing kid header' }
     }
 
-    const jwks = await getGitHubJwks()
-    const publicKey = jwks.get(header.kid)
+    let jwks = await getGitHubJwks()
+    let publicKey = jwks.get(header.kid)
+
+    if (!publicKey) {
+      // GitHub may have rotated signing keys while our 1h cache was warm.
+      jwks = await getGitHubJwks(true)
+      publicKey = jwks.get(header.kid)
+    }
 
     if (!publicKey) {
       return { valid: false, error: `Public key ${header.kid} not found in JWKS` }

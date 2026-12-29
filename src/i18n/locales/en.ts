@@ -2667,8 +2667,8 @@ export const en: Record<string, string> = {
   'pro.pricing.bullet3_desc': 'Give each profile its own URL.',
   'pro.pricing.card_sub': 'One-time payment · Lifetime license for @{username}',
   'pro.pricing.comp.ascii_engine': 'ASCII Art Generation Engine',
-  'pro.pricing.comp.dynamic_widgets': 'Dynamic SVG Widgets (30+)',
-  'pro.pricing.comp.editor_templates': 'Visual Editor & 13+ Templates',
+  'pro.pricing.comp.dynamic_widgets': 'Dynamic SVG Widgets (113+)',
+  'pro.pricing.comp.editor_templates': 'Visual Editor & 22+ Templates',
   'pro.pricing.comp.export_reports': 'Badge Request Exports (CSV, JSON, Images)',
   'pro.pricing.comp.free_no_tracking': 'No Tracking',
   'pro.pricing.comp.future_updates': 'Future Pro Widgets & Releases Included',
@@ -2712,11 +2712,11 @@ export const en: Record<string, string> = {
   'pro.pricing.faq_title': 'Frequently Asked Questions',
   'pro.pricing.feat.analytics.badge': 'Up to 90 days',
   'pro.pricing.feat.analytics.desc':
-    'The README analytics badge shows how many requests GitAscii receives over time. GitHub’s image cache makes this an indirect signal of activity.',
-  'pro.pricing.feat.analytics.spec_1': 'Badge request totals over time',
-  'pro.pricing.feat.analytics.spec_2': 'Breakdown by profile',
+    'Track when your GitHub profile gains momentum over up to 90 days, compare performance across layouts, and see which profile setup gets the most attention.',
+  'pro.pricing.feat.analytics.spec_1': 'Up to 90 days of profile activity trends',
+  'pro.pricing.feat.analytics.spec_2': 'Performance breakdown by profile',
   'pro.pricing.feat.analytics.tag': '// 01 · ANALYTICS',
-  'pro.pricing.feat.analytics.title': 'Badge Request Analytics',
+  'pro.pricing.feat.analytics.title': 'README Activity Analytics',
   'pro.pricing.feat.cdn.badge': 'Scheduled Refresh',
   'pro.pricing.feat.cdn.desc':
     'GitHub Actions refreshes the published SVGs in your profile repository according to your refresh settings.',
@@ -2762,9 +2762,9 @@ export const en: Record<string, string> = {
   'pro.pricing.guarantee_title': '100% Risk-Free 14-Day Money-Back Guarantee',
   'pro.pricing.hero_badge': 'LIFETIME UPGRADE · NO SUBSCRIPTION',
   'pro.pricing.hero_desc':
-    'Track requests to your analytics badge, review publication health from GitHub Actions, and create up to 10 profiles. Pay once for lifetime access.',
+    'Track when your profile gains traction, catch broken widgets before a recruiter sees them, refresh hourly, and manage up to 10 tailored profiles. Pay once, own it forever.',
   'pro.pricing.hero_desc_extended':
-    'Track requests to your analytics badge, review publication health from GitHub Actions, and create up to 10 profiles. Pay once for lifetime access.',
+    'Track when your profile gains traction, catch broken widgets before a recruiter sees them, refresh hourly, and manage up to 10 tailored profiles. Pay once, own it forever.',
   'pro.pricing.hero_title': 'Elevate Your GitHub Portfolio with GitAscii Pro',
   'pro.pricing.hero_title_part1': 'Manage your GitHub profiles ',
   'pro.pricing.hero_title_part2': 'with GitAscii Pro.',

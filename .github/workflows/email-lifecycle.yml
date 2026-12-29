@@ -1,0 +1,38 @@
+name: Lifecycle Emails
+
+on:
+  schedule:
+    # Runs twice a week (Tuesday & Friday) at 13:00 UTC (10:00 BRT)
+    - cron: '0 13 * * 2,5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview candidates without sending emails (true/false)'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  send-lifecycle-emails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger lifecycle email campaigns
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          APP_URL: ${{ vars.APP_URL || 'https://gitascii.com' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::CRON_SECRET secret is not configured in repository secrets."
+            exit 1
+          fi
+          QUERY=""
+          if [ "$DRY_RUN" = "true" ]; then
+            QUERY="?dryRun=1"
+          fi
+          curl --fail-with-body -sS -X POST "${APP_URL}/api/internal/email-lifecycle${QUERY}" \
+            -H "Authorization: Bearer ${CRON_SECRET}"

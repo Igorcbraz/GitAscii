@@ -31,6 +31,8 @@ export function computeSha256(content: string | Buffer): string {
   return crypto.createHash('sha256').update(content).digest('hex')
 }
 
+const GITHUB_API_TIMEOUT_MS = 15_000
+
 export class GitOpsService {
   private owner: string
   private repo: string
@@ -51,7 +53,7 @@ export class GitOpsService {
   async getBranchState(branchName = 'gitascii'): Promise<BranchState> {
     const branchRes = await fetch(
       `https://api.github.com/repos/${this.owner}/${this.repo}/branches/${encodeURIComponent(branchName)}`,
-      { headers: this.headers }
+      { headers: this.headers, signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS) }
     )
 
     if (branchRes.status === 404) {
@@ -70,7 +72,7 @@ export class GitOpsService {
     // Fetch gitascii.json
     const configRes = await fetch(
       `https://api.github.com/repos/${this.owner}/${this.repo}/contents/gitascii.json?ref=${encodeURIComponent(branchName)}`,
-      { headers: this.headers }
+      { headers: this.headers, signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS) }
     )
 
     let config: SavedConfiguration | undefined
@@ -89,7 +91,7 @@ export class GitOpsService {
 
     const treeRes = await fetch(
       `https://api.github.com/repos/${this.owner}/${this.repo}/git/trees/${treeSha}?recursive=1`,
-      { headers: this.headers }
+      { headers: this.headers, signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS) }
     )
 
     const existingSvgHashes: Record<string, string> = {}
@@ -127,28 +129,35 @@ export class GitOpsService {
 
     const treeRes = await fetch(
       `https://api.github.com/repos/${this.owner}/${this.repo}/git/trees/${branchState.treeSha}?recursive=1`,
-      { headers: this.headers }
+      { headers: this.headers, signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS) }
     )
 
     const configs: ProfileConfigFile[] = []
     const configFilesToFetch: Array<{ path: string; sha: string; slug: string }> = []
+    const seenSlugs = new Set<string>()
 
     if (treeRes.ok) {
       const treeData = await treeRes.json()
       if (Array.isArray(treeData.tree)) {
         for (const item of treeData.tree) {
-          if (item.type === 'blob' && typeof item.path === 'string') {
-            const fileName = item.path.split('/').pop() || item.path
-            if (fileName === 'gitascii.json') {
+          // Only match root-level gitascii*.json files so legacy .github/gitascii.json
+          // left over from a branch fork cannot overwrite the active root profile.
+          if (item.type === 'blob' && typeof item.path === 'string' && !item.path.includes('/')) {
+            if (item.path === 'gitascii.json' && !seenSlugs.has('default')) {
+              seenSlugs.add('default')
               configFilesToFetch.push({ path: item.path, sha: item.sha, slug: 'default' })
             } else {
-              const multiMatch = fileName.match(/^gitascii_([a-zA-Z0-9_-]+)\.json$/)
+              const multiMatch = item.path.match(/^gitascii_([a-zA-Z0-9_-]+)\.json$/)
               if (multiMatch) {
-                configFilesToFetch.push({
-                  path: item.path,
-                  sha: item.sha,
-                  slug: multiMatch[1].toLowerCase(),
-                })
+                const slug = multiMatch[1].toLowerCase()
+                if (!seenSlugs.has(slug)) {
+                  seenSlugs.add(slug)
+                  configFilesToFetch.push({
+                    path: item.path,
+                    sha: item.sha,
+                    slug,
+                  })
+                }
               }
             }
           }
@@ -170,7 +179,7 @@ export class GitOpsService {
       try {
         const blobRes = await fetch(
           `https://api.github.com/repos/${this.owner}/${this.repo}/git/blobs/${f.sha}`,
-          { headers: this.headers }
+          { headers: this.headers, signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS) }
         )
         if (blobRes.ok) {
           const blobData = await blobRes.json()
@@ -249,6 +258,7 @@ export class GitOpsService {
             content: Buffer.from(file.content, 'utf8').toString('base64'),
             encoding: 'base64',
           }),
+          signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS),
         }
       )
 
@@ -296,6 +306,7 @@ export class GitOpsService {
           base_tree: currentState.treeSha,
           tree: treeEntries,
         }),
+        signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS),
       }
     )
 
@@ -324,6 +335,7 @@ export class GitOpsService {
             date: new Date().toISOString(),
           },
         }),
+        signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS),
       }
     )
 
@@ -346,8 +358,21 @@ export class GitOpsService {
           sha: newCommitSha,
           force: false,
         }),
+        signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS),
       }
     )
+
+    if (refRes.status === 422) {
+      console.log(
+        `[GitOps] Branch ${branchName} moved ahead during publication (non-fast-forward). Skipping as stale.`
+      )
+      return {
+        committed: false,
+        revision: expectedRevision || 'latest',
+        unchanged: true,
+        staleSkipped: true,
+      }
+    }
 
     if (!refRes.ok) {
       throw new Error(`Failed to update branch ref: HTTP ${refRes.status}`)

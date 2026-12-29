@@ -2,7 +2,7 @@ import { hasDbConfig } from '@/lib/db/client'
 import { getProUsersFromDb, getUserCountFromDb } from '@/lib/db/repositories/userRepository'
 import { API_ENDPOINTS } from '@/services/endpoints'
 
-import { createPublicCounterCache } from './publicCounterCache'
+import { createPublicCounterCache, writePublicCounterSnapshot } from './publicCounterCache'
 import { getProRedisClient } from './redisClient'
 
 export interface ProSocialProofData {
@@ -41,12 +41,15 @@ async function loadProSocialProof(): Promise<ProSocialProofData> {
     try {
       const redis = getProRedisClient()
       let cursor = 0
+      let iterations = 0
+      const MAX_SCAN_ITERATIONS = 50
       do {
+        iterations += 1
         const [nextCursor, keys] = await redis.scan(cursor, {
           match: 'gitascii:pro:*:settings',
           count: 100,
         })
-        cursor = nextCursor
+        cursor = Number(nextCursor) || 0
 
         if (keys.length > 0) {
           const pipeline = redis.pipeline()
@@ -69,7 +72,7 @@ async function loadProSocialProof(): Promise<ProSocialProofData> {
             }
           }
         }
-      } while (cursor !== 0)
+      } while (String(cursor) !== '0' && iterations < MAX_SCAN_ITERATIONS)
     } catch (err) {
       console.warn('[SocialProof] Fallback scan failed:', err)
     }
@@ -101,22 +104,67 @@ function validSocialProof(value: unknown): value is ProSocialProofData {
   )
 }
 
+export const PRO_SOCIAL_PROOF_CACHE_KEY = 'gitascii:public:social-proof:v2'
+export const LOGGED_IN_USERS_CACHE_KEY = 'gitascii:public:user-count:v2'
+
 export const getProSocialProof = createPublicCounterCache({
-  key: 'gitascii:public:social-proof:v2',
+  key: PRO_SOCIAL_PROOF_CACHE_KEY,
   load: loadProSocialProof,
   valid: validSocialProof,
   fallback: () => ({ count: 0, usernames: [] }),
 })
 
 export const getLoggedInUsersCount = createPublicCounterCache({
-  key: 'gitascii:public:user-count:v2',
+  key: LOGGED_IN_USERS_CACHE_KEY,
   load: loadLoggedInUsersCount,
   valid: (value): value is number =>
     typeof value === 'number' && Number.isInteger(value) && value >= 0,
   fallback: () => 0,
 })
 
+export async function refreshProSocialProof(
+  refreshSeconds = 24 * 3600,
+  retainSeconds = 7 * 24 * 3600
+): Promise<ProSocialProofData> {
+  const data = await loadProSocialProof()
+  if (validSocialProof(data)) {
+    try {
+      await writePublicCounterSnapshot({
+        key: PRO_SOCIAL_PROOF_CACHE_KEY,
+        value: data,
+        refreshSeconds,
+        retainSeconds,
+      })
+    } catch {
+      console.warn('[SocialProof] Failed to persist refreshed social proof snapshot')
+    }
+  }
+  return data
+}
+
+export async function refreshLoggedInUsersCount(
+  refreshSeconds = 24 * 3600,
+  retainSeconds = 7 * 24 * 3600
+): Promise<number> {
+  const count = await loadLoggedInUsersCount()
+  if (typeof count === 'number' && Number.isInteger(count) && count >= 0) {
+    try {
+      await writePublicCounterSnapshot({
+        key: LOGGED_IN_USERS_CACHE_KEY,
+        value: count,
+        refreshSeconds,
+        retainSeconds,
+      })
+    } catch {
+      console.warn('[SocialProof] Failed to persist refreshed user count snapshot')
+    }
+  }
+  return count
+}
+
 async function loadLoggedInUsersCount(): Promise<number> {
+  if (hasDbConfig()) return getUserCountFromDb()
+
   try {
     const clientId = process.env.GITHUB_CLIENT_ID
     const clientSecret = process.env.GITHUB_CLIENT_SECRET
@@ -142,8 +190,6 @@ async function loadLoggedInUsersCount(): Promise<number> {
   } catch (error) {
     console.warn('[SocialProof] GitHub OAuth grants lookup failed:', error)
   }
-
-  if (hasDbConfig()) return getUserCountFromDb()
 
   try {
     const redis = getProRedisClient()

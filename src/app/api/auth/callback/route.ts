@@ -45,10 +45,12 @@ export async function GET(request: Request) {
     }
 
     const [receivedNonce, redirectB64] = state.split(':')
+    const receivedNonceBuf = Buffer.from(receivedNonce || '', 'utf8')
+    const savedNonceBuf = Buffer.from(savedNonce, 'utf8')
     if (
       !receivedNonce ||
-      receivedNonce.length !== savedNonce.length ||
-      !crypto.timingSafeEqual(Buffer.from(receivedNonce), Buffer.from(savedNonce))
+      receivedNonceBuf.length !== savedNonceBuf.length ||
+      !crypto.timingSafeEqual(receivedNonceBuf, savedNonceBuf)
     ) {
       return NextResponse.json(
         { error: 'Invalid OAuth state parameter (CSRF validation failed)' },
@@ -56,11 +58,20 @@ export async function GET(request: Request) {
       )
     }
 
+    const origin = new URL(request.url).origin
     if (redirectB64) {
       try {
         const decoded = Buffer.from(redirectB64, 'base64url').toString('utf8')
-        if (decoded.startsWith('/') && !decoded.startsWith('//') && !decoded.includes('\\')) {
-          customRedirectPath = decoded
+        if (
+          decoded.startsWith('/') &&
+          !decoded.startsWith('//') &&
+          !decoded.includes('\\') &&
+          !/[\x00-\x1f\x7f]/.test(decoded)
+        ) {
+          const parsed = new URL(decoded, origin)
+          if (parsed.origin === origin) {
+            customRedirectPath = `${parsed.pathname}${parsed.search}${parsed.hash}`
+          }
         }
       } catch (error) {
         logGithubOAuthWarning('Invalid redirect payload; using home', error)
@@ -102,13 +113,20 @@ export async function GET(request: Request) {
       accessToken: accessToken,
     })
 
+    let authEventType: 'signup' | 'login' = 'login'
     try {
       const { ensureUser } = await import('@/lib/db/repositories/userRepository')
-      await ensureUser(userData.login, {
+      const ensured = await ensureUser(userData.login, {
         githubId: userData.id,
         email: userEmail,
         name: userData.name || userData.login,
       })
+      if (ensured?.created_at) {
+        const createdMs = new Date(ensured.created_at).getTime()
+        if (Number.isFinite(createdMs) && Date.now() - createdMs < 30_000) {
+          authEventType = 'signup'
+        }
+      }
     } catch (dbErr) {
       logGithubOAuthWarning('Non-blocking DB user creation failed', dbErr)
     }
@@ -137,11 +155,21 @@ export async function GET(request: Request) {
       })
     }
 
-    const origin = new URL(request.url).origin
     const safePath = customRedirectPath === '/' ? `/${userData.login}` : customRedirectPath
-    const redirectUrl = new URL(safePath, origin).toString()
+    const parsedRedirect = new URL(safePath, origin)
+    const redirectUrl =
+      parsedRedirect.origin === origin ? parsedRedirect.toString() : `${origin}/${userData.login}`
 
-    return NextResponse.redirect(redirectUrl)
+    const response = NextResponse.redirect(redirectUrl)
+    response.cookies.set({
+      name: 'gitascii_auth_event',
+      value: authEventType,
+      path: '/',
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60,
+    })
+    return response
   } catch (error: unknown) {
     const errorName = error instanceof Error ? error.name : 'UnknownError'
     console.error('[OAuth Callback] Login failed', {

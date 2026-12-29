@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { deleteWidgetErrors, resolveWidgetError } from '@/features/pro/server/errorTrackerStore'
-import { getSession } from '@/lib/auth'
+import { requireProSession } from '@/features/pro/server/requireProSession'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,10 +9,9 @@ export async function PATCH(
   _request: Request,
   { params }: { params: Promise<{ errorId: string }> }
 ) {
-  const session = await getSession()
-  if (!session || !session.username) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
+  const auth = await requireProSession()
+  if (auth.error) return auth.error
+  const { session } = auth
 
   const { errorId } = await params
 
@@ -32,10 +31,9 @@ export async function DELETE(
   _request: Request,
   { params }: { params: Promise<{ errorId: string }> }
 ) {
-  const session = await getSession()
-  if (!session || !session.username) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
+  const auth = await requireProSession()
+  if (auth.error) return auth.error
+  const { session } = auth
 
   const { errorId } = await params
 

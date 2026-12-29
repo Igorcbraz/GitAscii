@@ -10,6 +10,7 @@ import {
   Loader2,
   LogIn,
   Search,
+  Zap,
 } from 'lucide-react'
 import Link from 'next/link'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
@@ -17,6 +18,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { LanguageSelector } from '@/components/ui/LanguageSelector'
 import { UserMenuDropdown } from '@/components/ui/UserMenuDropdown'
 import { EDITOR_EVENTS } from '@/constants/editorEvents'
+import { useProPricing } from '@/features/pro/hooks/useProPricing'
 import { useI18n } from '@/i18n'
 import { analytics } from '@/lib/analytics'
 import { generateV2EmbedCode } from '@/lib/migration/markdownGenerator'
@@ -46,6 +48,7 @@ export function EditorToolbar({
 }: EditorToolbarProps) {
   const { t, language } = useI18n()
   const isPortuguese = language === 'pt'
+  const pricing = useProPricing()
 
   const storeUsername = useEditorStore((state) => state.config?.username)
   const storeProfileSlug = useEditorStore((state) => state.config?.profileSlug)
@@ -155,6 +158,10 @@ export function EditorToolbar({
       document.body.removeChild(link)
       URL.revokeObjectURL(url)
 
+      analytics.track('download_svg', {
+        format: 'svg',
+        template: profileSlug || 'default',
+      })
       setShowExportGuide(true)
     } catch (err) {
       console.error('Failed to export layout:', err)
@@ -766,7 +773,11 @@ export function EditorToolbar({
                   ? 'Perfis adicionais exigem o GitAscii Pro.'
                   : 'Additional profiles require GitAscii Pro.'}
               </span>
-              <Link href="/pro/profiles" className="text-signal-lime underline underline-offset-2">
+              <Link
+                href="/pro/profiles"
+                data-analytics-cta="editor_profile_limit_pro"
+                className="text-signal-lime underline underline-offset-2"
+              >
                 {isPortuguese ? 'Conhecer múltiplos perfis' : 'See how multiple profiles work'}
               </Link>
             </>
@@ -791,19 +802,52 @@ export function EditorToolbar({
       {!embedded && published && !publishProblem && session && (
         <div
           role="status"
-          className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-b border-graphite bg-onyx px-4 py-2 text-note text-pearl"
+          className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-signal-lime/30 bg-onyx px-4 py-2.5 text-note text-pearl"
         >
-          <a
-            href={API_ENDPOINTS.GITHUB.USER_PROFILE(session.username)}
-            target="_blank"
-            rel="noreferrer"
-            className="text-signal-lime underline underline-offset-2"
-          >
-            {isPortuguese ? 'Ver README no GitHub' : 'View README on GitHub'}
-          </a>
-          <Link href="/pro/analytics" className="text-pearl underline underline-offset-2">
-            {isPortuguese ? 'Acompanhar visitas com o Pro' : 'Track README visits with Pro'}
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="inline-flex items-center gap-1.5 font-inter-tight font-semibold text-chalk">
+              <Check size={14} className="text-signal-lime shrink-0" />
+              {isPortuguese ? 'README publicado no GitHub!' : 'README published to GitHub!'}
+            </span>
+            <a
+              href={API_ENDPOINTS.GITHUB.USER_PROFILE(session.username)}
+              target="_blank"
+              rel="noreferrer"
+              className="text-signal-lime underline underline-offset-2 font-medium"
+            >
+              {isPortuguese ? 'Ver README no GitHub' : 'View README on GitHub'}
+            </a>
+          </div>
+          {session.isPro ? (
+            <Link
+              href="/pro/analytics"
+              data-analytics-cta="editor_post_publish_pro"
+              className="inline-flex items-center gap-1.5 text-signal-lime underline underline-offset-2 font-medium"
+            >
+              <Zap size={13} />
+              <span>{isPortuguese ? 'Ver analytics no Pro' : 'Open Pro analytics'}</span>
+            </Link>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-bone/80 font-inter-tight text-note">
+                {isPortuguese
+                  ? 'Quer saber quando recrutadores abrirem seu perfil e atualizar de hora em hora?'
+                  : 'Want to track profile activity and refresh hourly?'}
+              </span>
+              <Link
+                href="/pro/analytics"
+                data-analytics-cta="editor_post_publish_pro"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-signal-lime px-3 py-1 font-inter-tight text-caption font-semibold text-carbon hover:brightness-110 transition-all"
+              >
+                <Zap size={12} className="fill-carbon" />
+                <span>
+                  {isPortuguese
+                    ? `Ativar Pro · ${pricing.priceFormatted}`
+                    : `Unlock Pro · ${pricing.priceFormatted}`}
+                </span>
+              </Link>
+            </div>
+          )}
         </div>
       )}
     </>

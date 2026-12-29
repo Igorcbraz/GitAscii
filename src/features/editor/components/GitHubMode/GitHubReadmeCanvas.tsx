@@ -6,7 +6,7 @@ import React, { useMemo } from 'react'
 import { GITHUB_THEME_KEYS, isGitHubAdaptiveTheme } from '@/constants'
 import { renderWidgetSvg } from '@/engine/core/WidgetRenderer'
 import { handleSvgImageError } from '@/utils/svgImageFallback'
-import { sanitizeSvg } from '@/utils/svgSanitizer'
+import { sanitizeColor, sanitizeSvg } from '@/utils/svgSanitizer'
 
 import { useEditorStore } from '../../store/editorStore'
 
@@ -21,7 +21,10 @@ export function GitHubReadmeCanvas() {
       const globalStyles = config.globalStyles || {}
       const isAdaptiveBg =
         isGitHubAdaptiveTheme(globalStyles.backgroundColor) || globalStyles.themeMode === 'auto'
-      const bg = isAdaptiveBg ? GITHUB_THEME_KEYS.DARK : globalStyles.backgroundColor || '#060606'
+      const bg = isAdaptiveBg
+        ? GITHUB_THEME_KEYS.DARK
+        : sanitizeColor(globalStyles.backgroundColor, '#060606')
+      const safeBorderRadius = Number(globalStyles.borderRadius) || 0
       const isTransparent = Boolean(globalStyles.transparentBackground)
 
       let maxY = 100
@@ -49,7 +52,7 @@ export function GitHubReadmeCanvas() {
     @media (prefers-color-scheme: light) { .gitascii-canvas-bg { fill: #ffffff !important; } }
     @media (prefers-color-scheme: dark) { .gitascii-canvas-bg { fill: #0d1117 !important; } }
   </style>
-  ${!isTransparent ? `<rect class="${isAdaptiveBg ? 'gitascii-canvas-bg' : ''}" width="${width}" height="${height}" fill="${bg}" rx="${globalStyles.borderRadius || 0}" />` : ''}
+  ${!isTransparent ? `<rect class="${isAdaptiveBg ? 'gitascii-canvas-bg' : ''}" width="${width}" height="${height}" fill="${bg}" rx="${safeBorderRadius}" />` : ''}
   ${widgetsSvg}
 </svg>`)
     } catch (err) {

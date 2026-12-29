@@ -43,21 +43,73 @@ export async function ensureUser(
 
   const githubIdStr = details?.githubId ? String(details.githubId) : null
 
-  const existing = await sql`
-    SELECT id, username, github_id FROM users
-    WHERE username = ${username}
-    OR (${githubIdStr}::bigint IS NOT NULL AND github_id = ${githubIdStr}::bigint)
-    LIMIT 1
-  `
+  // 1. Prefer immutable github_id lookup so recycled GitHub handles can never hijack another account.
+  let matchedRow: { id: string; username: string; github_id: string | null } | null = null
 
-  if (existing.length > 0) {
-    const existingId = existing[0].id
+  if (githubIdStr) {
+    const byGithubId = await sql`
+      SELECT id, username, github_id FROM users
+      WHERE github_id = ${githubIdStr}::bigint
+      LIMIT 1
+    `
+    if (byGithubId.length > 0) {
+      matchedRow = byGithubId[0] as { id: string; username: string; github_id: string | null }
+    }
+  }
+
+  if (!matchedRow) {
+    const byUsername = await sql`
+      SELECT id, username, github_id FROM users
+      WHERE username = ${username}
+      LIMIT 1
+    `
+    if (byUsername.length > 0) {
+      const candidate = byUsername[0] as { id: string; username: string; github_id: string | null }
+      if (
+        !githubIdStr ||
+        candidate.github_id === null ||
+        String(candidate.github_id) === githubIdStr
+      ) {
+        matchedRow = candidate
+      } else {
+        // The existing row belongs to a different GitHub account that previously held this handle.
+        // Detach its stale username instead of overwriting its github_id and transferring Pro/data.
+        const detachedUsername = `renamed_${candidate.id}_${username}`.slice(0, 120)
+        await sql`
+          UPDATE users
+          SET username = ${detachedUsername}, updated_at = NOW()
+          WHERE id = ${candidate.id}
+        `
+      }
+    }
+  }
+
+  if (matchedRow) {
+    const existingId = matchedRow.id
+    if (matchedRow.username !== username) {
+      // If another account previously held the new username, detach it first.
+      const conflicting = await sql`
+        SELECT id FROM users
+        WHERE username = ${username} AND id <> ${existingId}
+        LIMIT 1
+      `
+      if (conflicting.length > 0) {
+        const conflictId = conflicting[0].id as string
+        const detachedUsername = `renamed_${conflictId}_${username}`.slice(0, 120)
+        await sql`
+          UPDATE users
+          SET username = ${detachedUsername}, updated_at = NOW()
+          WHERE id = ${conflictId}
+        `
+      }
+    }
+
     const updated = await sql`
       WITH upd_user AS (
         UPDATE users
         SET
           username = ${username},
-          github_id = COALESCE(${githubIdStr}::bigint, github_id),
+          github_id = COALESCE(github_id, ${githubIdStr}::bigint),
           email = COALESCE(${details?.email || null}, email),
           name = COALESCE(${details?.name || null}, name),
           updated_at = NOW()
@@ -85,7 +137,7 @@ export async function ensureUser(
       VALUES (${username}, ${githubIdStr}::bigint, ${details?.email || null}, ${details?.name || null})
       ON CONFLICT (username) DO UPDATE
       SET
-        github_id = COALESCE(EXCLUDED.github_id, users.github_id),
+        github_id = COALESCE(users.github_id, EXCLUDED.github_id),
         email = COALESCE(EXCLUDED.email, users.email),
         name = COALESCE(EXCLUDED.name, users.name),
         updated_at = NOW()
@@ -414,7 +466,9 @@ export async function updateEntitlement(
   }
 
   const isLifetimePro = Boolean(
-    currentEntitlement?.stripe_payment_intent_id && currentEntitlement.plan_tier === 'pro'
+    currentEntitlement?.plan_tier === 'pro' &&
+    (currentEntitlement.stripe_payment_intent_id ||
+      currentEntitlement.stripe_subscription_status === 'paid')
   )
   const isDemotion = params.planTier === 'free' || params.stripeSubscriptionStatus === 'canceled'
 
@@ -530,7 +584,9 @@ export async function updateEntitlement(
         WHERE EXISTS (SELECT 1 FROM ins_event)
         ON CONFLICT (user_id) DO UPDATE SET
           plan_tier = CASE
-            WHEN user_entitlements.stripe_payment_intent_id IS NOT NULL THEN 'pro'
+            WHEN user_entitlements.stripe_payment_intent_id IS NOT NULL
+              OR (user_entitlements.plan_tier = 'pro' AND user_entitlements.stripe_subscription_status = 'paid')
+            THEN 'pro'
             ELSE COALESCE(${params.planTier || null}, user_entitlements.plan_tier)
           END,
           stripe_subscription_id = CASE
@@ -591,7 +647,9 @@ export async function updateEntitlement(
       )
       ON CONFLICT (user_id) DO UPDATE SET
         plan_tier = CASE
-          WHEN user_entitlements.stripe_payment_intent_id IS NOT NULL THEN 'pro'
+          WHEN user_entitlements.stripe_payment_intent_id IS NOT NULL
+            OR (user_entitlements.plan_tier = 'pro' AND user_entitlements.stripe_subscription_status = 'paid')
+          THEN 'pro'
           ELSE COALESCE(${params.planTier || null}, user_entitlements.plan_tier)
         END,
         stripe_subscription_id = CASE
@@ -773,6 +831,39 @@ export async function isStripeEventProcessed(eventId: string): Promise<boolean> 
   return res.length > 0
 }
 
+export async function revokeRefundedProEntitlement(params: {
+  username: string
+  eventId: string
+  eventCreatedAt: number
+}): Promise<boolean> {
+  const user = await getUserByUsername(params.username)
+  if (!user) return false
+
+  const res = await sql`
+    WITH ins_event AS (
+      INSERT INTO stripe_processed_events (event_id, event_type, stripe_created_at, username, status, processed_at)
+      VALUES (${params.eventId}, 'charge.refunded', ${params.eventCreatedAt || 0}, ${user.user.username}, 'processed', NOW())
+      ON CONFLICT (event_id) DO NOTHING
+      RETURNING event_id
+    ),
+    upd_entitlement AS (
+      UPDATE user_entitlements
+      SET
+        plan_tier = 'free',
+        stripe_payment_intent_id = NULL,
+        stripe_subscription_status = 'refunded',
+        last_event_created_at = GREATEST(last_event_created_at, ${params.eventCreatedAt || 0}),
+        updated_at = NOW()
+      WHERE user_id = ${user.user.id}
+        AND EXISTS (SELECT 1 FROM ins_event)
+      RETURNING user_id
+    )
+    SELECT (SELECT event_id FROM ins_event) AS inserted_event_id;
+  `
+
+  return Boolean(res[0]?.inserted_event_id)
+}
+
 export async function getProUsersFromDb(): Promise<string[]> {
   // Let the caller distinguish an outage from a valid empty result before caching.
   const rows = await sql`
@@ -780,7 +871,6 @@ export async function getProUsersFromDb(): Promise<string[]> {
     JOIN user_entitlements e ON e.user_id = u.id
     WHERE e.plan_tier = 'pro'
     ORDER BY e.updated_at DESC
-    LIMIT 100
   `
   return rows.map((r) => String(r.username))
 }
