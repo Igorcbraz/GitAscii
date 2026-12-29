@@ -80586,7 +80586,7 @@ var H3r = new ng(),
 var lA = new ng()
 var Mre = {
   name: 'gitascii',
-  version: '2.5.1',
+  version: '2.6.0',
   license: 'GPL-3.0-or-later',
   private: !0,
   engines: { node: '>=22.22.1' },
@@ -80718,7 +80718,7 @@ var Mre = {
     'eslint-plugin-unused-imports': '^4.4.1',
     'fast-uri': '^4.2.4',
     husky: '^9.1.7',
-    lighthouse: '13.5.0',
+    lighthouse: '13.9.1',
     'lint-staged': '^17.7.1',
     playwright: '^1.66.1',
     postcss: '^8.5.28',
