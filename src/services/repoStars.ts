@@ -1,5 +1,3 @@
-import { after } from 'next/server'
-
 import { getProRedisClient } from '@/features/pro/server/redisClient'
 import { API_ENDPOINTS } from '@/services/endpoints'
 
@@ -61,16 +59,11 @@ export async function getRepoStars(
         lastKnownStars = data.stargazers_count
         lastFetchedAt = now
         // Persist without TTL so the fallback always reflects the latest fetched count.
-        const persistStars = async () => {
-          try {
-            await getProRedisClient().set(REPO_STARS_CACHE_KEY, data.stargazers_count)
-          } catch {}
-        }
-        try {
-          after(persistStars)
-        } catch {
-          void persistStars()
-        }
+        // Avoid importing `next/server` here because `constants/metrics.ts` is transitively
+        // bundled into Client Components.
+        await getProRedisClient()
+          .set(REPO_STARS_CACHE_KEY, data.stargazers_count)
+          .catch(() => {})
         return data.stargazers_count
       }
     }
