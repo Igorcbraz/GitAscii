@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.7.0](https://github.com/Igorcbraz/GitAscii/compare/v2.6.0...v2.7.0) (2026-12-29)
+
+
+### Features
+
+* **cro:** sync country currency, add autocheckout, full ga4 funnel, and pro upsell touchpoints ([04aa3e8](https://github.com/Igorcbraz/GitAscii/commit/04aa3e8153bebbd97b28e950587ce62490f8199b))
+* **email:** wire stripe and lifecycle emails with db deduplication and cron runner ([5527569](https://github.com/Igorcbraz/GitAscii/commit/5527569ec185db6ae419cb953ffbb4efa2233fdf))
+* **landing:** sync real metrics, schedule twice-weekly refresh, and fix coupon pro sync ([af6a3fe](https://github.com/Igorcbraz/GitAscii/commit/af6a3fe4a9ab602347751516748f1df006b94fcd))
+
+
+### Bug Fixes
+
+* **billing:** enforce checkout currency, sync pro session, and fix badges ([e11563d](https://github.com/Igorcbraz/GitAscii/commit/e11563df60acada22ec4efe8db8b227aeac3b239))
+* **build:** remove next/server import from repoStars to fix client bundling ([99d9fb7](https://github.com/Igorcbraz/GitAscii/commit/99d9fb762b4cd76f5e74d1e04f21371a1cc87603))
+* **ci:** add email template stories and replace comment regex in svgSanitizer ([a234aac](https://github.com/Igorcbraz/GitAscii/commit/a234aacf85187ded92049a5eda21be98e9927561))
+* **db:** use default import for @next/env in migrate-db script ([a691948](https://github.com/Igorcbraz/GitAscii/commit/a691948aeaee741db851906cc95924646ce92e15))
+* **hardening:** add resend bounce webhook, pro reports gate, timeouts, and action ci check ([1569f49](https://github.com/Igorcbraz/GitAscii/commit/1569f492b9524404e7eead53f1ab3da5e2c537ef))
+* **integrations:** harden github action, svg cache, redis, postgres, and pro stores ([52e9aba](https://github.com/Igorcbraz/GitAscii/commit/52e9aba65a8ffadc91874d901e697ac5cebe445d))
+* **security:** patch xss sanitizer, ssrf rebinding, stripe sync, pro rbac, and auth hijack ([ed534c0](https://github.com/Igorcbraz/GitAscii/commit/ed534c007b080a8aa69a716258c786ba1ebef05e))
+* **stripe:** harden payment metadata, noreply emails, async payments, and refunds ([dfd4104](https://github.com/Igorcbraz/GitAscii/commit/dfd410430fed1bd9f4095d2ba9ac0f65368f415d))
+
 ## [2.6.0](https://github.com/Igorcbraz/GitAscii/compare/v2.5.1...v2.6.0) (2026-12-23)
 
 
