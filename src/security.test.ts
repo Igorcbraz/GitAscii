@@ -132,7 +132,7 @@ describe('Security Audit Fixes & Regression Test Suite', () => {
       vi.stubGlobal('fetch', mockFetch)
 
       try {
-        await expect(safeFetch('https://api.github.com/users/octocat')).rejects.toThrow(
+        await expect(safeFetch('https://1.1.1.1/redirect-metadata')).rejects.toThrow(
           /SSRF blocked request to http:\/\/169\.254\.169\.254/
         )
       } finally {
@@ -152,7 +152,7 @@ describe('Security Audit Fixes & Regression Test Suite', () => {
       vi.stubGlobal('fetch', mockFetch)
 
       try {
-        await expect(safeFetch('https://api.github.com/users/octocat')).rejects.toThrow(
+        await expect(safeFetch('https://1.1.1.1/redirect-loopback')).rejects.toThrow(
           /SSRF blocked request to http:\/\/127\.0\.0\.1/
         )
       } finally {
@@ -540,9 +540,7 @@ describe('Security Audit Fixes & Regression Test Suite', () => {
       )
       vi.stubGlobal('fetch', mockFetch)
       try {
-        await expect(safeFetch('https://api.github.com/users/octocat')).rejects.toThrow(
-          /fetch failed/
-        )
+        await expect(safeFetch('https://1.1.1.1/rebinding-test')).rejects.toThrow(/fetch failed/)
         expect(mockFetch).toHaveBeenCalledTimes(1)
       } finally {
         vi.unstubAllGlobals()
