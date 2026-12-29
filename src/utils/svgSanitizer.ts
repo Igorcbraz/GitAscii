@@ -131,26 +131,88 @@ function sanitizeTagAttributes(tag: string): string {
   return selfClosing ? `<${fullTagName}${attrsJoined} />` : `<${fullTagName}${attrsJoined}>`
 }
 
+function stripAllHtmlComments(input: string): string {
+  let current = input
+  while (true) {
+    const start = current.indexOf('<!--')
+    if (start === -1) break
+    const endStandard = current.indexOf('-->', start + 4)
+    const endBang = current.indexOf('--!>', start + 4)
+    let endIdx = -1
+    let endLen = 0
+    if (endStandard !== -1 && (endBang === -1 || endStandard < endBang)) {
+      endIdx = endStandard
+      endLen = 3
+    } else if (endBang !== -1) {
+      endIdx = endBang
+      endLen = 4
+    }
+    if (endIdx === -1) {
+      current = current.slice(0, start)
+      break
+    }
+    current = current.slice(0, start) + current.slice(endIdx + endLen)
+  }
+  return current
+}
+
+function extractInternalWidgetMarkers(input: string): { text: string; markers: string[] } {
+  const markers: string[] = []
+  let text = ''
+  let cursor = 0
+  const prefixes = [
+    '<!-- EXTERNAL_WIDGET_JSON:',
+    '<!-- EXTERNAL_WIDGET_START:',
+    '<!-- EXTERNAL_WIDGET_END -->',
+  ]
+
+  while (cursor < input.length) {
+    let nextIdx = -1
+    let matchedPrefix = ''
+    for (const prefix of prefixes) {
+      const idx = input.indexOf(prefix, cursor)
+      if (idx !== -1 && (nextIdx === -1 || idx < nextIdx)) {
+        nextIdx = idx
+        matchedPrefix = prefix
+      }
+    }
+    if (nextIdx === -1) {
+      text += input.slice(cursor)
+      break
+    }
+    text += input.slice(cursor, nextIdx)
+    if (matchedPrefix === '<!-- EXTERNAL_WIDGET_END -->') {
+      const token = `__GITASCII_WIDGET_MARKER_${markers.length}__`
+      markers.push(matchedPrefix)
+      text += token
+      cursor = nextIdx + matchedPrefix.length
+    } else {
+      const closeIdx = input.indexOf('-->', nextIdx + matchedPrefix.length)
+      if (closeIdx === -1) {
+        text += input.slice(nextIdx)
+        break
+      }
+      const fullMarker = input.slice(nextIdx, closeIdx + 3)
+      const token = `__GITASCII_WIDGET_MARKER_${markers.length}__`
+      markers.push(fullMarker)
+      text += token
+      cursor = closeIdx + 3
+    }
+  }
+
+  return { text, markers }
+}
+
 export function sanitizeSvg(svgContent: string): string {
   if (!svgContent || typeof svgContent !== 'string') return ''
 
-  let cleaned = svgContent.replace(/<\?xml[^?]*\?>/gi, '').replace(/<!DOCTYPE[^<>]*>/gi, '')
+  const { text: withoutMarkers, markers } = extractInternalWidgetMarkers(svgContent)
+  let cleaned = withoutMarkers.replace(/<\?xml[^?]*\?>/gi, '').replace(/<!DOCTYPE[^<>]*>/gi, '')
 
   for (let pass = 0; pass < 3; pass++) {
     const beforePass = cleaned
 
-    // Strip arbitrary comments except internal GitAscii external-widget markers
-    // so comment/style parser differentials cannot smuggle markup past attribute stripping.
-    cleaned = cleaned.replace(/<!--[\s\S]*?-->/g, (comment) => {
-      if (
-        comment.startsWith('<!-- EXTERNAL_WIDGET_JSON:') ||
-        comment.startsWith('<!-- EXTERNAL_WIDGET_START:') ||
-        comment === '<!-- EXTERNAL_WIDGET_END -->'
-      ) {
-        return comment
-      }
-      return ''
-    })
+    cleaned = stripAllHtmlComments(cleaned)
 
     for (const tag of DANGEROUS_TAGS) {
       const tagRegex = new RegExp(
@@ -165,9 +227,8 @@ export function sanitizeSvg(svgContent: string): string {
     }
 
     cleaned = cleaned.replace(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi, (_, cssContent: string) => {
-      const safeCss = cssContent
-        .replace(/<!--|-->/g, '')
-        .replace(/<\//g, '')
+      let safeCss = cssContent
+        .replace(/</g, '')
         .replace(
           /@import\s+(?:url\(['"]?(?!https:\/\/fonts\.googleapis\.com\/)[^'")]*['"]?\)|'(?!https:\/\/fonts\.googleapis\.com\/)[^']*'|"(?!https:\/\/fonts\.googleapis\.com\/)[^"]*")[^;]*;?/gi,
           ''
@@ -178,6 +239,11 @@ export function sanitizeSvg(svgContent: string): string {
         .replace(/javascript\s*:/gi, '')
         .replace(/vbscript\s*:/gi, '')
         .replace(/data\s*:\s*text\/html/gi, '')
+      let prevCss = ''
+      while (prevCss !== safeCss) {
+        prevCss = safeCss
+        safeCss = safeCss.replace(/--!?>/g, '')
+      }
       return `<style>${safeCss}</style>`
     })
 
@@ -211,15 +277,15 @@ export function sanitizeSvg(svgContent: string): string {
       return match
     })
 
-    cleaned = cleaned.replace(
-      /<!--[\s\S]*?-->|<[a-zA-Z][^<>"']*(?:(?:"[^"]*"|'[^']*')[^<>"']*)*>/g,
-      (tag) => {
-        if (tag.startsWith('<!--')) return tag
-        return sanitizeTagAttributes(tag)
-      }
+    cleaned = cleaned.replace(/<[a-zA-Z][^<>"']*(?:(?:"[^"]*"|'[^']*')[^<>"']*)*>/g, (tag) =>
+      sanitizeTagAttributes(tag)
     )
 
     if (cleaned === beforePass) break
+  }
+
+  for (let i = 0; i < markers.length; i++) {
+    cleaned = cleaned.replace(`__GITASCII_WIDGET_MARKER_${i}__`, () => markers[i])
   }
 
   return cleaned
