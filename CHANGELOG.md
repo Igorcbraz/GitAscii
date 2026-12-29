@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.6.0](https://github.com/Igorcbraz/GitAscii/compare/v2.5.1...v2.6.0) (2026-12-23)
+
+
+### Features
+
+* revamp galleries, pro email dispatch, analytics, editor toolbar, and SEO ([bf8e2a2](https://github.com/Igorcbraz/GitAscii/commit/bf8e2a25cc3dd5c3c47c4b39205230c44b41dd1d))
+* **widgets:** add themed widget packs, customization controls, and 8-locale i18n ([6e72aa2](https://github.com/Igorcbraz/GitAscii/commit/6e72aa2c7b1693515e4f14cc55c9457f1894a6e7))
+
+
+### Bug Fixes
+
+* complete Spanish telemetry translations ([8659633](https://github.com/Igorcbraz/GitAscii/commit/8659633ac7a713356431d174426c7e1118a17411))
+* complete Spanish telemetry translations ([2165176](https://github.com/Igorcbraz/GitAscii/commit/21651763c822aed6ea54737545671f8094f6bac6))
+* **deps:** align Storybook v11 addons and @chromatic-com/storybook ([620cb90](https://github.com/Igorcbraz/GitAscii/commit/620cb90917d4841b6369c8d60c21023bbfea3558))
+* **deps:** upgrade Next.js to 16.5.3 and apply Dependabot updates ([b7972b5](https://github.com/Igorcbraz/GitAscii/commit/b7972b5e5db6c791648ae6d8e43517ab5a138c7f))
+* **i18n:** translate the remaining French strings ([5376fe4](https://github.com/Igorcbraz/GitAscii/commit/5376fe40258a00451d2e0e62a0461976a53fd71c))
+* **i18n:** translate the remaining Spanish strings ([c10d6fd](https://github.com/Igorcbraz/GitAscii/commit/c10d6fd5a7492a09790812a32247663f71d29b2c))
+
 ## [2.5.1](https://github.com/Igorcbraz/GitAscii/compare/v2.5.0...v2.5.1) (2026-12-17)
 
 
