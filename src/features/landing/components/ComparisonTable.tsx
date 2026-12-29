@@ -4,9 +4,10 @@ import { ArrowRight, Check, Minus, ShieldCheck, Sparkles, Zap } from 'lucide-rea
 import { motion } from 'motion/react'
 import Link from 'next/link'
 
-import { getProPricing, LANDING_COMPARISON } from '@/constants'
+import { LANDING_COMPARISON } from '@/constants'
 import { StrobiAnchor } from '@/features/mascot'
 import { ProSocialProof } from '@/features/pro/components/ProSocialProof'
+import { useProPricing } from '@/features/pro/hooks/useProPricing'
 import { useI18n } from '@/i18n'
 
 export function ProPricingSection({
@@ -16,8 +17,8 @@ export function ProPricingSection({
   proCustomers?: number
   proUsernames?: string[]
 }) {
-  const { t, language } = useI18n()
-  const pricing = getProPricing(language)
+  const { t } = useI18n()
+  const pricing = useProPricing()
 
   const renderCell = (value: string | boolean, isPro: boolean, key?: string) => {
     if (typeof value === 'boolean') {

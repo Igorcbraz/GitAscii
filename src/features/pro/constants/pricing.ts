@@ -1,5 +1,11 @@
 import { TEMPLATES_COUNT, WIDGETS_COUNT } from '@/constants/metrics'
 
+import {
+  type ProCheckoutCurrency,
+  resolveCurrencyFromCountry,
+  resolveCurrencyFromLocale,
+} from './currency'
+
 export interface ProFeatureItem {
   id: string
   titleKey: string
@@ -50,50 +56,82 @@ export interface ProPricingConfig {
   faqs: ProFaqItem[]
 }
 
-export function getProPricing(lang?: string): ProPricingConfig {
-  const cleanLang = (lang || '').toLowerCase()
-
-  if (cleanLang === 'pt') {
-    return {
-      ...PRO_PRICING_CONFIG,
-      priceUsd: 29.9,
-      priceFormatted: 'R$ 29,90',
-      originalPriceUsd: 69.9,
-      originalPriceFormatted: 'R$ 69,90',
-      discountPercentage: 57,
-      currency: 'BRL',
-      currencySymbol: 'R$',
-    }
+const CURRENCY_OFFERS: Record<
+  ProCheckoutCurrency,
+  {
+    priceUsd: number
+    priceFormatted: string
+    originalPriceUsd: number
+    originalPriceFormatted: string
+    discountPercentage: number
+    currency: string
+    currencySymbol: string
   }
-
-  if (cleanLang === 'de' || cleanLang === 'fr' || cleanLang === 'es') {
-    return {
-      ...PRO_PRICING_CONFIG,
-      priceUsd: 3.0,
-      priceFormatted: '3 €',
-      originalPriceUsd: 19.0,
-      originalPriceFormatted: '19 €',
-      discountPercentage: 84,
-      currency: 'EUR',
-      currencySymbol: '€',
-    }
-  }
-
-  if (cleanLang === 'ja') {
-    return {
-      ...PRO_PRICING_CONFIG,
-      priceUsd: 3.0,
-      priceFormatted: '¥470',
-      originalPriceUsd: 19.0,
-      originalPriceFormatted: '¥3,000',
-      discountPercentage: 84,
-      currency: 'JPY',
-      currencySymbol: '¥',
-    }
-  }
-
-  return {
-    ...PRO_PRICING_CONFIG,
+> = {
+  brl: {
+    priceUsd: 29.9,
+    priceFormatted: 'R$ 29,90',
+    originalPriceUsd: 69.9,
+    originalPriceFormatted: 'R$ 69,90',
+    discountPercentage: 57,
+    currency: 'BRL',
+    currencySymbol: 'R$',
+  },
+  eur: {
+    priceUsd: 3.0,
+    priceFormatted: '3 €',
+    originalPriceUsd: 19.0,
+    originalPriceFormatted: '19 €',
+    discountPercentage: 84,
+    currency: 'EUR',
+    currencySymbol: '€',
+  },
+  gbp: {
+    priceUsd: 2.7,
+    priceFormatted: '£2.70',
+    originalPriceUsd: 15.0,
+    originalPriceFormatted: '£15',
+    discountPercentage: 82,
+    currency: 'GBP',
+    currencySymbol: '£',
+  },
+  jpy: {
+    priceUsd: 470,
+    priceFormatted: '¥470',
+    originalPriceUsd: 3000,
+    originalPriceFormatted: '¥3,000',
+    discountPercentage: 84,
+    currency: 'JPY',
+    currencySymbol: '¥',
+  },
+  inr: {
+    priceUsd: 233,
+    priceFormatted: '₹233',
+    originalPriceUsd: 1499,
+    originalPriceFormatted: '₹1,499',
+    discountPercentage: 84,
+    currency: 'INR',
+    currencySymbol: '₹',
+  },
+  cad: {
+    priceUsd: 4.0,
+    priceFormatted: 'CA$4',
+    originalPriceUsd: 25.0,
+    originalPriceFormatted: 'CA$25',
+    discountPercentage: 84,
+    currency: 'CAD',
+    currencySymbol: 'CA$',
+  },
+  aud: {
+    priceUsd: 4.7,
+    priceFormatted: 'A$4.70',
+    originalPriceUsd: 29.0,
+    originalPriceFormatted: 'A$29',
+    discountPercentage: 84,
+    currency: 'AUD',
+    currencySymbol: 'A$',
+  },
+  usd: {
     priceUsd: 3.0,
     priceFormatted: '$3',
     originalPriceUsd: 19.0,
@@ -101,6 +139,14 @@ export function getProPricing(lang?: string): ProPricingConfig {
     discountPercentage: 84,
     currency: 'USD',
     currencySymbol: '$',
+  },
+}
+
+export function getProPricing(lang?: string, country?: string | null): ProPricingConfig {
+  const resolvedCurrency = resolveCurrencyFromCountry(country) ?? resolveCurrencyFromLocale(lang)
+  return {
+    ...PRO_PRICING_CONFIG,
+    ...CURRENCY_OFFERS[resolvedCurrency],
   }
 }
 
@@ -122,15 +168,15 @@ export const PRO_PRICING_CONFIG: ProPricingConfig = {
     {
       id: 'analytics',
       titleKey: 'pro.pricing.feat.analytics.title',
-      titleDefault: 'Badge Request Analytics',
+      titleDefault: 'README Activity Analytics',
       descKey: 'pro.pricing.feat.analytics.desc',
       descDefault:
-        'See how often GitAscii receives requests for your separate README analytics badge. GitHub caching makes this an indirect signal for profile activity.',
+        'Track when your GitHub profile gains momentum over up to 90 days, compare performance across layouts, and see which profile setup gets the most attention.',
       badge: 'Up to 90 Days',
       badgeKey: 'pro.pricing.feat.analytics.badge',
       tag: '// 01 · ANALYTICS',
       tagKey: 'pro.pricing.feat.analytics.tag',
-      specs: ['Badge request totals over time', 'Breakdown by profile'],
+      specs: ['Up to 90 days of profile activity trends', 'Performance breakdown by profile'],
       specKeys: ['pro.pricing.feat.analytics.spec_1', 'pro.pricing.feat.analytics.spec_2'],
     },
     {

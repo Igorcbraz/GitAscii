@@ -9,9 +9,10 @@ import AsciiHands from '@/components/ui/ascii-hands'
 import Magnet from '@/components/ui/Magnet'
 import ShinyText from '@/components/ui/ShinyText'
 import { useToast } from '@/components/ui/toast'
-import { getProPricing, PRO_PLAN_TIERS } from '@/constants'
+import { PRO_PLAN_TIERS } from '@/constants'
 import { getClientSession } from '@/features/auth/clientSession'
 import { StrobiAnchor } from '@/features/mascot'
+import { useProPricing } from '@/features/pro/hooks/useProPricing'
 import { useI18n } from '@/i18n'
 import { analytics } from '@/lib/analytics'
 import { navigateToGithubLogin } from '@/services/authNavigation'
@@ -39,8 +40,8 @@ export default function Hero() {
   const [isGithubLoading, setIsGithubLoading] = useState(false)
   const [session, setSession] = useState<UserSession | null>(null)
   const router = useRouter()
-  const { t, language } = useI18n()
-  const pricing = getProPricing(language)
+  const { t } = useI18n()
+  const pricing = useProPricing()
   const { error } = useToast()
 
   const isProUser = Boolean(session?.isPro || session?.tier === 'pro')
@@ -49,7 +50,11 @@ export default function Hero() {
     getClientSession()
       .then((currentSession) => {
         if (currentSession) {
-          setSession(currentSession as UserSession)
+          const typedSession = currentSession as UserSession
+          setSession(typedSession)
+          analytics.setUserProperties({
+            plan: typedSession.isPro || typedSession.tier === 'pro' ? 'pro' : 'free',
+          })
         }
 
         const search = new URLSearchParams(window.location.search)

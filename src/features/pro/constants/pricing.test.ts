@@ -39,6 +39,18 @@ describe('localized Pro lifetime pricing', () => {
     expect(getProPricing().currency).toBe('USD')
   })
 
+  it('prefers country over UI language so displayed currency matches Stripe Checkout', () => {
+    expect(getProPricing('en', 'BR')).toMatchObject({ currency: 'BRL', priceFormatted: 'R$ 29,90' })
+    expect(getProPricing('pt', 'US')).toMatchObject({ currency: 'USD', priceFormatted: '$3' })
+    expect(getProPricing('es', 'MX')).toMatchObject({ currency: 'USD', priceFormatted: '$3' })
+    expect(getProPricing('en', 'IN')).toMatchObject({ currency: 'INR', priceFormatted: '₹233' })
+    expect(getProPricing('en', 'GB')).toMatchObject({ currency: 'GBP', priceFormatted: '£2.70' })
+    expect(getProPricing('en', 'CA')).toMatchObject({ currency: 'CAD', priceFormatted: 'CA$4' })
+    expect(getProPricing('en', 'AU')).toMatchObject({ currency: 'AUD', priceFormatted: 'A$4.70' })
+    expect(getProPricing('en', 'DE')).toMatchObject({ currency: 'EUR', priceFormatted: '3 €' })
+    expect(getProPricing('en', 'JP')).toMatchObject({ currency: 'JPY', priceFormatted: '¥470' })
+  })
+
   it.each([
     ['pt', pt, '29,90'],
     ['en', en, '3'],

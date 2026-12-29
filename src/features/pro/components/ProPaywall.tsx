@@ -25,7 +25,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useI18n } from '@/i18n'
 import { trackProOffer } from '@/lib/analytics/commerce'
 
-import { getProPricing, PRO_PRICING_CONFIG, type ProFeatureItem } from '../constants/pricing'
+import { PRO_PRICING_CONFIG, type ProFeatureItem } from '../constants/pricing'
+import { useProPricing } from '../hooks/useProPricing'
 import { ProPaywallArchitecture } from './paywall/ProPaywallArchitecture'
 import { ProSocialProof } from './ProSocialProof'
 
@@ -51,7 +52,9 @@ export const ProPaywall: React.FC<ProPaywallProps> = ({
   proUsernames,
 }) => {
   const { t, language } = useI18n()
-  const pricing = getProPricing(language)
+  const pricing = useProPricing()
+  const isPortuguese = language === 'pt'
+  const previewHandle = username || (isPortuguese ? 'seu-perfil' : 'your-handle')
   const contextFeatureId =
     contextPath === '/pro/health' || contextPath === '/pro/errors'
       ? 'monitor'
@@ -65,8 +68,8 @@ export const ProPaywall: React.FC<ProPaywallProps> = ({
   useEffect(() => {
     if (offerTracked.current) return
     offerTracked.current = true
-    trackProOffer()
-  }, [])
+    trackProOffer({ currency: pricing.currency, price: pricing.priceUsd })
+  }, [pricing.currency, pricing.priceUsd])
 
   const toggleFaq = (id: string) => {
     setOpenFaq((prev) => (prev === id ? null : id))
@@ -332,6 +335,101 @@ export const ProPaywall: React.FC<ProPaywallProps> = ({
             </div>
           </div>
         </motion.div>
+
+        {/* Personalized blurred dashboard preview (Endowment Effect) */}
+        <div className="relative overflow-hidden border border-graphite/50 bg-obsidian">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-graphite/40 bg-void-black/70 px-5 py-3">
+            <div className="flex items-center gap-2 font-jetbrains-mono text-caption uppercase tracking-eyebrow text-signal-lime">
+              <BarChart3 className="w-3.5 h-3.5 text-signal-lime" />
+              <span>
+                {isPortuguese
+                  ? `PRÉVIA DO PAINEL PRO · @${previewHandle}`
+                  : `PRO WORKSPACE PREVIEW · @${previewHandle}`}
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-xs border border-signal-lime/25 bg-signal-lime/10 px-2 py-0.5 font-jetbrains-mono text-micro uppercase tracking-wider text-signal-lime">
+              <Lock className="w-2.5 h-2.5" />
+              <span>{isPortuguese ? 'BLOQUEADO NO FREE' : 'LOCKED ON FREE'}</span>
+            </span>
+          </div>
+
+          <div className="relative p-5 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-4 select-none opacity-45 blur-xs pointer-events-none"
+            >
+              <div className="rounded-sm border border-graphite/40 bg-onyx/60 p-4 space-y-2">
+                <div className="font-jetbrains-mono text-caption uppercase text-ash">
+                  {isPortuguese ? 'Solicitações (30d)' : 'Badge Fetches (30d)'}
+                </div>
+                <div className="font-jetbrains-mono text-heading-sm font-bold text-chalk">
+                  1,482
+                </div>
+                <div className="flex items-end gap-1 h-10 pt-1">
+                  {[35, 52, 44, 68, 61, 84, 79, 95, 88, 100].map((bar, idx) => (
+                    <span
+                      key={idx}
+                      className="flex-1 rounded-xs bg-signal-lime/70"
+                      style={{ height: `${bar}%` }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-sm border border-graphite/40 bg-onyx/60 p-4 space-y-2">
+                <div className="font-jetbrains-mono text-caption uppercase text-ash">
+                  {isPortuguese ? 'Saúde da Publicação' : 'Publication Health'}
+                </div>
+                <div className="font-jetbrains-mono text-heading-sm font-bold text-signal-lime">
+                  99.4%
+                </div>
+                <p className="font-inter-tight text-note text-bone/80">
+                  {isPortuguese
+                    ? 'Atualização automática a cada 60 min · 0 widgets quebrados'
+                    : 'Auto-refreshing every 60 min · 0 broken widgets'}
+                </p>
+              </div>
+
+              <div className="rounded-sm border border-graphite/40 bg-onyx/60 p-4 space-y-2">
+                <div className="font-jetbrains-mono text-caption uppercase text-ash">
+                  {isPortuguese ? 'Perfis Dedicados' : 'Dedicated Profiles'}
+                </div>
+                <div className="font-jetbrains-mono text-note text-chalk space-y-1">
+                  <div>/{previewHandle}</div>
+                  <div className="text-signal-lime">/{previewHandle}/work</div>
+                  <div className="text-bone/80">/{previewHandle}/oss</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-void-black/55 px-4 text-center">
+              <p className="font-inter-tight text-body font-semibold text-chalk mb-1">
+                {isPortuguese
+                  ? `Desbloqueie as métricas e alertas de @${previewHandle}`
+                  : `Unlock live analytics & health alerts for @${previewHandle}`}
+              </p>
+              <p className="font-inter-tight text-note text-bone/80 mb-4 max-w-md">
+                {isPortuguese
+                  ? `Pagamento único de ${pricing.priceFormatted} · Ativação instantânea · Garantia de 14 dias.`
+                  : `One-time ${pricing.priceFormatted} payment · Instant activation · 14-day refund guarantee.`}
+              </p>
+              <button
+                type="button"
+                onClick={onUpgrade}
+                disabled={isUpgrading || upgradeSuccess || checkoutPending}
+                className="inline-flex items-center gap-2 rounded-sm bg-signal-lime px-5 py-2.5 font-inter-tight text-label font-semibold text-carbon transition-all hover:brightness-110 active:scale-98 cursor-pointer disabled:opacity-75"
+              >
+                <Zap className="w-3.5 h-3.5 fill-carbon" />
+                <span>
+                  {isPortuguese
+                    ? `Desbloquear Pro agora · ${pricing.priceFormatted}`
+                    : `Unlock Pro Now · ${pricing.priceFormatted}`}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
 
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-graphite/30">

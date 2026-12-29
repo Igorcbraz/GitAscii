@@ -11,6 +11,7 @@ import { analytics } from '@/lib/analytics'
 import { getGAIdentifiers, trackCheckoutIntent } from '@/lib/analytics/commerce'
 import { API_ENDPOINTS } from '@/services/endpoints'
 
+import { useProPricing } from '../hooks/useProPricing'
 import { checkoutPath } from '../utils/checkoutPath'
 import { CheckoutFeedback } from './CheckoutFeedback'
 import { ProPaywall } from './ProPaywall'
@@ -64,7 +65,9 @@ export const ProAuthGuard: React.FC<ProAuthGuardProps> = ({ children, loadingFal
   const [confirmationAttempt, setConfirmationAttempt] = useState(0)
   const checkoutInFlight = useRef(false)
   const handledCancellation = useRef(false)
+  const autoCheckoutTriggered = useRef(false)
   const { t, language } = useI18n()
+  const pricing = useProPricing()
   const isPortuguese = language === 'pt'
   const { error: showError } = useToast()
   const [socialProof, setSocialProof] = useState<SocialProofState>({ count: 0, usernames: [] })
@@ -82,6 +85,11 @@ export const ProAuthGuard: React.FC<ProAuthGuardProps> = ({ children, loadingFal
       if (controller.signal.aborted) return
       setSession(next)
       setLoading(false)
+      if (next?.username) {
+        analytics.setUserProperties({
+          plan: hasProAccess(next) ? 'pro' : 'free',
+        })
+      }
       if (!confirmAccess) return
       if (hasProAccess(next)) {
         setConfirmationPending(false)
@@ -123,13 +131,20 @@ export const ProAuthGuard: React.FC<ProAuthGuardProps> = ({ children, loadingFal
 
   const handleUpgradeToPro = async () => {
     if (checkoutInFlight.current || confirmationPending) return
-    checkoutInFlight.current = true
-    setIsUpgrading(true)
-    trackCheckoutIntent()
     if (!session?.username) {
-      window.location.href = API_ENDPOINTS.AUTH.LOGIN(pathname)
+      checkoutInFlight.current = true
+      setIsUpgrading(true)
+      await analytics.trackBeforeNavigation('cta_clicked', {
+        location: 'pro_paywall_login_redirect',
+        destination: '/api/auth/login',
+      })
+      window.location.href = API_ENDPOINTS.AUTH.LOGIN(`${pathname}?autocheckout=1`)
       return
     }
+
+    checkoutInFlight.current = true
+    setIsUpgrading(true)
+    trackCheckoutIntent({ currency: pricing.currency, price: pricing.priceUsd })
 
     let redirecting = false
     let stage: 'create_session' | 'redirect' = 'create_session'
@@ -186,6 +201,17 @@ export const ProAuthGuard: React.FC<ProAuthGuardProps> = ({ children, loadingFal
       }
     }
   }
+
+  useEffect(() => {
+    if (loading || !session?.username || hasProAccess(session) || confirmationPending) return
+    if (autoCheckoutTriggered.current) return
+    const location = new URL(window.location.href)
+    if (location.searchParams.get('autocheckout') !== '1') return
+    autoCheckoutTriggered.current = true
+    location.searchParams.delete('autocheckout')
+    window.history.replaceState(null, '', location)
+    void handleUpgradeToPro()
+  })
 
   if (loading) {
     return <>{loadingFallback ?? <ProPaywallSkeleton />}</>

@@ -157,7 +157,8 @@ export function ProfileSwitcher({
     return (
       <Link
         href="/pro/profiles"
-        className="group inline-flex items-center gap-1.5 px-2 h-7.5 rounded-xs bg-transparent hover:bg-white/5 border border-transparent hover:border-graphite/40 transition-all duration-150 cursor-pointer select-none"
+        data-analytics-cta="editor_profile_switcher_pro"
+        className="group inline-flex items-center gap-1.5 px-2 h-7.5 rounded-xs bg-transparent hover:bg-chalk/5 border border-transparent hover:border-signal-lime/30 transition-all duration-150 cursor-pointer select-none"
         title={t(
           'editor.profile_switcher.pro_only_tooltip',
           'Multi-Profiles is exclusive to GitAscii Pro. Click to unlock!'
@@ -166,10 +167,10 @@ export function ProfileSwitcher({
         <span className="font-jetbrains-mono text-caption text-ash/70 group-hover:text-ash uppercase tracking-wider">
           {t('editor.profile_switcher.profile_label', 'profile')}:
         </span>
-        <span className="font-jetbrains-mono text-eyebrow text-fog group-hover:text-white transition-colors">
+        <span className="font-jetbrains-mono text-eyebrow text-fog group-hover:text-chalk transition-colors">
           {currentProfileSlug}
         </span>
-        <span className="inline-flex items-center gap-0.5 text-signal-lime/80 group-hover:text-signal-lime font-mono text-micro font-semibold tracking-wider ml-0.5 transition-colors">
+        <span className="inline-flex items-center gap-0.5 rounded-xs bg-signal-lime/15 px-1.5 py-0.5 text-signal-lime font-jetbrains-mono text-micro font-semibold tracking-wider ml-0.5 transition-colors">
           <Lock size={8} className="shrink-0" />
           <span>PRO</span>
         </span>

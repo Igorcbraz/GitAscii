@@ -113,13 +113,20 @@ export async function GET(request: Request) {
       accessToken: accessToken,
     })
 
+    let authEventType: 'signup' | 'login' = 'login'
     try {
       const { ensureUser } = await import('@/lib/db/repositories/userRepository')
-      await ensureUser(userData.login, {
+      const ensured = await ensureUser(userData.login, {
         githubId: userData.id,
         email: userEmail,
         name: userData.name || userData.login,
       })
+      if (ensured?.created_at) {
+        const createdMs = new Date(ensured.created_at).getTime()
+        if (Number.isFinite(createdMs) && Date.now() - createdMs < 30_000) {
+          authEventType = 'signup'
+        }
+      }
     } catch (dbErr) {
       logGithubOAuthWarning('Non-blocking DB user creation failed', dbErr)
     }
@@ -153,7 +160,16 @@ export async function GET(request: Request) {
     const redirectUrl =
       parsedRedirect.origin === origin ? parsedRedirect.toString() : `${origin}/${userData.login}`
 
-    return NextResponse.redirect(redirectUrl)
+    const response = NextResponse.redirect(redirectUrl)
+    response.cookies.set({
+      name: 'gitascii_auth_event',
+      value: authEventType,
+      path: '/',
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60,
+    })
+    return response
   } catch (error: unknown) {
     const errorName = error instanceof Error ? error.name : 'UnknownError'
     console.error('[OAuth Callback] Login failed', {

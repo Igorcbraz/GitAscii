@@ -34,10 +34,12 @@ export interface EditorStore {
   hasPublishedProfile: boolean
   trackFunnel: boolean
   activeTab: 'widgets' | 'layers' | 'templates'
-  session: { username: string; githubId: number } | null
+  session: { username: string; githubId: number; isPro?: boolean; tier?: string } | null
   clipboard: WidgetInstance[]
   activeMobilePanel: 'widgets' | 'canvas' | 'properties'
-  setSession: (session: { username: string; githubId: number } | null) => void
+  setSession: (
+    session: { username: string; githubId: number; isPro?: boolean; tier?: string } | null
+  ) => void
   setActiveMobilePanel: (panel: 'widgets' | 'canvas' | 'properties') => void
 
   initEditor: (

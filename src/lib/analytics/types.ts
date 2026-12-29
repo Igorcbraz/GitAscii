@@ -116,10 +116,14 @@ export interface AutomaticEventParams {
 export interface AnalyticsEvents {
   cta_clicked: { location: string; destination: string }
   view_item: {
-    items: { item_id: string; item_name: string; quantity: number }[]
+    currency?: string
+    value?: number
+    items: { item_id: string; item_name: string; price?: number; quantity: number }[]
   }
   begin_checkout: {
-    items: { item_id: string; item_name: string; quantity: number }[]
+    currency?: string
+    value?: number
+    items: { item_id: string; item_name: string; price?: number; quantity: number }[]
   }
   checkout_opened: { checkout_provider: 'stripe' | 'external'; entry_point: string }
   checkout_cancelled: { checkout_provider: 'stripe'; entry_point: string }

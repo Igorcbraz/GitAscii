@@ -169,6 +169,13 @@ export function AutoAnalyticsTracker({ children }: { children: React.ReactNode }
   }, [])
 
   useEffect(() => {
+    const authMatch = document.cookie.match(/(?:^|;\s*)gitascii_auth_event=(signup|login)(?:;|$)/)
+    if (authMatch?.[1]) {
+      const eventName = authMatch[1] as 'signup' | 'login'
+      document.cookie = 'gitascii_auth_event=; Path=/; Max-Age=0; SameSite=Lax'
+      analytics.track(eventName, { method: 'github' })
+    }
+
     const handleCtaClick = (event: MouseEvent) => {
       const target = event.target
       if (!(target instanceof Element)) return

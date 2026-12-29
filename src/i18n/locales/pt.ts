@@ -2690,8 +2690,8 @@ export const pt: Record<string, string> = {
   'pro.pricing.bullet3_desc': 'Use um URL próprio para cada perfil.',
   'pro.pricing.card_sub': 'Pagamento único · Licença vitalícia para @{username}',
   'pro.pricing.comp.ascii_engine': 'Motor de Geração de ASCII Art',
-  'pro.pricing.comp.dynamic_widgets': 'Widgets SVG Dinâmicos (30+)',
-  'pro.pricing.comp.editor_templates': 'Editor Visual e 13+ Modelos',
+  'pro.pricing.comp.dynamic_widgets': 'Widgets SVG Dinâmicos (113+)',
+  'pro.pricing.comp.editor_templates': 'Editor Visual e 22+ Modelos',
   'pro.pricing.comp.export_reports': 'Exportação de solicitações do badge (CSV, JSON, imagens)',
   'pro.pricing.comp.free_no_tracking': 'Sem Rastreamento',
   'pro.pricing.comp.future_updates': 'Futuros Widgets e Versões Pro Incluídos',
@@ -2736,11 +2736,11 @@ export const pt: Record<string, string> = {
   'pro.pricing.faq_title': 'Perguntas Frequentes',
   'pro.pricing.feat.analytics.badge': 'Até 90 dias',
   'pro.pricing.feat.analytics.desc':
-    'O badge de análise do README mostra quantas solicitações o GitAscii recebe ao longo do tempo. O cache de imagens do GitHub torna essa contagem um indicador indireto de atividade.',
-  'pro.pricing.feat.analytics.spec_1': 'Totais de solicitações ao longo do tempo',
-  'pro.pricing.feat.analytics.spec_2': 'Detalhamento por perfil',
+    'Veja quando seu perfil ganha tração ao longo de até 90 dias, compare o desempenho de cada layout e descubra quais projetos geram mais interesse.',
+  'pro.pricing.feat.analytics.spec_1': 'Histórico de atividade por até 90 dias',
+  'pro.pricing.feat.analytics.spec_2': 'Comparativo de desempenho por perfil',
   'pro.pricing.feat.analytics.tag': '// 01 · ANÁLISES',
-  'pro.pricing.feat.analytics.title': 'Análise de solicitações do badge',
+  'pro.pricing.feat.analytics.title': 'Analytics do seu README',
   'pro.pricing.feat.cdn.badge': 'Atualização programada',
   'pro.pricing.feat.cdn.desc':
     'O GitHub Actions atualiza os SVGs publicados no repositório do seu perfil de acordo com as suas configurações de atualização.',
@@ -2786,9 +2786,9 @@ export const pt: Record<string, string> = {
   'pro.pricing.guarantee_title': 'Garantia de 100% de Reembolso sem Risco por 14 Dias',
   'pro.pricing.hero_badge': 'UPGRADE VITALÍCIO · SEM ASSINATURA',
   'pro.pricing.hero_desc':
-    'Acompanhe solicitações ao badge de análise, consulte os resultados das publicações no GitHub Actions e crie até 10 perfis. Pague uma vez pelo acesso vitalício.',
+    'Saiba quando seu perfil ganha tração, receba alerta antes de um widget quebrar diante de recrutadores, atualize de hora em hora e crie até 10 perfis. Pagamento único vitalício.',
   'pro.pricing.hero_desc_extended':
-    'Acompanhe solicitações ao badge de análise, consulte os resultados das publicações no GitHub Actions e crie até 10 perfis. Pague uma vez pelo acesso vitalício.',
+    'Saiba quando seu perfil ganha tração, receba alerta antes de um widget quebrar diante de recrutadores, atualize de hora em hora e crie até 10 perfis. Pagamento único vitalício.',
   'pro.pricing.hero_title': 'Eleve seu Portfólio no GitHub com o GitAscii Pro',
   'pro.pricing.hero_title_part1': 'Gerencie seus perfis do GitHub ',
   'pro.pricing.hero_title_part2': 'com o GitAscii Pro.',

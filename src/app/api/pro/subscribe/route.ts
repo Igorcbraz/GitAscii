@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 
+import {
+  type ProCheckoutCurrency,
+  resolveCurrencyFromCountry,
+  resolveCurrencyFromLocale,
+} from '@/features/pro/constants/currency'
 import { isProUser } from '@/features/pro/server/entitlements'
 import { checkoutPath } from '@/features/pro/utils/checkoutPath'
 import { checkoutAnalyticsMetadata } from '@/lib/analytics/measurement-protocol'
@@ -16,54 +21,19 @@ function getStripeClient() {
   return new Stripe(apiKey, { timeout: 8000, maxNetworkRetries: 1 })
 }
 
-const EUROZONE_COUNTRIES = new Set([
-  'AT',
-  'BE',
-  'CY',
-  'EE',
-  'FI',
-  'FR',
-  'DE',
-  'GR',
-  'HR',
-  'IE',
-  'IT',
-  'LT',
-  'LU',
-  'LV',
-  'MT',
-  'NL',
-  'PT',
-  'SI',
-  'SK',
-  'ES',
-])
-
 function resolveCheckoutCurrency(
   headers: Headers | undefined,
   bodyLocale?: unknown
-): 'brl' | 'usd' | 'eur' | 'gbp' | 'jpy' | 'inr' | 'cad' | 'aud' {
-  const cfCountry = headers?.get('cf-ipcountry')?.trim().toUpperCase()
-  if (cfCountry && cfCountry !== 'XX' && cfCountry !== 'T1') {
-    if (cfCountry === 'BR') return 'brl'
-    if (EUROZONE_COUNTRIES.has(cfCountry)) return 'eur'
-    if (cfCountry === 'GB') return 'gbp'
-    if (cfCountry === 'JP') return 'jpy'
-    if (cfCountry === 'IN') return 'inr'
-    if (cfCountry === 'CA') return 'cad'
-    if (cfCountry === 'AU') return 'aud'
-    return 'usd'
-  }
+): ProCheckoutCurrency {
+  const fromCountry = resolveCurrencyFromCountry(headers?.get('cf-ipcountry'))
+  if (fromCountry) return fromCountry
 
   const localeHint =
     typeof bodyLocale === 'string' && bodyLocale.trim()
-      ? bodyLocale.trim().toLowerCase()
-      : (headers?.get('accept-language') ?? '').toLowerCase()
+      ? bodyLocale.trim()
+      : (headers?.get('accept-language') ?? '')
 
-  if (/^pt(-br)?\b/.test(localeHint)) return 'brl'
-  if (/^(de|fr|es|it)\b/.test(localeHint)) return 'eur'
-  if (/^ja\b/.test(localeHint)) return 'jpy'
-  return 'usd'
+  return resolveCurrencyFromLocale(localeHint)
 }
 
 function resolvePriceId(acceptLanguage: string | null): string | undefined {
